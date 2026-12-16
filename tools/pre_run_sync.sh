@@ -26,13 +26,17 @@ step() {
 
 parts=theories/general-relativity/derivations/sync_from_status_quo.py
 step python3 "$parts" --all
-for script in theories/*/derivations/scope.py theories/*/derivations/sync_out_of_scope.py theories/*/derivations/sync_borrowed.py; do
+for script in theories/*/derivations/scope.py theories/*/derivations/sync_out_of_scope.py theories/*/derivations/sync_borrowed.py \
+              theories/*/derivations/sync.py; do
     [ -f "$script" ] && step python3 "$script"
 done
 step python3 docs/session3/eras_rows.py
 step python3 docs/session3/claims_table.py
 
 step python3 "$parts" --all --check
+for script in theories/*/derivations/sync.py; do          # the ten rows with a derivations/cut.yaml (th-qg's pattern)
+    [ -f "$script" ] && step python3 "$script" --check
+done
 step python3 docs/session3/eras_rows.py --check
 step python3 docs/session3/claims_table.py --check
 # every eval directory is named in its pack's README.md (a new eval must be added to the pack's table by hand)

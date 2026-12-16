@@ -46,7 +46,16 @@ observables:
     note: 'out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein''s:
       the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12,
       107). No field equations for the real vacuum are stated'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no dark sector or galaxy dynamics is stated'
   binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein''s (gr-qc/0005091
+      pp.12, 107); no statement on gravitational waves or binaries in the real vacuum'
+  binary.orbital_decay_from_masses:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein''s (gr-qc/0005091
@@ -77,6 +86,16 @@ observables:
     note: 'out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein''s:
       the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12,
       107). No field equations for the real vacuum are stated'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history;
+      only the size of the vacuum energy is answered'
+  collapse.spontaneous_radiation_counts:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
   collider.muon_pair_asymmetry:
     status: derived
     module: modules/out_of_scope.py
@@ -108,6 +127,11 @@ observables:
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
       superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
   constants.alpha:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  constants.alpha_drift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
@@ -162,12 +186,32 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history;
       only the size of the vacuum energy is answered'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history;
       only the size of the vacuum energy is answered'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history;
+      only the size of the vacuum energy is answered'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history;
+      only the size of the vacuum energy is answered'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history;
+      only the size of the vacuum energy is answered'
+  cosmo.time_dilation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history;
@@ -183,6 +227,16 @@ observables:
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
       superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
   decay.michel_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  dielectric.liquid_index_from_gas:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
@@ -229,6 +283,16 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: no dark sector or galaxy dynamics is stated'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -249,6 +313,17 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
       superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein''s:
+      the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12,
+      107). No field equations for the real vacuum are stated'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein''s (gr-qc/0005091
+      pp.12, 107); no statement on gravitational waves or binaries in the real vacuum'
   gw.polarization_content:
     status: derived
     module: modules/out_of_scope.py
@@ -281,6 +356,11 @@ observables:
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
       superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
   hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
@@ -321,6 +401,21 @@ observables:
       the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12,
       107). No field equations for the real vacuum are stated'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  muonic_atom.lamb_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
@@ -385,6 +480,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
       superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein''s (gr-qc/0005091
+      pp.12, 107); no statement on gravitational waves or binaries in the real vacuum'
   orbit.perihelion_advance:
     status: derived
     module: modules/out_of_scope.py
@@ -417,6 +517,16 @@ observables:
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
       superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
+      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with

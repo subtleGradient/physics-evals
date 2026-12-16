@@ -48,7 +48,15 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  binary.orbital_decay_from_masses:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
@@ -69,6 +77,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   clock.gravitational_redshift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
@@ -97,6 +113,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   constants.alpha:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  constants.alpha_drift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
@@ -140,11 +160,27 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  cosmo.time_dilation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
@@ -157,6 +193,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   decay.michel_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  dielectric.liquid_index_from_gas:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
@@ -196,6 +240,14 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -217,6 +269,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  gw.dispersion_amplitude:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
@@ -245,6 +305,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
@@ -296,6 +360,18 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  muonic_atom.lamb_shift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   neutrino.oscillation_parameters:
     status: derived
     module: modules/out_of_scope.py
@@ -344,6 +420,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   orbit.perihelion_advance:
     status: derived
     module: modules/out_of_scope.py
@@ -373,6 +453,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'

@@ -26,7 +26,11 @@ REASONS = {
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'bh.shadow_diameter':
         'out of scope: strong fields are outside the small-strain limit of the paper (Sec. 3.5)',
+    'binary.internal_acceleration_ratio':
+        'out of scope: no galaxy dynamics is stated in this paper',
     'binary.orbital_decay':
+        'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
+    'binary.orbital_decay_from_masses':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'binary.post_keplerian':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
@@ -35,6 +39,10 @@ REASONS = {
     'brownian.avogadro_times_charge':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'cathode_rays.mass_to_charge':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'cmb.monopole_spectrum':
+        'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
+    'collapse.spontaneous_radiation_counts':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'collider.muon_pair_asymmetry':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
@@ -50,6 +58,8 @@ REASONS = {
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'constants.alpha':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'constants.alpha_drift':
+        'out of scope: the mechanical nature of matter is left out ("beyond the scope of this paper", p.9), so nothing is derived about moving rods, clocks or composition-dependence; the paper only asserts that a Lorentz ether is experimentally indistinguishable from special relativity (p.2)',
     'constants.proton_electron_mass_ratio':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'contact.charge_density':
@@ -72,15 +82,27 @@ REASONS = {
         'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
     'cosmo.hubble_rate':
         'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
+    'cosmo.primordial_helium':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'cosmo.primordial_spectrum':
         'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
     'cosmo.relativistic_species':
+        'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
+    'cosmo.surface_brightness_matched_pairs':
+        'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
+    'cosmo.time_dilation':
         'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
     'decay.lepton_flavour_ratio':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'decay.leptonic_rate':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'decay.michel_parameters':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'dielectric.liquid_index_from_gas':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'em.force_law_exponent':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
@@ -100,6 +122,10 @@ REASONS = {
         'out of scope: no galaxy dynamics is stated in this paper',
     'galaxy.tully_fisher':
         'out of scope: no galaxy dynamics is stated in this paper',
+    'gas.refractivity':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'gas.refractivity_extrapolation':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'gas.sound_speed':
         'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'ghz.fourth_correlation':
@@ -112,6 +138,8 @@ REASONS = {
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'gravity.surface_fall_from_orbit':
         'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
+    'gw.dispersion_amplitude':
+        'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'gw.potential_delay':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'gyro.precession':
@@ -121,6 +149,8 @@ REASONS = {
     'hadron.multiplet_mass':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'hadron.trajectory_mass':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'hall.plateau_resistance_difference':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'lensing.galaxy_acceleration':
         'out of scope: no galaxy dynamics is stated in this paper',
@@ -141,6 +171,12 @@ REASONS = {
     'lorentz.photon_time_of_flight':
         'out of scope: the mechanical nature of matter is left out ("beyond the scope of this paper", p.9), so nothing is derived about moving rods, clocks or composition-dependence; the paper only asserts that a Lorentz ether is experimentally indistinguishable from special relativity (p.2)',
     'magnetism.rotation_field':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'matter.net_charge':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'matterwave.newton_constant':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'muonic_atom.lamb_shift':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'neutrino.oscillation_parameters':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
@@ -166,6 +202,8 @@ REASONS = {
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'orbit.distance_from_period':
         'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
+    'orbit.external_field_quadrupole':
+        'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'orbit.perihelion_advance':
         'out of scope: the perihelion advance needs the metric to second order in the potential; the paper is restricted to small strains, the analogue of linearized gravity (abstract, Sec. 3.5)',
     'particle.mass':
@@ -181,6 +219,10 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'photon.pair_peaks':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'photon.pulsed_coincidence_ratio':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'proton.decay_signal_events':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'proton.parton_sums':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',

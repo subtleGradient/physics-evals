@@ -20,7 +20,11 @@ REASONS = {
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'bh.shadow_diameter':
         "out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein's: the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12, 107). No field equations for the real vacuum are stated",
+    'binary.internal_acceleration_ratio':
+        'out of scope: no dark sector or galaxy dynamics is stated',
     'binary.orbital_decay':
+        "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
+    'binary.orbital_decay_from_masses':
         "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
     'binary.post_keplerian':
         "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
@@ -32,6 +36,10 @@ REASONS = {
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'clock.gravitational_redshift':
         "out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein's: the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12, 107). No field equations for the real vacuum are stated",
+    'cmb.monopole_spectrum':
+        'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
+    'collapse.spontaneous_radiation_counts':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'collider.muon_pair_asymmetry':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'collider.r_ratio':
@@ -45,6 +53,8 @@ REASONS = {
     'collider.z_asymmetry_parameter':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'constants.alpha':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'constants.alpha_drift':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'constants.proton_electron_mass_ratio':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
@@ -66,15 +76,27 @@ REASONS = {
         'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
     'cosmo.hubble_rate':
         'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
+    'cosmo.primordial_helium':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'cosmo.primordial_spectrum':
         'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
     'cosmo.relativistic_species':
+        'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
+    'cosmo.surface_brightness_matched_pairs':
+        'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
+    'cosmo.time_dilation':
         'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
     'decay.lepton_flavour_ratio':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'decay.leptonic_rate':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'decay.michel_parameters':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'dielectric.liquid_index_from_gas':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'em.force_law_exponent':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
@@ -94,6 +116,10 @@ REASONS = {
         'out of scope: no dark sector or galaxy dynamics is stated',
     'galaxy.tully_fisher':
         'out of scope: no dark sector or galaxy dynamics is stated',
+    'gas.refractivity':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'gas.refractivity_extrapolation':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'gas.sound_speed':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'gravity.constant_drift':
@@ -102,6 +128,10 @@ REASONS = {
         "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
     'gravity.surface_fall_from_orbit':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'gravity.yukawa_strength':
+        "out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein's: the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12, 107). No field equations for the real vacuum are stated",
+    'gw.dispersion_amplitude':
+        "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
     'gw.polarization_content':
         "out of scope: the dynamics of the effective metric in a superfluid is not Einstein's (gr-qc/0005091 pp.12, 107); no wave content for the real vacuum is stated",
     'gw.potential_delay':
@@ -115,6 +145,8 @@ REASONS = {
     'hadron.multiplet_mass':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'hadron.trajectory_mass':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'hall.plateau_resistance_difference':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'lensing.galaxy_acceleration':
         'out of scope: no dark sector or galaxy dynamics is stated',
@@ -131,6 +163,12 @@ REASONS = {
     'light.shapiro_delay':
         "out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein's: the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12, 107). No field equations for the real vacuum are stated",
     'magnetism.rotation_field':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'matter.net_charge':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'matterwave.newton_constant':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'muonic_atom.lamb_shift':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'neutrino.oscillation_parameters':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
@@ -156,6 +194,8 @@ REASONS = {
         "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
     'orbit.distance_from_period':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'orbit.external_field_quadrupole':
+        "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
     'orbit.perihelion_advance':
         "out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein's: the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12, 107). No field equations for the real vacuum are stated",
     'particle.mass':
@@ -169,6 +209,10 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'photon.pair_peaks':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'photon.pulsed_coincidence_ratio':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'proton.decay_signal_events':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'proton.parton_sums':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',

@@ -55,7 +55,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
       heat are inputs, and it has no quantum theory of them'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper treats the field of one body; no dark sector is stated'
   binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state
+      nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian'
+  binary.orbital_decay_from_masses:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state
@@ -76,6 +85,15 @@ observables:
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
       heat are inputs, and it has no quantum theory of them'
   cathode_rays.mass_to_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper treats the field of one body; no cosmology is stated'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
@@ -115,6 +133,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
       heat are inputs, and it has no quantum theory of them'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Weitzenbock tetrad is fixed up to global Lorentz transformations only (gr-qc/0608121 p.16);
+      what that does to matter and to gravitational-wave polarisations is not worked out in the paper'
   constants.proton_electron_mass_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -162,11 +185,28 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper treats the field of one body; no cosmology is stated'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper treats the field of one body; no cosmology is stated'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper treats the field of one body; no cosmology is stated'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper treats the field of one body; no cosmology is stated'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper treats the field of one body; no cosmology is stated'
+  cosmo.time_dilation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper treats the field of one body; no cosmology is stated'
@@ -181,6 +221,16 @@ observables:
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
       heat are inputs, and it has no quantum theory of them'
   decay.michel_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  dielectric.liquid_index_from_gas:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
@@ -227,6 +277,16 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper treats the field of one body; no dark sector is stated'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -257,6 +317,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the
       Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state
+      nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian'
   gw.polarization_content:
     status: derived
     module: modules/out_of_scope.py
@@ -283,6 +348,11 @@ observables:
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
       heat are inputs, and it has no quantum theory of them'
   hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
@@ -331,6 +401,21 @@ observables:
     note: 'out of scope: the Weitzenbock tetrad is fixed up to global Lorentz transformations only (gr-qc/0608121 p.16);
       what that does to matter and to gravitational-wave polarisations is not worked out in the paper'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  muonic_atom.lamb_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
@@ -395,6 +480,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the
       Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state
+      nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian'
   particle.mass:
     status: derived
     module: modules/out_of_scope.py
@@ -426,6 +516,16 @@ observables:
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
       heat are inputs, and it has no quantum theory of them'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and
+      heat are inputs, and it has no quantum theory of them'
+  proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and

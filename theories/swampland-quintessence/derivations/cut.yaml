@@ -30,3 +30,11 @@ reasons:
 default_reason: >
   out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark
   energy; the programme's other answers are the row string-theory
+# Added by fixer-2 (session 3): the cells general-relativity has in modules the status quo gained after this file was
+# written (short-range law, Saturn's quadrupole, pulsar-white-dwarf decay, graviton mass, drift of alpha), on the same
+# assumption as the three takes above.  Generated from general-relativity's list; see the header of sync.py.
+general_relativity_cells:
+  status: postulated
+  basis: 'Postulated - our assumption, not the paper''s - the field is assumed not to couple to matter or to light, so that
+    gravity is general relativity''s and the couplings of matter do not drift; a quintessence field that did couple would
+    move both.'

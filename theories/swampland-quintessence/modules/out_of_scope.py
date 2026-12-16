@@ -24,11 +24,17 @@ REASONS = {
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'bell.correlations':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'binary.internal_acceleration_ratio':
+        'out of scope: the matter content is an input; the conjecture says nothing about galaxies',
     'blackbody.radiation':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'brownian.avogadro_times_charge':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'cathode_rays.mass_to_charge':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'cmb.monopole_spectrum':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'collapse.spontaneous_radiation_counts':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'collider.muon_pair_asymmetry':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
@@ -50,11 +56,23 @@ REASONS = {
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'cosmo.dark_energy_density':
         'out of scope: the height of the potential, V0, is fixed here by the fitted matter density and flatness; the conjecture bounds the slope of the potential, not its height',
+    'cosmo.primordial_helium':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'cosmo.surface_brightness_dimming':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'cosmo.surface_brightness_matched_pairs':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'cosmo.time_dilation':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'decay.lepton_flavour_ratio':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'decay.leptonic_rate':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'decay.michel_parameters':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'dielectric.condensed_dispersion_from_gas':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'dielectric.liquid_index_from_gas':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'em.force_law_exponent':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
@@ -70,6 +88,10 @@ REASONS = {
         'out of scope: the matter content is an input; the conjecture says nothing about galaxies',
     'galaxy.tully_fisher':
         'out of scope: the matter content is an input; the conjecture says nothing about galaxies',
+    'gas.refractivity':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'gas.refractivity_extrapolation':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'gas.sound_speed':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'ghz.fourth_correlation':
@@ -82,6 +104,8 @@ REASONS = {
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'hadron.trajectory_mass':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'hall.plateau_resistance_difference':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'lensing.galaxy_acceleration':
         'out of scope: the matter content is an input; the conjecture says nothing about galaxies',
     'lensing.mass_ratio':
@@ -93,6 +117,12 @@ REASONS = {
     'light.moving_medium_fringe_shift':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'magnetism.rotation_field':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'matter.net_charge':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'matterwave.newton_constant':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'muonic_atom.lamb_shift':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'neutrino.oscillation_parameters':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
@@ -131,6 +161,10 @@ REASONS = {
     'photon.incoherent_cross_section':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'photon.pair_peaks':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'photon.pulsed_coincidence_ratio':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'proton.decay_signal_events':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'proton.parton_sums':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",

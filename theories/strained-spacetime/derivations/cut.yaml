@@ -47,3 +47,13 @@ reasons:
     that no dark matter was needed for its supernova fit, p.21)'
 default_reason: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs,
   and it has no quantum theory of them'
+# Added by fixer-2 (session 3): left as plain abstentions.  The default reason ("matter, light and heat are inputs")
+# would be false for these: the row has a cosmology of its own (cosmology.py) and says it is general relativity's in
+# the solar system, so each of these is a question it could be made to answer; nobody has yet.
+no_reason:
+- cosmo.time_dilation
+- cosmo.surface_brightness_dimming
+- cosmo.surface_brightness_matched_pairs
+- cmb.monopole_spectrum
+- gravity.yukawa_strength
+- constants.alpha_drift

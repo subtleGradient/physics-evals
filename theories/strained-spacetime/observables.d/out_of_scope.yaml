@@ -60,7 +60,17 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: only the weak-field limit is worked out (Sec. 6); the strong-field solution with the elastic term
       is not given'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that
+      no dark matter was needed for its supernova fit, p.21)'
   binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave
+      like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries'
+  binary.orbital_decay_from_masses:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave
@@ -81,6 +91,11 @@ observables:
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
   cathode_rays.mass_to_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
@@ -150,6 +165,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
   em.force_law_exponent:
     status: derived
     module: modules/out_of_scope.py
@@ -190,6 +215,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that
       no dark matter was needed for its supernova fit, p.21)'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -215,6 +250,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the
       Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave
+      like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries'
   gw.polarization_content:
     status: derived
     module: modules/out_of_scope.py
@@ -250,6 +290,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
+  hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
   lensing.galaxy_acceleration:
     status: derived
     module: modules/out_of_scope.py
@@ -276,6 +321,21 @@ observables:
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
+  muonic_atom.lamb_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
@@ -340,6 +400,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the
       Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave
+      like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries'
   particle.mass:
     status: derived
     module: modules/out_of_scope.py
@@ -371,6 +436,16 @@ observables:
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
+  proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and

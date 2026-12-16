@@ -20,3 +20,10 @@ reasons:
     so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions
   galaxies: "out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes no dark sector"
 default_reason: "out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion"
+# Added by fixer-2 (session 3): the cells general-relativity has in modules the status quo gained after this file was
+# written (short-range law, Saturn's quadrupole, pulsar-white-dwarf decay, graviton mass, drift of alpha), on the same
+# footing as the three takes above (no status override there, none here).  Generated from general-relativity's list;
+# see the header of sync.py.
+general_relativity_cells:
+  basis: 'General relativity''s answer: by this row''s summary the theory differs from general relativity only inside matter
+    at densities far above nuclear, and torsion vanishes in vacuum.'

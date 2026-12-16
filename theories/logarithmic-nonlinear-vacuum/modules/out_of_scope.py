@@ -20,7 +20,11 @@ REASONS = {
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'bh.shadow_diameter':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity',
+    'binary.internal_acceleration_ratio':
+        'out of scope: no theory of gravity or of a dark sector is stated',
     'binary.orbital_decay':
+        'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
+    'binary.orbital_decay_from_masses':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
     'binary.post_keplerian':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
@@ -32,6 +36,10 @@ REASONS = {
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'clock.gravitational_redshift':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity',
+    'cmb.monopole_spectrum':
+        'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
+    'collapse.spontaneous_radiation_counts':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'collider.muon_pair_asymmetry':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'collider.r_ratio':
@@ -45,6 +53,8 @@ REASONS = {
     'collider.z_asymmetry_parameter':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'constants.alpha':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'constants.alpha_drift':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'constants.proton_electron_mass_ratio':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
@@ -68,15 +78,27 @@ REASONS = {
         'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
     'cosmo.hubble_rate':
         'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
+    'cosmo.primordial_helium':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'cosmo.primordial_spectrum':
         'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
     'cosmo.relativistic_species':
+        'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
+    'cosmo.surface_brightness_matched_pairs':
+        'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
+    'cosmo.time_dilation':
         'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
     'decay.lepton_flavour_ratio':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'decay.leptonic_rate':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'decay.michel_parameters':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'dielectric.liquid_index_from_gas':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'em.force_law_exponent':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
@@ -96,6 +118,10 @@ REASONS = {
         'out of scope: no theory of gravity or of a dark sector is stated',
     'galaxy.tully_fisher':
         'out of scope: no theory of gravity or of a dark sector is stated',
+    'gas.refractivity':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'gas.refractivity_extrapolation':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'gas.sound_speed':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'gravity.body_mean_density':
@@ -106,6 +132,10 @@ REASONS = {
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
     'gravity.surface_fall_from_orbit':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'gravity.yukawa_strength':
+        'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity',
+    'gw.dispersion_amplitude':
+        'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
     'gw.polarization_content':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not a theory of gravity; it states nothing about gravitational waves',
     'gw.potential_delay':
@@ -119,6 +149,8 @@ REASONS = {
     'hadron.multiplet_mass':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'hadron.trajectory_mass':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'hall.plateau_resistance_difference':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'lensing.galaxy_acceleration':
         'out of scope: no theory of gravity or of a dark sector is stated',
@@ -135,6 +167,12 @@ REASONS = {
     'light.shapiro_delay':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity',
     'magnetism.rotation_field':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'matter.net_charge':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'matterwave.newton_constant':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'muonic_atom.lamb_shift':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'neutrino.oscillation_parameters':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
@@ -160,6 +198,8 @@ REASONS = {
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
     'orbit.distance_from_period':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'orbit.external_field_quadrupole':
+        'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
     'orbit.perihelion_advance':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity',
     'particle.mass':
@@ -173,6 +213,10 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'photon.pair_peaks':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'photon.pulsed_coincidence_ratio':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'proton.decay_signal_events':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'proton.parton_sums':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',

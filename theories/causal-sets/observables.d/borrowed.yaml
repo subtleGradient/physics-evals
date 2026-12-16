@@ -6,11 +6,17 @@ constants:
 - m_n
 - m_e
 - m_u
+- GM_sun
 borrows:
   status-quo:
+  - modules/constants_drift.py
   - modules/dynamics.py
+  - modules/external_field_quadrupole.py
   - modules/gravity.py
+  - modules/gw_dispersion.py
   - modules/lorentz.py
+  - modules/short_range_gravity.py
+  - modules/white_dwarf_binaries.py
 parameters: []
 observables:
   orbit.perihelion_advance:
@@ -198,3 +204,59 @@ observables:
     - linearized Einstein equations in transverse-traceless gauge
     note: 'Postulated, not derived: that a manifold-like causal set obeys general relativity is the programme''s conjecture
       (Surya p.25).  borrowed unchanged from theories/status-quo (modules/lorentz.py): Tensor modes only.'
+  constants.alpha_drift:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'local position invariance (Einstein equivalence principle): the couplings of the Standard Model Lagrangian are the
+      same at all times'
+    note: 'Postulated, not derived: that a manifold-like causal set obeys general relativity is the programme''s conjecture
+      (Surya p.25).  borrowed unchanged from theories/status-quo (modules/constants_drift.py): Zero by postulate. No calculation
+      stands behind it.'
+  orbit.external_field_quadrupole:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'Newtonian limit of general relativity: the uniform part of an external field cancels inside a freely falling system;
+      the tide remains'
+    - a flat Galactic rotation curve at the Sun (an observed property, assumed)
+    note: 'Postulated, not derived: that a manifold-like causal set obeys general relativity is the programme''s conjecture
+      (Surya p.25).  borrowed unchanged from theories/status-quo (modules/external_field_quadrupole.py): Q2 = (3/2) g_e
+      / R_0 from the in-plane tide, about 1e-30 s^-2; the term 2 pi G rho of the local density is not computed (no such
+      input) and is covered by a stated uncertainty of 100%. Three to four orders below the measurement error.'
+  gw.dispersion_amplitude:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - 'linearized Einstein equations in vacuum: the wave operator of the metric that light follows, with no mass term and
+      no length'
+    note: 'Postulated, not derived: that a manifold-like causal set obeys general relativity is the programme''s conjecture
+      (Surya p.25).  borrowed unchanged from theories/status-quo (modules/gw_dispersion.py): zero for every power of the
+      momentum; the graviton is massless'
+  gravity.yukawa_strength:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - linearized Einstein equations for a static source in three space dimensions (Poisson's equation, massless graviton)
+    - 'Standard Model field content: no boson lighter than the pion couples to neutral bulk matter with a range above 2e-15
+      m'
+    note: 'Postulated, not derived: that a manifold-like causal set obeys general relativity is the programme''s conjecture
+      (Surya p.25).  borrowed unchanged from theories/status-quo (modules/short_range_gravity.py): Zero. The chain is two
+      lines and is written in the module. What carries the answer is three postulates of the status quo (three space dimensions,
+      one massless graviton, no light scalar or vector coupled to mass); the eval is a test of those, not of a calculation.'
+  binary.orbital_decay_from_masses:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from:
+    - Kepler's third law for the two-body problem
+    - Einstein's quadrupole formula for a circular orbit
+    - energy balance between the orbit and the radiated power (four steps in the module)
+    note: 'Postulated, not derived: that a manifold-like causal set obeys general relativity is the programme''s conjecture
+      (Surya p.25).  borrowed unchanged from theories/status-quo (modules/white_dwarf_binaries.py): Leading order. No dipole
+      radiation whatever the two bodies are (strong equivalence principle). The next post-Newtonian order, about 1e-5 of
+      the answer, is returned as sigma.'

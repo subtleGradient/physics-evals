@@ -32,6 +32,13 @@ helium TENSION at 4.9 sigma (standard-model only), and FAIL on the three classic
 The three fails are the status quo's own (the atom's polarizability assumed unchanged in the liquid; two fitted
 resonances continued into the vacuum ultraviolet); the parts add nothing and hide nothing.
 
+At 20:57 PST two more modules, assigned as their authors and the lead said:
+
+| module | part | why | doubt |
+|---|---|---|---|
+| `muonic_lamb_shift.py` (`muonic_atom.lamb_shift`; pk-proton) | `standard-model` | bound-state quantum electrodynamics with the charge radius that electrons measure (lepton universality) | The status quo's answer is a lookup of three published coefficients (status word `lookup`, eleven parameters `postulated`); the part inherits the words. Its cells at 20:58 PST without probes: PASS at 2.8 sigma on atomic/muonic-hydrogen-lamb-shift, FAIL at 10.6 sigma on the view by radius source. |
+| `photon_counting.py` (`photon.pulsed_coincidence_ratio`; pk-hom) | `quantum-theory` and `standard-model` | the Born probability that two detectors each absorb a quantum, for a stated state of the field and a unitary on its modes; no Hamiltonian of any system enters | Beyond states, the Born rule and tensor products the module uses the symmetric tensor product of identical bosons and Glauber's rule for an absorbing detector, both declared as adopted in its fragment. I counted them as framework, as the beam splitter of the delayed-choice answer already is; a reader who does not would leave the module to `standard-model` only. `maxwell-electrodynamics` declines with the reason it gives for the delayed-choice interferometer. Both parts PASS both (uncounted) evals, 0.7 and 0.2 sigma: the status quo's module run again. |
+
 ## 2. Pack READMEs
 
 `tools/check_pack_readmes.py` (new, run by `tools/pre_run_sync.sh`) exits 1 and lists every eval directory whose name
@@ -64,6 +71,54 @@ older note is stale, or the optical evals count in a pack that says it does not.
   and to audit-evals-a; nothing was changed in any row.
 - `./pe selftest` on every eval: 152 ok, 1 skipped (cross/white-dwarf-mass-radius, no data), 1 failed:
   cross/primordial-helium, "noise is red". Cause: one scored number with sigma 0.0039 on a prior from 0 to 1, so one
-  blind draw lands within five sigma about once in 26 runs; it did so twice running (TENSION, then PASS), and 4 more
-  of 54 further draws were not FAIL. See section 7 for the fix.
+  blind draw lands within five sigma about once in 26 runs; it did so twice running (TENSION, then PASS). Fixed with the repository's convention for one-number evals,
+  `selftest: noise: expected` in its eval.yaml (target and error model untouched; audit-evals-a agreed; its author is
+  released).
 - `./pe doctor`: exit 0, 153 evals ok, 1 skipped.
+
+## 3. Rows that were silent where their stated limit theory answers
+
+Computed from the manifests (a cell reads "not implemented" exactly when the row declares nothing for the eval's
+observable), for the 25 evals added after 20:11 PST; no run of the board was made.
+
+- The five rows fixer-1 generated ("takes every cell general-relativity has": string-theory, loop-quantum-gravity,
+  lqg-linear-dispersion, asymptotic-safety, wolfram-model) had every new cell of general-relativity.
+- Ten rows of th-qg's pattern (`derivations/cut.yaml` read by `derivations/sync.py`, one script in ten copies) were
+  never regenerated: `tools/pre_run_sync.sh` did not know the script. All ten were stale. The script is now run and
+  checked there.
+- Four of them take the status quo's gravity, dynamics (and lorentz) modules whole on the stated ground that general
+  relativity is the row's limit: causal-sets, causal-dynamical-triangulations, einstein-cartan,
+  swampland-quintessence. For these, `cut.yaml` has a new key `general_relativity_cells` and `sync.py` reads what the
+  row general-relativity borrows (its generated `borrowed.yaml`) and takes every observable asked only in the packs
+  gravity, dynamics or lorentz that is in a module the row has not taken, is not excluded by one of its takes, and has
+  no refusal of the row's own (by observable or by pack: the row's refusal wins, so causal-dynamical-triangulations
+  still declines the lorentz pack because of its preferred foliation). The borrowed cells carry the row's own status
+  word and basis sentence (for swampland-quintessence: "our assumption, not the paper's"). Gained at 20:58 PST, without
+  probes: the short-range law, Saturn's quadrupole, the pulsar-white-dwarf decay, the graviton mass (all four rows) and
+  the drift of alpha (three rows), every one PASS and every one the status quo's module run again. These are nesting,
+  not evidence: four of the five answers are constant zeros, and nothing on the board tells these rows from general
+  relativity on them.
+- Regenerating the other six gave every new eval the row's reason by pack or its default reason. Where the default
+  would have been false for the question, the observable is now listed under a new key `no_reason` and stays a plain
+  abstention: cosmic-fabric and hayashi-shirafuji-teleparallel on the short-range law ("no theory of matter" is not
+  why); strained-spacetime on time dilation, the two Tolman evals, the spectrum of the background, the short-range
+  law and the drift of alpha (the row has a cosmology of its own and says it is general relativity's in the solar
+  system, so "matter, light and heat are inputs" is not why). No reason was invented.
+- Not fixed, listed for the lead: superfluid-dark-matter (its script lists modules by hand; silent on 9 of the 10 new
+  cells of general-relativity although "gravity is general relativity throughout"); timescape (alpha drift, graviton
+  mass, pulsar-white-dwarf, Saturn, short-range) and aest (time dilation twice, wide binaries twice, Tolman twice),
+  whose scope scripts have no reason for those packs; mog-stvg (wide binaries); fluid4d (its author's). The
+  quantum-gravity rows that borrow the status quo wholesale neither answer nor decline the nine new cells of the
+  standard-model part (proton decay, neutrality of matter, quantum Hall, collapse radiation, the four optical evals,
+  the Delft Bell test) or galaxies/kmos3d-peak-speed: whether the Standard Model is their stated limit is their
+  authors' statement to make, not a mechanical rule.
+
+## Small items from the lead and the reviewers
+
+- dirac-milne: parameter `z_last_scattering` is `postulated` (adopted from arXiv:1110.3054 p.11), not `derived`. The
+  scan's digit match (1040 against 100 theta* = 1.0411) was a coincidence (audit-rows-b read the page); the status
+  word was the defect. No cell moves.
+- geometric-unity: the higher-spin tower is the critique's inference, not the author's claim: moved from `unseen` to
+  `unseen_note`; the dimensions note says the 13 + 1 split is our reading. CLAIMS.md regenerated.
+- cross/primordial-helium: `selftest: noise: expected` (section 6 to 8).
+- tools/pre_run_sync.sh also runs two reviewer checks that must print nothing (asked by fix-rows-b).

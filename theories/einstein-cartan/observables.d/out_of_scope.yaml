@@ -66,6 +66,11 @@ observables:
     note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
       gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
       them; spin enters only as a classical source of torsion'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes
+      no dark sector'
   blackbody.radiation:
     status: derived
     module: modules/out_of_scope.py
@@ -79,6 +84,17 @@ observables:
       gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
       them; spin enters only as a classical source of torsion'
   cathode_rays.mass_to_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq.
+      23), so the expansion history is general relativity''s, whose matter content and Lambda are inputs, not predictions'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
@@ -178,12 +194,33 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq.
       23), so the expansion history is general relativity''s, whose matter content and Lambda are inputs, not predictions'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: Poplawski (arXiv:1007.0587) argues that the torsion bounce removes the flatness and horizon problems
       without inflation, but computes no spectrum of perturbations; the theory has no stated tilt'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq.
+      23), so the expansion history is general relativity''s, whose matter content and Lambda are inputs, not predictions'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq.
+      23), so the expansion history is general relativity''s, whose matter content and Lambda are inputs, not predictions'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq.
+      23), so the expansion history is general relativity''s, whose matter content and Lambda are inputs, not predictions'
+  cosmo.time_dilation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq.
@@ -201,6 +238,18 @@ observables:
       gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
       them; spin enters only as a classical source of torsion'
   decay.michel_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  dielectric.liquid_index_from_gas:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
@@ -245,6 +294,18 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes
       no dark sector'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -287,6 +348,12 @@ observables:
     note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
       gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
       them; spin enters only as a classical source of torsion'
+  hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
   lensing.galaxy_acceleration:
     status: derived
     module: modules/out_of_scope.py
@@ -316,6 +383,24 @@ observables:
       gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
       them; spin enters only as a classical source of torsion'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  muonic_atom.lamb_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
@@ -429,6 +514,18 @@ observables:
       gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
       them; spin enters only as a classical source of torsion'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of

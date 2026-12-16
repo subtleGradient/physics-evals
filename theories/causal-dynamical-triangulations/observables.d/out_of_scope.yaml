@@ -44,6 +44,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: pure gravity; no matter content'
   blackbody.radiation:
     status: derived
     module: modules/out_of_scope.py
@@ -53,6 +57,15 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
   cathode_rays.mass_to_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and
+      no matter (1203.3591 pp.86-92); no expansion history with matter is computed'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
@@ -84,6 +97,11 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be
+      shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)'
   constants.proton_electron_mass_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -136,12 +154,31 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and
       no matter (1203.3591 pp.86-92); no expansion history with matter is computed'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and
       no matter (1203.3591 pp.86-92); no expansion history with matter is computed'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and
+      no matter (1203.3591 pp.86-92); no expansion history with matter is computed'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and
+      no matter (1203.3591 pp.86-92); no expansion history with matter is computed'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and
+      no matter (1203.3591 pp.86-92); no expansion history with matter is computed'
+  cosmo.time_dilation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and
@@ -155,6 +192,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
   decay.michel_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  dielectric.liquid_index_from_gas:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
@@ -191,6 +236,14 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: pure gravity; no matter content'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -226,6 +279,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
   hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
@@ -270,6 +327,18 @@ observables:
     note: 'out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be
       shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  muonic_atom.lamb_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
@@ -346,6 +415,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'

@@ -26,3 +26,7 @@ reasons:
   galaxies: 'out of scope: the paper treats the field of one body; no dark sector is stated'
 default_reason: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light
   and heat are inputs, and it has no quantum theory of them'
+# Added by fixer-2 (session 3): left as a plain abstention.  The default reason ("no quantum theory of matter") would be
+# false for the law of gravity at short range, which is a question about the field of one body.
+no_reason:
+- gravity.yukawa_strength

@@ -24,7 +24,11 @@ REASONS = {
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'bell.correlations':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'binary.internal_acceleration_ratio':
+        'out of scope: the paper treats the field of one body; no dark sector is stated',
     'binary.orbital_decay':
+        'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian',
+    'binary.orbital_decay_from_masses':
         'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian',
     'binary.post_keplerian':
         'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian',
@@ -33,6 +37,10 @@ REASONS = {
     'brownian.avogadro_times_charge':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'cathode_rays.mass_to_charge':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'cmb.monopole_spectrum':
+        'out of scope: the paper treats the field of one body; no cosmology is stated',
+    'collapse.spontaneous_radiation_counts':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'collider.muon_pair_asymmetry':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
@@ -48,6 +56,8 @@ REASONS = {
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'constants.alpha':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'constants.alpha_drift':
+        'out of scope: the Weitzenbock tetrad is fixed up to global Lorentz transformations only (gr-qc/0608121 p.16); what that does to matter and to gravitational-wave polarisations is not worked out in the paper',
     'constants.proton_electron_mass_ratio':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'contact.charge_density':
@@ -70,15 +80,27 @@ REASONS = {
         'out of scope: the paper treats the field of one body; no cosmology is stated',
     'cosmo.hubble_rate':
         'out of scope: the paper treats the field of one body; no cosmology is stated',
+    'cosmo.primordial_helium':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'cosmo.primordial_spectrum':
         'out of scope: the paper treats the field of one body; no cosmology is stated',
     'cosmo.relativistic_species':
+        'out of scope: the paper treats the field of one body; no cosmology is stated',
+    'cosmo.surface_brightness_dimming':
+        'out of scope: the paper treats the field of one body; no cosmology is stated',
+    'cosmo.surface_brightness_matched_pairs':
+        'out of scope: the paper treats the field of one body; no cosmology is stated',
+    'cosmo.time_dilation':
         'out of scope: the paper treats the field of one body; no cosmology is stated',
     'decay.lepton_flavour_ratio':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'decay.leptonic_rate':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'decay.michel_parameters':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'dielectric.condensed_dispersion_from_gas':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'dielectric.liquid_index_from_gas':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'em.force_law_exponent':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
@@ -98,6 +120,10 @@ REASONS = {
         'out of scope: the paper treats the field of one body; no dark sector is stated',
     'galaxy.tully_fisher':
         'out of scope: the paper treats the field of one body; no dark sector is stated',
+    'gas.refractivity':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'gas.refractivity_extrapolation':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'gas.sound_speed':
         'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'ghz.fourth_correlation':
@@ -110,6 +136,8 @@ REASONS = {
         'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian',
     'gravity.surface_fall_from_orbit':
         'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
+    'gw.dispersion_amplitude':
+        'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian',
     'gw.polarization_content':
         'out of scope: the Weitzenbock tetrad is fixed up to global Lorentz transformations only (gr-qc/0608121 p.16); what that does to matter and to gravitational-wave polarisations is not worked out in the paper',
     'gw.potential_delay':
@@ -121,6 +149,8 @@ REASONS = {
     'hadron.multiplet_mass':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'hadron.trajectory_mass':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'hall.plateau_resistance_difference':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'lensing.galaxy_acceleration':
         'out of scope: the paper treats the field of one body; no dark sector is stated',
@@ -141,6 +171,12 @@ REASONS = {
     'lorentz.photon_time_of_flight':
         'out of scope: the Weitzenbock tetrad is fixed up to global Lorentz transformations only (gr-qc/0608121 p.16); what that does to matter and to gravitational-wave polarisations is not worked out in the paper',
     'magnetism.rotation_field':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'matter.net_charge':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'matterwave.newton_constant':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'muonic_atom.lamb_shift':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'neutrino.oscillation_parameters':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
@@ -166,6 +202,8 @@ REASONS = {
         'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian',
     'orbit.distance_from_period':
         'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
+    'orbit.external_field_quadrupole':
+        'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian',
     'particle.mass':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'phase.coexistence_slope':
@@ -179,6 +217,10 @@ REASONS = {
     'photon.incoherent_cross_section':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'photon.pair_peaks':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'photon.pulsed_coincidence_ratio':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'proton.decay_signal_events':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'proton.parton_sums':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',

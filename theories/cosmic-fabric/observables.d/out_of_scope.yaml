@@ -48,7 +48,16 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: strong fields are outside the small-strain limit of the paper (Sec. 3.5)'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no galaxy dynamics is stated in this paper'
   binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and
+      derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated'
+  binary.orbital_decay_from_masses:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and
@@ -67,6 +76,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
   cathode_rays.mass_to_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
@@ -98,6 +115,12 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the mechanical nature of matter is left out ("beyond the scope of this paper", p.9), so nothing
+      is derived about moving rods, clocks or composition-dependence; the paper only asserts that a Lorentz ether is experimentally
+      indistinguishable from special relativity (p.2)'
   constants.proton_electron_mass_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -144,11 +167,27 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
+  cosmo.time_dilation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
@@ -161,6 +200,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
   decay.michel_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  dielectric.liquid_index_from_gas:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
@@ -203,6 +250,14 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: no galaxy dynamics is stated in this paper'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -232,6 +287,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the
       Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and
+      derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated'
   gw.potential_delay:
     status: derived
     module: modules/out_of_scope.py
@@ -251,6 +311,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
   hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
@@ -299,6 +363,18 @@ observables:
       is derived about moving rods, clocks or composition-dependence; the paper only asserts that a Lorentz ether is experimentally
       indistinguishable from special relativity (p.2)'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  muonic_atom.lamb_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
@@ -352,6 +428,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the
       Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and
+      derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated'
   orbit.perihelion_advance:
     status: derived
     module: modules/out_of_scope.py
@@ -382,6 +463,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'

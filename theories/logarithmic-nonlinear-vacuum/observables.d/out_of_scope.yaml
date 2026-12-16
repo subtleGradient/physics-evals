@@ -44,7 +44,16 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no theory of gravity or of a dark sector is stated'
   binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it
+      states nothing about gravitational waves'
+  binary.orbital_decay_from_masses:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it
@@ -73,6 +82,15 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)'
+  collapse.spontaneous_radiation_counts:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
   collider.muon_pair_asymmetry:
     status: derived
     module: modules/out_of_scope.py
@@ -104,6 +122,11 @@ observables:
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
   constants.alpha:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  constants.alpha_drift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
@@ -155,11 +178,28 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
   cosmo.primordial_spectrum:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)'
   cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)'
+  cosmo.time_dilation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)'
@@ -174,6 +214,16 @@ observables:
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
   decay.michel_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  dielectric.liquid_index_from_gas:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
@@ -220,6 +270,16 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: no theory of gravity or of a dark sector is stated'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -245,6 +305,15 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it
+      states nothing about gravitational waves'
   gw.polarization_content:
     status: derived
     module: modules/out_of_scope.py
@@ -275,6 +344,11 @@ observables:
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
   hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  hall.plateau_resistance_difference:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
@@ -311,6 +385,21 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  muonic_atom.lamb_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
@@ -375,6 +464,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it
+      states nothing about gravitational waves'
   orbit.perihelion_advance:
     status: derived
     module: modules/out_of_scope.py
@@ -405,6 +499,16 @@ observables:
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
+  proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives

@@ -51,3 +51,10 @@ default_reason: 'out of scope: causal set theory has quantum fields on a fixed c
   of the matter content or couplings of the Standard Model
 
   '
+# Added by fixer-2 (session 3): the cells general-relativity has in modules the status quo gained after this file was
+# written (short-range law, Saturn's quadrupole, pulsar-white-dwarf decay, graviton mass, drift of alpha, ...), on the
+# same footing as the three takes above.  Generated from general-relativity's list; see the header of sync.py.
+general_relativity_cells:
+  status: postulated
+  basis: 'Postulated, not derived: that a manifold-like causal set obeys general relativity is the programme''s conjecture
+    (Surya p.25).'

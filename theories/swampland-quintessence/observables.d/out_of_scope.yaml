@@ -55,6 +55,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
       dark energy; the programme''s other answers are the row string-theory'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content is an input; the conjecture says nothing about galaxies'
   blackbody.radiation:
     status: derived
     module: modules/out_of_scope.py
@@ -66,6 +70,16 @@ observables:
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
       dark energy; the programme''s other answers are the row string-theory'
   cathode_rays.mass_to_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
@@ -120,6 +134,26 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the height of the potential, V0, is fixed here by the fitted matter density and flatness; the conjecture
       bounds the slope of the potential, not its height'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  cosmo.time_dilation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
   decay.lepton_flavour_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -131,6 +165,16 @@ observables:
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
       dark energy; the programme''s other answers are the row string-theory'
   decay.michel_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  dielectric.liquid_index_from_gas:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
@@ -167,6 +211,16 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the matter content is an input; the conjecture says nothing about galaxies'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
   gas.sound_speed:
     status: derived
     module: modules/out_of_scope.py
@@ -197,6 +251,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
       dark energy; the programme''s other answers are the row string-theory'
+  hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
   lensing.galaxy_acceleration:
     status: derived
     module: modules/out_of_scope.py
@@ -221,6 +280,21 @@ observables:
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
       dark energy; the programme''s other answers are the row string-theory'
   magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  muonic_atom.lamb_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
@@ -316,6 +390,16 @@ observables:
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
       dark energy; the programme''s other answers are the row string-theory'
   photon.pair_peaks:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
