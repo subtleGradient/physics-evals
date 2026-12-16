@@ -44,3 +44,4 @@ for i, line in enumerate(lines, 1):
             bad += 1
             print(f"evals/galaxies/README.md:{i}: {current} {theory}: " + "; ".join(msgs))
 print(f"{bad} table rows disagree with the last run")
+sys.exit(1 if bad else 0)

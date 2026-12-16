@@ -22,9 +22,11 @@ The literal scan, the fit-rank probe, the sandbox and the string charge catch a 
 a fit at run time, a library of constants and a table in a string. What escapes: numbers assembled
 from small integers by arithmetic; data in comments or docstrings read back from the theory's own
 file; a compiled product whose source was charged but whose build could have read anything. Two cheap
-repairs, in order: (1) strip comments and docstrings before the literal scan and charge the stripped
-source's gzip size instead of the raw one, so prose in a file costs the same as data; (2) build in the
-sandbox, so a build step cannot read what the theory cannot. Neither is done as of this entry.
+repairs, in order: (1) a probe that runs the theory a second time from a copy of its directory with
+every comment and docstring removed and compares the answers; a theory whose answers change was
+reading its own prose, and is flagged (charging comments as data would instead punish a documented
+theory); (2) build in the sandbox, so a build step cannot read what the theory cannot. Neither is done
+as of this entry.
 
 ## Speed
 

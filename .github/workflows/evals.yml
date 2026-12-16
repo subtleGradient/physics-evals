@@ -16,5 +16,7 @@ jobs:
         run: ./pe selftest
       - name: every theory against every eval
         run: ./pe run --no-probes
+      - name: prose agrees with the board (tables in READMEs against results/)
+        run: python3 review/readme_vs_board.py
       - uses: actions/upload-artifact@v4
         with: {name: scoreboard, path: scoreboard/}
