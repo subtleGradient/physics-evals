@@ -154,6 +154,46 @@ differing by being wrong ([journal/0007](../journal/0007-out-of-scope-a-fork-and
 few bits and covers much. The fixture `_patchwork` does exactly that with no postulates; read
 any row's position on the Pareto panels against it.
 
+**Description length: the one complexity score** (`harness/complexity.py`, third session). "Bits
+told" charges numbers only, so importing general relativity, which has no fitted number, was
+free, and a union of imports sat up and to the left of the theories it was made of. The cost
+axis of the chart is now the description length of everything a row runs: its own source in
+canonical form (comments, docstrings and layout removed), every borrowed file in full, the
+physics helpers of the SDK it imports, its parameters and declared charges, and any opaque file
+at 8 bits per compressed byte. A row that incorporates another theory, by borrowing or by
+retyping, pays what that theory costs. **Imported** is shown two ways: by answers (identical to
+the status quo's, a twin of a published row, a lower order of the status quo's calculation, or
+run from borrowed code) and by code. The solid marker on the chart is still only what a row
+adds; for one commit it was "passes not run from borrowed code", which rewarded retyping a
+published answer and put the lead's own fork first, and the reviewer had it reverted within
+ten minutes.
+
+**Eras.** Each eval carries the `year` of the measurement it scores. The page counts, for each
+row, firm passes out of the counted evals of five eras (before 1800; 1800 to 1899; 1900 to
+1929; 1930 to 1974; 1975 to today): how far through the history of measurement a theory gets.
+
+**Cross-sector evals.** Each eval lists the `sectors` its calculation needs (gravity,
+electromagnetism, quantum, thermal, nuclear, particle, cosmology). It is cross-sector when they
+span two of three domains: spacetime (gravity, cosmology), fields (electromagnetism, quantum,
+nuclear, particle), statistical (thermal). Quantum with electromagnetism is one theory and not
+a crossing; quanta with heat (the black-body spectrum), quantum matter in its own gravity (a
+white dwarf), nuclei in an expanding universe (primordial abundances) are. Only such evals can
+tell a unified theory from a union of sector theories.
+
+**Claims.** A manifest's `claims:` block says what the theory holds about things no eval tests:
+faster-than-light influence, the number of dimensions, whether entanglement is real, what it
+needs to exist unseen and what share of the energy budget that is, and predictions that await a
+measurement. They are declarations with sources, shown as a table, and they are not scored.
+
+**Badges** are superlatives computed by fixed rules from the numbers (`harness/ledger.py`).
+They rank on what a row adds, not on what it imports; fixtures, superseded drafts, parts of the
+status quo and engineering libraries cannot win one.
+
+**Engineering rows** (kind `engineering`) are installed professional libraries answering through
+an adapter. They are implementations, not theories: they run outside the sandbox, their cells
+are flagged `library`, their knowledge is not charged, and they win nothing. They check the
+status quo's own implementation and show what off-the-shelf physics gets right and wrong.
+
 **Net bits** (gained bits − knob bits − 10 × numbers fitted) is kept as a
 diagnostic. A negative value means a theory carries more than it explains, which
 is how a table shows up. A large positive value mostly means the theory answers an
