@@ -1,0 +1,16 @@
+# gravity/inverse-square-short-range, galaxies/wide-binaries, dynamics/graviton-mass-bound.  Owner: th-gravity (session 3).
+observables:
+  gravity.inverse_square_deviation_range:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from: ["the law of universal gravitation, F = G m1 m2 / r^2 at every distance"]
+    note: zero; the law being tested is this row's one postulate
+  binary.gravity_boost:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    from: ["the same law", "forces add (Principia, Corollary I to the laws of motion; from memory, unchecked)"]
+    note: one
+  gravity.graviton_mass:
+    status: derived
+    module: modules/modified_gravity_tests.py
+    note: "abstains: action at a distance, no gravitational waves"
