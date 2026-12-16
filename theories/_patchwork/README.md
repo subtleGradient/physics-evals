@@ -72,6 +72,11 @@ author of this file). 159 evals on disk, 105 counted; each row has 158 results.
 | of which its own source / borrowed / SDK helpers | 13,240 / 68,448 / 51,488 | 40,128 / 52,552 / 53,288 |
 | parameters and declared charges | 56 bits | 55 + 16 bits |
 
+Re-run by fluid-4 from stages after the harness change fe0cc24 ("run what is charged"), 21:25 to 21:30 PST, no
+probes: the same verdicts line for line. Only the description lengths moved, because the harness now charges the
+staged text: `_patchwork` 131,584 bits (own 14,072 / borrowed 67,168 / SDK 50,272; parameters 72 bits), fluid4d
+144,826 bits (40,672 / 52,096 / 51,968; 74 + 16 bits). The fixture is 13.2 kbit shorter.
+
 Firm passes by pack, equal but for galaxies: cosmology 8 of 11 counted, dynamics 9 of 10, electromagnetism 2 of 11,
 gravity 7 of 7, lorentz 7 of 8, mechanics 2 of 4, galaxies 2 of 4 for the fixture and 1 of 4 for fluid4d. Cells that
 differ and are shown only: lensing-btfr (marginal PASS for the fixture, TENSION for fluid4d), lensing-circular-velocity
