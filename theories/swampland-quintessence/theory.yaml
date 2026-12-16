@@ -94,6 +94,9 @@ claims:
     - name: a scalar field rolling down its potential (the dark energy), with mass of the order of the Hubble rate
       share_of_energy_budget: 0.716
       note: "1 - Omega_m - Omega_r at the fitted values; the height of the potential is fitted, not predicted"
+    - name: cold dark matter
+      share_of_energy_budget: 0.236
+      note: "our reading, added 2026-12-15 after review (audit-rows-b): the paper does not discuss dark matter, but the row fits Omega_m = 0.284, about six times the baryons it uses, so it needs it.  Omega_m - Omega_b = 0.284 - 0.0480, with Omega_b = omega_b_h2 / h^2; H0 = 68.27 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml)"
     - name: six or seven compact dimensions, and a tower of light states that appears if the field moves more than about a Planck mass (p.3, footnote 1)
       share_of_energy_budget: null
   untested_predictions:

@@ -31,7 +31,9 @@ NO_BLOCK_BY_DESIGN = ["asymmetric-tensor", "asymmetric-tensor-isotropic", "asymm
 
 # Rows whose typed shares follow from declared parameters; the script recomputes them and says so in the file.
 FLAT_LCDM = ["status-quo", "lambda-cdm", "string-theory", "loop-quantum-gravity", "lqg-linear-dispersion", "asymptotic-safety",
-             "superfluid-dark-matter", "w0wa-cdm"]          # dark energy = 1 - Omega_m, dark matter = Omega_m - Omega_b
+             "superfluid-dark-matter", "w0wa-cdm",          # dark energy = 1 - Omega_m, dark matter = Omega_m - Omega_b
+             "swampland-quintessence", "strained-spacetime"]  # the same two shares: their dark-energy term is a field or an
+#                                                               elastic energy, and the matter they fit is mostly not baryons
 ONE_DARK_COMPONENT = ["chaplygin-gas", "eds", "rh-ct"]       # everything but the baryons: 1 - Omega_b
 
 

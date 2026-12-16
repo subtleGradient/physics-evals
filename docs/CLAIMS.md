@@ -55,6 +55,8 @@ share was typed into the manifest, and the manifest must be corrected.
 | asymptotic-safety | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
 | superfluid-dark-matter | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
 | w0wa-cdm | 0.703, 0.249 | 0.7030, 0.2494 | agrees |
+| swampland-quintessence | 0.716, 0.236 | 0.7160, 0.2360 | agrees |
+| strained-spacetime | 0.690, 0.268 | 0.6900, 0.2683 | agrees |
 | chaplygin-gas | 0.952 | 0.9525 | agrees |
 | eds | 0.898 | 0.8981 | agrees |
 | rh-ct | 0.956 | 0.9564 | agrees |
@@ -70,7 +72,7 @@ share was typed into the manifest, and the manifest must be corrected.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, large-extra-dimensions-add-1998, eng-pymunk.
 - Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
-- A stated unseen share of the energy budget, largest first: rh-ct 95.6%, superfluid-dark-matter 95.3%, string-theory 95.3%, status-quo 95.3%, lqg-linear-dispersion 95.3%, loop-quantum-gravity 95.3%, lambda-cdm 95.3%, fluid4d 95.3%, asymptotic-safety 95.3%, w0wa-cdm 95.2%, chaplygin-gas 95.2%, eng-astropy 95.0%, eds 89.8%, swampland-quintessence 71.6%, strained-spacetime 69.0%, asymmetric-tensor-fork 67.0%, superfluid-vacuum 50.0%, causal-sets 33.0%, einstein-cartan 0.0%.
+- A stated unseen share of the energy budget, largest first: strained-spacetime 95.8%, rh-ct 95.6%, superfluid-dark-matter 95.3%, string-theory 95.3%, status-quo 95.3%, lqg-linear-dispersion 95.3%, loop-quantum-gravity 95.3%, lambda-cdm 95.3%, fluid4d 95.3%, asymptotic-safety 95.3%, w0wa-cdm 95.2%, swampland-quintessence 95.2%, chaplygin-gas 95.2%, eng-astropy 95.0%, eds 89.8%, asymmetric-tensor-fork 67.0%, superfluid-vacuum 50.0%, causal-sets 33.0%, einstein-cartan 0.0%.
 - Zero (an empty unseen list and no 'energy_budget: not addressed'): general-relativity, conformal-gravity, dark-matter-emulator, mond, mond-simple-mu, milne, newton.
   For a row that answers questions about galaxies or the universe (newton, mond, milne, general-relativity) the zero
   is a claim: it invokes nothing unseen there.  For a row about atoms, heat or a laboratory engine it only means
@@ -131,7 +133,7 @@ every other block is its row author's.
 | [superdeterminism](#superdeterminism) | alternative | forbidden | 3+1 | denied | no share stated | 1 | 1 |
 | [susy-gut](#susy-gut) † | alternative | forbidden | 3+1 | real | no share stated | 5 | 2 |
 | [susy-mssm](#susy-mssm) † | alternative | forbidden | 3+1 | real | no share stated | 4 | 2 |
-| [swampland-quintessence](#swampland-quintessence) | alternative | forbidden | 9+1 | real | 71.6% | 2 | 3 |
+| [swampland-quintessence](#swampland-quintessence) | alternative | forbidden | 9+1 | real | 95.2% | 3 | 3 |
 | [teves](#teves) † | alternative | allowed | 3+1 | unspecified | no share stated | 1 | 0 |
 | [timescape](#timescape) | alternative | forbidden | 3+1 | unspecified | no share stated | 2 | 4 |
 | [tribimaximal-mixing](#tribimaximal-mixing) † | alternative | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
@@ -148,7 +150,7 @@ every other block is its row author's.
 | [logarithmic-nonlinear-vacuum](#logarithmic-nonlinear-vacuum) | continuum | allowed | 3+1 | real | no share stated | 1 | 3 |
 | [maccullagh-ether](#maccullagh-ether) † | continuum | forbidden | 3+1 | unspecified | no share stated | 1 | 0 |
 | [polarizable-vacuum](#polarizable-vacuum) † | continuum | forbidden | 3+1 | unspecified | no share stated | 1 | 2 |
-| [strained-spacetime](#strained-spacetime) | continuum | unspecified | 3+1 | unspecified | 69.0% | 2 | 3 |
+| [strained-spacetime](#strained-spacetime) | continuum | unspecified | 3+1 | unspecified | 95.8% | 3 | 3 |
 | [superfluid-dark-matter](#superfluid-dark-matter) † | continuum | forbidden | 3+1 | unspecified | 95.3% | 2 | 2 |
 | [superfluid-vacuum](#superfluid-vacuum) | continuum | allowed | 3+1 | real | 50.0% | 2 | 3 |
 | [verlinde-emergent](#verlinde-emergent) † | continuum | unspecified | 3+1 | real | no share stated | 1 | 1 |
@@ -957,8 +959,9 @@ Kind: alternative.
 - Faster than light: **forbidden**. Our reading: an effective field theory of a scalar in general relativity.
 - Dimensions: **9 of space, 1 of time**. The conjecture is argued from compactifications of ten- and eleven-dimensional theories (Sec. 2, pp.4-9); the row itself uses only four.
 - Entanglement: **real**. Our reading: string theory is a quantum theory; the paper does not discuss it.
-- Unseen (71.6%):
+- Unseen (95.2%):
   - a scalar field rolling down its potential (the dark energy), with mass of the order of the Hubble rate: **71.6%** (1 - Omega_m - Omega_r at the fitted values; the height of the potential is fitted, not predicted)
+  - cold dark matter: **23.6%** (our reading, added 2026-12-15 after review (audit-rows-b): the paper does not discuss dark matter, but the row fits Omega_m = 0.284, about six times the baryons it uses, so it needs it. Omega_m - Omega_b = 0.284 - 0.0480, with Omega_b = omega_b_h2 / h^2; H0 = 68.27 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml))
   - six or seven compact dimensions, and a tower of light states that appears if the field moves more than about a Planck mass (p.3, footnote 1)
 - Untested predictions:
   - Dark energy is not constant: w = -0.84 today at slope 1 (w > -1 for any slope above zero). Decided by the equation of state against redshift from BAO and supernovae (DESI, Euclid, Rubin). On this board's data the slope is 0.77 with 0.5 to 0.9 inside Delta chi2 = 4; zero (a cosmological constant) is 7.3 higher.
@@ -1219,8 +1222,9 @@ Kind: continuum.
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**. The paper embeds space-time in a flat manifold of higher dimension as a device to define strain (Sec. 2); it does not claim the embedding is physical.
 - Entanglement: **unspecified**. A classical field theory; the introduction sets quantum approaches aside.
-- Unseen (69.0%):
+- Unseen (95.8%):
   - elastic strain energy of space-time (bulk modulus B), acting as dark energy today and as radiation early: **69.0%** (1 - Omega_m - Omega_r at the fitted values; fitted, not predicted)
+  - cold dark matter: **26.8%** (our reading, added 2026-12-15 after review (audit-rows-b): the paper's matter term is pressureless dust (rho_0) and it does not say what the dust is made of, but the row fits Omega_m = 0.31, about seven times the baryons it uses, so it needs matter that is not baryons. Omega_m - Omega_b = 0.31 - 0.0417, with Omega_b = omega_b_h2 / h^2; H0 = 73.2 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml))
   - a flat unstrained reference manifold, and a cosmic defect from which the Robertson-Walker strain originates
 - Untested predictions:
   - Before 1 + z = a0 the elastic energy scales as radiation (p.15). At the fitted a0 it adds 16% to the photon and neutrino density, like 1.2 extra neutrino species. Tested by cosmology/planck2018-radiation-density (Planck 2018 N_eff = 2.99 +- 0.17, arXiv:1807.06209 p.1): FAIL at 7.3 sigma. A measurement that does not assume neutrino-like radiation (primordial helium and deuterium, which feel only the expansion rate) would decide it cleanly.

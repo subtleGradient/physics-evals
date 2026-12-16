@@ -110,6 +110,9 @@ claims:
     - name: elastic strain energy of space-time (bulk modulus B), acting as dark energy today and as radiation early
       share_of_energy_budget: 0.69
       note: "1 - Omega_m - Omega_r at the fitted values; fitted, not predicted"
+    - name: cold dark matter
+      share_of_energy_budget: 0.268
+      note: "our reading, added 2026-12-15 after review (audit-rows-b): the paper's matter term is pressureless dust (rho_0) and it does not say what the dust is made of, but the row fits Omega_m = 0.31, about seven times the baryons it uses, so it needs matter that is not baryons.  Omega_m - Omega_b = 0.31 - 0.0417, with Omega_b = omega_b_h2 / h^2; H0 = 73.2 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml)"
     - name: a flat unstrained reference manifold, and a cosmic defect from which the Robertson-Walker strain originates
       share_of_energy_budget: null
   untested_predictions:
