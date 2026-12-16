@@ -1,6 +1,6 @@
 # Ledger of predictions: asymmetric-tensor-fork, third session
 
-Written by Claude (context fork2) on 2026-12-15, 19:40–20:05 PST, **before** opening the README, the data or
+Written by Claude (context fork2) on 2026-12-15 and committed at 19:38 PST (commit dd56656; the Bell addendum at 19:38, bb1cb61), **before** opening the README, the data or
 the targets of any eval added in this session. What I had seen when I wrote it: the names of the new eval
 directories (a listing of `evals/*/`), the lead's list of subjects, the fork's own files, and the
 collaborator's manuscripts. What I could not un-know: the textbook outcome of every famous experiment below.
@@ -99,7 +99,7 @@ carries the magnetization of iron; K6 even insists that every bound electron has
   are smaller than that gap the fork fails, because it has no calculation of the orbital admixture.
 - Kill condition: g′ outside [1, 2.003] for any material.
 
-### 3. Supernova light curves (time dilation in a static law)
+### 3. Supernova light curves (time dilation)
 
 Is the redshift of K5 a clock-rate effect or an energy loss? The author answers it himself: the redshift is
 the product of a gravitational clock factor and a kinematic Doppler factor, and "the compound relativistic
@@ -195,9 +195,35 @@ does not count as the fork's. "Known" = I knew the historical outcome when writi
   The fork's distinctive statements in the new packs (a local medium, orbits without an s-state) are the
   ones that fail.
 
+## Amendments after the reviewer read the ledger (19:43 PST, before the code they touch was run)
+
+The reviewer (audit-4) read the ledger as committed and sent five findings through the lead. All are accepted.
+The entries above are left as written; where an amendment changes an answer, the amendment governs.
+
+| | finding | amendment |
+|---|---|---|
+| L1 | Gyromagnetic factor. The ledger answered g′ = 2 "on a borrowed quenching assumption" with the outcome known to me (about 1.9). By the fork's own counting in its Stern–Gerlach and Landé entries (K6: no state without orbital circulation; orbit ħ and core ħ/2 aligned) the atom's factor is (L + 2S)/(L + S) = 4/3. Choosing 2 was choosing the known answer with an assumption from outside K1–K7. | **The fork answers g′ = (1 + (1 + α/2π))/(3/2) = 1.3349 for every material and takes the FAIL.** The quenching assumption is dropped. Kill condition unchanged in form: any measured g′ different from 4/3 beyond its error, which I expect for iron (about 1.9) and gadolinium (2.0). |
+| L2 | Quantum Hall. R_H = h/(ν e²) from "ν filled levels" needs one electron per state, the exclusion principle, while the same ledger declines white dwarfs because K1–K7 have no statistics. | **Both quantum-Hall evals are out of scope.** The fork derives the flux quantum h/e per state from K6's closure rule and the author's gauge statement; it has nothing that says how many electrons a state holds, and I will not add Pauli's principle tonight to pass two evals. |
+| L3 | Matter waves. "Derived by de Broglie's argument" hides two more assertions: that a defect lands where its phase wave is strong, and that co-moving cores add to h/(Mv). | Status **postulated** (de Broglie's guidance; the composite rule asserted), `same_physics_as: status-quo`. The cells are quantum theory's. |
+| L4 | Q0, R and chain E are three postulates added tonight that fill about fifteen cells. | Every observable that goes through Q0, R or chain E carries `same_physics_as` in the manifest, so that none can count as the fork's own through a difference in a late digit. The chronometer cell (H = (c/K)(1+z), rh-ct's law with K in place of its number) carries `same_law_as: [rh-ct]`. |
+| L5 | Bell, GHZ and Leggett at the local bound; Stern–Gerlach, Landé, the muon anomaly and Faraday rotation predicted to fail; X-rays, blackbody radiation, nuclei and QCD declined. | No change. |
+
+Two readings of my own, fixed when I opened the evals' interfaces (not their data) and before any run:
+
+- Stern–Gerlach and Landé take the level's labels L, S, J as inputs. The ledger's counting is kept: a level with an
+  odd number of unpaired electrons that spectroscopy labels L = 0 has circulation ħ in K6 (so silver gives three
+  beams, the outer ones at 2.0012 μ_B); a level with two electrons may have L = 0 (opposite circulations). Reading
+  the label L = 0 at face value for silver would give two beams at 1.0012 μ_B and pass; **the fork does not take
+  that reading**, because a single bound electron without circulation is quantum mechanics' s-state, not K6's.
+- A Landé level with J strictly between |L − S| and L + S has no counterpart in the align-or-oppose rule. The fork
+  abstains on those cases with that reason; the README counts the abstention as a failure of the model.
+- The "newtonian-constant" eval frees the common level and asks whether the measured G depends on date or method.
+  The fork's G is a constant of the medium, so it answers seventeen equal numbers (as the status quo does). The
+  ledger's "the value of G: out of scope" still holds for the value.
+
 ## Changes made after seeing data
 
-**Proposed, not applied; waits for the reviewer (19:45 PST).** Background temperature. While writing the
+**1. Background temperature. Proposed at 19:40 PST; ruled on by the reviewer (audit-4) at 19:41; applied at about 19:50 PST.** Background temperature. While writing the
 roadmap I re-read the CLE Preprint and found that K5 is not a static law in the author's text: he adopts
 "the background kinematic frame R_h = c·t (linear horizon expansion)… derived formally from an elastic
 w = −1/3 vacuum equation of state" and calls the potential "the effective static mapping of an evolving
@@ -206,4 +232,20 @@ cools as T0(1 + z). The fork's answer T(z) = T0 was my inference from the word "
 the author's. I knew the measured T(z) (the 53σ failure) when I found this, so a change tonight is a change
 made after seeing data; the cell would become identical to rh-ct's and the status quo's and would not count as
 the fork's. Entry 4 above ("the answer stays T0") was written twenty minutes before I read that passage.
-Until the reviewer rules, the code answers T0.
+
+
+The reviewer read CLE#L113–L133, #L169–L190, #L519–L527 and the Cheat Sheet (C#L855–L861, a(t) = R_h(t)/R_h,0 and
+1 + z = R_h,0/R_h(t); C#L1128, "the fundamental continuum expansion axiom R_h(t) = c t") himself and ruled: apply, as
+the correction of a misreading, made after seeing data, and drawn as a twin. Conditions, all applied:
+
+- Old cell: T(z) = T0, FAIL at 53σ (closeness 46%), recorded in session 2 on my misreading "static". New cell:
+  T(z) = T0 (1 + z).
+- The new cell is **not derived and not stated by the author** (his manuscripts never mention the microwave
+  background). Status postulated, `same_physics_as: status-quo`: it is Tolman's result for free radiation in an
+  expanding space; T0 and the existence of the radiation are inputs. It is a twin of rh-ct's and the status quo's
+  cell and is never an own pass.
+- The manifest lists the eval under `changed_after_data`; the board flags the cell "changed-after-data".
+- The collaborator's own row (theories/asymmetric-tensor) is not touched.
+- BAO: no change tonight; F6 stays as recorded. Supernova stretch: b = 1 under either reading.
+- The words "static law" are removed from the README, the manifest and modules/cosmology.py; the README keeps the
+  old entry, struck through, as "recorded in session 2 on a misreading".
