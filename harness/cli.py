@@ -145,7 +145,12 @@ def command_doctor(arguments):
 def command_report(arguments):
     from . import report
     scoreboard.build()
-    print("wrote " + ", ".join("scoreboard/" + name for name in report.build()))
+    written = ["scoreboard/" + name for name in report.build()]
+    if arguments.screenshot:
+        sys.path.insert(0, str(paths.ROOT / "tools"))
+        import screenshot_board
+        written.append(str(screenshot_board.screenshot().relative_to(paths.ROOT)))
+    print("wrote " + ", ".join(written))
     return 0
 
 
@@ -174,7 +179,9 @@ def main(argv=None):
     dev.set_defaults(function=command_dev_data)
     commands.add_parser("oracle", help="regenerate the oracle fixture").set_defaults(function=lambda arguments: print(f"{write_oracle()} answers") or 0)
     commands.add_parser("doctor", help="check sandbox, data and evals").set_defaults(function=command_doctor)
-    commands.add_parser("report", help="draw scoreboard/matrix.png, net_bits.png and progress.png").set_defaults(function=command_report)
+    drawing = commands.add_parser("report", help="draw scoreboard/matrix.png, net_bits.png, progress.png and scoreboard.html")
+    drawing.add_argument("--screenshot", action="store_true", help="also scoreboard/board.png, with headless Chrome")
+    drawing.set_defaults(function=command_report)
     arguments = parser.parse_args(argv)
     return arguments.function(arguments)
 

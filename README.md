@@ -31,15 +31,20 @@ which is not tracked (about 100 MB for a full run); `./pe run` regenerates it.
 
 ## The board
 
-![closeness and verdict of the status quo, the continuum models and the references on every counted eval](scoreboard/matrix_headline.png)
+![the board: the frontier of closeness against bits told, and every eval against every theory](scoreboard/board.png)
 
-Colour is closeness (how much of each measurement a theory reproduces, 0 to 100%); the word is the
-strict verdict, framed in dark red for FAIL and orange for tension because a close miss is still green;
-grey is an abstention. A blue-grey cell marked "=" is an answer identical to the
+The picture is the top of [scoreboard.html](scoreboard.html), the full interactive board: double-click the file and
+it opens in any browser from disk, with every theory against every eval, theory names and eval names that stay put while
+scrolling, and the numbers behind each cell on hover. Above the matrix is the frontier: closeness (how much of each
+measurement a theory reproduces, averaged over packs) against the bits it had to be told (numbers carried in the
+source plus numbers fitted at run time); the good corner is the upper left. In the matrix the number is closeness and
+the colour is the strict verdict: dark green a firm pass, light green a marginal one, yellow partial, orange tension,
+red fail. A blue-grey cell marked "=" is an answer identical to the
 status quo's (borrowed or re-derived): it shows consistency with the status quo and cannot favour
-either theory. What an alternative adds, or loses, is in its coloured cells. The full board, every theory and every eval, with how each
-answer was produced, is [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) and
-[scoreboard/matrix.png](scoreboard/matrix.png).
+either theory. What an alternative adds, or loses, is in its coloured cells. The same board as text, with how each
+answer was produced, is [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md); the smaller picture of the status quo,
+the continuum models and the references, coloured by closeness, is [scoreboard/matrix_headline.png](scoreboard/matrix_headline.png)
+(the complete one is [scoreboard/matrix.png](scoreboard/matrix.png)).
 
 What is on it:
 
