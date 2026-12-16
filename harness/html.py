@@ -831,7 +831,7 @@ def pack_table(board, rows, tally):
             '<th data-sort="num" title="sectors in which the theory answers at least one counted eval; the others are out of scope">sectors<br>in scope</th>']
     for pack in packs:
         preview = pack not in counted
-        head.append(f'<th data-sort="num" class="pkh{" pv" if preview else ""}"{" title=&quot;a preview: no eval of this pack is counted yet&quot;" if preview else ""}>{_esc(pack)} '
+        head.append(f'<th data-sort="num" class="pkh{" pv" if preview else ""}"{" title=&quot;a preview: no eval of this pack is counted yet&quot;" if preview else ""}>{_esc(pack).replace("electromagnetism", "electro&shy;magnetism")} '
                     f'<a href="#pack-{_esc(pack)}" title="to the evals of this pack on the full board">↓</a>{"<br><span>preview</span>" if preview else ""}</th>')
     body, previous = [], None
     for row in rows:
@@ -1207,6 +1207,7 @@ table.summary thead th[data-sort]{cursor:pointer}
 table.summary thead th a{color:#9fd0ff;text-decoration:none;padding:0 2px}
 table.summary thead th span{font-weight:400;font-size:10px;color:#ccc}
 table.summary thead th.pv{background:#666}
+table.summary thead th.pkh{white-space:normal;max-width:84px}
 table.board tr.pack{scroll-margin-top:190px}
 table.summary th.name{position:sticky;left:0;z-index:2;text-align:left;background:#f4f4f1;font-weight:600;min-width:190px;padding-left:6px;border-right:2px solid #111}
 table.summary thead th.name{background:#222;z-index:5}
@@ -1486,6 +1487,7 @@ A dark hatched cell means the theory gives no answer there, and it scores zero.<
 {findings(counted)}
 <h2 id="h-charts">Elegance: what a theory passes with its own code against what it takes to describe it</h2>
 <div class="legend">{kind_legend}<span>◇ fixtures: <i>_noise</i> is the floor and <i>_oracle</i> a lookup table of the answers; they are reference marks, not on the frontier</span>
+{"<span>□ engineering codes: off-the-shelf codes run as they ship (what you can already compute, not a theory); reference marks, not on the frontier</span>" if codes else ""}
 <span style="color:#2b6a3a">╌╌ frontier: the theories that no other theory beats on both axes (a description no longer, and more passes)</span></div>
 <ul class="gloss">
 <li><b>Across, in both charts:</b> the description length of the theory. Borrowed code is charged in full, so a theory that incorporates another theory mostly as it is moves to the <b>right</b>.
