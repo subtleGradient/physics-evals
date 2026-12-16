@@ -64,6 +64,10 @@ REASONS = {
     "phase.vapour_specific_heat": NO_MATTER,
     "decay.proton_partial_rate": "no statement: the stability of a defect is asserted in the manuscripts and no decay channel is named",
     "matter.spontaneous_radiation": "no statement: the fork has no noise term that shakes charges, and has not shown that the viscous medium of the Preprint's Sec. 9.9 has none",
+    "charge.drop_ladder_integrality": "the unit of charge is an input of the model (one alpha between unit defects); that charge comes in whole units is asserted, not derived",
+    "collision.motion_after": NEWTON.replace("the weak field of the printed line element is Newtonian gravitation; the yield law's excess is zero at these accelerations", "the laws of motion of slow bodies are adopted, not derived from the medium"),
+    "pipe.friction_factor": NO_MATTER,
+    "ions.drift_pressure_over_diffusion": NO_MATTER,
     "atom.k_alpha_xray": "K6 has one- and two-electron closures only; a K line needs a rule for how inner electrons screen the L shell (with Moseley's screening it would be Bohr's formula, not the fork's), and the doublet needs an interval within a shell",
 }
 

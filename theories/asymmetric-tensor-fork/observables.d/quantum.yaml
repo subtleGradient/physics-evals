@@ -88,3 +88,14 @@ observables:
     note: >
       Equal to Lande's value when J = L + S, when S = 0 and when L = 0; wrong when the two are opposed; no answer for a J
       in between (the rule has no such arrangement: a failure of the model, declared as an abstention).
+  photon.pulse_train_interference:
+    status: derived
+    stated: false
+    module: modules/quantum.py
+    from:
+      - "K1: light is a wave of the medium; Q0: a quantum is taken whole at one place"
+      - "asserted, as for matter waves: a quantum goes where the local wave is strong (de Broglie's guidance)"
+    note: >
+      Two guided quanta on a beam splitter leave by different ports half as often when their waves overlap: a
+      Hong-Ou-Mandel dip of visibility one half, the classical-wave bound.  The fork's inference (LEDGER.md,
+      addendum 4, written before the eval was opened); it fails where the measured dip is deeper.

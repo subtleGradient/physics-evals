@@ -56,6 +56,7 @@ do well), under a reviewer who had none.
 | 20:08 | — | The reviewer (L9): abstain; do not answer the opposite of what the author prints. Done. |
 | 20:16 | f0a4a8f | Two reviewers (audit-3, seconded by audit-4 as "the most important open item"): the fork is silent on the two nearby tests of its own galaxy law. Ledger addendum 2 with the reading of F1, before opening or running either eval. |
 | 20:20 | 32829f0 | Both answered with mond's library and the fork's a0: FAIL 8.4σ (solar-system quadrupole, counted) and FAIL (wide binaries). |
+| 20:39 | 225269e | Ledger addendum 4 before opening the two-photon interference eval, which had just appeared. Then the run: FAIL. |
 | 20:31 | bc1f22b | Ledger addendum 3 before opening the Tolman eval, which had just appeared: the fork's two distances give an exponent above 4. Then the run: FAIL, worse than the status quo. |
 
 ## What the reviewer found, and what was done
@@ -109,6 +110,7 @@ do well), under a reviewer who had none.
 | (addendum) the cosmological constant: zero | withdrawn on review; out of scope |
 | (addendum 2) the yield law near home: mond's numbers, expected FAIL on both | FAIL 8.4σ (quadrupole); FAIL (wide binaries: 16σ against one analysis, 2σ against the other) |
 | graviton mass zero; no short-range departure from the inverse square | PASS, PASS (not counted; general relativity's answers) |
+| (addendum 4) Hong–Ou–Mandel dip of visibility one half; expected FAIL | FAIL, 173σ (not counted): 0.246 against a measured 0.036 |
 | (addendum 3) surface-brightness exponent 4.2 to 4.7, from the fork's two distances; "I expect TENSION or FAIL" | FAIL, and worse than the status quo's 4 on both analyses (not counted) |
 
 The count of the last run and the table of every answered cell are in the README ("Session 3"). In one sentence:

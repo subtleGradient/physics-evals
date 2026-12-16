@@ -65,6 +65,36 @@ def delayed_choice(inputs, ctx):
     return {"fringe_visibility": float(inputs["paths_recombined"])}
 
 
+@observable("photon.pulse_train_interference")
+def pulse_train_interference(inputs, ctx):
+    """Successive pulses of one source meet on a balanced beam splitter (Hong, Ou and Mandel's arrangement).
+
+    In the fork each pulse is a wave of the medium (K1) that carries one quantum, taken whole at one place (Q0), and
+    the quantum goes where the local wave is strong (de Broglie's guidance, asserted as for matter waves).  That is
+    why the light behind a single beam splitter can show fewer coincidences than a wave alone would: the measured
+    fractions G(0), G(1), G(2) are taken as given.
+
+    At the second beam splitter the wave of pulse k (short arm, weight a) meets the wave of pulse k - 1 (long arm,
+    weight b) with a relative phase p that differs from pair to pair.  Where the two overlap (a fraction M of the
+    time), the wave leaves by the two ports with intensities (1 +- cos p) / 2, and each of the two quanta is guided by
+    it on its own: they leave by different ports with probability sin^2(p) / 2, on average 1/4, against 1/2 where the
+    pulses do not overlap.  So, with u = a b / (a + b)^2,
+
+        zero delay / far  = (1 - 2u) G(0) + 2u G(1) (1 - M / 2)        (quantum mechanics has 1 - M)
+        one period / far  = (1 - 2u) G(1) + u [G(0) + G(2)]            (no interference term; the same as any field's)
+
+    The dip cannot go below half of its distinguishable value: the bound of every classical-wave account.  u and M are
+    properties of the apparatus and the source and are read from the reference measurement with these same formulas;
+    an overlap above 1 is not possible, so M is capped there (LEDGER.md, addendum 4)."""
+    g0, g1, g2 = (inputs["hbt_" + name + "_fraction"] for name in ("zero_delay", "one_period", "two_period"))
+    r0, r1, r2 = (inputs["reference_hbt_" + name + "_fraction"] for name in ("zero_delay", "one_period", "two_period"))
+    u = (inputs["reference_one_period_fraction"] - r1) / (r0 + r2 - 2.0 * r1)
+    different_ports = (inputs["reference_zero_delay_fraction"] - (1.0 - 2.0 * u) * r0) / (2.0 * u * r1)      # 1 - M / 2
+    overlap = min(1.0, max(0.0, 2.0 * (1.0 - different_ports)))
+    return {"zero_delay_fraction": (1.0 - 2.0 * u) * g0 + 2.0 * u * g1 * (1.0 - overlap / 2.0),
+            "one_period_fraction": (1.0 - 2.0 * u) * g1 + u * (g0 + g2)}
+
+
 # --- entanglement: a local deterministic medium ------------------------------------------------------------------------------
 
 def sawtooth(angle_deg):
