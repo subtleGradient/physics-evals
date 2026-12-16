@@ -28,9 +28,10 @@ gauge and published with the papers
 | 1,2,6-hexanetriol | the same | 17, 200 K to 220 K | 0.025 Hz to 1.7 kHz | 1.13 to 1.52 |
 
 A case is one liquid with all the temperatures at which both quantities were published. Input:
-η/G∞ at each temperature. Target: the frequency of the maximum of G″ at each temperature. Both come
-from the same measured spectrum, so the calibration of the gauge cancels. In every liquid the ratio
-rises with temperature.
+η/G∞ at each temperature. Target: the frequency of the maximum of G″ at each temperature. As we read
+the archives, both come from the same measured spectrum (η from its low-frequency end, G∞ from its
+high-frequency end), so the calibration of the gauge cancels; the papers are not on this machine and
+this reading should be checked against them. In every liquid the ratio rises with temperature.
 
 ## Error model (ours: the archives give no errors for these quantities)
 

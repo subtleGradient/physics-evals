@@ -29,7 +29,7 @@ The NIST Chemistry WebBook table of water on its saturation line, 273.16 K to 64
 Each printed number is taken to be off by a uniform rounding error of one unit of its fifth figure
 divided by √12. The error of a case is the quadrature sum of
 
-1. that rounding carried through the stencil (the largest term, 6 × 10⁻⁵ to 1 × 10⁻³ of the slope; it
+1. that rounding carried through the stencil (the largest term, 6 × 10⁻⁵ to 2 × 10⁻³ of the slope; it
    jumps where the pressure column gains a digit before the decimal point),
 2. a truncation bound: the distance between the five-point and the three-point derivative,
 3. the rounding of the inputs L and Δv, because a correct theory inherits the error of what it is given.

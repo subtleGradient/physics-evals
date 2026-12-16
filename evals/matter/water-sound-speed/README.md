@@ -22,7 +22,7 @@ The NIST Chemistry WebBook table of water on the 0.1 MPa isobar, 274 K to 600 K 
 significant figures ([provenance](../../../data/nist-webbook-water/PROVENANCE.md)).
 
 - **Cases:** every 10 K where a five-row stencil fits inside one phase: liquid at 290 K to 360 K (8),
-  steam at 380 K to 590 K (22). Nine of the 30 are a hash-selected holdout.
+  steam at 380 K to 590 K (22). Twelve of the 30 are a hash-selected holdout.
 - **Inputs:** T, p, ρ, c_p, c_v from the row, and α = −d ln ρ/dT from the five-point derivative of the
   density column over T − 4 K … T + 4 K.
 - **Target:** the tabulated sound speed: 1472 to 1555 m/s in the liquid, 477 to 594 m/s in steam.

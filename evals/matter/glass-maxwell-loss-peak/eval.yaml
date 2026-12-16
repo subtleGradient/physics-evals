@@ -61,10 +61,12 @@ data:
     cite: Roed, Dyre, Niss, Hecksher & Riechers, J. Chem. Phys. 154, 184508 (2021)
 theory_laden:
   - "Both sides come from one spectrum.  At each temperature the complex shear modulus G(f) of the sample
-    was measured from millihertz to tens of kilohertz with a piezoelectric shear-modulus gauge.  The loss-peak
+    was measured over several decades of frequency with a piezoelectric shear-modulus gauge.  The loss-peak
     frequency is read from G''(f); the viscosity is the low-frequency limit of G''/(2 pi f) and G_inf the
-    high-frequency limit of G'.  The absolute calibration of the gauge cancels in eta/G_inf and does not
-    enter a peak position."
+    high-frequency limit of G'.  The absolute calibration of the gauge then cancels in eta/G_inf and does
+    not enter a peak position.  This description of the reduction is our reading of the archives (which
+    hold the spectra and the time scales) and of the papers as we remember them; the papers themselves are
+    not on this machine, and the statement should be checked against them."
   - "G_inf is an extrapolation.  G' is still rising at the top of the measured band, so the
     infinite-frequency modulus comes from the authors' extrapolation or fit, whose details are in the papers
     and not in the files.  A different extrapolation moves eta/G_inf at every temperature of a liquid
