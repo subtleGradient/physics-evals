@@ -157,6 +157,11 @@ def build(record=False):
             cell["flags"] = sorted(set(cell.get("flags", [])) | {"carries-answer"})
             cell.setdefault("carried", []).append(f"{match['literal']} in {match['where']}")
         manifests[name] = manifest
+        for eval_id in eval_ids:
+            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results:
+                cell = results[(name, eval_id)]
+                if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
+                    cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
     reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
@@ -168,7 +173,7 @@ def build(record=False):
         return rank.get(score["verdict"])
 
     # Flags that qualify a verdict: a "better" with one of these on either side is not an unqualified win.
-    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers"}
+    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer"}
 
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
@@ -246,7 +251,8 @@ def build(record=False):
                 # What the theory says that the status quo does not (for the status quo itself: everything).
                 pack = eval_id.split("/")[0]
                 distinct[pack] = distinct.get(pack, 0.0) + score["matched_bits"]
-                versus["distinct_firm_pass"] += firm
+                # A pass that could not have failed, or was known when the eval was added, is not counted here.
+                versus["distinct_firm_pass"] += firm and not qualified(cell)
         row["versus_reference"] = versus
         for pack, entry in row["packs"].items():
             entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
@@ -324,7 +330,7 @@ def render(board, results, specs):
              "how many are **identical** (same χ² to one part in 10⁴), and of those that **differ**, how many get a better, the same or a worse verdict, "
              "and how many of the differing answers are firm passes. An identical cell cannot favour either theory; what an alternative adds is in the cells that differ. (The test is finer than the data: an answer that differs from the status quo's only by a truncation counts as differing, which inflates the *differ* columns for theories that re-derive the classical tests.) "
              "A *better* is **unqualified** only if neither side's verdict is marginal and neither cell is flagged approximate, restated, in-sample, implied, "
-             "lookup-like or fits-many-numbers; the number in brackets counts those.", "",
+             "lookup-like, fits-many-numbers, selected or carries-answer; the number in brackets counts those.", "",
              "**Closeness** is the mean over packs of the share of each measurement's information that the theory reproduces "
              "(an eval the theory does not answer is **out of scope** for it and counts as zero, so a theory that covers one corner of physics cannot score high; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
              "flatters wrong answers: visible-matter Newton scores about 50% on galaxies while passing no galaxy eval, and a law that passes scores about 94%. "
