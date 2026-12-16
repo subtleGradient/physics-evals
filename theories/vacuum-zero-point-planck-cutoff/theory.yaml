@@ -25,12 +25,14 @@ observables:
       difference, a factor 4, is invisible on this eval's scale.  No uncertainty is stated: the estimate
       does not come with one.
 claims:
+  source: "an estimate, not a theory: Ahmed et al., arXiv:astro-ph/0209274v1, p.1"
   ftl: unspecified
   dimensions: {space: 3, time: 1}
   entanglement: unspecified
   unseen:
     - name: zero-point energy of every quantum field up to the Planck scale, gravitating
-      share_of_energy_budget: null      # the estimate exceeds the whole measured budget by about 120 orders of magnitude
+      share_of_energy_budget: null
+      note: "the estimate exceeds the whole measured budget by about 120 orders of magnitude"
   untested_predictions: []
 references:
   - "M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin, Everpresent Lambda, Phys. Rev. D 69, 103523 (2004), arXiv:astro-ph/0209274v1, p.1 (~/Uploads/04a_arxiv-quantum-gravity-programs/causal-sets/src__astro-ph_0209274.pdf)"

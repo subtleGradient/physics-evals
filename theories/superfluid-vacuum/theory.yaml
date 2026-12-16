@@ -64,14 +64,18 @@ observables:
       no term linear in energy; high energies early by (3/2)(E/E_Planck)^2 kappa_2/H0.  Implied: the review
       never applies the dispersion to photons from gamma-ray bursts.
 claims:
-  ftl: allowed              # "quasiparticles with high enough energy are superluminal" (pp.76-77, 89); low-energy causal horizons can be crossed
+  source: "Volovik, arXiv:gr-qc/0005091v3 (pages in the notes); 'entanglement' is our reading"
+  ftl: allowed
+  ftl_note: "\"quasiparticles with high enough energy are superluminal\" (pp.76-77, 89); low-energy causal horizons can be crossed"
   dimensions: {space: 3, time: 1}
-  entanglement: real        # our reading: the vacuum is a quantum many-body system and relativistic quantum field theory is its low-energy limit (abstract)
+  entanglement: real
+  entanglement_note: "our reading: the vacuum is a quantum many-body system and relativistic quantum field theory is its low-energy limit (abstract)"
   unseen:
     - name: the trans-Planckian constituents ("atoms") of the vacuum liquid, and its rest frame
       share_of_energy_budget: null
     - name: vacuum energy that responds to matter (zero in equilibrium, of order the matter density otherwise)
-      share_of_energy_budget: 0.5       # the review's "of order the energy density of matter" read as equality in a flat universe
+      share_of_energy_budget: 0.5
+      note: "the review's \"of order the energy density of matter\" read as equality in a flat universe"
   untested_predictions:
     - "The vacuum energy is not a constant: it relaxes toward zero and tracks the matter density (p.11, p.16).  Decided by the dark-energy equation of state against redshift (DESI, Euclid): a tracking density differs from w = -1."
     - "Dispersion E^2 = c^2 p^2 + gamma p^4 at the Planck scale, superluminal if the real vacuum resembles 3He-A (pp.79, 89).  Decided by time-of-flight of photons at energies a billion times those of Fermi-LAT; out of reach."

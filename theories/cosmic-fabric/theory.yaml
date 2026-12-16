@@ -20,12 +20,17 @@ constants: []
 parameters: []
 observables: {}
 claims:
-  ftl: forbidden            # "why the speed of light is the fastest entity of the universe": the longitudinal wave speed is zero (p.17)
-  dimensions: {space: 4, time: 1}     # a hyperplate with "a small thickness along a fourth spatial dimension" (pp.4, 8); thickness taken as the Planck length (p.19)
-  entanglement: unspecified # classical solid mechanics; matter's wave nature is mentioned (p.9) and not modelled
+  source: "Tenev and Horstemeyer, arXiv:1603.07655v9 (pages in the notes)"
+  ftl: forbidden
+  ftl_note: "\"why the speed of light is the fastest entity of the universe\": the longitudinal wave speed is zero (p.17)"
+  dimensions: {space: 4, time: 1}
+  dimensions_note: "a hyperplate with \"a small thickness along a fourth spatial dimension\" (pp.4, 8); thickness taken as the Planck length (p.19)"
+  entanglement: unspecified
+  entanglement_note: "classical solid mechanics; matter's wave nature is mentioned (p.9) and not modelled"
   unseen:
     - name: an elastic solid filling space, of density 1.3e96 kg/m^3 and Young's modulus 4.4e113 N/m^2 (p.19)
-      share_of_energy_budget: null      # 120 orders above the measured budget if it gravitated; the paper does not say that it does
+      share_of_energy_budget: null
+      note: "120 orders above the measured budget if it gravitated; the paper does not say that it does"
     - name: a fourth spatial dimension of Planck thickness into which the fabric bends
       share_of_energy_budget: null
   untested_predictions:

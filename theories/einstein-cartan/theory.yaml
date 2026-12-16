@@ -16,12 +16,16 @@ constants: []
 parameters: []
 observables: {}
 claims:
-  ftl: forbidden            # our reading: a local gauge theory of the Poincare group (1007.0587 p.1); torsion does not propagate
+  source: "our reading of Poplawski, arXiv:1007.0587v2, and of Mao, Tegmark, Guth and Cabi, arXiv:gr-qc/0608121v4 (pages in the notes)"
+  ftl: forbidden
+  ftl_note: "our reading: a local gauge theory of the Poincare group (1007.0587 p.1); torsion does not propagate"
   dimensions: {space: 3, time: 1}
-  entanglement: unspecified # a classical field theory; neither paper discusses it
+  entanglement: unspecified
+  entanglement_note: "a classical field theory; neither paper discusses it"
   unseen:
     - name: torsion of spacetime inside matter with spin (zero in vacuum, so never seen by an orbiting instrument)
-      share_of_energy_budget: 1.0e-69     # |Omega_S|, negative in sign: arXiv:1007.0587v2, abstract and Eq. (23); the paper's estimate from relic neutrinos
+      share_of_energy_budget: 1.0e-69
+      note: "|Omega_S|, negative in sign: arXiv:1007.0587v2, abstract and Eq. (23); the paper's estimate from relic neutrinos"
     - name: a parent universe whose black hole our expansion began in (Poplawski's scenario, 1007.0587 abstract)
       share_of_energy_budget: null
   untested_predictions:

@@ -41,14 +41,19 @@ observables:
       stated uncertainty (0.42 dex).  Postulated, not derived: the zero mean and the identification of V
       are assumptions the authors state as such.
 claims:
-  ftl: forbidden            # our reading: the order relation is the causal structure; Surya p.1 calls the resulting non-locality "characteristic" but it does not signal
-  dimensions: {space: 3, time: 1}     # not derived: manifold-like causal sets are sprinklings into a spacetime whose dimension is put in (Surya Sec. 3)
-  entanglement: real        # quantum fields on a causal set have an entanglement entropy, computed by Sorkin and Yazdi (Surya pp.50-51)
+  source: "Surya, arXiv:1903.11544v2; Ahmed et al., arXiv:astro-ph/0209274v1; Zwane et al., arXiv:1703.06265v4 (pages in the notes); 'ftl' and 'dimensions' are our reading"
+  ftl: forbidden
+  ftl_note: "our reading: the order relation is the causal structure; Surya p.1 calls the resulting non-locality \"characteristic\" but it does not signal"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "not derived: manifold-like causal sets are sprinklings into a spacetime whose dimension is put in (Surya Sec. 3)"
+  entanglement: real
+  entanglement_note: "quantum fields on a causal set have an entanglement entropy, computed by Sorkin and Yazdi (Surya pp.50-51)"
   unseen:
     - name: spacetime atoms at Planck density (one element per Planck four-volume)
       share_of_energy_budget: null
     - name: a fluctuating cosmological term of order the critical density at every epoch ("everpresent Lambda")
-      share_of_energy_budget: 0.33      # Lambda ~ H^2 = rho_critical/3 read literally (Zwane et al. Eq. 2.4); sign and size random
+      share_of_energy_budget: 0.33
+      note: "Lambda ~ H^2 = rho_critical/3 read literally (Zwane et al. Eq. 2.4); sign and size random"
   untested_predictions:
     - "Lambda was of order the critical density at every epoch, with either sign (Ahmed et al. p.3; Surya p.68).  Decided by the expansion rate at redshift 2 to 1100: early dark energy at the tens-of-percent level, of either sign.  Zwane et al. 2018 fit BAO, supernovae and the CMB with realizations; no single history is predicted."
     - "Particles diffuse in momentum space ('swerves') because of the discreteness (Surya p.67).  Decided by limits on anomalous heating of cold gases or on the spectral distortion of relic neutrinos and the CMB; the diffusion constant is a free parameter."

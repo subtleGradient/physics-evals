@@ -45,9 +45,12 @@ observables:
       080916C qualitatively; the redshift integral is the eval's.  Second order in E/E_QG is nineteen orders
       below the data and is answered as zero.
 claims:
-  ftl: allowed              # abstract and pp.6-7: "transluminal phenomena in the physical vacuum such as Cherenkov-type shock waves"; no statement on signalling
+  source: "Zloshchastiev, arXiv:0906.4282 (pages in the notes); 'entanglement' is our reading"
+  ftl: allowed
+  ftl_note: "abstract and pp.6-7: \"transluminal phenomena in the physical vacuum such as Cherenkov-type shock waves\"; no statement on signalling"
   dimensions: {space: 3, time: 1}
-  entanglement: real        # our reading: the wave equation is quantum theory's plus a term that keeps product states uncorrelated (pp.1-2); entangled states are not denied
+  entanglement: real
+  entanglement_note: "our reading: the wave equation is quantum theory's plus a term that keeps product states uncorrelated (pp.1-2); entangled states are not denied"
   unseen:
     - name: the physical vacuum as a medium with proper energy E_0 of order 1e19 GeV and a preferred rest frame (p.4)
       share_of_energy_budget: null

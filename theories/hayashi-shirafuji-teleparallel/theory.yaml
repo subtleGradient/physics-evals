@@ -40,6 +40,7 @@ observables:
       factors of the paper.  With sigma = 1, tau = 0 both are zero.  The chain from the Lagrangian to the
       bias factors is the paper's and is not re-derived here: the factors are adopted from it.
 claims:
+  source: "our reading of Mao, Tegmark, Guth and Cabi, arXiv:gr-qc/0608121v4; the paper states nothing on faster-than-light signals or entanglement"
   ftl: unspecified
   dimensions: {space: 3, time: 1}
   entanglement: unspecified

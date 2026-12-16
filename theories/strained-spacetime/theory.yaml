@@ -100,12 +100,16 @@ observables:
       free-streaming; the eval's number assumes neutrino-like radiation, so the comparison is of the effect
       on the early expansion rate (see the eval's theory_laden list).
 claims:
+  source: "Tartaglia and Radicella, arXiv:0903.4096v2 (pages in the notes); the paper states nothing on faster-than-light signals or entanglement"
   ftl: unspecified
-  dimensions: {space: 3, time: 1}      # the paper embeds space-time in a flat manifold of higher dimension as a device to define strain (Sec. 2); it does not claim the embedding is physical
-  entanglement: unspecified            # a classical field theory; the introduction sets quantum approaches aside
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "the paper embeds space-time in a flat manifold of higher dimension as a device to define strain (Sec. 2); it does not claim the embedding is physical"
+  entanglement: unspecified
+  entanglement_note: "a classical field theory; the introduction sets quantum approaches aside"
   unseen:
     - name: elastic strain energy of space-time (bulk modulus B), acting as dark energy today and as radiation early
-      share_of_energy_budget: 0.69     # 1 - Omega_m - Omega_r at the fitted values; fitted, not predicted
+      share_of_energy_budget: 0.69
+      note: "1 - Omega_m - Omega_r at the fitted values; fitted, not predicted"
     - name: a flat unstrained reference manifold, and a cosmic defect from which the Robertson-Walker strain originates
       share_of_energy_budget: null
   untested_predictions:
