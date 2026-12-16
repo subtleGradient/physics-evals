@@ -30,7 +30,7 @@ sin^2(theta_W) near 0.21, and the measured 0.2313 excludes it.
 - The miss is robust: no choice within the model moves 0.074 to 0.118. Threshold corrections from
   the heavy SU(5) particles are a few per cent.
 - The second failure is on the board since version 0.2: `particle/proton-lifetime`. With the Standard
-  Model's content the hypercharge and weak couplings meet at 1.0e13 GeV, and heavy gauge bosons of that
+  Model's content the hypercharge and weak couplings meet at 1.1e13 GeV, and heavy gauge bosons of that
   mass give the proton a lifetime of about 4e23 years in the positron mode (`modules/proton_decay.py`:
   the review's benchmark, 1.6e36 years at alpha_G = 0.04 and M_X = 2e16 GeV, scaled as M_X^4/alpha_G^2).
   The limit is 1.6e34 years (arXiv:1610.03597): FAIL by ten orders of magnitude in the rate. The number

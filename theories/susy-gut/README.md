@@ -70,10 +70,10 @@ Cited from memory; none is on this machine.
 ## Proton decay (version 0.2)
 
 `modules/proton_decay.py` answers `particle/proton-lifetime` for the positron mode. The couplings of this row
-meet at about 2e16 GeV with alpha_G near 1/24, and the exchange of the heavy gauge bosons then gives a partial
-lifetime of a few times 1e35 years (the review's benchmark, 1.6e36 years at alpha_G = 0.04 and M_X = 2e16 GeV,
+meet at 1.5e16 GeV with alpha_G = 1/25, and the exchange of the heavy gauge bosons then gives a partial
+lifetime of 4.5e35 years (the review's benchmark, 1.6e36 years at alpha_G = 0.04 and M_X = 2e16 GeV,
 hep-ph/0601023 p.117 of the PDF, scaled as M_X^4/alpha_G^2 by its Eq. 33). The Super-Kamiokande limit is
-1.6e34 years: not excluded, by a factor of about twenty in the rate. The verdict shows as PARTIAL because the
+1.6e34 years: not excluded, by a factor of about thirty in the rate. The verdict shows as PARTIAL because the
 muon mode is not answered.
 
 This is the easier half. In minimal supersymmetric SU(5) the proton decays mainly into a kaon and an antineutrino

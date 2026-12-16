@@ -178,6 +178,7 @@ rev__hep_ph_0601023:
     benchmark_lifetime_years: {value: 1.6e+36, digits: "1.6", printed: "= 1.6 × 1036 yr", page: 117}
     benchmark: {value: quote, printed: "for values of αG = 0.04 and MX = 2 × 1016 GeV", page: 117}
     naive_bound: {value: quote, printed: "(2.57 − 3.23) × 1015 GeV", page: 22}
+    string_model_lifetime: {value: quote, printed: "prediction in this case is (0.8 − 1.9) × 1036 years", page: 117}
 
 rev__1903_11544:
   pdf: 04a_arxiv-quantum-gravity-programs/causal-sets/rev__1903.11544.pdf

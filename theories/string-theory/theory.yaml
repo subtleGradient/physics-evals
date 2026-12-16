@@ -36,6 +36,14 @@ observables:
     status: derived
     module: modules/landscape.py
     note: abstains; the gauge group and matter content that fix the running are not predicted without a vacuum
+  decay.proton_partial_rate:
+    status: derived
+    module: modules/landscape.py
+    note: abstains; the rate depends on the vacuum (one family of M-theory compactifications gives (0.8 - 1.9)e36 years, hep-ph/0601023 p.117)
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/landscape.py
+    note: abstains; not predicted, and the de Sitter conjecture would forbid a constant one (see theories/string-swampland)
 references:
   - "J. Polchinski, String Theory, vols. 1-2 (Cambridge, 1998): the massless spin-2 state and the low-energy effective action (vol. 1, Sect. 3.7; cited from memory, not on this machine)"
   - "C. G. Callan, D. Friedan, E. J. Martinec and M. J. Perry, Nucl. Phys. B 262, 593 (1985): Einstein's equations from the vanishing of the sigma-model beta functions (from memory)"

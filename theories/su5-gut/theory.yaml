@@ -49,8 +49,8 @@ observables:
       the coefficient (hadronic matrix element, operator running) is the review's benchmark and is good to about a
       factor of two; no uncertainty is returned, because the verdict is not close.  Answers the positron mode only.
     note: >
-      with the Standard Model's content the hypercharge and weak couplings meet at 1.0e13 GeV, which gives a
-      lifetime of about 1e24 years; the literature's value for minimal SU(5), 10^(31 +- 1) years (quoted in
+      with the Standard Model's content the hypercharge and weak couplings meet at 1.1e13 GeV, which gives a
+      lifetime of about 4e23 years; the literature's value for minimal SU(5), 10^(31 +- 1) years (quoted in
       arXiv:1610.03597, p.2 of the PDF), takes the scale from alpha_s instead.  Both are excluded by the limit of
       1.6e34 years.
 references:

@@ -52,6 +52,10 @@ stances:
   singularities: {value: not-addressed, because: "not discussed in the pages used here"}
   dark_matter: {value: not-addressed, because: "arXiv:0912.0208 assumes the Standard Model's content and nothing else"}
 observables:
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/declined.py
+    note: 'abstains; the cosmological constant is not predicted by this row: the cosmology pack is answered with the fitted inputs of Lambda-CDM (see README)'
   particle.mass:
     status: derived
     module: modules/higgs.py

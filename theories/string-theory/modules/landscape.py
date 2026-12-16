@@ -24,3 +24,10 @@ def decline(reason):
 
 for name in PARTICLES:
     observable(name)(decline("gauge group, couplings and particle masses: " + VACUUM))
+
+observable("decay.proton_partial_rate")(decline(
+    "proton decay: " + VACUUM + "; for one family of M-theory compactifications the literature quotes (0.8 - 1.9)e36 years "
+    "for p -> e+ pi0 (Nath and Fileviez Perez, hep-ph/0601023, p.117 of the PDF), with the unification scale and coupling as inputs"))
+observable("cosmo.dark_energy_density")(decline(
+    "the density of dark energy: " + VACUUM + "; the de Sitter conjecture (arXiv:1806.08362) would forbid a constant one, "
+    "see theories/string-swampland"))

@@ -25,7 +25,11 @@ stances:
   entanglement: {value: real-nonlocal-correlations, because: "quantum mechanics is not modified; the folder's papers do not discuss Bell tests, and the quantum-pack cells of this row are quantum mechanics', borrowed"}
   determinism: {value: stochastic, because: "quantum mechanics is not modified (as for entanglement)"}
   dark_matter: {value: not-addressed, because: "matter is an input: the theory 'can be coupled to fermions and Yang-Mills fields' (arXiv:1012.4707 p.2)"}
-observables: {}
+observables:
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/declined.py
+    note: 'abstains; the cosmological constant is a free parameter: the theory ''can be coupled ... to a cosmological constant'' (arXiv:1012.4707 p.2); its value is an input'
 references:
   - "C. Rovelli, Quantum Gravity (Cambridge, 2004); T. Thiemann, Modern Canonical Quantum General Relativity (Cambridge, 2007) (cited from memory, not on this machine)"
   - "C. Rovelli and L. Smolin, Nucl. Phys. B 442, 593 (1995): discrete spectra of area and volume (from memory)"
