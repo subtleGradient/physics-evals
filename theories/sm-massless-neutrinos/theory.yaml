@@ -1,0 +1,21 @@
+name: sm-massless-neutrinos
+version: "0.1"
+kind: historical
+summary: >
+  The lepton sector of the Standard Model as written by Weinberg (1967) and used until 1998: each
+  neutrino is a left-handed field with no right-handed partner, so no mass term can be written.  All
+  three neutrinos are massless, lepton flavour is conserved, and neutrinos do not oscillate.  It answers
+  the two mass-squared splittings (zero) and nothing else on the board.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  neutrino.oscillation_parameters:
+    status: derived
+    module: modules/neutrino.py
+    from: ["no right-handed neutrino field and only the Higgs doublet: no renormalizable mass term, m1 = m2 = m3 = 0"]
+    note: >
+      answers the two splittings with zero; leaves the three mixing angles unanswered, because a rotation
+      among states of equal mass has no observable meaning (the rule the eval fixed before it was run)
+references:
+  - "S. Weinberg, Phys. Rev. Lett. 19, 1264 (1967) (cited from memory, not on this machine)"

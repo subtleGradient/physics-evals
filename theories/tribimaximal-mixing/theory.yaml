@@ -1,0 +1,27 @@
+name: tribimaximal-mixing
+version: "0.1"
+kind: alternative
+summary: >
+  Tri-bimaximal lepton mixing (Harrison, Perkins and Scott 2002): the second mass state is an equal
+  mixture of the three flavours and the third is an equal mixture of mu and tau with no electron part.
+  That fixes the three mixing angles: sin^2 theta12 = 1/3, sin^2 theta23 = 1/2, theta13 = 0.  A
+  postulated pattern, often derived afterwards from discrete flavour symmetries (A4, S4); it says nothing
+  about the masses.
+command: [python3, main.py]
+constants: []
+parameters: []
+charges:
+  - bits: 6
+    reason: >
+      the pattern was proposed in 2002 with the data in view: the solar angle was then known to be near
+      sin^2 = 0.3, the atmospheric angle near maximal, and theta13 was bounded from above (CHOOZ).  Choosing
+      1/3, 1/2 and 0 among comparably simple fractions carries about two bits per angle.  The figure is
+      the implementer's estimate.
+observables:
+  neutrino.oscillation_parameters:
+    status: postulated
+    module: modules/neutrino.py
+    from: ["|U_e2|^2 = |U_mu2|^2 = |U_tau2|^2 = 1/3; |U_e3|^2 = 0, |U_mu3|^2 = |U_tau3|^2 = 1/2 (postulate)"]
+    note: the three angles only; the mass-squared splittings are left unanswered (the pattern does not involve the masses)
+references:
+  - "P. F. Harrison, D. H. Perkins and W. G. Scott, Phys. Lett. B 530, 167 (2002) (cited from memory, not on this machine)"
