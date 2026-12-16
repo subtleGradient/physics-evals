@@ -1,0 +1,67 @@
+id: quantum/ghz-four-photons-2003
+title: The fourth correlation of four entangled photons, given the other three (GHZ test, Hefei 2003)
+question: >
+  Four photons are prepared in a stated polarization state.  Each is measured either in a linear basis ("x")
+  or in the circular basis ("y"), and the product of the four results (+1 or -1 each) is averaged.  The
+  measured averages for three combinations of bases are given.  What is the average for a fourth
+  combination?
+observable: ghz.fourth_correlation
+inputs:
+  state: '"ghz4_hvvh": (|H,V,V,H> + |V,H,H,V>)/sqrt(2)'
+  convention: >
+    "x-linear45-y-circular": an x measurement gives +1 for linear polarization H' = (H + V)/sqrt(2) and -1
+    for V' = (H - V)/sqrt(2); a y measurement gives +1 for R = (H + iV)/sqrt(2) and -1 for L = (H - iV)/sqrt(2)
+  given_bases: the three combinations measured first, one letter per photon (xxxx, xyxy, xxyy)
+  given_correlations: the measured average of the product of the four results for each of them
+  given_errors: their printed 1-sigma errors
+  asked_basis: the combination asked for (xyyx)
+outputs:
+  correlation:
+    unit: "1"
+    meaning: average of the product of the four results in the asked combination of bases
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The printed error of the fourth visibility, 0.012.  The errors of the three given correlations (0.011,
+    0.011, 0.012) are not in the eval's error; they are handed to the theory, which may state the
+    uncertainty they give its answer.
+holdout_fraction: 0.0
+split_note: one experiment, one number
+probes_note: >
+  One number.  The jitter probe moves the three given correlations by 0.5 %; off-grid questions ask for
+  other combinations of bases and are not scored.
+probes:
+  jitter: {inputs: [given_correlations], rel: 0.005, cases: 1}
+data:
+  - path: data/zhao-2003/zhao2003.yaml
+    sha256: 6cde432c1959b5493e613c3ad3b5adec19612a91f2a01fb08380bd5b12e78b1a
+    source: typed from arXiv:quant-ph/0302137, pages 2 and 3, with the place of each number; see data/zhao-2003/PROVENANCE.md
+    cite: "Z. Zhao, T. Yang, Y.-A. Chen, A.-N. Zhang, M. Zukowski and J.-W. Pan, arXiv:quant-ph/0302137 (Phys. Rev. Lett. 91, 180401 (2003), from memory)"
+theory_laden:
+  - "Sign.  The paper prints visibilities, which are positive.  The target is -0.789: the paper says the
+    results of the fourth measurement agree with the quantum prediction (eigenvalue -1) and conflict with
+    the local-realistic one (+1) (p.3, caption of Fig. 3 and left column).  The three given correlations are
+    entered as positive (eigenvalue +1, p.2)."
+  - "'Visibility' is read as the absolute value of the correlation: the fraction of four-fold coincidences
+    in the eight expected outcomes minus the fraction in the other eight.  The paper does not define it;
+    the reading agrees with the error rate of about 11 % it quotes (p.3).  That the panels (a)-(c) of
+    Fig. 3 are in the order of Eq. (2) is also our reading."
+  - "The numbers are the paper's reductions of four-fold coincidence counts that are published only as
+    bar charts."
+  - "Fair sampling and post-selection.  Only events in which all four detectors fire are used, a small
+    fraction of the photons made; the paper says (p.4) that it 'had to invoke the fair sampling
+    hypothesis'.  The four measurements are not space-like separated and the bases are not switched at
+    random.  A local model that exploits detection or communication is not excluded by this experiment."
+  - "Who is favoured by this eval existing: quantum theory.  It was added on 2026-12-15 at the owner's
+    request for GHZ data.  The builder knew the outcome; the rows whose pass was known in advance
+    (quantum-theory, pilot-wave) are named under selected_for."
+selected_for: [quantum-theory, pilot-wave]
+status_quo_note: >
+  Quantum theory: the state is an eigenstate of the asked operator with eigenvalue -1 and of the three
+  given ones with +1; white noise multiplies all four by one visibility, taken from the three given, so
+  the answer is minus their mean.  Local realism: each photon carries values X and Y; the asked product is
+  the product of the three given ones, so the answer is at least (sum of the three) - 2 = +0.41.
+year: 2003
+sectors: [quantum, electromagnetism]

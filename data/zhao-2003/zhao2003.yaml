@@ -1,0 +1,15 @@
+# Numbers typed from Z. Zhao, T. Yang, Y.-A. Chen, A.-N. Zhang, M. Zukowski and J.-W. Pan, "Experimental
+# violation of local realism by four-photon Greenberger-Horne-Zeilinger entanglement", arXiv:quant-ph/0302137
+# (file: ~/Uploads/18_arxiv-quantum-foundations-papers/bell-tests/Zhao-2003_four-photon-GHZ_quant-ph-0302137.pdf).
+# Each entry: value, printed error, PDF page, where on the page.  Typed by pk-quantum on 2026-12-15; to be
+# re-read by a reviewer.  The sixteen four-fold coincidence rates per measurement are a figure (Fig. 3)
+# and are not digitised; the numbers below are the visibilities printed in its caption.
+state: {text: "(|H>1 |V>2 |V>3 |H>4 + |V>1 |H>2 |H>3 |V>4)/sqrt(2)", page: 2, where: "Eq. (1), left column"}
+bases: {text: "sigma_x: linear polarization H'/V' with H' = (H + V)/sqrt(2), V' = (H - V)/sqrt(2); sigma_y: circular R/L with R = (H + iV)/sqrt(2), L = (H - iV)/sqrt(2)", page: 2, where: "right column, top, and left column below Fig. 2"}
+given:            # the three measurements of Eq. (2), page 2; the state is their eigenstate with eigenvalue +1 (page 2, right column)
+  - {basis: xxxx, visibility: 0.820, error: 0.011, page: 3, where: "caption of Fig. 3: 'The visibilities in (a)-(c) are 0.820 +- 0.011, 0.807 +- 0.011 and 0.781 +- 0.012, respectively'; (a)-(c) are 'the first three experiments', which we read as the order of Eq. (2)"}
+  - {basis: xyxy, visibility: 0.807, error: 0.011, page: 3, where: "same sentence"}
+  - {basis: xxyy, visibility: 0.781, error: 0.012, page: 3, where: "same sentence"}
+asked: {basis: xyyx, visibility: 0.789, error: 0.012, agrees_with: "QM (eigenvalue -1), not LR (+1)", page: 3, where: "caption of Fig. 3: 'The experimental results in (f) are in agreement with the QM predictions (d) while in conflict with LR (e), with a visibility of 0.789 +- 0.012'; the eigenvalue -1 is stated on page 3, left column"}
+mabk: {value: 4.433, error: 0.032, local_bound: 2, page: 4, where: "Eq. (5) and Eq. (3) (page 3); not scored"}
+error_rate_percent: {value: 11, page: 3, where: "right column: 'rates much higher than observed in the experiment (~ 11%)'; not scored"}
