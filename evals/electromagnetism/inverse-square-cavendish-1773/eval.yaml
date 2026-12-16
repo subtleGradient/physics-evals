@@ -52,4 +52,6 @@ status_quo_note: >
   Gauss's law in three dimensions with a massless photon: the force is exactly inverse-square, q = 0; in d
   dimensions q = d - 3.
 year: 1773
+discovered: 1773
+discovered_note: "Cavendish's null experiment, unpublished until 1879; Coulomb's torsion balance 1785 (from memory)"
 sectors: [electromagnetism]

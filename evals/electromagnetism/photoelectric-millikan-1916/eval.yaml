@@ -6,6 +6,8 @@ question: >
   the potential is found again.  By how many volts do the two stopping potentials differ?
 observable: photoelectric.stopping_potential_difference
 year: 1916
+discovered: 1916
+discovered_note: "Millikan's straight line of stopping potential against frequency; Lenard 1902 was qualitative, Hughes and Richardson and Compton 1912 rougher (from memory)"
 sectors: [electromagnetism, quantum]
 inputs:
   metal: the illuminated metal (a label; "sodium" or "lithium")

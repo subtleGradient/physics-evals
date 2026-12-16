@@ -7,6 +7,8 @@ question: >
   their charge?
 observable: cathode_rays.mass_to_charge
 year: 1897
+discovered: 1897
+discovered_note: "J. J. Thomson; the scored measurement is the discovery (from memory)"
 sectors: [electromagnetism]
 inputs:
   method: '"heat-and-magnetic-deflection" (energy and charge delivered, and curvature in a magnetic field) or "electric-and-magnetic-deflection" (crossed fields)'

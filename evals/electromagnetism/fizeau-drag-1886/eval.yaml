@@ -6,6 +6,8 @@ question: >
   reversed.  By how many fringes does the pattern shift?
 observable: light.moving_medium_fringe_shift
 year: 1886
+discovered: 1851
+discovered_note: "Fizeau, fringe shift of light in flowing water; the eval scores the 1886 repetition (from memory)"
 sectors: [electromagnetism]
 inputs:
   medium: the flowing medium (a label; "water")

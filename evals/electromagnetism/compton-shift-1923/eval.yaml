@@ -5,6 +5,8 @@ question: >
   wavelength of the radiation scattered through a given angle?
 observable: scattering.scattered_wavelength
 year: 1923
+discovered: 1923
+discovered_note: "A. H. Compton; the scored measurement is the discovery (from memory)"
 sectors: [electromagnetism, quantum]
 inputs:
   scatterer: what scatters (a label; graphite for the X-rays, iron, aluminium and paraffin for the gamma rays)

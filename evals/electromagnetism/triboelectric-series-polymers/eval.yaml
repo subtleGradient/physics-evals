@@ -6,6 +6,8 @@ question: >
   area is left on the material, and of which sign?
 observable: contact.charge_density
 year: 2019
+discovered: 1757
+discovered_note: "Wilcke's first triboelectric series, an ordering by sign; charge per area on polymers was first measured in the 1960s (Davies 1969) and against mercury in 2019: the eras differ, see ERAS.md (from memory)"
 sectors: [electromagnetism, quantum]
 inputs:
   material: trade or chemical name of the material, as the supplier and the authors give it (a label; nothing else about the substance is supplied)

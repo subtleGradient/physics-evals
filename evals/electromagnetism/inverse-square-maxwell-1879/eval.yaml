@@ -47,4 +47,6 @@ status_quo_note: >
   Gauss's law in three dimensions with a massless photon: the force is exactly inverse-square, q = 0; in d
   dimensions q = d - 3.
 year: 1879
+discovered: 1773
+discovered_note: "the first null at a meaningful level is Cavendish's (exponent within 1/50 of 2), unpublished until 1879; Coulomb 1785; the eval scores the 1879 repetition (from memory)"
 sectors: [electromagnetism]

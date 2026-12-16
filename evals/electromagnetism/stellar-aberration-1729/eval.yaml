@@ -56,4 +56,6 @@ status_quo_note: >
   order, and v/c = 2 pi tau / T.  For the inputs as given, 18.5 arcsec.  An ether at rest gives the same to first
   order; an ether carried along with the Earth gives none.
 year: 1729
+discovered: 1729
+discovered_note: "Bradley, observed 1725-28 and published 1729; the scored measurement is the discovery (from memory)"
 sectors: [electromagnetism]

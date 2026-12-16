@@ -6,6 +6,8 @@ question: >
   been applied to it at rest.  How strong is that equivalent field, and which way does it point?
 observable: magnetism.rotation_field
 year: 1915
+discovered: 1915
+discovered_note: "Barnett, magnetization by rotation, and Einstein and de Haas, rotation by magnetization, the same year (from memory)"
 sectors: [electromagnetism, quantum]
 inputs:
   material: what the rod is made of (a label; "steel").  The theory has to know what carries the magnetism of iron.

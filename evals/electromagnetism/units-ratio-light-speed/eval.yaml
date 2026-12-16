@@ -52,4 +52,6 @@ status_quo_note: >
   equations allow: the speed of light equals the ratio.  In the theories of action at a distance the ratio is a
   constant of the force law and light is something else: no answer.
 year: 1869
+discovered: 1856
+discovered_note: "Weber and Kohlrausch, the ratio of the electrostatic to the electromagnetic unit of charge (from memory)"
 sectors: [electromagnetism]

@@ -6,6 +6,8 @@ question: >
   Is the solid left positive or negative?
 observable: contact.charge_sign
 year: 2020
+discovered: 1757
+discovered_note: "Wilcke's first triboelectric series, an ordering of materials by the sign of the charge they take (from memory)"
 sectors: [electromagnetism, quantum]
 counts: false
 counts_note: >

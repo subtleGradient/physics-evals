@@ -79,4 +79,6 @@ status_quo_note: >
   lambda T = h c / (4.9651 k).  With today's h, k and c the total emission is 2.3 % above the adopted value of
   1912 and the peak 1.1 % below the mean of 1899-1901.
 year: 1912
+discovered: 1898
+discovered_note: "Kurlbaum's absolute measurement of the total emission; the T^4 law is Stefan 1879, the displacement of the peak Paschen and Lummer and Pringsheim 1896-99 (from memory)"
 sectors: [thermal, quantum, electromagnetism]

@@ -73,4 +73,6 @@ status_quo_note: >
   topological invariant of Thouless and collaborators).  Material, density, field and the peculiar Landau
   levels of graphene do not enter.  The answer is index_b / index_a - 1, zero for equal indices.
 year: 2011
+discovered: 1980
+discovered_note: "von Klitzing, Dorda and Pepper, the quantised Hall resistance; equality between materials was first checked around 1990, in graphene 2011 (from memory)"
 sectors: [quantum, electromagnetism]

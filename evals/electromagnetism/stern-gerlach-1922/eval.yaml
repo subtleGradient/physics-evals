@@ -7,6 +7,8 @@ question: >
   as the deflection of the outermost beam shows it?
 observable: atomic_beam.magnetic_splitting
 year: 1922
+discovered: 1922
+discovered_note: "Gerlach and Stern; the scored measurement is the discovery (from memory)"
 sectors: [quantum, electromagnetism]
 inputs:
   atom: the element of the beam, in its normal state (a label; "silver").  The theory has to know the atom.
