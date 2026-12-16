@@ -32,7 +32,7 @@ ideal diatomic gas, as the status quo does.
 That is not a coincidence and not a test of nature: central differences on a periodic grid conserve the
 first moment of a linear wave exactly, so the pulse centre moves at exactly the speed the equations
 imply. What the row shows is where Laplace's correction lives. Delete the third equation (hold the
-temperature fixed) and the same run returns Newton's isothermal speed, 14 % low in air; the factor
+temperature fixed) and the same run returns Newton's isothermal speed (for air, 14 % below the measured one); the factor
 cp/cv is produced by the energy equation during the integration, not typed. It also shows the division
 of labour in any fluid model: the solver contributes the dynamics, and everything specific to the
 substance (here two coefficients of the equation of state) has to be supplied.
