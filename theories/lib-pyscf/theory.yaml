@@ -1,0 +1,25 @@
+name: lib-pyscf
+version: "0.1"
+kind: engineering
+libraries: [pyscf]
+summary: >
+  PySCF 2.15.1 (Sun, Berkelbach and others), the Python quantum-chemistry package: the non-relativistic
+  Schroedinger equation of the electrons around fixed point nuclei in a Gaussian basis.  Asked the ground-state
+  ionization energies of one- and two-electron atoms (hydrogen to carbon five times ionized; helium and the
+  helium-like ions) with the largest correlation-consistent basis sets it ships, and an uncertainty equal to the
+  change between its two largest sets.  Quantum chemistry as shipped to chemists, on the smallest atoms: it
+  shows at which digit the chemist's Hamiltonian stops (fixed nucleus, no relativity, no radiative corrections).
+command: [python3, main.py]
+constants: [R_inf, h, c, e]
+parameters: []
+invokes: []
+observables:
+  atom.ionization_energy:
+    status: derived
+    module: modules/atoms.py
+    from: ["non-relativistic Coulomb Hamiltonian, fixed point nucleus", "Hartree-Fock (one electron) and CCSD, which is full configuration interaction for two electrons", "Gaussian basis: aug-cc-pVQZ and aug-cc-pV5Z for H and He, cc-pCVTZ and cc-pCVQZ for Li to C"]
+    note: >
+      ground levels only (abstains on every excited level); sigma is the difference between the two basis sets,
+      which covers the basis truncation only; the Rydberg constant is consumed to convert Hartree to eV
+references:
+  - "Q. Sun et al., PySCF: the Python-based simulations of chemistry framework, WIREs Comput. Mol. Sci. 8, e1340 (2018) (cited from the package's documentation); pyscf 2.15.1 from PyPI"
