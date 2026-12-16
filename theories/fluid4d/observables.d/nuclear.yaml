@@ -1,0 +1,71 @@
+# P11 (NEW in 0.4): a nucleus is a drop of the condensed medium: incompressible, uniformly charged, with
+# surface tension.  That is the liquid-drop model of Weizsaecker and Bethe, and nothing in P1-P10 fixes its
+# coefficients: the calculation AND the fitted numbers are theories/liquid-drop's, borrowed whole.  The
+# parameters below are copies of theories/liquid-drop/observables.d/nuclear.yaml (fit script:
+# theories/liquid-drop/derivations/fit.py, dev splits only); the asymmetry and pairing terms are not
+# continuum mechanics in that theory and are not in this one.
+constants: [e, epsilon_0, eV, hbar, c, m_p, m_n]
+parameters:
+  - name: r0_fm
+    value: 1.228
+    status: fitted
+    fitted_on: [nuclear/charge-radii (dev split)]
+    note: radius constant of the drop, R = r0 A^(1/3); also fixes the Coulomb coefficient (3/5) e^2/(4 pi eps0 r0) = 0.7036 MeV
+  - name: a_volume_mev
+    value: 15.529
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: binding energy per nucleon of the bulk medium
+  - name: a_surface_mev
+    value: 16.879
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: surface tension times 4 pi r0^2
+  - name: a_asymmetry_mev
+    value: 22.948
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: cost of unequal proton and neutron numbers; not continuum mechanics (Fermi gas of two species)
+  - name: a_pairing_mev
+    value: 11.555
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: odd-even staggering, +a_p/sqrt(A) even-even, -a_p/sqrt(A) odd-odd; not continuum mechanics
+  - name: sigma_binding_mev
+    value: 3.3
+    status: fitted
+    fitted_on: [nuclear/ame2020-binding-energies (dev split)]
+    note: stated 1-sigma model error of a binding energy = rms residual on the dev split
+  - name: sigma_radius_fm
+    value: 0.12
+    status: fitted
+    fitted_on: [nuclear/charge-radii (dev split)]
+    note: stated model error of a charge radius
+  - name: sigma_mirror_mev
+    value: 2.6
+    status: fitted
+    fitted_on: [nuclear/mirror-energy-differences (dev split)]
+    note: stated model error of a mirror difference
+  - name: sigma_separation_mev
+    value: 1.5
+    status: fitted
+    fitted_on: [nuclear/separation-energies (dev split)]
+    note: stated model error of a one-nucleon separation energy
+  - name: sigma_gap_mev
+    value: 1.9
+    status: fitted
+    fitted_on: [nuclear/shell-gaps (dev split)]
+    note: stated model error of a two-nucleon gap
+  - name: sigma_excitation_fraction
+    value: 1.1
+    status: fitted
+    fitted_on: [nuclear/excitation-energies (dev split)]
+    note: stated model error of an excitation energy as a fraction of the value = rms of ln(model/measured) on the dev split
+borrows: {liquid-drop: [modules/nuclear.py]}
+observables:
+  nucleus.binding_energy: {status: fitted, module: modules/nuclear.py, from: [P11], borrows: liquid-drop}
+  nucleus.charge_radius: {status: fitted, module: modules/nuclear.py, from: [P11], borrows: liquid-drop}
+  nucleus.mirror_binding_difference: {status: fitted, module: modules/nuclear.py, from: [P11], borrows: liquid-drop, note: the Coulomb energy of the drop with the fitted radius constant}
+  nucleus.separation_energies: {status: fitted, module: modules/nuclear.py, from: [P11], borrows: liquid-drop}
+  nucleus.shell_gaps: {status: fitted, module: modules/nuclear.py, from: [P11], borrows: liquid-drop, note: "a smooth drop has no shells; the answer is the curvature of the mass surface"}
+  nucleus.excitation_energy: {status: fitted, module: modules/nuclear.py, from: [P11], borrows: liquid-drop, note: surface phonons of the drop with the fitted surface tension}
