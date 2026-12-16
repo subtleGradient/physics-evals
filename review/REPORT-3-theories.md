@@ -149,33 +149,33 @@ between six sectors and only over PASS and TENSION cells; same_physics_as and a 
 not the row's own code; a mean over sectors next to the mean over packs). I attacked the patch.
 review/r3_second_round_evasions.py prints the three results.
 
-- R1 (open). metadata.READS_OWN_TEXT is a list of substrings. The same dispatcher with
+- R1 (closed by the run-time check, c3c0f1e and later). metadata.READS_OWN_TEXT is a list of substrings. The same dispatcher with
   operator.attrgetter("__d" + "oc__") and eval looked up as "ev" + "al" is not seen: description 2,112 bits,
   constant in the number of observables. Also unseen: pathlib's read_text, a function's co_consts, a library
   parser (sympy.sympify) fed a formula string. A word list cannot close this. What can: run one question
   per eval against a copy of the row whose Python files are replaced by their skeletons; a row whose
   answers change is charged whole. Until then the page must say that the description length trusts a row
   not to read its own comments.
-- R2 (open). An observable running under the stock SDK can write into the tracer's set through the caller's
+- R2 (partly closed, 1b10061: traced answer must equal the scored one, fresh process, unknown files weigh nothing; the frame trick itself is not closed and the page says the trace is self-reported). An observable running under the stock SDK can write into the tracer's set through the caller's
   frame (sys._getframe(1).f_locals["seen"]); 399 lines of a file that does not exist were reported and no
   marker of sharing.UNTRUSTED matched. sys.gettrace() tells a function that it is being traced, and
   harness/run.py:261-266 does not compare the traced answer with the scored one. Fixes: traced answer must
   equal the scored answer; labels must be existing files and line numbers inside them. The limit stays: the
   trace is reported by the process that is measured, and the page must say so.
-- R3 (open). metadata.loaded_lender_files reads borrow("x", "file") literals from the source. One literal
+- R3 (closed, 1b10061). metadata.loaded_lender_files reads borrow("x", "file") literals from the source. One literal
   borrow of a small file plus real loads through variables is charged the small file, while the sandbox
   (theory.py:68-74) still grants every declared file. The patch broke the module's invariant "what it can
   read it pays for". Fix: theory.borrowed_files returns the same set, so an unlisted load fails.
-- R4 (open). The patched sharing still credits fluid4d with lines that ran for the galaxy cells and for
+- R4 (closed, 1b10061: every row is at zero). The patched sharing still credits fluid4d with lines that ran for the galaxy cells and for
   dynamics/solar-system-extra-acceleration, a null test where its answer is zero and identical to the status
   quo's. A line is shared only when it ran for cells that are the row's own code in both sectors. By that
   rule every row is at zero today, which is the finding of journal/0007 again.
-- S7 (open). harness/run.py:261 traces a repeat of a question already asked in the same process. Memoised
+- S7 (closed, 1b10061). harness/run.py:261 traces a repeat of a question already asked in the same process. Memoised
   work is skipped on the repeat (status-quo: atomic_bethe.py:34, atomic_twoelectron.py:59, atomic_xray.py:28,
   qcd_tree.py:94, qcd_four_jet.py:175): executed bytes are understated, and for a row that borrows those
   modules the imported share is understated, which can turn a borrowed cell into "own code". Fix: trace the
   first question of a fresh process.
-- S8 (open). scoreboard.py:121: a row without an "invokes" key has unseen_share 0. 64 rows have no key,
+- S8 (closed, 1b10061). scoreboard.py:121: a row without an "invokes" key has unseen_share 0. 64 rows have no key,
   among them status-quo, lambda-cdm, string-theory, fluid4d and the fork. Missing must be shown as not
   filled in. For the lead's rows: fluid4d's medium is its dark sector (P5), about 0.95 of the cosmic
   energy, the same as Lambda-CDM's; the fork invokes a medium and a preferred frame.
@@ -199,14 +199,14 @@ None without an invokes key; own-code firm passes carry the count that is identi
 Python row from a copy without comments and docstrings, and a fixture (_cheat_docstring) that evades the
 word list is caught by it.
 
-- P3 (open). review/r3_third_round_bare_string.py. metadata.skeleton, which is what is charged, drops every
+- P3 (closed, e0a6ef8: one skeleton text is charged and run; lenders stripped; random case). review/r3_third_round_bare_string.py. metadata.skeleton, which is what is charged, drops every
   bare string statement; skeleton_check.skeleton_source, which is what is run, drops only docstrings. A
   bare string in the middle of a module is free, is still in the copy, and is read back with pathlib: the
   word list is silent, the run-time check passes, the description is 2,680 bits however many formulas it
   holds. Fix: one skeleton; charge the text that was run. Also: lender files are charged stripped and run
   unstripped (formulas can sit in a lender's docstrings); the check asks the first case of each eval (ask a
   random one). The path of the copy does not matter: a row that recognises the copy has no prose to read.
-- P6 (open). einstein-aether-2008 is still charged all of status-quo: its borrow sits in its lender's file.
+- P6 (closed, e0a6ef8). einstein-aether-2008 is still charged all of status-quo: its borrow sits in its lender's file.
 
 ### Fourth round, after ecbf5bd, e0a6ef8, 086edb2 (20:09)
 
@@ -216,16 +216,19 @@ transitive borrow is narrowed; sector closeness is the mean of its packs; sector
 mean; imported share counts own-file lines that ran for no answer of the row's own (retyped_share); fork2
 reverted the retyped post-Keplerian cell and, unasked, four more cells it had retyped (2477ff3).
 
-- H1 (open). review/r3_fourth_round.py. A comment in a run-time file that is source or config but not
+- H1 (closed, 22e882e and 9c0569c: a row with any Python file is charged every other run-time file raw). review/r3_fourth_round.py. A comment in a run-time file that is source or config but not
   Python (.toml, .sh, .jl, .js ...) is stripped for the charge and left in the copy that the check runs.
   Two formulas as "#" lines of notes.toml: 0 bytes charged. Fix: for a row run with python, every file
   that is not .py is charged raw.
-- H2 (open). A string parameter in theory.yaml reaches the theory in the first message, original and copy
+- H2 (closed, 22e882e: a text parameter is charged as text). A string parameter in theory.yaml reaches the theory in the first message, original and copy
   alike, and is charged for its digits only: four formulas in 85 characters cost 23 bits; as code, 696.
   Fix: a non-numeric parameter value is charged 8 bits per compressed byte.
 - The lead's question, 086edb2 (a row whose files passed the run is no longer charged whole by the word
-  list; the status quo's charge falls 8 kbit): signed once H1 and H2 are closed; until then the run can be
-  passed by a row that reads its prose.
+  list; the status quo's charge falls 8 kbit): signed, H1 and H2 being closed. What remains on trust: rows
+  in other languages than Python are not checked by the run; the trace is self-reported.
+- H3 (open, small). pyerfa is importable by any row and is not masked with the other libraries of
+  constants (harness/theory.py CONSTANT_LIBRARIES): the speed of light, the astronomical unit, the Sun's
+  Schwarzschild radius and approximate planetary positions, for a row that declares no constants.
 - The lead's question, the mixed-eval clause (planck2018-primordial stays counted although its r case is a
   limit centred on zero): no objection to the rule; the clause says the rows it leaves standing are "the
   status quo and starobinsky-inflation, neither built around the repository's two continuum rows", and
@@ -321,6 +324,16 @@ are the first in which it lists results for new evals.
   row (the fork is then near 0.9, like fluid4d), or the cell goes back to the borrow.
 - P4 (open). The fork's four galaxy observables are "MOND's with a0 computed from the Hubble radius" in its
   own README: same_law_as mond. What stays the author's is the tie a0 = c^2/(2 pi R_h0).
+- L9 (open, 20:10). cosmology/cosmological-constant-magnitude: the fork answers zero "by inference" to take
+  a FAIL, where the eval's own text tells a row without a vacuum density to abstain, and where the author
+  prints Lambda = 2/R_h0^2 (Omega_Lambda = 2/3, one sigma from the eval's target). This is the T0 pattern
+  again. Abstain with the reason; put the author's number, unscored, in the eval's README and the fork's.
+- L10 (open, 20:16; audit-3 found it). The fork is silent on galaxies/wide-binaries and
+  dynamics/solar-system-quadrupole, the two tests added tonight of the one law that is its own
+  contribution (F1 with the author's a0; modules/medium.py calls it "a local, smooth constitutive law"),
+  while keeping its galaxy passes from the same function. mond answers both and fails both. In the Galaxy's
+  field a local law boosts a wide binary by about 1.3 against 0.992 +- 0.021 (Banik); there is no reading
+  of F1 that passes. Ledger entry first, then the cells, then the README.
 - The fork declares unseen share 1.0 (a vacuum with w = -1/3). rh-ct needs the same entry.
 - theories/asymmetric-tensor: untouched (last commit c4584e9, first session) [19:58].
 
@@ -409,6 +422,23 @@ section "Who is favoured by this row existing".
   they would borrow quantum-theory's module; if they do not, the page must say that "out of scope" on the
   quantum pack means "nobody attached it", or a reader sees fluid4d answer Bell (and fail) where string
   theory is silent.
+- N5 (open, 20:18). "Unseen share" is uneven, against the lead's rows this time. Every row that shows
+  Lambda-CDM's cosmology cells needs its dark sector. lambda-cdm, status-quo, superfluid-dark-matter and
+  fluid4d declare 0.953; string-theory declares 0.68 (a conditional entry only), loop-quantum-gravity and
+  asymptotic-safety 0. A row should inherit the invokes of every lender whose cells it shows.
+- N6. The rows of th-qg and th-gravity (string-theory, loop-quantum-gravity and asymptotic-safety 0.3 with
+  stances cited to pages; twenty older rows given stances; add-large-extra-dimensions, randall-sundrum,
+  horava-lifshitz, horndeski-generic, bimetric-massive-gravity, mog-stvg, aest-skordis-zlosnik,
+  causal-sets, causal-dynamical-triangulations, noncommutative-geometry-sm, conformal-cyclic-cosmology,
+  twistor-string) and the rows nobody likes (hydrino-gutcp, heim-theory, e8-lisi, geometric-unity,
+  wolfram-physics, thooft-cellular-automaton): fine. Each says which source is on the machine, states the
+  one sharp claim where there is one, and is out of scope elsewhere with the reason.
+- N7. starobinsky-inflation still carries the typed N = 55 while fluid4d, declared to be its physics, now
+  computes N from a reheating bracket (48.9 +- 7.1; n_s 0.9595, PASS at 0.8 sigma, moved twice tonight away
+  from the measurement). The row whose calculation it is should have the better calculation.
+- N8. lib-astropy-cosmology (engineering; charged all of astropy, 86 Mbit; flagged library) is fine as a
+  row. Its parameters were fitted by Planck to other data than the supernovae, chronometers and DESI scored
+  here: its passes there are out of sample, which the status quo's refitted cosmology cells are not.
 
 ## 4. The page
 
@@ -444,3 +474,20 @@ section "Who is favoured by this row existing".
 - Fine: the second chart shows one pass each for starobinsky-inflation and mond and zero for every other
   row, the three continuum rows included; rows built here are at the bottom beside the fixtures; firm
   passes are printed with the selected part; "closeness the row adds" stands beside the sector mean.
+
+### Second look, 20:18 (index.html of ac2a3db)
+
+- PG1, PG5, PG7, PG8: fixed. The Elegance chart leaves out answers identical to the status quo's;
+  general-relativity and lambda-cdm are on its frontier; the caption prints "N, of which M identical" for
+  the named rows; the table's blocks are ordered by own-code firm passes not identical to the status
+  quo's, and the collaborator's row stands at "13 (11 = status quo)" in the middle of its block; a row
+  built here cannot win a badge that reads as praise; stance badges are "not awarded" while 42 rows lack
+  stances; the findings box refuses to print the stale text.
+- PG10 (open). The chart "Beyond the status quo" names static-plasma-cosmology as its frontier, and the
+  table lists it among "theories with a firm pass of their own that the status quo lacks". The cell is
+  cosmology/shoes-distance-ladder. At 03:55Z the row abstained there for want of a Hubble constant; by
+  04:16Z its manifest carried H0 = 70, typed from a figure caption ("the value the authors used for their
+  figures; not fitted by them or here"). On an eval that tests only H0 at z < 0.15, any row with H0 near
+  70 to 76 passes and the status quo, whose H0 is pinned by the microwave background, is in tension: the
+  cell is the Hubble tension. timescape and elastic-spacetime abstain there for the same want. The row
+  should abstain again, or the cell be flagged so that it cannot count as adding.
