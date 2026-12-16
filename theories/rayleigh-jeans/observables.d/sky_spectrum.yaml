@@ -1,0 +1,8 @@
+# Additive fragment, helper pk-decisive, session 3 (eval cosmology/cmb-spectrum-firas).
+observables:
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/sky_spectrum.py
+    from: ["the modes of the electromagnetic field: 2 nu^2 / c^2 per unit area, time, frequency and solid angle", "equipartition: mean energy kT per mode",
+           "the sky background taken as cavity radiation at the given temperature (nothing cosmological is assumed)"]
+    note: "intensity 2 nu^2 k T / c^2, growing without limit with frequency; above Planck's by a factor of 1.7 at the low end of the FIRAS band and 7000 at the high end"

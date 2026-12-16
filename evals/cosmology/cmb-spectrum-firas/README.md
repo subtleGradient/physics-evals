@@ -38,4 +38,18 @@ spectrum (the paper says its Galactic term could be one). The standard model's o
 (hot electrons along the line of sight, damped sound waves) are below the errors, so the eval cannot
 distinguish a row that computes them from one that does not.
 
-RESULTS_PLACEHOLDER
+## First run (2026-12-16 UTC, no probes)
+
+| theory | verdict | χ² (43 numbers) | brightness at 2.27, 5.45 and 11.34 cm⁻¹ (kJy/sr) | how |
+|---|---|---|---|---|
+| status-quo | PASS (0.8σ) | 44.8 | 201,095 · 384,769 · 146,757 | derived: Planck distribution; free photons in a Robertson–Walker metric keep it (Liouville) |
+| wien-1896 | FAIL | 5.4 × 10⁷ | 140,358 · 363,049 · 146,386 | Wien's law at 2.728 K |
+| rayleigh-jeans | FAIL | 2.6 × 10⁸ | 388,159 · 2,237,436 · 9,686,876 | equipartition at 2.728 K |
+| tired-light | FAIL (flagged implied) | 3.5 × 10⁸ | 438,520 · 360,355 · 113,607 | our inference: thermal emitters everywhere, photons reddened on the way and never diluted, universe transparent to z = 6.34; a mixture of Planck curves |
+
+Only the status quo's row is a pass, and its content is two textbook results (Planck 1900; the invariance of
+the Planck form under expansion). The three failures are by factors, not by parts per million; the numbers of
+standard errors are not meaningful beyond "excluded". The tired-light answer is not Zwicky's: it is what the
+row's postulates give with two added statements that are declared in its manifest, and the case computed is
+the one most favourable to the row. `milne`, `rh-ct` and the other expanding rows do not answer yet; their
+answer would be the status quo's (Planck's law is not theirs; the invariance under expansion is).
