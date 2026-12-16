@@ -1,0 +1,2 @@
+abelian-gluon-model                collider.three_jet_energy_sharing        RUN FROM status-quo; manifest says borrows: nothing; same_physics_as status-quo
+hayashi-shirafuji-teleparallel     gyro.precession                          reaches code of status-quo; manifest says borrows: nothing
