@@ -84,3 +84,50 @@ No mismatch was found.
 | verlinde-emergent: a0 = cH0/6, regime Σ < a0/8πG, the two 2017 tests | agree with the reviewer's memory of Verlinde 2016, Lelli et al. 2017, Pardo 2017 |
 | superfluid-dark-matter: m = 0.6 eV, Λ = 0.2 meV, a0 = α³Λ²/M_Pl with α = 2.5, P = ρ³/(12Λ²m⁶) | agree with the reviewer's memory of Berezhiani & Khoury 2015 (α ≈ 0.86 (Λ/meV)^(−2/3) = 2.5) |
 | chaplygin-gas, rh-ct, polarizable-vacuum: citations and the exponential metric | citations as remembered by the reviewer; the exponential metric's shadow is 2e/(3√3) = 1.046 of Schwarzschild's, as the commit says |
+
+
+# Session 3 (2026-12-15, reviewer audit-3): typed numbers of the new evals
+
+What "read" means here is stated per row, because it differs. **image**: the PDF page was rendered
+(pdftoppm) and the numbers were read on the picture; used wherever the YAML says the OCR was garbled.
+**text**: `pdftotext -layout` (or the HTML with tags removed) was searched for the printed string and the
+surrounding lines were read for meaning (which column, which error, limit or value). **machine only**: the
+directory's `check_typed_numbers.py` passes (the string is in the source and spells the value) and I read the
+YAML, but did not open the source myself. All 30 checkers passed at 20:48 PST, about 1,250 strings.
+
+No mismatch was found. One misprint of a source was found by its builder and confirmed by me (row 7).
+
+| # | file | what | how | result |
+|---|---|---|---|---|
+| 1 | data/quantum-lab/millikan1916.yaml | Table II: nine slopes, the mean 4.131, the adopted 4.128 | image, PDF p.95 (journal p.375) | 11 of 11; the four rows whose decimal point the OCR lost are right |
+| 2 | data/quantum-lab/gerlach_stern1922.yaml | table of deflections, with the subscript third digits | image, PDF p.362 (p.354) | 0,32 / 0,21 / 0,10_3 / 0,15 / 0,11_1 / 0,14_5: 6 of 6 |
+| 3 | data/quantum-lab/compton1923.yaml | Table I: four angles, observed and calculated wave-lengths | image, PDF p.16 (p.496) | all; the angle column the OCR lost is right |
+| 4 | data/classic-experiments/cavendish_1798.yaml | table of results, the 29 densities; first rows of the other columns | image, PDF p.52 (p.520), 200 dpi | 29 of 29 |
+| 5 | data/classic-experiments/gingerino_2020.yaml | four mean frequencies in the legends of Fig. 2 | image, PDF p.4 | 280.4043, 280.4008, 280.3999, 280.3999: 4 of 4 |
+| 6 | data/classic-experiments/boys_1895.yaml | 5.5270, 6.6576e-8, "at the outside 2" | image, PDF p.69 | 3 of 3 |
+| 7 | data/hist-pierce-wireless/tables.yaml | Table XIII, both parts (11 rows each) and its heading | image, PDF p.255 (p.237) | 22 rows as printed, including "465" at 40 turns: a misprint of the book (neighbours 685, 660; calculated 686), dropped by the eval and declared |
+| 8 | data/hist2-thomson-gases/ion_charge.yaml | Tables I and II (20 values), 1.23 c.c., NE = 1.22e10, mean 1.24e10 | image, PDF p.87 (p.77) | 23 of 23 |
+| 9 | data/quantum-foundations/bell_tests.yaml, block rosenfeld2017 | S and error of the four Munich runs, with dates; abstract value | text, pp.24-27, p.1 | 4 of 4 (+1) |
+| 10 | same file, block bigbelltest2018 | Table I (Vienna, Munich: S with human and with generator settings), the events | text, pp.4, 21, 25 | 4 values with errors, 2 counts |
+| 11 | data/muonic-atoms/typed.yaml | CODATA 2022 Table XVI, columns "no muonic" and "no electronic" (r_p, r_d); the expansion factor 1.7; mu-D Lamb shift | text, pp.21-22 | 6 of 6; columns assigned correctly |
+| 12 | data/des-time-dilation/white2024.yaml | b = 1.003 +- 0.005 +- 0.010; 1504; the linear sum 0.015; earlier 1.07 +- 0.06, 0.97 +- 0.10 | text, pp.1, 2, 9 | ok |
+| 13 | data/modified-gravity-tests/lhaaso_grb221009a.yaml | Table I, rows eta_1 and eta_2 (8 numbers each) | text, p.6 | ok; the maximum-likelihood columns are the 4th to 6th |
+| 14 | data/modified-gravity-tests/solar_system_quadrupole.yaml | Q2 = (3 +- 3)e-27; 0 <= Q2 <= 6e-27; the two external fields; 9 years | text, pp.7-8 | ok |
+| 15 | data/modified-gravity-tests/perihelion_residuals.yaml | Table II: six supplementary advances with intervals; "below 5 %" | text, p.8 | 6 of 6 |
+| 16 | data/modified-gravity-tests/wide_binaries.yaml | Chae: 1.43 +- 0.06, 26,615; Banik: alpha_grav = -0.021 (+0.065), 8611, 1.4228, 0.193 | text | ok (the lower error -0.045 not seen by me) |
+| 17 | data/modified-gravity-tests/graviton_mass.yaml | 2.42e-23 eV at 90 %, 43 events | text, p.23 | ok |
+| 18 | data/collapse-underground/donadi2020.yaml | 576 measured, 506 simulated, 88 %, a = 1.8e-29, R0 > 0.54e-10, 508, 617 | text, pp.12-15, 38-39 | 7 of 7 |
+| 19 | data/proton-decay/superk2017.yaml | 1.6e34 and 7.7e33 years at 90 %, 306.3 kton-years, 0.87 expected | text | ok |
+| 20 | data/classic-experiments/neutrality_2011.yaml | q = (-0.1 +- 1.1)e-21; the SF6 row of Table I | text, pp.2, 13 | ok |
+| 21 | data/classic-experiments/gyromagnetic_2022.yaml | 2.00 +- 0.08, 1.53 +- 0.17, 1.15 +- 0.32, 1.76 +- 0.11, bulk 1.916 | text | 5 of 5 |
+| 22 | data/hist-principia/book3.yaml | planets by Kepler and Bullialdus, Townly's row, the Moon's distances, the circumference, the fall | text (HTML) | rows read; ok |
+| 23 | data/hist2-principia/jupiter_figure.yaml | Pound's four nights (both diameters) | text (HTML); flattenings recomputed | 4 of 4; 0.0836, 0.0701, 0.0793, 0.0682 |
+| 24 | evals/atomic/xray-k-lines/build.py (nothing typed) | which column of the NIST pages is read | HTML of the copper page against build.py | cells[2] is "Experimental, Direct"; K-L3 8047.8227(26), K-L2 8027.8416(26) |
+| 25 | evals/particle/tau-polarisation (nothing typed) | hemisphere means from ALEPH's fitted asymmetries | recomputed by hand from the two asymmetries | -0.2537 and -0.0328 as built |
+| 26 | data/classic-experiments/g_measurements_2015.yaml, fizeau_michelson_morley_1886.yaml, barnett_1915.yaml, kaufmann_planck_1906.yaml, ether_drift_interferometers.yaml | | machine only | 138 of 138 in the directory |
+| 27 | data/hist-planck-heat-radiation, data/hist2-planck-thermodynamics, data/hist-maxwell, data/hist-millikan-electron, data/hist2-millikan-electron, data/hist-thomson-cathode-rays, data/hist-principia-collisions, data/hist-lawrence-cyclotron-patent, data/hist-tesla-patent-645576 | | machine only (YAML read) | pass |
+| 28 | data/hist-pierce-wireless/tables.yaml, Table XII | eight rows of the condenser discharge | machine only | pass |
+| 29 | data/glueballs-typed, data/muon-g2, data/muon-lifetime, data/qg-programmes, data/tolman-surface-brightness, data/zenodo-quantum, data/zou-triboelectric, data/quantum-lab (franck_hertz1914, loparco2016, quantum_hall, bach2013, juffmann2012), data/des-time-dilation/blondin2008.yaml | | machine only (YAML read; Blondin's table is extracted by script and the build reproduces the paper's chi-squared) | pass |
+
+Rows 26 to 29 are what a later reader should open first: they have been read by the person who typed them
+and by a script, not by a second person.

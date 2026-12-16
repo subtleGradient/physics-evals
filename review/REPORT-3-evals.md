@@ -1,48 +1,334 @@
 # Third review, part 1: the new evals and their typed numbers
 
-Reviewer: audit-3 (independent; builds nothing, owns no theory or eval). Started 2026-12-15 19:30 PST, while the
-evals were being written, and kept running through the night. A second reviewer (audit-4,
-review/REPORT-3-theories.md) has the theories, the scoring and the page.
+Reviewer: audit-3 (independent; builds nothing, owns no theory or eval). 2026-12-15, 19:30 to 21:20 PST, while
+the evals were being written. State described: commit 078df17, scoreboard of 20:50 PST (a partial run; the
+full run had not finished). A second reviewer (audit-4, review/REPORT-3-theories.md) has the theories, the
+scoring and the page. Typed numbers: review/typed_numbers_checked.md, section "Session 3".
 
-## Summary (state at 21:00 PST; the batches below are the record)
+## 1. Summary
 
-**What was read.** Every eval added in the session: 81 evals, 36 counted and 45 shown and not counted. For each: the typed numbers against their
-sources, what kind of thing the target is, when the error model was written and whether a verdict turns on
-it, double counting, circularity, who is favoured, the selftest, the era tag.
+**What was read.** Every eval added in the session: 81, of which 36 are counted and 45 are shown and not
+counted. For each: the typed numbers against their sources; what kind of thing the target is; when the
+error model was written and whether a verdict turns on it; double counting; circularity; who is favoured;
+the selftest; the era tag.
 
-**What was found, in one paragraph.** The builders typed carefully and wrote down their own weaknesses; no
-typed number was found wrong (about 1,250 machine-checked strings in 30 data directories, and eight tables or
-figures re-read by me on the page images and seven more against the text of the PDFs). What went wrong was at the joints. Twice an eval was shaped around
-the status quo's answer after that answer was known: cases removed until it passed (finding 1), an error
-model chosen after the numbers were seen (finding 2). Several times a target was built at the status quo's
-answer (a verbal bound or a one-sided limit centred on zero: findings 3, 10, 16, 17), which hands every row
-that says "no effect" a pass at chi-squared zero, the two rows with a conflict of interest included. And the
-counting was uneven: which evals were counted tracked the status quo's verdict (finding 5), one number was
-asked nine times under nine labels (finding 11), a pack reached the three counted evals it needs by asking one
-relation twice (finding 23), and the column "firm passes" counted cells on evals added by people who knew the
-answer (finding 15). Every one of these was reported while the work was in flight and was corrected or ruled
-on the same night; the state of each is in its heading.
+**What was found.** The builders typed carefully and wrote down their own weaknesses. No typed number was
+found wrong: about 1,250 strings are machine-checked in 30 data directories, eight tables or figures were
+re-read by me on the page images and seventeen more sources against the text. What went wrong was at the
+joints:
 
-**What the board may say after these corrections.** Of the status quo's PASS cells on the new counted evals,
-all are on evals whose author knew its answer ("selected"): 27 of 27 at 20:50 PST. Nothing the status quo
-gained tonight could have come out otherwise on the day the eval was added; what could and did come out
-otherwise is in the evals it fails or is in tension with (atomic/xray-k-lines, particle/three-jet-rate-running,
-and, shown and not counted, the muonic Lamb shift, the proton radius, Kaufmann, the laboratory values of G,
-the NIST Bell runs, Zeeman, photon attenuation). fluid4d has 3 new counted passes and asymmetric-tensor-fork 6;
-all are "selected" and all are another row's physics. The fork answered the two evals that test its own
-galactic law near the Sun and fails both (finding 20).
+- Twice an eval was shaped around the status quo's answer after that answer was known: cases removed until
+  it passed (finding 1), an error model chosen after the numbers were seen (finding 2).
+- Five times a target was built at the status quo's answer: an error equal to the residual, a verbal bound
+  or a one-sided limit centred on zero (findings 3, 10, 16, 17). Such a target gives every row that says "no
+  effect" a pass at chi-squared zero, the two rows with a conflict of interest among them.
+- The counting was uneven. Which evals were counted tracked the status quo's verdict (finding 5). One number
+  was asked nine times under nine labels (finding 11). A pack reached the three counted evals it needs by
+  asking one relation twice (finding 23). The column "firm passes" counted cells on evals added by people who
+  knew the answer (finding 15).
+
+Each was reported while the work was in flight and was corrected or ruled on the same night (section 4).
+
+**What the board may say after the corrections.** All 29 of the status quo's PASS cells on the new counted
+evals are on evals whose author knew its answer ("selected"). Nothing the status quo gained tonight could have
+come out otherwise on the day the eval was added. What did come out otherwise is in the evals it fails or is
+in tension with: atomic/xray-k-lines and particle/three-jet-rate-running (counted), and, shown and not counted,
+the muonic Lamb shift, the proton radius, Kaufmann, the laboratory values of G, the NIST Bell runs, the
+Zeeman levels, photon attenuation, the wide binaries. At 20:50 fluid4d had 3 new counted passes and
+asymmetric-tensor-fork 6; all are "selected" and all are another row's physics. The fork answered the two evals
+that test its own galactic law near the Sun and fails both (finding 20).
 
 **Where I was wrong.** Finding 8: I repeated a README's word "tension" for Wien's law at a 5 % error without
-computing it; it is a pass. Corrected there.
+computing it. It is a pass. Corrected there. In two messages I wrote "I read both" of numbers I had at that
+moment only seen in the typed file; I opened the PDFs afterwards and they are right (rows 14, 15 and 18 of
+the typed-number list).
 
-**Still open at 21:00.** Finding 12 is a fact about the history, not a defect that can be repaired: for about
-thirty evals git cannot show that the error model came before the theory. Finding 22 is on the record, not a
-defect. Everything else is closed or ruled.
+## 2. What I would not trust yet
 
-## How to read the batches
+1. **A pass of the status quo on any eval added tonight as evidence for the status quo.** All 29 are
+   "selected". They show that the implementation reproduces textbook results; they could not have failed on
+   the day they were added. The page must print them apart (it now does: N (+S selected)), and no sentence
+   should add them to the 30 firm passes of the last session.
+2. **The counted evals whose error model is the builder's and not a published one.** They are tests at the
+   precision the builder assigned, by a rule stated beforehand, and in every one the rival row fails by a
+   wide margin, but the status quo's pass says little:
+   mechanics/hist-kepler-third-law, hist-moon-test, hist-jupiter-oblateness;
+   electromagnetism/hist-cathode-ray-rigidity, hist-light-speed-from-units, sagnac-earth-rotation (the error
+   is the residual), barnett (its 1915 case), fizeau-drag (in part);
+   thermal/radiation-constants-to-electron-charge, hist-brownian-charge-per-mol;
+   quantum/franck-hertz, stern-gerlach (the beam count), millikan-charge-quantization, photoelectric-h (Table
+   II), ghz-mermin and bell-chsh (the added term for the source);
+   nuclear/gamma-spectrum-features (the builder's own reduction of raw spectra);
+   dynamics/solar-system-perihelion-residuals (intervals read as standard deviations; scored as a band).
+3. **"Fixed before any theory was run" for 44 of the 81 evals, 23 of the 36 counted.** The commit that adds
+   the eval also touches theories/, so git cannot show the order; it rests on the builder's statement. The
+   23 counted ones: electromagnetism barnett, charge-neutrality, faraday-rotation, fizeau-drag,
+   hist-light-speed-from-units, sagnac-earth-rotation; matter/triboelectric-polymers; mechanics
+   hist-kepler-third-law, hist-moon-test; particle colour-factors, exotic-hadrons, lepton-pairs-above-z,
+   muon-anomaly, tau-polarisation, three-jet-rate-running; quantum bell-chsh, bell-human-choices, franck-hertz,
+   ghz-mermin, photoelectric-h, quantum-hall, quantum-hall-universality, stern-gerlach. Where it was checkable
+   it did not always hold (findings 1, 2; bell-chsh's README says one answer was computed first). The evals
+   added after 20:00 PST have separate red commits. Script: review/eval_history.py.
+4. **The new packs as packs.** quantum (9 counted), electromagnetism (7) and mechanics (3) enter the means.
+   In each, every pass of the status quo is "selected", and its failures in the same subjects are among the
+   evals shown and not counted (section 3). mechanics became a counted pack at 20:26 on its third eval, one
+   number whose answer depends on a postulated interior of Jupiter. thermal (2 counted), matter (2 counted,
+   nobody answers) and devices (none counted) are previews: thermal because its third eval asked the second
+   one's question; devices because its errors are rounding steps or scatter about the law under test; matter
+   because no row computes a contact charge and the optical evals use tabulated constants.
+5. **Eleven counted evals are one number.** dynamics/solar-system-quadrupole,
+   electromagnetism/charge-neutrality and sagnac-earth-rotation, mechanics/hist-jupiter-oblateness and
+   hist-moon-test, particle/muon-anomaly, quantum/franck-hertz, quantum-hall and quantum-hall-universality,
+   thermal/hist-brownian-charge-per-mol and radiation-constants-to-electron-charge. For three of them (franck-hertz,
+   hist-moon-test, radiation-constants) a blind draw from the prior is not a FAIL 2 to 3.5 % of the time, and
+   their READMEs now say so.
+6. **Evals where the answer is the input.** electromagnetism/hist-light-speed-from-units,
+   thermal/hist-brownian-charge-per-mol, quantum/bell-human-choices, and the Munich cases of quantum/bell-chsh.
+   A row that returns what it is given passes. They test an equality between two measurements, which is real
+   physics, but they cannot tell a derivation from an assertion.
+7. **Targets that are fits or reductions, not measurements.** particle/colour-factors (parameters of a gauge
+   theory), particle/tau-polarisation (hemisphere means rebuilt from fitted asymmetries; the pooled pass hides
+   3.2 sigma on the three precise experiments), cosmology/supernova-time-dilation (one fitted exponent, plus 35
+   measured rates), dynamics/solar-system-quadrupole and -perihelion-residuals (parameters fitted inside a
+   general-relativistic ephemeris). Each eval says so. And particle/muon-anomaly: the status quo's answer is
+   typed from the 2025 white paper with the lattice value; the data-driven value fails.
+8. **The sorting of finding 5.** On the new evals the status quo passes 29 of the 31 counted ones it answers
+   and 27 of the 41 shown ones. Every uncounted eval has a stated reason and I accept them one by one. The
+   pattern remains, and a reader who sees only pack percentages does not see it.
+9. **Typed numbers read by the typist and a script only.** Rows 26 to 29 of the typed-number list: the Planck,
+   Maxwell, Millikan and Thomson (cathode rays) numbers, the two patents, Pierce's Table XII, the glueball
+   masses, the muon g-2 pieces, the quantum-gravity claims. The checker proves the string is in the source,
+   not that it is the right quantity.
+10. **Anything quoted from the board before the full run finishes.** My tallies are from the partial
+    scoreboard of 20:50 PST.
 
-Each finding: what, where, what it changes, the correction proposed, and its state in the heading (OPEN, FIXED
-with the commit, ANSWERED). Most serious first within a batch. Scripts named in the text are in review/.
+## 3. Counted and shown, by pack, at 078df17
+
+New evals only. "Answered" leaves out the evals the status quo declines.
+
+| pack | new evals: counted / shown | status quo on the counted: PASS of answered | status quo on the shown: PASS of answered |
+|---|---|---|---|
+| atomic | 1 / 3 | 0 of 1 (xray-k-lines: fail) | 1 of 3 (muonic-lamb-shift: tension; proton-radius: fail) |
+| cosmology | 1 / 2 | 1 of 1 | 0 of 1 (tolman-surface-brightness: fail) |
+| devices (preview) | 0 / 4 | none counted | 3 of 4 (hist-coupled-circuit-wavelengths: fail) |
+| dynamics | 2 / 1 | 2 of 2 | 1 of 1 |
+| electromagnetism | 7 / 3 | 6 of 6 | 2 of 3 (kaufmann-1906: fail) |
+| galaxies | 0 / 1 | none counted | 0 of 1 (wide-binaries: fail) |
+| gravity | 0 / 1 | none counted | 1 of 1 |
+| lorentz | 1 / 0 | 1 of 1 | none |
+| matter (preview) | 2 / 2 | 0 of 0 | 1 of 1 |
+| mechanics | 3 / 5 | 3 of 3 | 2 of 5 (boys-1895: fail; newtonian-constant: fail; pipe-friction-oregon: fail) |
+| nuclear | 2 / 0 | 1 of 1 | none |
+| particle | 6 / 5 | 4 of 5 (three-jet-rate-running: tension) | 4 of 4 |
+| quantum | 9 / 14 | 9 of 9 | 9 of 13 (bell-nist-raw: fail; double-slit-electrons: tension; photon-attenuation: fail; zeeman-lande-g: fail) |
+| thermal (preview) | 2 / 4 | 2 of 2 | 3 of 4 (hist-mechanical-equivalent: tension) |
+| all | 36 / 45 | 29 of 31 | 27 of 41 |
+
+Old evals changed tonight: dynamics/preferred-frame-gravity and dynamics/solar-system-extra-acceleration went
+from counted to shown (finding 17). No other old eval changed except for its era tag and note (checked with git diff
+against 3d709f0), and no build.py of an old eval changed. harness/scoring.py did not change at 19:43; what
+changed later in the harness is audit-4's part.
+
+## 4. Findings that were accepted, and what was done
+
+| # | finding | what was done |
+|---|---|---|
+| 1 | atomic/muonic-lamb-shift was being cut from six cases to the four the status quo passes | withdrawn before commit; six cases, TENSION, not counted (235c363) |
+| 2 | particle/three-jet-angular counted on an error model chosen after the numbers were seen | not counted (9599f31) |
+| 3 | electromagnetism/sagnac-earth-rotation: the error is the residual | passing rows named in selected_for; README says the pass could not have failed (8de0ae3); still counted |
+| 4 | selected_for missing on the evals of two builders | added on every classic eval (a54b1c7, 8de0ae3) |
+| 5 | counted or not tracks the status quo's verdict | the page prints the selected part of every count and the split by pack (329387d and the page); the sorting itself stands |
+| 6 | ghz-mermin and leggett-inequality treat one kind of error in opposite ways | both treatments tabulated in both; leggett-inequality not counted (1f13d8c) |
+| 7 | bell-chsh: the Munich cases are a chain | stated in scoring.note, verdicts given with Munich as one block (1f13d8c); the cases stay three |
+| 8 | thermal/radiation-constants: Wien's failure rests on an understated error | both treatments in the README (cb057f2); my own wording corrected |
+| 9 | one-number evals where a blind draw passes by luck | a README line each (bedef09, 6cf9929); a second case for the Millikan eval (3ebc413) |
+| 10 | electromagnetism/michelson-morley gave 17 rows a counted pass at chi-squared zero | not counted (8de0ae3) |
+| 11 | one number asked N times under a label | quantum-hall one case (2753288), photoelectric-h six (6b43659), stern-gerlach two (1659fa8), colour-factors two (032f534); rule in docs/PROCESS.md |
+| 12 | git cannot show red before green | rule in docs/PROCESS.md (263dc2e); later evals comply; the earlier ones rest on the builders' word |
+| 13 | tau-polarisation: the pooled verdict hides the precise data | README says so (d1645b9) |
+| 14 | devices/hist-condenser-discharge-wavelength: error is the scatter about the law | not counted (7c2acb8) |
+| 15 | "firm passes" counted selected cells | harness: counted_PASS_selected per row and pack; the flag is inherited by identical answers (329387d) |
+| 16 | quantum/collapse-spontaneous-radiation: a limit centred on zero, counted | not counted (3083366) |
+| 17 | two old dynamics evals built like the five uncounted tonight | both not counted (4c8c6f9); replaced by dynamics/solar-system-perihelion-residuals with the fitted values (99a181e), band verdict by my ruling (b988324) |
+| 18 | cosmology/supernova-time-dilation: three corrections | made (0dce196); a second case with 35 measured rates added (971735f) |
+| 19 | smaller points (stern-gerlach error of the mean, a probe changed after a flag, labels, era tags) | made (032f534 and the READMEs) |
+| 20 | the fork had not answered the two evals that test its own law | it wrote its expectation first, then answered: FAIL on both |
+| 21 | thermal/hist-latent-heat-steam counted on an unstated choice of calorie | not counted (fb94cce) |
+| 22 | mechanics/hist-jupiter-oblateness: three notes | in its README (ea30a5b); counted |
+| 23 | thermal reached three counted evals by asking one relation twice | hist-ion-diffusion-charge not counted (332592a); the pack stays a preview |
+
+Not accepted or not acted on: none. Two were answered rather than changed (7: the cases stay three, with the
+chain stated; 5: the sorting stands, displayed).
+
+## 5. Every eval of the session, one line each
+
+"Red commit without a theory" is whether the commit that added the eval touches theories/ (yes means it does
+not, so the order is on record).
+
+**atomic**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| xray-k-lines | yes | FAIL | yes | Sound. NIST direct measurements read by script (column checked), published errors. Every row fails at parts in a million; that measures the implementations. |
+| deuteron-radius | no | PASS | no | Radii by method, a view of the same comparison as the muonic Lamb shift. Fine as shown. |
+| muonic-lamb-shift | no | TENSION | no | Finding 1. Six cases stand; the status quo is in tension (4.8 sigma against the Mainz radius). The verdict depends on which electron-based radius is asked, so it is rightly not counted. |
+| proton-radius | no | FAIL | no | The record of the electron-based radii that disagree. Fine as shown. |
+
+**cosmology**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| supernova-time-dilation | yes | PASS | yes | Sound (finding 18). A published fit and 35 ageing rates. No Robertson-Walker row can fail it; every pass is "selected". |
+| cosmological-constant-magnitude | no | declines | yes | The target is a fitted parameter of Lambda-CDM; written for the causal-set estimate and says so. Fine as shown. |
+| tolman-surface-brightness | no | FAIL | yes | A record of a dispute, one paper from each camp, neither corrected for evolution. Fine as shown. |
+
+**devices**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| hist-condenser-discharge-wavelength | no | PASS | yes | Finding 14. The error is the scatter about the law under test; shown. |
+| hist-coupled-circuit-wavelengths | no | FAIL | yes | The ideal formula misses by a few per cent at the wave meter's precision. One misprint of the book dropped and declared (confirmed on the page). Fine as shown. |
+| hist-cyclotron-resonance | no | PASS | yes | Three printed numbers of a patent checked for consistency; rounding errors only. Fine as shown. |
+| hist-tesla-oscillator-frequency | no | PASS | yes | One number from a patent; a blind draw is not a FAIL 2.3 % of the time. Fine as shown. |
+
+**dynamics**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| solar-system-perihelion-residuals | yes | PASS | yes | Counted by my ruling, verdict as a band: the printed intervals are not standard errors. The six values come from one fit. |
+| solar-system-quadrupole | yes | PASS | yes | Sound (finding 20). A measured value with its published error; one number, second-hand, from a general-relativistic ephemeris. |
+| graviton-mass-bound | no | PASS | yes | A one-sided limit centred on zero by the builder; shown by the builder on that ground. |
+
+**electromagnetism**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| barnett | yes | PASS | no | Four modern values from a review (read in the PDF) and Barnett 1915 with an error that is the builder's; no verdict depends on it. |
+| charge-neutrality | yes | PASS | no | Sound. A measured null with its published error and a handle (the number of electrons). One case. |
+| faraday-rotation | yes | declines | no | Sound. Published errors; the status quo declines and the classical electron theory fails. |
+| fizeau-drag | yes | PASS | no | One experiment, three series, a common error that is the paper's. It cannot separate relativity from Fresnel's ether, and says so. |
+| hist-cathode-ray-rigidity | yes | PASS | yes | A test to a factor of two (the error is the scatter of Thomson's four apparatus, a rule of the builder). It separates the electron from the ion by a factor of a thousand. |
+| hist-light-speed-from-units | yes | PASS | no | A test at 5 %. A row that returns its input passes; the eval says so. |
+| sagnac-earth-rotation | yes | PASS | no | Finding 3. Counted, but the error is the residual itself: the passes could not have failed. Only the carried ether's failure is evidence. |
+| hist-cathode-ray-crossed-fields | no | PASS | yes | Thomson's second table, shown beside the counted one. |
+| kaufmann-1906 | no | FAIL | no | Data known to be wrong (the fastest rays exceed c); both theories fail. Rightly shown. |
+| michelson-morley | no | PASS | yes | Finding 10. Targets are verbal bounds around zero and the modern eval asks the same question far more sharply; shown. |
+
+**galaxies**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| wide-binaries | no | FAIL | yes | Two analyses of one catalogue that contradict each other, one case each. Rightly shown. |
+
+**gravity**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| inverse-square-short-range | no | PASS | yes | Limits centred on zero by the builder; shown by the builder on that ground. |
+
+**lorentz**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| vacuum-dispersion-lhaaso | yes | PASS | yes | Sound. Published best fit and interval; sharper than the older eval, whose cell it repeats for every row that answers zero. |
+
+**matter**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| triboelectric-polymers | yes | declines | no | Published standard deviations are repeatability of one laboratory. Nobody answers; it lowers every row alike. |
+| triboelectric-series | yes | declines | yes | As above; the work-function rule is tested on the data that suggested it (selected) and fails. |
+| drude-metals | no | declines | yes | Read at the level of the README. A preview; the error model was fixed before any theory. |
+| kramers-kronig | no | PASS | yes | Read at the level of the README. Tabulated optical constants, not measurements with errors; shown. |
+
+**mechanics**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| hist-jupiter-oblateness | yes | PASS | yes | Finding 22. The data leave the interior free; the status quo's answer rests on a postulated polytrope. One number. |
+| hist-kepler-third-law | yes | PASS | no | Errors from the scatter between observers (a rule of the builder, generous: chi-squared 0.17 per degree of freedom). The vortex fails by four orders. |
+| hist-moon-test | yes | PASS | no | One number at 3 %. The input is the mean of five astronomers and not Newton's chosen 60. A blind draw is not a FAIL 2.2 % of the time. |
+| boys-1895 | no | FAIL | no | Boys's G is 0.25 % below today's and his error did not cover it. Rightly shown. |
+| cavendish-1798 | no | PASS | no | All 29 densities confirmed on the page. The status quo's verdict turns on an error the builder chose; rightly shown. |
+| hist-pendulum-collisions | no | PASS | yes | Three worked examples in round numbers. Rightly shown. |
+| newtonian-constant | no | FAIL | no | Seventeen measurements that disagree among themselves; no constant passes. Rightly shown. |
+| pipe-friction-oregon | no | FAIL | yes | Numbers copied from a software package, errors from their own scatter. Rightly shown. |
+
+**nuclear**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| gamma-lines | yes | declines | yes | ENSDF evaluated energies; nobody answers. One of 59 cases is also a case of nuclear/excitation-energies. |
+| gamma-spectrum-features | yes | PASS | yes | The builder's own reduction of raw spectra, with search windows centred on the status quo's answers (selected). Careful; chi-squared 0.16 per degree of freedom examined in the README. |
+
+**particle**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| colour-factors | yes | PASS | no | Targets are fitted parameters of a gauge theory, and the eval says so. Two cases after the merge. The abelian row fails on any reading. |
+| exotic-hadrons | yes | declines | no | PDG masses; nobody answers. A slot. |
+| lepton-pairs-above-z | yes | PASS | no | Sound. 104 numbers from HEPData; one block (DELPHI tau asymmetries) fits badly and the README shows it. |
+| muon-anomaly | yes | PASS | no | The status quo's answer is typed from the 2025 white paper (lattice) and carried; the README says which choice that is. The data-driven row fails. |
+| tau-polarisation | yes | PASS | no | Finding 13. The pooled PASS hides 3.2 sigma on the three precise experiments; the README now says so. |
+| three-jet-rate-running | yes | TENSION | no | Sound. The status quo was left just outside the band (tension). |
+| four-jet-angles | no | PASS | no | Values read off plots, without errors. Rightly shown. |
+| glueball-spectrum | no | declines | no | Candidates are identifications, not measurements of "made of gluons". Rightly shown. |
+| muon-lifetime | no | PASS | no | The inverse of particle/w-mass; a circular pair. Rightly shown. |
+| proton-lifetime | no | PASS | yes | Limits centred on zero by the builder; shown by the builder on that ground. |
+| three-jet-angular | no | PASS | no | Finding 2. Error model chosen after the numbers were seen; shown. |
+
+**quantum**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| bell-chsh | yes | PASS | no | Innsbruck's printed value is the best of four runs (the builder checked the raw time tags); the three Munich cases are a chain (finding 7). Local realism fails on any reading. |
+| bell-human-choices | yes | PASS | no | By design the input holds the quantum answer: a null test of "does it matter who chooses". |
+| franck-hertz | yes | PASS | no | One number, 4.9 V with half the printed range as its error. A blind draw is not a FAIL 3.5 % of the time. |
+| ghz-mermin | yes | PASS | no | Finding 6. The status quo passes only with the builder's added 0.8 % for the source; both treatments are now in the README. |
+| millikan-charge-quantization | yes | PASS | yes | The error rule is the builder's reading of a stated accuracy; two drops chosen by Millikan; the scale choice is declared. The continuous-charge row fails on either scale. |
+| photoelectric-h | yes | PASS | no | Six cases after the rebuild; the 4 % on Table II is the upper end of a stated range (generous: chi-squared 0.17 per degree of freedom). |
+| quantum-hall-universality | yes | PASS | no | Sound. A measured null with its published error and a handle. One case. |
+| quantum-hall | yes | PASS | no | One case after the rebuild (finding 11). The status quo's answer is a constant fixed by definition of the units since 2019. |
+| stern-gerlach | yes | PASS | no | Two cases after the rebuild; the error of the beam count (0.25) is the builder's. It cannot separate spin from the old quantum theory, and says so. |
+| bell-innsbruck-raw | no | PASS | yes | The raw record behind one case of bell-chsh; one rule rewritten after a first look, and said. Rightly shown. |
+| bell-munich-raw | no | PASS | no | The events behind two cases of bell-chsh. Rightly shown. |
+| bell-nist-published | no | PASS | no | One number seen before the answer was computed. Rightly shown. |
+| bell-nist-raw | no | FAIL | no | The published parameters over-predict five runs of six; both rows fail. Rightly shown. |
+| collapse-spontaneous-radiation | no | PASS | yes | Finding 16. A limit centred on zero; the measured count is 70 above the simulated background. Shown. |
+| compton-shift | no | PASS | no | Compton printed no errors; the errors are the builder's. Rightly shown. |
+| delayed-choice | no | PASS | no | The quantum cell cannot fail here; errors are the builder's. Rightly shown. |
+| double-slit-electrons | no | TENSION | no | A reading off a figure by script. Rightly shown. |
+| hom-quantum-dot | no | PASS | yes | The layout of the experiment is inferred from the histograms. Rightly shown. |
+| leggett-inequality | no | PASS | no | Finding 6. One number; shown. |
+| molecule-diffraction | no | PASS | no | A reading off a figure by script. Rightly shown. |
+| photon-antibunching | no | declines | yes | Same record as hom-quantum-dot; the status quo does not answer. Rightly shown. |
+| photon-attenuation | no | FAIL | no | XCOM is a calculation, not a measurement. Rightly shown. |
+| zeeman-lande-g | no | FAIL | no | No errors in the source file. Rightly shown. |
+
+**thermal**
+
+| eval | counted | status quo | red commit without a theory | verdict of this review |
+|---|---|---|---|---|
+| hist-brownian-charge-per-mol | yes | PASS | yes | Nine drops with the book's weights. A row that returns its input passes. |
+| radiation-constants-to-electron-charge | yes | PASS | yes | Finding 8. The inputs are means of two experiments each; Wien's verdict goes from FAIL to PASS inside the range of error the README considers. |
+| hist-ion-diffusion-charge | no | PASS | yes | Finding 23. The same relation as the Brownian eval; shown. |
+| hist-latent-heat-steam | no | PASS | yes | Finding 21. The verdict turns on which calorie; shown. |
+| hist-mechanical-equivalent | no | TENSION | yes | Errors are rounding steps only. Rightly shown. |
+| hist-steam-specific-heat | no | PASS | yes | The error is one reading of how many digits of "1740" are significant. Rightly shown. |
+
+## 6. Typed numbers
+
+review/typed_numbers_checked.md, section "Session 3", lists 29 rows: eight sources read on the rendered page
+(Millikan 1916 Table II; Gerlach and Stern's table; Compton's Table I; Cavendish's 29 densities; the GINGERINO
+figure legends; Boys p.69; Pierce's Table XIII; Thomson's ion tables), seventeen read in the text of the PDF
+or HTML, and four groups checked by machine only. No mismatch. One misprint of a source (Pierce, "465") had
+been found and dropped by its builder. Two things the machine check cannot see were checked by hand where it
+mattered: which column of a table a number comes from (CODATA Table XVI, LHAASO Table I, the NIST X-ray
+pages) and whether a number is a value or a limit.
+
+## 7. The record of the night
+
+The batches below are as they were written, with the state of each finding in its heading.
 
 ## Batch 1 (19:30 to 19:40 PST): 50 new evals read
 
