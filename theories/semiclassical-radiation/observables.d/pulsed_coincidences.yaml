@@ -1,0 +1,18 @@
+# Coincidences of pulsed light (evals/quantum: photon-antibunching-quantum-dot, hong-ou-mandel-quantum-dot).
+# Owner: pk-hom.  Additive; no constants, no parameters.
+observables:
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/pulsed_coincidences.py
+    from: ["S1: light is a classical wave whose amplitude divides at a beam splitter",
+           "S2: a detector fires with probability proportional to the local intensity, independently of other detectors",
+           "S3 (our reading, needed only for the interferometer): each excitation of the emitter radiates one classical pulse of the same energy, its phase unrelated to that of the pulse before"]
+    approximation: >
+      equal pulses, the case most favourable to the row: any fluctuation of the pulse energy raises both
+      answers
+    note: >
+      behind one beam splitter the ratio is <I^2>/<I I'> >= 1 for every classical wave (Cauchy-Schwarz, from
+      S1 and S2 alone); answered at its minimum, 1.  In the interferometer with one period of delay, 1/2 at
+      zero delay and 1 at one period, by averaging over the phases of S3.  The 1/2 is not a bound without
+      S3: a train whose successive phases differ by 0 or pi at random would give 0 there (and still 1 at one
+      period, and 1 behind one beam splitter).
