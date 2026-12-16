@@ -387,10 +387,12 @@ def build(record=False):
                 versus["own_code_firm_unqualified"] += firm and not qualified(cell)
                 versus["own_code_firm_selected"] += firm and "selected" in cell.get("flags", [])
                 not_a_twin = relation != "identical" or row["kind"] in ("status-quo", "status-quo-part")
-                # A constant that no probe moved is counted apart, for every row alike: a number assembled in the code
-                # passes such a question as well as a derivation does, and nothing in the harness can tell them apart.
+                # A constant that no probe moved is also counted by itself, for every row alike (shown beside the
+                # number, not taken out of it): a number assembled in the code passes such a question as well as a
+                # derivation does, and nothing in the harness can tell them apart.  The fixture _cheat_small_integers
+                # is the demonstration.
                 unprobed = bool({"insensitive", "asserted-null"} & set(cell.get("flags", [])))
-                versus["own_code_firm_not_identical"] += firm and not_a_twin and not unprobed
+                versus["own_code_firm_not_identical"] += firm and not_a_twin
                 versus["own_code_firm_unprobed"] = versus.get("own_code_firm_unprobed", 0) + (firm and not_a_twin and unprobed)
                 if not_a_twin and score["verdict"] in ("PASS", "TENSION"):
                     pack_here = eval_id.split("/")[0]
