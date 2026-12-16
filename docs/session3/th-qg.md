@@ -5,7 +5,7 @@ Written 2026-12-15 (PST).  Numbers are from runs made here that evening with
 
 ## What was committed
 
-Eight rows, two evals (both shown, not counted), two additive abstaining/answering fragments for
+Nine rows, two evals (both shown, not counted), two additive abstaining/answering fragments for
 `status-quo`, and the table `docs/THEORIES_FROM_UPLOADS_th-qg.md`.
 
 | row | kind | own cells | verdicts of own cells | borrowed cells |
@@ -18,6 +18,7 @@ Eight rows, two evals (both shown, not counted), two additive abstaining/answeri
 | logarithmic-nonlinear-vacuum | continuum | lorentz.photon_time_of_flight | TENSION 3.0 sigma (implied) | 8 PASS (three lorentz, five quantum) |
 | superfluid-vacuum | continuum | cosmo.dark_energy_density, lorentz.photon_time_of_flight | strict FAIL 11.8 sigma; PASS 0.3 sigma within a spread of 0.5 dex that is our reading of "of order", vagueness 46% (implied); PASS as a null (implied) | 8 PASS (three lorentz, five quantum) |
 | cosmic-fabric | continuum | none | | 5 PASS |
+| swampland-quintessence | alternative | the cosmology pack (slope postulated, Omega_m and H0 fitted) | 14 PASS (counted ones in-sample), TENSION on the distance ladder (as Lambda-CDM), FAIL 6.1 sigma out of sample on desi-dr2-bao-absolute | 19 PASS (general relativity, on the assumption that the field does not couple to matter) |
 
 Evals:
 
@@ -47,6 +48,12 @@ because there the field equations outside matter are Einstein's.
   Refitted, it beats the Lambda-CDM limit by Delta chi2 = 23.6 with one extra number, and then
   fails the one eval that looks at how it does so.  That sequence, an in-sample gain followed by a
   targeted out-of-sample failure, is the main result of this job.
+- The swampland conjecture read as "c = 1" is not excluded by the board's background data: chi2 115.3
+  against 118.0 for a cosmological constant with the same two fitted numbers.  With the slope free
+  the data prefer 0.77 (Delta chi2 = -7.3 for one number, slopes 0.5 to 0.9 within 4), and exclude
+  sqrt(2), where the paper's explicit string constructions sit, by +65.  The row's one out-of-sample
+  check, the absolute BAO scale, fails at 6.1 sigma.  None of this is "string theory predicted
+  evolving dark energy": c is not derived and the field's coupling to matter is assumed away.
 - A linear vacuum dispersion at 1e19 GeV (Zloshchastiev) is in tension with Fermi-LAT at 3.0 sigma on
   this board, as lqg-linear-dispersion is at 2.1.
 
@@ -112,6 +119,7 @@ in the uploads either state a number, or stop.
 | einstein-cartan | none within reach (the authors give no number) | |
 | logarithmic-nonlinear-vacuum | time-of-flight of TeV photons (LHAASO GRB 221009A limits as a table); the cosmic-ray spectrum above 5e19 eV | no |
 | superfluid-vacuum | dark-energy equation of state against redshift (a density that tracks matter is not w = -1); DESI's w0-wa posterior as a table would do | partly (the DESI BAO evals) |
+| swampland-quintessence | the dark-energy equation of state against redshift (w = -0.84 today at slope 1), and a free-fall test once a coupling of the field to matter is stated | partly (DESI BAO, supernovae; no w(z) table) |
 | cosmic-fabric | limits on a scalar gravitational-wave polarization; the nonlinear theory is missing, so the perihelion cannot yet be asked | yes for the first |
 | analogue gravity (not a row) | the measured Hawking spectrum of an analogue black hole as numbers, with the horizon gradients: Munoz de Nova et al. 2019, Figs. 2 and 4b.  The arXiv PDF has the prediction (0.35 nK) in text and the measurement in figures only | figures only |
 | CDT (not a row) | none: a spectral dimension of 1.80 +- 0.25 at short distance has no measurement | |

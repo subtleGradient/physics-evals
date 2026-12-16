@@ -1,0 +1,32 @@
+# Read by derivations/sync.py.
+take:
+- lender: status-quo
+  module: modules/gravity.py
+  fragments: [gravity]
+  status: postulated
+  basis: Postulated - the field is assumed not to couple to matter, so that gravity outside a body is general
+    relativity's; the paper (1806.08362) does not discuss the coupling.
+- lender: status-quo
+  module: modules/dynamics.py
+  fragments: [dynamics]
+  exclude: [orbit.anomalous_acceleration]
+  constants: [c, day, julian_year]
+  status: postulated
+  basis: Postulated - the field is assumed not to couple to matter, so that gravity is general relativity's; the paper
+    (1806.08362) does not discuss the coupling.
+- lender: status-quo
+  module: modules/lorentz.py
+  fragments: [lorentz]
+  status: postulated
+  basis: Postulated - the field is assumed not to couple to matter.  A field this light that did couple with
+    gravitational strength would violate the universality of free fall; the paper (1806.08362) does not discuss it.
+observable_reasons:
+  cosmo.dark_energy_density: >
+    out of scope: the height of the potential, V0, is fixed here by the fitted matter density and flatness; the
+    conjecture bounds the slope of the potential, not its height
+  orbit.anomalous_acceleration: "out of scope: the push on the planets from the dark energy is nine orders below the bounds and its size is an input here (V0)"
+reasons:
+  galaxies: "out of scope: the matter content is an input; the conjecture says nothing about galaxies"
+default_reason: >
+  out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark
+  energy; the programme's other answers are the row string-theory
