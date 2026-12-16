@@ -21,7 +21,7 @@ scoring:
     the verdict is a band in chi-squared: PASS up to 2, TENSION up to 4, FAIL beyond.  One case, one number.
 probes:
   jitter: {inputs: [hubble_constant_km_s_mpc], rel: 0.001, cases: 1}
-selected_for: [status-quo, general-relativity, bimetric-massive-gravity]
+selected_for: [status-quo, general-relativity, bimetric-massive-gravity, asymmetric-tensor-fork]
 counts: false
 counts_note: >
   a one-sided credible limit turned into a Gaussian centred on zero by us; zero is the status quo's answer,

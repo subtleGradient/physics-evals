@@ -20,7 +20,7 @@ scoring:
   note: One case per analysis.  Published central values and errors; the conversions are in theory_laden.
 probes:
   jitter: {inputs: [external_acceleration_m_s2], rel: 0.001, cases: 2}
-selected_for: [status-quo, newton, general-relativity, lambda-cdm, mond, mond-simple-mu, teves, aest-skordis-zlosnik]
+selected_for: [status-quo, newton, general-relativity, lambda-cdm, mond, mond-simple-mu, teves, aest-skordis-zlosnik, asymmetric-tensor-fork]
 counts: false
 counts_note: >
   the two published analyses of the same Gaia catalogue disagree by many standard deviations (1.43 +- 0.06

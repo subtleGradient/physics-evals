@@ -26,7 +26,7 @@ scoring:
     scale a0^(3/2) / sqrt(GM) = 1.1e-25 s^-2 of a law with the acceleration scale of galaxies.
 probes:
   jitter: {inputs: [external_acceleration_m_s2, gm_m3_s2], rel: 0.001, cases: 1}
-selected_for: [status-quo, general-relativity, lambda-cdm, newton, mond, mond-simple-mu, teves, aest-skordis-zlosnik]
+selected_for: [status-quo, general-relativity, lambda-cdm, newton, mond, mond-simple-mu, teves, aest-skordis-zlosnik, asymmetric-tensor-fork]
 data:
   - path: data/modified-gravity-tests/solar_system_quadrupole.yaml
     sha256: a71bf0c580d53d5c285fd42a5436acee3c7d83ff0aeab9ad18fef20f6e070804

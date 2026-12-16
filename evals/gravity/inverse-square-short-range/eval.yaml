@@ -29,7 +29,7 @@ scoring:
     centimetre, where gravity had been measured before these experiments.
 probes:
   jitter: {inputs: [strength_alpha], rel: 0.001, cases: 2}
-selected_for: [status-quo, general-relativity, newton, add-large-extra-dimensions, randall-sundrum]
+selected_for: [status-quo, general-relativity, newton, add-large-extra-dimensions, randall-sundrum, asymmetric-tensor-fork]
 counts: false
 counts_note: >
   one-sided limits turned into Gaussians centred on zero by us (the papers print no fitted strength with an
