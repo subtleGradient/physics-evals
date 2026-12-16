@@ -5,6 +5,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
   atom.ionization_energy:
     status: derived
     module: modules/out_of_scope.py

@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
+    'atom.fine_structure_interval':
+        'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'atom.ionization_energy':
         'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light and heat are inputs, and it has no quantum theory of them',
     'atom.lande_g':

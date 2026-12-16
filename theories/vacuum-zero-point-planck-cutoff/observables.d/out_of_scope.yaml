@@ -4,6 +4,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   atom.ionization_energy:
     status: derived
     module: modules/out_of_scope.py

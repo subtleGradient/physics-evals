@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'atom.fine_structure_interval':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'atom.ionization_energy':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'atom.lande_g':

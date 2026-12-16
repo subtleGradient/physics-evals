@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'atom.fine_structure_interval':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'atom.ionization_energy':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'atom.lande_g':

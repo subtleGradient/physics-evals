@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'atom.fine_structure_interval':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'atom.ionization_energy':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'atom.lande_g':

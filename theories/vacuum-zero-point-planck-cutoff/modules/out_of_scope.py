@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'atom.fine_structure_interval':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'atom.ionization_energy':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'atom.lande_g':

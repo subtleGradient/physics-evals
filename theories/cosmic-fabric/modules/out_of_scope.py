@@ -4,6 +4,8 @@ from pe_theory import Abstain, observable
 REASONS = {
     'atom.collision_maxima_spacing':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'atom.fine_structure_interval':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'atom.ionization_energy':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'atom.lande_g':

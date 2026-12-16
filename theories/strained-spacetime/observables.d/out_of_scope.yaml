@@ -5,6 +5,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
   atom.ionization_energy:
     status: derived
     module: modules/out_of_scope.py
