@@ -1,4 +1,4 @@
-# Hertz's delay of electromagnetic action in air (evals/electromagnetism/hertz-wave-speed-air).  Owner: pk-history.  Additive; no parameters.
+# Hertz's delay of electromagnetic action in air and the exponent of the law of electric force (evals/electromagnetism/hertz-wave-speed-air, inverse-square-*).  Owner: pk-history.  Additive; no parameters.
 constants: [c]
 observables:
   em.propagation_delay:
@@ -9,3 +9,11 @@ observables:
       distance over c, for the label 'air' only.  The refractive index of air (larger than one by parts in ten thousand)
       is neglected; the near-field terms of an oscillating dipole, which do not simply travel at c close to the source, are
       not computed (the question is asked at several half-wavelengths).
+  em.force_law_exponent:
+    status: derived
+    module: modules/history_em.py
+    from: ["Gauss's law: the flux of the electric field through a closed surface is fixed by the charge inside (Maxwell's equations; the photon has no mass)", "isotropy: the field of a point charge at rest is radial", "the area of a sphere in d dimensions grows as r^(d-1)"]
+    note: >
+      the force falls as r^-(d-1), so the excess of the exponent over 2 is d - 3: zero in three dimensions.  Quantum
+      corrections to Coulomb's law (vacuum polarization) are confined to distances of the electron's Compton wavelength
+      and are not a power law; they are not computed.
