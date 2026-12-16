@@ -51,6 +51,22 @@ The eval is counted: every error comes from replicates or errors printed in the 
   maximum; neither input exists in the theory. Out of scope, with that reason.
 - Theories with no thermal radiation or no atoms are out of scope.
 
+## Verdicts, under the error model above and under a wider error for the total radiation
+
+The error model above is the one that is scored. The second and third columns are not scored; they show how
+much of the verdict on Wien's law hangs on the 1.0 % given to the Stefan-Boltzmann constant (see Known
+weaknesses), computed with the same scoring code and the same rule (PASS to 3 standard deviations, TENSION
+to 5, FAIL beyond).
+
+| error given to the Stefan-Boltzmann constant | 1.0 % (scored: half the difference of the two printed experiments) | 3 % | 5 % |
+|---|---|---|---|
+| total error of the comparison | 1.4 % | 3.2 % | 5.1 % |
+| status-quo (Planck's law), 0.7 % above Millikan | PASS, 0.5 σ | PASS, 0.2 σ | PASS, 0.1 σ |
+| wien-radiation-law, 11.3 % above Millikan (10.5 % above Planck's) | **FAIL, 7.5 σ** | TENSION, 3.4 σ | PASS, 2.1 σ |
+
+Wien's law fails for any error of the Stefan-Boltzmann constant up to 1.9 %, is in tension from 1.9 % to
+3.4 %, and is not told from Planck's law by this eval above that.
+
 ## Who is favoured by this eval existing
 
 Quantum theory. The eval was added by someone who knew that Planck's number comes out right and Wien's
@@ -62,9 +78,12 @@ generally regarded as the most reliable value", 38 % higher.
 
 - One case.
 - The error of the Stefan-Boltzmann constant is understated. Planck says that six other measurements of
-  the time were "in some cases very divergent" and prints none of them. If its error were 5 % instead of
-  1 %, the total would be 5.2 % and Wien's law, 10.5 % off, would be in tension instead of failing. The
-  verdict on Wien's law therefore rests on the two Berlin experiments being as good as they agree.
+  the time were "in some cases very divergent" and prints none of them. If its error were 3 % instead of
+  1 %, Wien's law would be in tension (3.4 σ) instead of failing (7.5 σ); at 5 % the total would be 5.1 %
+  and Wien's law, 11.3 % above the oil drops, would be 2.1 σ off, which the rule of this eval passes (the
+  table under "Verdicts" above; an earlier version of this paragraph said "5.2 %" and "in tension" for the
+  5 % case, which was loose). The verdict on Wien's law therefore rests on the two Berlin experiments
+  being as good as they agree.
 - Millikan's value is itself low by about 0.6 % by today's knowledge (from memory, unchecked), inside the
   error used.
 - The target and the question are in the CGS units of the sources.

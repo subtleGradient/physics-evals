@@ -20,7 +20,7 @@ The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md). Number
 | | radiation constants → electron charge |
 |---|---|
 | status-quo (Planck's law) | PASS, 0.5 σ (predicts 4.81 × 10⁻¹⁰ against 4.774 × 10⁻¹⁰ ± 1.4 %) |
-| wien-radiation-law (historical) | FAIL, 7.5 σ (10.5 % high) |
+| wien-radiation-law (historical) | FAIL, 7.5 σ (10.5 % above Planck's answer, 11.3 % above the oil drops) with the scored error, 1.0 % on the Stefan-Boltzmann constant from the two printed experiments; TENSION, 3.4 σ, if that error were 3 %; PASS, 2.1 σ, if it were 5 % (not scored; see the eval's README, "Verdicts") |
 | rayleigh-jeans (historical) | out of scope, with the reason: no finite total radiation and no maximum |
 | every other theory in the repository | out of scope |
 
