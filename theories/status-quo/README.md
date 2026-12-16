@@ -21,6 +21,10 @@ Additive modules only; no existing file was changed.
   `matter` pack (a preview: none of its evals is counted).
 - `modules/quantumfluids.py`: the point-vortex model of a trapped condensate with the interaction
   constant quoted from the data paper, for `matter/bec-vortex-dipole`.
+- `modules/stars.py`: Chandrasekhar's zero-temperature white dwarf (degenerate electrons and
+  hydrostatic equilibrium in one integration), for the slot `cross/white-dwarf-mass-radius`, which is
+  skipped until measured masses and radii are supplied. Checked without data: the limiting mass and
+  the low-mass scaling.
 - `modules/neutrino.py`, `modules/neutron_skin.py`: no calculation. They decline with a stated
   reason (neutrino masses and mixings are inputs of the three-neutrino extension; the nuclear module
   has no neutron density), so that those cells read "out of scope" with the reason and not "not
@@ -28,5 +32,5 @@ Additive modules only; no existing file was changed.
 
 The status quo is a patchwork. Its parts are rows of their own, generated from this directory:
 `general-relativity`, `lambda-cdm`, `standard-model`, `strong-phenomenology`, `thermodynamics`,
-`quantum-hydrodynamics`. On evals that ask for a constant it consumes (the fine-structure constant,
+`quantum-hydrodynamics`, `stellar-structure`. On evals that ask for a constant it consumes (the fine-structure constant,
 the tau and top masses) it is out of scope: an input is not a prediction.

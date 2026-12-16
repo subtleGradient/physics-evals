@@ -102,6 +102,35 @@ the Earth's field, a Bell test. Those are section 1 of the data wish list. The o
 found on this machine, analogue Hawking radiation, could not be built: the papers print the predicted
 temperature and show the measured one only in a figure.
 
+## The first cross-sector slot, and a proposal the reviewer refused
+
+With forty minutes left the lead proposed to add the first eval that needs two sectors in one
+calculation, a white dwarf's radius from its mass, with four targets typed from memory and labelled
+as such, because no measured masses and radii are on the machine. The reviewer refused before it was
+built: a coloured cell is read as a result whatever its label; his memory is the same model's memory
+as the lead's, so his agreement would be the same reading twice; and the verdict would be decided by
+recalled error bars. He was right, and nothing typed from memory entered the repository.
+
+What was built instead is the slot. `cross/white-dwarf-mass-radius` states the question and its error
+model before any number is seen, and the harness skips it until `data/white-dwarfs/measured.yaml`
+exists and every value in it has a second reader. The status quo's calculation is written
+(`theories/status-quo/modules/stars.py`: degenerate electrons and hydrostatic equilibrium in one
+integration) and checked without data: the radius goes to zero at a limiting mass of 1.456 solar
+masses for two nucleons per electron, and scales as M^(−1/3) at low mass.
+
+Who could answer it today, from what each row has:
+
+| row | can it answer? | why |
+|---|---|---|
+| `status-quo` | yes | one integration that uses the exclusion principle, special relativity and gravity |
+| `fluid4d` | no | gravity is there; its electrons are one electron in an atom (P8) and two with exchange postulated (P10). The statistics of N electrons is not among its postulates, and nothing gives its matter a pressure. One more postulate would be the status quo's |
+| `asymmetric-tensor-fork` | no | gravity and level formulas for atoms; no equation of state for dense matter. If the continuum supplied its own, that would be a prediction of the model that this eval could fail |
+| `_patchwork` | no | its lenders are sector modules: orbits and light around one body, one- and two-electron atoms. No combination of them contains an electron gas or a star. It can answer only by stapling in the status quo's finished module |
+
+So the slot does what the board lacked: it separates rows whose sectors compose from rows whose
+sectors do not. It will not by itself separate a unified theory from a union, since a union can borrow
+the finished calculation and is then drawn as the status quo's.
+
 ## Methods that held up, and the ones that changed
 
 - Helpers with owned paths, committing in parallel, reporting in fifteen lines. Seven ran at once.
@@ -116,7 +145,7 @@ temperature and show the measured one only in a figure.
 
 ## The numbers of the final run
 
-52 counted evals in 8 packs, 79 evals in all; 63 theories and 5 fixtures. "Adds" is the closeness over
+52 counted evals in 8 packs, 79 evals in all; 64 theories and 5 fixtures (one of them, `stellar-structure`, answers nothing until the slot has data). "Adds" is the closeness over
 answers that are the row's own, pass or are in tension, and stand where the status quo is silent or does
 worse; "own firm passes" are firm passes among those, unqualified. All 79 evals pass `./pe selftest`.
 

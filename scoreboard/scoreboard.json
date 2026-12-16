@@ -152682,7 +152682,7 @@
    "versus_reference": null
   }
  },
- "commit": "efe7a4f",
+ "commit": "6889897",
  "evals": [
   {
    "counts": true,
@@ -153159,7 +153159,7 @@
    "title": "The mass of the W boson, without being told it"
   }
  ],
- "generated": "2026-12-16T01:11:03+0000",
+ "generated": "2026-12-16T01:22:29+0000",
  "packs": [
   "atomic",
   "cosmology",
@@ -153171,6 +153171,12 @@
   "particle"
  ],
  "reference": "status-quo",
+ "slots": [
+  {
+   "id": "cross/white-dwarf-mass-radius",
+   "title": "Radius of a white dwarf from its dynamically measured mass (a slot; no data yet)"
+  }
+ ],
  "theories": [
   {
    "ABSTAIN": 12,
@@ -153233,17 +153239,18 @@
      "Gamma_Z",
      "m_t",
      "m_mu",
-     "m_tau"
+     "m_tau",
+     "R_sun"
     ],
     "declared_charge_bits": 0.0,
-    "files": 16,
-    "gzip_bytes": 33534,
+    "files": 17,
+    "gzip_bytes": 35529,
     "knob_bits": 1391.887871757805,
     "languages": {
-     "Python": 100072
+     "Python": 106190
     },
     "literal_bits": 594.6251289848378,
-    "literals": 1155,
+    "literals": 1199,
     "literals_counted": 73,
     "observables": {
      "atom.ionization_energy": "derived",
@@ -153299,6 +153306,7 @@
      "particle.mass": "derived",
      "phase.coexistence_slope": "derived",
      "qcd.alpha_s_running": "fitted",
+     "star.white_dwarf_radius": "derived",
      "superfluid.vortex_dipole": "postulated",
      "viscoelastic.shear_loss_peak": "postulated"
     },
@@ -153311,7 +153319,7 @@
      "postulated": 13
     },
     "parameters_total": 66,
-    "source_bytes": 100072,
+    "source_bytes": 106190,
     "string_bits": 0.0
    },
    "net_bits": 43319.38777681265,
@@ -154640,6 +154648,194 @@
    "summary": "The quantum theory of a dilute superfluid alone: the Gross-Pitaevskii equation for the condensate and Bogoliubov's theory of its small oscillations. The fluid velocity is (hbar/m) times the gradient of a phase, so circulation comes in units of h/m, vortices have a core of the size of the healing length, and sound waves are quanta (phonons). One part of the patchwork that theories/status-quo is, with its one answer borrowed from it unchanged. It consumes one measured constant (hbar) and one number quoted from the literature (an interaction factor for vortices in a trapped cloud). Where the flow passes the speed of sound the same theory gives spontaneous emission of phonon pairs at the temperature hbar kappa / (2 pi k_B) (Hawking's formula with the flow's analogue of surface gravity); no eval asks for that yet, because no paper on this machine prints a measured temperature next to a measured surface gravity, so the theory declares no observable for it.",
    "theory": "quantum-hydrodynamics",
    "theory_seconds": 0.0,
+   "version": "0.1",
+   "versus_reference": {
+    "answers": 0,
+    "better": 0,
+    "better_unqualified": 0,
+    "differ_firm_pass": 0,
+    "distinct_firm_pass": 0,
+    "identical": 0,
+    "own_stated": 0,
+    "reference_silent": 0,
+    "same": 0,
+    "worse": 0
+   }
+  },
+  {
+   "ABSTAIN": 0,
+   "ERROR": 0,
+   "FAIL": 0,
+   "PARTIAL": 0,
+   "PASS": 0,
+   "TENSION": 0,
+   "breadth": 0.0,
+   "closeness_answered": null,
+   "counted_PASS": 0,
+   "coverage_closeness": null,
+   "distinct_breadth": 0.0,
+   "evals_answered": 0,
+   "evals_run": 0,
+   "flags": [],
+   "flags_all": [],
+   "gdf_all": 0,
+   "gdf_total": 0,
+   "kind": "status-quo-part",
+   "knob_bits": 0.0,
+   "matched_bits": 0,
+   "metadata": {
+    "borrowed_bits": 0.0,
+    "constants_consumed": [
+     "G",
+     "hbar",
+     "c",
+     "m_e",
+     "m_u",
+     "GM_sun",
+     "R_sun"
+    ],
+    "declared_charge_bits": 0.0,
+    "files": 2,
+    "gzip_bytes": 181,
+    "knob_bits": 0.0,
+    "languages": {
+     "Python": 239
+    },
+    "literal_bits": 0,
+    "literals": 0,
+    "literals_counted": 0,
+    "observables": {
+     "star.white_dwarf_radius": "derived"
+    },
+    "opaque_bits": 0.0,
+    "opaque_files": 0,
+    "parameter_bits": 0.0,
+    "parameters": {},
+    "parameters_total": 0,
+    "source_bytes": 239,
+    "string_bits": 0.0
+   },
+   "net_bits": 0.0,
+   "own_PASS": 0,
+   "own_breadth": 0.0,
+   "packs": {
+    "atomic": {
+     "PASS": 0,
+     "answered": 0,
+     "available": 3215.288060574768,
+     "closeness": 0.0,
+     "distinct_closeness": 0.0,
+     "evals": 5,
+     "marginal": 0,
+     "matched": 0.0,
+     "own_PASS": 0,
+     "own_answered": 0,
+     "own_closeness": 0.0,
+     "own_matched": 0.0
+    },
+    "cosmology": {
+     "PASS": 0,
+     "answered": 0,
+     "available": 683.7521593261993,
+     "closeness": 0.0,
+     "distinct_closeness": 0.0,
+     "evals": 8,
+     "marginal": 0,
+     "matched": 0.0,
+     "own_PASS": 0,
+     "own_answered": 0,
+     "own_closeness": 0.0,
+     "own_matched": 0.0
+    },
+    "dynamics": {
+     "PASS": 0,
+     "answered": 0,
+     "available": 317.63480613164677,
+     "closeness": 0.0,
+     "distinct_closeness": 0.0,
+     "evals": 7,
+     "marginal": 0,
+     "matched": 0.0,
+     "own_PASS": 0,
+     "own_answered": 0,
+     "own_closeness": 0.0,
+     "own_matched": 0.0
+    },
+    "galaxies": {
+     "PASS": 0,
+     "answered": 0,
+     "available": 9136.286081101796,
+     "closeness": 0.0,
+     "distinct_closeness": 0.0,
+     "evals": 3,
+     "marginal": 0,
+     "matched": 0.0,
+     "own_PASS": 0,
+     "own_answered": 0,
+     "own_closeness": 0.0,
+     "own_matched": 0.0
+    },
+    "gravity": {
+     "PASS": 0,
+     "answered": 0,
+     "available": 139.8151995955854,
+     "closeness": 0.0,
+     "distinct_closeness": 0.0,
+     "evals": 6,
+     "marginal": 0,
+     "matched": 0.0,
+     "own_PASS": 0,
+     "own_answered": 0,
+     "own_closeness": 0.0,
+     "own_matched": 0.0
+    },
+    "lorentz": {
+     "PASS": 0,
+     "answered": 0,
+     "available": 395.1616874745868,
+     "closeness": 0.0,
+     "distinct_closeness": 0.0,
+     "evals": 6,
+     "marginal": 0,
+     "matched": 0.0,
+     "own_PASS": 0,
+     "own_answered": 0,
+     "own_closeness": 0.0,
+     "own_matched": 0.0
+    },
+    "nuclear": {
+     "PASS": 0,
+     "answered": 0,
+     "available": 50244.84302003711,
+     "closeness": 0.0,
+     "distinct_closeness": 0.0,
+     "evals": 5,
+     "marginal": 0,
+     "matched": 0.0,
+     "own_PASS": 0,
+     "own_answered": 0,
+     "own_closeness": 0.0,
+     "own_matched": 0.0
+    },
+    "particle": {
+     "PASS": 0,
+     "answered": 0,
+     "available": 2238.9226834304013,
+     "closeness": 0.0,
+     "distinct_closeness": 0.0,
+     "evals": 12,
+     "marginal": 0,
+     "matched": 0.0,
+     "own_PASS": 0,
+     "own_answered": 0,
+     "own_closeness": 0.0,
+     "own_matched": 0.0
+    }
+   },
+   "runtime_fit_bits": 0.0,
+   "summary": "The structure of a cold star held up by degenerate electrons: hydrostatic equilibrium in Newtonian gravity with the equation of state that the exclusion principle and special relativity give a zero-temperature electron gas (Chandrasekhar 1931, 1935). One part of the patchwork that theories/status-quo is, with its one answer borrowed from it unchanged. It is the only part of the status quo on this board whose one calculation draws on more than one sector: quantum statistics, special relativity and gravity. Its eval (cross/white-dwarf-mass-radius) has no data yet, so the row has no scored cell.",
+   "theory": "stellar-structure",
+   "theory_seconds": 0,
    "version": "0.1",
    "versus_reference": {
     "answers": 0,

@@ -135,6 +135,11 @@ def build(record=False):
             specs[eval_id] = evalspec.load_spec(eval_id)[1]
         except Exception:
             eval_ids.remove(eval_id)
+    # An eval that no theory has a result for is a slot waiting for its data (the harness skips it): it is
+    # named under the tables and is not a row of the board, where an empty row would read as "nobody answers".
+    answered_evals = {eval_id for (_, eval_id) in results}
+    slots = [eval_id for eval_id in eval_ids if eval_id not in answered_evals]
+    eval_ids = [eval_id for eval_id in eval_ids if eval_id in answered_evals]
     counted = {eval_id for eval_id in eval_ids if specs[eval_id].get("counts", True)}
     available_bits = {}
     for (_, eval_id), cell in results.items():
@@ -282,6 +287,7 @@ def build(record=False):
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
                         "counts": bool(specs[eval_id].get("counts", True))} for eval_id in eval_ids],
              "theories": summaries,
+             "slots": [{"id": eval_id, "title": specs[eval_id]["title"]} for eval_id in slots],
              "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],
                                                 "marginal": cell["score"]["all"].get("marginal"),
                                                 "closeness": cell["score"]["all"]["closeness"],
@@ -370,6 +376,9 @@ def render(board, results, specs):
             f"{versus['differ_firm_pass']} of {differing}", str(versus["reference_silent"])]
         lines.append(f"| `{row['theory']}` | {row['kind']} | {versus['answers']} | " + " | ".join(compare)
                      + f" | **{_pct(row['breadth'])}** | {'–' if is_reference else _pct(row['distinct_breadth'])} | {row['counted_PASS']} | {versus['own_stated']} | " + " | ".join(cells) + " |")
+    if board.get("slots"):
+        lines += ["", "Slots without data (skipped by the harness until their data exist; not on the board): "
+                  + "; ".join(f"`{slot['id']}` ({slot['title']})" for slot in board["slots"]) + "."]
     lines += ["",
              "## Theories", "",
              "| theory | kind | pass | partial | tension | fail | out of scope | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |",

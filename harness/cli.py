@@ -154,6 +154,8 @@ def command_doctor(arguments):
             evaluation = evalspec.load(eval_id)
             problems = selftest_module.check_provenance(evaluation)
             print(f"  {'ok  ' if not problems else 'WARN'} {eval_id}: {len(evaluation.cases)} cases{'; ' + '; '.join(problems) if problems else ''}")
+        except evalspec.DataMissing as error:
+            print(f"  SKIP {eval_id}: {error}")
         except Exception as error:
             print(f"  FAIL {eval_id}: {type(error).__name__}: {error}")
     return 0
