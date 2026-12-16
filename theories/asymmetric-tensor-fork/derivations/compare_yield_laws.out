@@ -1,0 +1,6 @@
+a0 = c^2/(2 pi R_h0) = 1.1036e-10 m/s^2 (R_h0 = 4200.4 Mpc); dev galaxies: 104; nothing fitted
+law nu(y), y = g_N/a0                                 median chi2/n  pooled chi2/n    excess at Saturn, m/s^2
+abrupt, pointwise max(1, 1/sqrt(y))   [manuscripts]            2.01           8.93                  0.000e+00
+1/2 + sqrt(1/4 + 1/y)                 ['simple']               1.82           4.74                  1.104e-10
+sqrt(1/2 + sqrt(1/4 + 1/y^2))         ['standard']             1.82           5.44                  9.368e-17
+1/(1 - exp(-sqrt(y)))                 [fork, F1]               1.84           4.69                  0.000e+00

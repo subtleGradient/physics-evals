@@ -21,7 +21,9 @@ be seen in the solar system).  This function is the simplest one known to me wit
 property and the two limits; it is also the fitting function of McGaugh, Lelli and
 Schombert (2016), which its authors chose on the SPARC galaxies.  That choice is
 therefore charged to the fork as data-informed (theory.yaml, 'charges'), not claimed
-as a derivation.  No number is added: a0 is still c^2 / (2 pi R_h0).
+as a derivation.  No number is added: a0 is still c^2 / (2 pi R_h0).  What three alternatives with
+the same limits do on the dev split is recorded in derivations/compare_yield_laws.out: the smooth
+ones agree to 0.02 in the median chi2/n, so the galactic verdict does not hang on this form.
 """
 import math
 
