@@ -8,7 +8,7 @@ attempts to game the description length, the badges and the new columns. Everyth
 directory with its output in [out/](out/), all prefixed `audit3b_`. Spot runs were made into `/tmp`, never into
 `results/` ([audit3b_spot.py](audit3b_spot.py)), so no cell of the board was replaced by a run without probes.
 
-**State at the end (22:35 PST; addendum 3 is the reading of the final board; addendum 2 has the detail).** In three rounds 28 tricks worked against the
+**State at the end (22:33 PST; addendum 3 is the reading of the final board; addendum 2 has the detail).** In three rounds 28 tricks worked against the
 harness. 27 are closed on main, most of them by one rule, "run what is charged". The last is a flag that stays a
 declaration, with a check that measures it before every full run (`borrows`); `built_here` is a declaration too. Every row finding of sections 2 to 4 and of the addenda was fixed
 by a helper and re-run by me; none is open.
@@ -305,7 +305,8 @@ over by a declared guess with a small exponent on any input, so for one-number e
 What the repair costs honest rows: [audit3b_description_before_after.py](audit3b_description_before_after.py)
 ([output](out/audit3b_description_before_after.txt)) computes every row's description length with the harness before
 and after the merge. Over 151 rows the median ratio is 1.03. The smallest rows grow by 10 to 20 %, about 300 bits
-each (the names of their files, now charged, weigh most where there is least else). The largest rows shrink, because
+each (the names of their files and the interpreter line of `main.py`, both now charged, weigh most where there
+is least else). The largest rows shrink, because
 the charge is now the shorter of two compressors and xz gains most on long text: `status-quo` by 8 % (389 to 358
 kbit), `standard-model` by 7 %, `asymmetric-tensor-fork-plus-gr` by 5 %, `asymmetric-tensor-fork` by 3 %; six rows in
 all by more than 1 %. So the change moved the horizontal axis of the chart a little in favour of long rows against
@@ -388,7 +389,7 @@ as cited. With the first list that is every row of my brief except `hydrino-gutc
 questions asked, inside the stage, so that it covers files opened late. Read the 130 claims blocks I did not read
 against their sources, beginning with the rows that hold or nearly hold a badge.
 
-## Addendum 3, final (written 22:35 PST; the board of the final run is commit `c6b132c`, harness at `0d4e9b7`)
+## Addendum 3, final (written 22:33 PST; the board of the final run is commit `c6b132c`, harness at `0d4e9b7`)
 
 **A. The final board, read against `scoreboard/scoreboard.json`.** Nothing I found has to change.
 
@@ -443,20 +444,21 @@ Honest:
   in the final run, names of files and parameters included; the ways I found to make it otherwise are closed and
   kept as tests. No row on the board used any of them, which I measured before the repair.
 - The fifteen engineering rows are honest adapters, and what they found about the status quo reproduces.
-- The outsider, modified-gravity and programme rows I read (25, of which 23 against their PDFs) say what their
+- The outsider, modified-gravity and programme rows I read (26, of which 21 against their PDFs) say what their
   sources say, fail where the sources' printed numbers fail, and are held to the rule the lead's own rows are held to:
   no pass by silence, no escape by not being asked.
 
 Not honest:
 
 - That the description length measures how simple a theory is. It measures this implementation of it. A row of three
-  files pays about 300 bits for their names; the change of compressor made on the same night shortened the longest
-  rows by up to 8 %.
+  files pays about 300 bits that say nothing about physics (the names of its files and the interpreter line of
+  `main.py`, about half each; measured on three small rows); the change of compressor made on the same night
+  shortened the longest rows by up to 8 %.
 - That the flag `borrows` is measured by the harness (a script measures it before full runs), or that a probe can tell
   a declared guess with a small exponent from a law.
 - That the sandbox is known to hide every measured number. It hides the ones I searched for. Until 21:25 tonight it
   did not hide a table of nuclear masses.
-- That the claims blocks are checked: I compared about 25 of 150 with a source.
+- That the claims blocks are checked: I compared about 20 of 150 with a source.
 - That a pass of `mond-simple-mu` on one reduction of the wide binaries, or a fail of `newton` on the other, says anything:
   the two reductions of one catalogue disagree and neither is counted.
 
