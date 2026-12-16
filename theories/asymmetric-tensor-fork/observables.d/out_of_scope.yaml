@@ -66,3 +66,8 @@ observables:
   pipe.friction_factor: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   ions.drift_pressure_over_diffusion: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
   photon.zero_delay_coincidences: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  atom.valence_level_binding_energy: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  atom.series_member_binding_energy: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  atom.valence_doublet_splitting: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  nucleus.alpha_half_life: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}
+  nucleus.magnetic_moment: {status: postulated, module: modules/out_of_scope.py, note: "abstains: the reason is in modules/out_of_scope.py"}

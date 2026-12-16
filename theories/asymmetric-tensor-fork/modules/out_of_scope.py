@@ -22,6 +22,7 @@ NO_EARLY_UNIVERSE = "the coasting expansion law has no matter term and no sound 
 NO_WEAK_OR_COLOUR = "nothing in K1-K7 carries a weak or a colour charge (the manuscripts' formulas for the strong coupling and the scalar mass were dropped in session 2)"
 NO_NUCLEI = "no nuclear sector in the fork (the author's nuclear tables are theories/asymmetric-tensor-tables)"
 NO_MATTER = "no theory of condensed matter: K1-K7 contain no statistical mechanics and no exclusion principle"
+NO_MANY_ELECTRONS = "K6 has one- and two-electron closures only; a level of sodium's valence electron needs a rule for how the ten inner electrons screen the nucleus, which the fork does not have"
 
 REASONS = {
     "circuit.natural_frequency": MAXWELL,
@@ -55,7 +56,10 @@ REASONS = {
         "decay.leptonic_rate", "decay.lifetime_from_boson_masses", "hadron.exotic_mass", "hadron.glueball_mass",
         "hadron.multiplet_mass", "jets.four_jet_angles", "jets.three_jet_energy_sharing", "jets.three_jet_fraction_scaling",
         "neutrino.oscillation_parameters", "qcd.colour_factors", "unification.alpha_s")},
-    **{name: NO_NUCLEI for name in ("nn.np_total_cross_section", "nucleus.gamma_line", "nucleus.neutron_skin", "photon.spectrum_feature")},
+    **{name: NO_NUCLEI for name in ("nn.np_total_cross_section", "nucleus.gamma_line", "nucleus.neutron_skin", "photon.spectrum_feature",
+                                    "nucleus.alpha_half_life", "nucleus.magnetic_moment")},
+    **{name: NO_MANY_ELECTRONS for name in ("atom.valence_level_binding_energy", "atom.series_member_binding_energy")},
+    "atom.valence_doublet_splitting": NO_MANY_ELECTRONS + "; and a doublet is an interval within a shell, on which the fork has no statement",
     **{name: NO_MATTER for name in (
         "fluid.sound_speed", "optics.index_from_absorption", "optics.metal_index_extrapolation", "phase.coexistence_slope",
         "superfluid.vortex_dipole", "triboelectric.charge_density", "viscoelastic.shear_loss_peak")},
