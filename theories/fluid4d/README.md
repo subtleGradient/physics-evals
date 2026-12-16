@@ -21,7 +21,8 @@ sectors. It has nothing on the board that is its own and passes firmly:
 - Its primordial tilt is Starobinsky's.
 - Its galaxy law is MOND's interpolating function (the one McGaugh, Lelli and Schombert fitted to
   SPARC) with a₀ tied to Λ. These are the only cells that are nobody else's, and none of them is a
-  firm pass: two are marginal and in-sample, and on later lensing data the zero point is 14 to 15% low.
+  firm pass: the two counted ones are marginal (one of them in-sample), and on later lensing data the
+  zero point is 14 to 15% low.
 - It is a **local classical field theory**. It answers the Bell and GHZ tests with the local bounds and
   **fails** all four counted ones.
 - Atoms, nuclei, particles, electromagnetism (but for the kinematics of the light cone) and bulk
@@ -34,7 +35,7 @@ sectors. It has nothing on the board that is its own and passes firmly:
 | | |
 |---|---|
 | firm passes that are the model's own and that the status quo lacks | **0** |
-| firm passes identical to someone else's answer | **30** (28 run from the status quo's code; the primordial tilt is Starobinsky's; lensing mass = dynamical mass is every metric theory's) |
+| firm passes identical to someone else's answer | **30** (27 run from the status quo's code; Fizeau's drag is the status quo's calculation written again and declared so; the primordial tilt is Starobinsky's; lensing mass = dynamical mass is every metric theory's) |
 | consequences of the model's own postulates that fail | **4** counted (three Bell tests and the GHZ test); shown and not counted: delayed choice, one lensing reduction (FAIL) and another (TENSION); not scored: the tie a₀(Λ) run from galaxies to cosmology (Known failures, item 4) |
 
 Version 0.5 is smaller than 0.4 and answers fewer questions, on purpose. Sixteen cells that 0.4
