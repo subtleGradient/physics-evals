@@ -10,6 +10,7 @@ question: >
   located in the raw channel counts of five measured spectra, on an energy scale
   calibrated with full-energy peaks only.
 observable: photon.spectrum_feature
+selected_for: [status-quo, compton-1923]   # their answers were known to the person who built the eval, and the search windows are centred on them
 inputs:
   feature: >
     which feature: single_escape, double_escape, compton_edge (each belongs to a full-energy line) or

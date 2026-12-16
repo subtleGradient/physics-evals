@@ -79,6 +79,15 @@ wide. A feature elsewhere would not have been found. So the eval measures the po
 that are there (to 0.03 to 0.2 keV for peaks, 4 keV for the edge). It does not establish that there are
 no others. A theory that puts an escape peak 100 keV away is scored against the peak that was found.
 
+Because the windows are centred on the status quo's answers, which were known when the eval was built,
+the eval names `status-quo` and `compton-1923` under `selected_for`: their cells are flagged
+`selected` and are not counted among passes that could have failed. What the windows do to the test
+is this. They cannot produce agreement at the level scored (a window 30 keV wide does not put a peak
+within 0.05 keV of anything), so the pass is a real check of the numbers m c² and 2m c². They do
+decide which bump is called the feature, so the eval cannot catch a theory that is right about a
+feature the search never looked for, and it cannot show that the textbook's list of features is
+complete.
+
 ## What was found, and what was dropped
 
 | case | keV | from |
