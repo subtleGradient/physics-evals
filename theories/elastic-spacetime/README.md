@@ -26,7 +26,7 @@ contradict.
   Eq. (32). Fitted to the Union supernovae: a₀ = 1.97 ± 0.04, ψ = 10.1 ± 0.3, reduced χ² 1.017 against 1.019
   for ΛCDM "using the same two-steps optimization process" (pp.16–17); H₀ = 64 ± 35 km/s/Mpc and
   B = (3 ± 2) × 10⁻⁵² m⁻² (p.17).
-- **Computed here** (`derivations/numbers.py`, from the two printed numbers): today the matter term is 0.444
+- **Computed here** (`derivations/shares_today.py`, from the two printed numbers): today the matter term is 0.444
   of the total and the strain 0.556, of which the radiation-like part is 0.067 of the total; deceleration
   parameter q₀ = −0.72.
 
@@ -44,6 +44,25 @@ what it was fitted to and fails the first independent check of its expansion his
 likely worse: a radiation-like strain term that is 6.7% of the total today would be about half of the
 total at z = 9 and would dominate the early universe, which the paper presents as a feature ("initial
 inflation").
+
+## As published, and as refitted here
+
+ΛCDM's numbers on this board are refitted in this repository to the counted evals (cells flagged in-sample);
+this row is scored with its authors' fit of 2009. To compare the two treatments, the pack's fitting rule
+(joint fit to every counted cosmology eval the row answers) was applied to this row as well
+(`derivations/refit_here.py`, output in `derivations/refit_here.out`). The row's answers are **not** changed.
+
+| a₀, ψ | Pantheon+ nodes (19) | DES Dovekie nodes (19) | DESI DR2 BAO (12) | sum |
+|---|---|---|---|---|
+| 1.97, 10.1, as published (the row's answer) | χ² 47.3 | 35.6 | 710.6 | 793.4 |
+| refitted here: no interior optimum; the fit runs to a₀ → ∞ with ψ/a₀³ ≈ 1.35 (stopped at the edge of the allowed range, a₀ = 7.2, ψ = 500) | 29.4 | 19.2 | 14.2 | 62.8 |
+
+The second line is flat ΛCDM. As a₀ grows, ζ = (1 + z)/a₀ → 0 and Eq. (32) becomes
+H² ∝ 3 + ψζ³ − 6ζ² + …: a constant plus matter, with Ω_m = (ψ/a₀³)/(3 + ψ/a₀³) = 0.31, and the curvature-like
+and radiation-like strain terms that make the model what it is switch off. Its χ² there equals `lambda-cdm`'s
+(31.1 + 21.7 + 10.3 = 63.2 in the last run). So the data scored here, given the freedom, remove the
+elastic signature rather than fix its size; the published values fit supernovae of 2008 and fail the BAO
+distances by a wide margin.
 
 ## What this means for the continuum rows of this repository
 

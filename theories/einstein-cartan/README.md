@@ -24,10 +24,14 @@ Mao, Tegmark, Guth and Cabi, arXiv:gr-qc/0608121 (test). Written by Claude (cont
 
 | observable | answer | whose |
 |---|---|---|
-| perihelion, deflection, Shapiro delay, redshift, geodetic precession, shadow | Schwarzschild geodesics | derived from Consequence 1; the numbers are general relativity's and could not be otherwise |
-| frame dragging | Lense–Thirring | borrowed from `status-quo`, on the same argument |
+| perihelion, deflection, Shapiro delay, redshift, geodetic precession, frame dragging, shadow | Schwarzschild geodesics, Lense–Thirring | general relativity's, **borrowed** from `status-quo` (as `general-relativity` borrows them) and marked `same_physics_as: general-relativity` |
+| speed and polarization of gravitational waves | light speed, tensor | the same: the vacuum equations are Einstein's |
 | spectral index and tensor ratio | **abstains** | the source computes no perturbations |
+| binary pulsars | not answered | the interior of a neutron star is dense spinning matter; the source gives no calculation |
 | everything else | out of scope | |
+
+One treatment for rows whose source says "in vacuum this is general relativity" (reviewer's ruling,
+2026-12-15): the cells are borrowed and declared, never retyped. `moffat-nonsymmetric-gravity` does the same.
 
 **Nothing in this repository tests the torsion of this theory.** Its own numbers (Ω_S, a_m) are about
 10⁻⁴⁶ s after a bounce and are not measured by anything. Mao et al. say the same from the other side: the

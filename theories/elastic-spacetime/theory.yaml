@@ -28,7 +28,7 @@ parameters:
 invokes:
   - {what: "a flat four-dimensional reference manifold against which the strain of space-time is defined", share_of_cosmic_energy: null, note: "arXiv:0903.4096 Sec. 3; not observable by itself"}
   - {what: "a cosmic defect, the singular event that fixes the Robertson-Walker symmetry", share_of_cosmic_energy: null, note: "arXiv:0903.4096 Sec. 4: 'the symmetry (and the defect) are a priori conditions'"}
-  - {what: "elastic energy of the strain, playing the role of dark energy", share_of_cosmic_energy: 0.56, note: "computed here from the printed a0 and psi: 1 - psi zeta0^3 / [3 (zeta0^2 - 1)^2 + psi zeta0^3] with zeta0 = 1/a0 (derivations/numbers.py)"}
+  - {what: "elastic energy of the strain, playing the role of dark energy", share_of_cosmic_energy: 0.56, note: "computed here from the printed a0 and psi: 1 - psi zeta0^3 / [3 (zeta0^2 - 1)^2 + psi zeta0^3] with zeta0 = 1/a0 (derivations/shares_today.py)"}
 stances:
   spacetime_dimensions: {value: 4, because: "arXiv:0903.4096 Sec. 3: a four-dimensional continuum with Lame coefficients lambda and mu"}
   singularities: {value: present, because: "arXiv:0903.4096 Sec. 4-5: the cosmic defect is a singular event, and the expansion rate diverges as a -> 0 (Eq. 24)"}

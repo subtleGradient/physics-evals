@@ -31,6 +31,11 @@ Written by Claude (context th-outsider), 2026-12-15. Nobody in this repository i
 | frame dragging | **abstains** | the paper has the static field only |
 | everything else | out of scope | a classical theory of the gravitational field; it says nothing about atoms, nuclei, particles, the expansion history or galaxies in this paper |
 
+The answered cells are general relativity's calculations, **borrowed** from `status-quo` (as `general-relativity`
+borrows them) and marked `same_physics_as: general-relativity`: where a source says "here the theory is general
+relativity", the cells are borrowed and declared, never retyped (reviewer's ruling, 2026-12-15;
+`einstein-cartan` does the same).
+
 **Nothing in this repository tests what is new in the theory.** Every answered cell is general relativity's
 number by the paper's own statement. What would test it: a shadow or a ringdown of a horizonless object
 (needs s and the paths of light in the full Wyman field), or a fifth force of range 1/μ coupled to the

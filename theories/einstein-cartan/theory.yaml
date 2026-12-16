@@ -15,7 +15,7 @@ command: [python3, main.py]
 constants: [c]
 parameters: []
 borrows:
-  status-quo: [modules/gravity.py]
+  status-quo: [modules/gravity.py, modules/dynamics.py, modules/lorentz.py]
 invokes:
   - {what: "torsion of spacetime, tied to the quantum spin of fermions", share_of_cosmic_energy: null, note: "never observed; Poplawski's torsion density parameter today is Omega_S = -8.6e-70 (arXiv:1007.0587 Eq. 23, p.4), negative and far below anything measurable"}
   - {what: "a closed universe that bounced from a contracting phase, possibly the interior of a black hole in another universe", share_of_cosmic_energy: null, note: "arXiv:1007.0587 abstract and p.5; no observable consequence is computed in the paper"}
@@ -29,34 +29,66 @@ observables:
   orbit.perihelion_advance:
     status: derived
     module: modules/gravity.py
-    from: ["Cartan's equations are algebraic: torsion = kappa x spin tensor (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)", "hence the Schwarzschild geometry outside a body"]
-    note: identical to general relativity's; the cell cannot tell the two theories apart
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["torsion = kappa x spin tensor, algebraically (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)"]
+    note: "general relativity's calculation, borrowed from theories/status-quo: the Schwarzschild geometry"
   light.deflection:
     status: derived
     module: modules/gravity.py
-    from: ["the same: vacuum equations are Einstein's"]
-    note: identical to general relativity's
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["torsion = kappa x spin tensor, algebraically (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)"]
+    note: "general relativity's calculation, borrowed from theories/status-quo: the Schwarzschild geometry"
   light.shapiro_delay:
     status: derived
     module: modules/gravity.py
-    from: ["the same: vacuum equations are Einstein's"]
-    note: identical to general relativity's
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["torsion = kappa x spin tensor, algebraically (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)"]
+    note: "general relativity's calculation, borrowed from theories/status-quo: the Schwarzschild geometry"
   clock.gravitational_redshift:
     status: derived
     module: modules/gravity.py
-    from: ["the same: vacuum equations are Einstein's"]
-    note: identical to general relativity's
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["torsion = kappa x spin tensor, algebraically (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)"]
+    note: "general relativity's calculation, borrowed from theories/status-quo: the Schwarzschild geometry"
   bh.shadow_diameter:
     status: derived
     module: modules/gravity.py
-    from: ["the same: vacuum equations are Einstein's, so the exterior of a collapsed body is Schwarzschild's whatever replaces the singularity inside"]
-    note: identical to general relativity's
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["torsion = kappa x spin tensor, algebraically (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)"]
+    note: "general relativity's calculation, borrowed from theories/status-quo: the exterior of a collapsed body is Schwarzschild's whatever replaces the singularity inside"
   gyro.precession:
     status: derived
     module: modules/gravity.py
     borrows: status-quo
-    from: ["the same: vacuum equations are Einstein's", "a gyroscope without net quantum spin couples to the metric alone (Mao, Tegmark, Guth and Cabi, arXiv:gr-qc/0608121, abstract: in Einstein-Cartan theory torsion 'couples only to the intrinsic spin of elementary particles, not to rotational angular momentum')", "frame dragging: the Lense-Thirring formula, borrowed from theories/status-quo"]
-    note: identical to general relativity's; Gravity Probe B is a test of the non-standard torsion theories of gr-qc/0608121, not of this one
+    same_physics_as: general-relativity
+    from: ["torsion = kappa x spin tensor, algebraically (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)"]
+    note: "general relativity's calculation, borrowed from theories/status-quo: geodetic precession and the Lense-Thirring rate; a gyroscope without net quantum spin does not feel torsion (Mao, Tegmark, Guth and Cabi, arXiv:gr-qc/0608121, abstract). Gravity Probe B tests the non-standard torsion theories of that paper, not this one"
+  gw.speed:
+    status: derived
+    module: modules/gravity.py
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["torsion = kappa x spin tensor, algebraically (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)"]
+    note: "general relativity's calculation, borrowed from theories/status-quo: linearized vacuum equations are Einstein's"
+  gw.potential_delay:
+    status: derived
+    module: modules/gravity.py
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["torsion = kappa x spin tensor, algebraically (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)"]
+    note: "general relativity's calculation, borrowed from theories/status-quo: waves and light on null rays of the same metric"
+  gw.polarization_content:
+    status: derived
+    module: modules/gravity.py
+    borrows: status-quo
+    same_physics_as: general-relativity
+    from: ["torsion = kappa x spin tensor, algebraically (arXiv:1007.0587 Eq. 3)", "'If the spin vanishes, (5) reduces to the standard Einstein equations' (same, p.2)"]
+    note: "general relativity's calculation, borrowed from theories/status-quo: linearized vacuum equations are Einstein's: two tensor polarizations"
   cosmo.primordial_spectrum:
     status: postulated
     module: modules/cosmology.py

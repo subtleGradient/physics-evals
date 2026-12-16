@@ -1,0 +1,12 @@
+as published:  f_v0 = 0.778
+refitted here: f_v0 = 0.8556  (jointly on cosmology/des-dovekie-nodes, cosmology/pantheonplus-nodes)
+
+eval                                     dof  chi2 as published  chi2 refitted   role of the eval in the refit
+cosmology/des-dovekie                   1819            1638.06        1633.40   not counted (another reduction or an older release of data that are counted)
+cosmology/des-dovekie-nodes               19              22.74          18.08   fitted on this (in-sample)
+cosmology/des-sn5yr-nodes                 19              24.31          24.63   not counted (another reduction or an older release of data that are counted)
+cosmology/pantheonplus                  1589            1411.77        1408.05   not counted (another reduction or an older release of data that are counted)
+cosmology/pantheonplus-nodes              19              35.66          31.70   fitted on this (in-sample)
+cosmology/union3-nodes                    21              22.57          25.26   not counted (another reduction or an older release of data that are counted)
+
+sum over the evals fitted on: as published 58.41, refitted 49.77

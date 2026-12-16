@@ -65,6 +65,34 @@ tested: it is on the board for its stances and for what it assumes.
   metric of a Fermi-point liquid is symmetric; gauge fields arise as separate collective variables (the
   position of the Fermi point), not as the antisymmetric part of the metric.
 
+## The analogue-gravity papers in the same upload folder
+
+`~/Uploads/05_arxiv-continuum-analogue-torsion/analogue-gravity/` holds Visser's derivation of the acoustic
+metric (gr-qc/9712010), the review by Barceló, Liberati and Visser (gr-qc/0505065) and Steinhauer's
+observation of Hawking radiation in a Bose–Einstein condensate (arXiv:1510.00621). They are not a theory of
+nature and get no row, but they are the closest published relatives of `fluid3d-river` and `fluid4d`:
+
+- **What is established.** "If the fluid is barotropic and inviscid, and the flow is irrotational ... then the
+  equation of motion for the velocity potential describing a sound wave is identical to that for a minimally
+  coupled massless scalar field propagating in a (3 + 1)-dimensional Lorentzian geometry"; the acoustic
+  metric "depends algebraically on the density, flow velocity, and local speed of sound" (Visser, abstract).
+  Sonic horizons radiate: Steinhauer measures a Hawking temperature k_B T_H = 0.36 m c_out² (1.2 nK), "slightly
+  above the range of predicted approximate maximum values 0.25–0.32 m c_out²" (p.15), and entanglement of the
+  pairs. No eval was built from it: the paper prints no error on the temperature, and the prediction needs a
+  Bogoliubov calculation for the measured flow profile.
+- **The three limits a continuum row must face.** (1) "In the acoustic paradigm we have no analogue for the
+  Einstein equations" (Visser, p.20): the metric is kinematics; its dynamics is the fluid's. (2) "In a completely
+  general (3+1)-dimensional Lorentzian geometry the metric has 6 degrees of freedom per point ... the acoustic
+  metric has, at most, 3 degrees of freedom per point in spacetime. The equation of continuity actually
+  reduces this to 2 ... the simple acoustic metric ... can, at best, reproduce some subset of the generic
+  metrics of interest in general relativity" (review, PDF p.19); the review speaks of "the impossibility of
+  casting the Kerr geometry in acoustic form" (PDF p.34). A continuum row whose medium is a simple fluid
+  owes an account of rotating bodies (`gravity/gyroscope-precession`, frame dragging). (3) Viscosity, dispersion or a second
+  wave speed break the acoustic Lorentz invariance (Visser, Sec. on viscosity, p.26); in a solid
+  "longitudinal modes travel at a different speed (typically faster) than do transverse modes ... this model
+  is not particularly useful if one is trying to simulate special relativistic kinematics with its universal
+  speed of light" (review, PDF p.73). That last sentence applies to every elastic-solid model of space.
+
 ## Who is favoured by this row existing
 
 Nobody on the score: one insensitive pass. The stance table is fuller for it. Zloshchastiev's logarithmic

@@ -1,0 +1,18 @@
+as published:  a0 = 1.97, psi = 10.1
+refitted here: a0 = 7.182, psi = 500  (jointly on cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes)
+
+eval                                     dof  chi2 as published  chi2 refitted   role of the eval in the refit
+cosmology/des-dovekie                   1819            1650.89        1634.51   not counted (another reduction or an older release of data that are counted)
+cosmology/des-dovekie-nodes               19              35.58          19.20   fitted on this (in-sample)
+cosmology/des-sn5yr                     1828            1668.84        1648.72   not counted (another reduction or an older release of data that are counted)
+cosmology/des-sn5yr-nodes                 19              51.77          31.68   not counted (another reduction or an older release of data that are counted)
+cosmology/desi-dr1-bao                    11             257.49          13.97   not counted (another reduction or an older release of data that are counted)
+cosmology/desi-dr2-bao                    12             710.56          14.20   fitted on this (in-sample)
+cosmology/pantheonplus                  1589            1422.91        1405.37   not counted (another reduction or an older release of data that are counted)
+cosmology/pantheonplus-nodes              19              47.30          29.42   fitted on this (in-sample)
+cosmology/sdss-eboss-bao                  12             200.94          11.27   not counted (another reduction or an older release of data that are counted)
+cosmology/union3-nodes                    21              38.96          27.99   not counted (another reduction or an older release of data that are counted)
+
+NOTE: the refit ran to the edge of the allowed range in psi: there is no interior optimum.
+
+sum over the evals fitted on: as published 793.44, refitted 62.82

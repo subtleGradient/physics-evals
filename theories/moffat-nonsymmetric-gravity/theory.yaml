@@ -14,6 +14,8 @@ summary: >
 command: [python3, main.py]
 constants: [c]
 parameters: []
+borrows:
+  status-quo: [modules/gravity.py, modules/dynamics.py, modules/lorentz.py]
 invokes:
   - {what: "an antisymmetric part g_[mu nu] of the metric, a massive spin-1+ field of range 1/mu", share_of_cosmic_energy: null, note: "never observed; the paper requires 1/mu much larger than 2m for its static solution (Sec. 5) and gives no value"}
   - {what: "a dimensionless constant of integration s in the static solution of every body", share_of_cosmic_energy: null, note: "gr-qc/9411006 Eq. (5.9); not fixed by the theory"}
@@ -27,26 +29,36 @@ observables:
   orbit.perihelion_advance:
     status: derived
     module: modules/gravity.py
+    borrows: status-quo
+    same_physics_as: general-relativity
     from: ["static solution in the short-range approximation takes the Schwarzschild form for 2m/r < 1, s m^2/r^2 < 1 (gr-qc/9411006 Eq. 5.10)", "test bodies on geodesics of the symmetric part (assumed here: the paper says only that the theory 'satisfies the standard gravitational experimental tests', Sec. 6)"]
     note: identical to general relativity's by the paper's own statement; this cell is not a test of what is new in the theory
   light.deflection:
     status: derived
     module: modules/gravity.py
+    borrows: status-quo
+    same_physics_as: general-relativity
     from: ["the same metric (Eq. 5.10)", "light on null geodesics of the symmetric part (assumed here)"]
     note: identical to general relativity's
   light.shapiro_delay:
     status: derived
     module: modules/gravity.py
+    borrows: status-quo
+    same_physics_as: general-relativity
     from: ["the same metric (Eq. 5.10)", "light on null geodesics of the symmetric part (assumed here)"]
     note: identical to general relativity's
   clock.gravitational_redshift:
     status: derived
     module: modules/gravity.py
+    borrows: status-quo
+    same_physics_as: general-relativity
     from: ["the same metric (Eq. 5.10)", "ideal clocks read the proper time of the symmetric part (assumed here)"]
     note: identical to general relativity's
   gyro.precession:
     status: derived
     module: modules/gravity.py
+    borrows: status-quo
+    same_physics_as: general-relativity
     from: ["the same metric (Eq. 5.10), parallel transport"]
     note: the geodetic case; abstains on frame dragging (the paper gives the static field only)
   bh.shadow_diameter:
@@ -58,11 +70,15 @@ observables:
   gw.speed:
     status: derived
     module: modules/waves.py
+    borrows: status-quo
+    same_physics_as: general-relativity
     from: ["'the symmetric equations are the usual Einstein field equations in the linear approximation' (gr-qc/9411006 Sec. 3)"]
     note: zero difference from light; the antisymmetric field is massive and does not reach the wave zone at long range
   gw.polarization_content:
     status: derived
     module: modules/waves.py
+    borrows: status-quo
+    same_physics_as: general-relativity
     from: ["the same statement: the long-range waves are those of linearized general relativity (tensor)"]
     note: tensor modes present
 references:
