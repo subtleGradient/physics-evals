@@ -16,12 +16,13 @@ Written 2026-12-16 (UTC). Sources surveyed: `Uploads/19_gutenberg-history-of-phy
 | electromagnetism/inverse-square-maxwell-1879 | 1879 | electromagnetism | yes | as 1773, 430 times tighter | PASS, 0 |
 | electromagnetism/hertz-wave-speed-air | 1888 | electromagnetism | no (an exhibit; Hertz disowned the number) | Maxwell's field against action at a distance | PASS, 0.10 |
 | electromagnetism/blackbody-radiation-constants | 1912 | thermal, quantum, electromagnetism | no (error model widened after a run, on review) | Planck against Wien 1896 and Rayleigh-Jeans | PASS 1.30 under the adopted rule; TENSION 3.43 under the first |
+| matter/brownian-ne-fletcher-1911 | 1911 | thermal, electromagnetism | yes | whether the heat motion of a visible drop and the force on its counted charge give the N e of electrolysis; error from the scatter of nine published drops | PASS, 0.02 |
 | atomic/rydberg-from-e-m-h-1924 | 1924 | quantum | yes | whether a theory gets the Rydberg constant from e, e/m and h measured without spectroscopy; errors as Millikan states them | PASS, 0.20 |
 
 Rows added: `descartes-vortex`, `inverse-distance-attraction`, `wien-1896`, `rayleigh-jeans`,
 `weber-action-at-a-distance`, `newton-earth-density-guess` (all historical); `maxwell-electrodynamics`
 (status-quo-part, borrows). Additive files in existing rows: `newton` (mechanics), `newton-sound` (air), `bohr`
-(rydberg), `status-quo` (history_mechanics, history_radiation, history_em, history_atomic). Also: `year` and `sectors` on the 80 evals that
+(rydberg), `status-quo` (history_mechanics, history_radiation, history_em, history_atomic, history_thermal). Also: `year` and `sectors` on the 80 evals that
 existed, with `evals/ERAS.md`.
 
 ## Data wish list
@@ -121,7 +122,12 @@ In order of what each would change.
   0.7 %. Reproducing the Schroedinger equation as an effective description (as hydrodynamic formulations do) passes
   and must be declared as the same physics as the status quo; a classical orbiting object radiates and has no
   discrete frequency; anything else has to produce the factor 2 pi^2 and the powers 1, 4 and -3.
-- **blackbody-radiation-constants.** The hardest of the ten for a classical continuum. A continuous medium has
+- **brownian-ne-fletcher-1911.** A medium that fluctuates on its own account (zero-point agitation, turbulence, a
+  stochastic background invoked to produce quantum behaviour) shakes a 300 nm drop as well as an electron. The
+  Brownian value of N e would then fall below the electrolysis value; it does not, to 2.6 %. The model has to show
+  that its fluctuations do not move a neutral or singly charged body of that size at room temperature, or are
+  already counted in kT. It also has to contain the atom of charge: a continuous electric fluid has no N e.
+- **blackbody-radiation-constants.** The hardest of the eleven for a classical continuum. A continuous medium has
   infinitely many modes; classical statistics gives each kT; the emission is infinite (row `rayleigh-jeans`).
   To pass, the model needs one of: a physical cutoff of the modes at high frequency with exactly the Planck
   form (a lattice spacing gives a cutoff but the wrong spectrum, and shows up as dispersion in
@@ -132,20 +138,24 @@ In order of what each would change.
 
 ## What is honest to claim and what is not
 
-- Honest: the board now has measurements from 1726 to 1924, ten evals of which seven are counted, and six
+- Honest: the board now has measurements from 1726 to 1924, eleven evals of which eight are counted, and six
   historical rivals that fail where history says they failed (plus one guess that passes by the accident of a midpoint). Every typed number was re-read in its source by the independent
   reviewer (review/typed_numbers_checked_3.md); the quotations from Hertz's Introduction were compared with the OCR
   text only, not with the page image.
 - Honest: every error model in these evals is ours, with two exceptions: Hertz's bounds, and the accuracies Millikan
-  states for e, h and e/m in the Rydberg eval.
+  states for e, h and e/m in the Rydberg eval, and the Brownian eval, whose error is the standard error of nine
+  published values.
   Each rule was written down before the theories were run, except the black-body peak, which was widened on
   review after one run; that eval is not counted and its README gives both verdicts.
 - Not honest to claim: that the status quo "passes the history of physics". Its passes here were all known in
   advance; two of them (sound, black body) rest on allowances in the error; the Hertz number is near c by a
   cancellation of errors its author admitted. What the evals measure is whether the rivals of each era are ranked
   below it, and they are.
-- Not honest to claim: that the board now has a counted cross-sector eval from this work. The one three-sector
-  eval is shown, not counted. `sound-speed-air` needs mechanics and heat but is tagged `thermal` alone under the
+- Honest, with its limit: there is now one counted eval from this work that needs two sectors in one relation,
+  `matter/brownian-ne-fletcher-1911` (thermal and electromagnetism). Its limit: the status quo's prediction is its
+  input (N e from Brownian movement equals N e from electrolysis), so the cell tests whether a row makes that
+  identification, to 2.6 %; it is one number; and the per-drop values were reduced with the relation under test.
+- Not honest to claim: that the three-sector black-body eval counts. It is shown, not counted. `sound-speed-air` needs mechanics and heat but is tagged `thermal` alone under the
   fixed list of sectors, and the Rydberg eval, whose inputs are electrical and whose formula is quantum, is tagged
   `quantum` alone by the convention of `evals/ERAS.md` (the Coulomb force inside an atom belongs to that sector).
   If the lead's convention differs, those two tags are the ones to change.
@@ -179,4 +189,4 @@ In order of what each would change.
   explanation; PASS 1.14, named under `selected_for`).
 - Eras after this work: before 1800, five evals of mine (three mechanics, aberration, Cavendish 1773) and one of
   another helper; 1800-1899, three (units ratio, inverse square 1879, Hertz); 1900-1929, two (black body, Rydberg);
-  1930-1974, none.
+  1930-1974, none. (Brownian 1911 is a third eval of 1900-1929.)
