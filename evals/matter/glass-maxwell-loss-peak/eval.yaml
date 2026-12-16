@@ -1,0 +1,89 @@
+id: matter/glass-maxwell-loss-peak
+title: Frequency of the shear loss peak of four glass-forming liquids from their viscosity and instantaneous shear modulus (Roskilde, measured)
+question: >
+  A viscous liquid is sheared sinusoidally with a small amplitude.  Its steady-flow viscosity divided by its
+  shear modulus at very high frequency is a time, measured on the same sample at each temperature.  At what
+  frequency is the dissipated part of the stress, the shear loss modulus, largest?
+observable: viscoelastic.shear_loss_peak
+inputs:
+  liquid: name of the liquid (a label; nothing else about the substance is given)
+  temperature_k: temperatures of the measurements, K (array)
+  viscosity_over_shear_modulus_s: "eta/G_inf at each temperature, s: the zero-frequency shear viscosity over the infinite-frequency shear modulus (the Maxwell time), both from the measured spectrum of that temperature (array)"
+outputs:
+  shear_loss_peak_frequency_hz:
+    unit: Hz
+    meaning: frequency f (not angular frequency) at which the imaginary part of the complex shear modulus G(f) has its maximum, at each temperature
+    prior: {kind: loguniform, lo: 1.0e-4, hi: 1.0e+6}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours (the archives give none for these quantities, see theory_laden), so the verdict is
+    a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.  The prior is
+    the ten decades a mechanical spectrometer and a rheometer cover between them.
+probes:
+  jitter: {inputs: [viscosity_over_shear_modulus_s], rel: 0.01, cases: 4}
+probes_note: >
+  The temperature is given for theories that use it; it is not jittered, because an answer that depends on
+  eta/G_inf alone is a legitimate one.  Two made-up liquids are asked and not scored.
+data:
+  - path: data/roskilde-glass/jcp136_081102_2012/5PPE_G.dat
+    sha256: b101f03f78cf75199ede7873a86346e17e856fac790b002ac48e381ee2ebf5cb
+    source: Roskilde "Glass and Time" data repository (glass.ruc.dk/data), copied unchanged from the archive in the owner's uploads; see data/roskilde-glass/PROVENANCE.md
+    cite: Jakobsen, Hecksher, Christensen, Olsen, Dyre & Niss, J. Chem. Phys. 136, 081102 (2012)
+  - path: data/roskilde-glass/jcp136_081102_2012/5PPE_tau_M.dat
+    sha256: 6f62d599a355606efcfddad88d7a8d83b1bb5d735416684d6485766a22bbe033
+    source: Roskilde "Glass and Time" data repository (glass.ruc.dk/data), copied unchanged from the archive in the owner's uploads; see data/roskilde-glass/PROVENANCE.md
+    cite: Jakobsen, Hecksher, Christensen, Olsen, Dyre & Niss, J. Chem. Phys. 136, 081102 (2012)
+  - path: data/roskilde-glass/jcp136_081102_2012/dc704_G.dat
+    sha256: 930f1a1d593e549333bf07f34720487ca0c326ff08a86494256d3e9c8dea9131
+    source: Roskilde "Glass and Time" data repository (glass.ruc.dk/data), copied unchanged from the archive in the owner's uploads; see data/roskilde-glass/PROVENANCE.md
+    cite: Jakobsen, Hecksher, Christensen, Olsen, Dyre & Niss, J. Chem. Phys. 136, 081102 (2012)
+  - path: data/roskilde-glass/jcp136_081102_2012/dc704_tauM.dat
+    sha256: 0ff188863f98b8c3b7df9cb6ea889baa5f66a4e808f45690d69d41338224b8c3
+    source: Roskilde "Glass and Time" data repository (glass.ruc.dk/data), copied unchanged from the archive in the owner's uploads; see data/roskilde-glass/PROVENANCE.md
+    cite: Jakobsen, Hecksher, Christensen, Olsen, Dyre & Niss, J. Chem. Phys. 136, 081102 (2012)
+  - path: data/roskilde-glass/jcp154_184508_2021/hexanetriol_ts_G
+    sha256: a1970fdca7638501a472d787ecd5682fda7c920c9502183a06d985e24e7e0ae0
+    source: Roskilde "Glass and Time" data repository (glass.ruc.dk/data), copied unchanged from the archive in the owner's uploads; see data/roskilde-glass/PROVENANCE.md
+    cite: Roed, Dyre, Niss, Hecksher & Riechers, J. Chem. Phys. 154, 184508 (2021)
+  - path: data/roskilde-glass/jcp154_184508_2021/hexanetriol_ts_etaGinf
+    sha256: 25cb4f03154d8017517356e6eb06a819cb75989d75de1df39a7b1df8c2ac80cd
+    source: Roskilde "Glass and Time" data repository (glass.ruc.dk/data), copied unchanged from the archive in the owner's uploads; see data/roskilde-glass/PROVENANCE.md
+    cite: Roed, Dyre, Niss, Hecksher & Riechers, J. Chem. Phys. 154, 184508 (2021)
+  - path: data/roskilde-glass/jcp154_184508_2021/squalane_ts_G
+    sha256: e84dcba3d7ea6dbd1bcd94a2b8a2f6ac29a2e749efedf3f50b24cdca05fd93e1
+    source: Roskilde "Glass and Time" data repository (glass.ruc.dk/data), copied unchanged from the archive in the owner's uploads; see data/roskilde-glass/PROVENANCE.md
+    cite: Roed, Dyre, Niss, Hecksher & Riechers, J. Chem. Phys. 154, 184508 (2021)
+  - path: data/roskilde-glass/jcp154_184508_2021/squalane_ts_etaGinf
+    sha256: 0ca5013c766ef6eead966da4fa729149fcb6e7e6884a23cc0eb5c154eca72143
+    source: Roskilde "Glass and Time" data repository (glass.ruc.dk/data), copied unchanged from the archive in the owner's uploads; see data/roskilde-glass/PROVENANCE.md
+    cite: Roed, Dyre, Niss, Hecksher & Riechers, J. Chem. Phys. 154, 184508 (2021)
+theory_laden:
+  - "Both sides come from one spectrum.  At each temperature the complex shear modulus G(f) of the sample
+    was measured from millihertz to tens of kilohertz with a piezoelectric shear-modulus gauge.  The loss-peak
+    frequency is read from G''(f); the viscosity is the low-frequency limit of G''/(2 pi f) and G_inf the
+    high-frequency limit of G'.  The absolute calibration of the gauge cancels in eta/G_inf and does not
+    enter a peak position."
+  - "G_inf is an extrapolation.  G' is still rising at the top of the measured band, so the
+    infinite-frequency modulus comes from the authors' extrapolation or fit, whose details are in the papers
+    and not in the files.  A different extrapolation moves eta/G_inf at every temperature of a liquid
+    together."
+  - "Error model (ours; the archives give no errors for these two time scales).  In decades of frequency:
+    0.031 uncorrelated per temperature (half a step of the frequency grid of the spectra, 16 points per
+    decade), and 0.041 common to all temperatures of one liquid (ten per cent on eta/G_inf for the
+    extrapolation).  The author of the eval had seen the measured ratios (0.78 to 1.5) before fixing these
+    numbers.  The verdict of a theory that predicts a ratio of exactly one depends on them: see the
+    sensitivity table in the README."
+  - "The peak is broad.  The loss maximum of these liquids is flat over a third of a decade, and squalane
+    has a secondary relaxation close above the main one; 'the frequency of the maximum' is well defined but
+    not sharply determined."
+  - "Linear response, ambient pressure, equilibrium liquid above the glass transition.  The 2012 data
+    (DC704, 5PPE) and the 2021 data (squalane, hexanetriol) come from the same laboratory and the same
+    type of gauge; four liquids are not a sample of all liquids."
+status_quo_note: >
+  Continuum mechanics has no theory of the relaxation spectrum of a liquid.  The textbook answer is Maxwell's
+  model (1867), one spring and one dashpot in series, G(w) = G_inf i w tau/(1 + i w tau) with
+  tau = eta/G_inf: the loss peaks at w tau = 1, that is f = G_inf/(2 pi eta), with no free number.  Real
+  viscous liquids have a broad, asymmetric loss peak and the model is known to be an idealization; the
+  measured peak lies between 0.78 and 1.5 times the Maxwell frequency here.
