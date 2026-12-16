@@ -3,12 +3,14 @@
 What a photon of a few hundred keV to a few MeV does in a detector: it scatters off an electron, it
 is absorbed by an atom, or it makes an electron and a positron. The first two evals of this pack take
 their targets from raw pulse-height spectra of germanium detectors, reduced here by code that is in
-the repository ([_shared.py](_shared.py)); nothing is typed from a paper.
+the repository ([_shared.py](_shared.py)). The third takes published measurements of the X-ray lines
+that atoms emit after absorbing a photon. Nothing is typed from a paper.
 
 | eval | observable | data | cases | counted |
 |---|---|---|---|---|
 | [compton-edge-hpge](compton-edge-hpge/README.md) | `photon.compton_edge` | the Compton edge of the 1461 keV line in a raw spectrum (becquerel samples, 2013) | 1 (+3 off-grid) | yes (measured here; error model ours, stated in advance) |
 | [pair-escape-peaks-hpge](pair-escape-peaks-hpge/README.md) | `photon.pair_peaks` | single- and double-escape peaks of 1461 and 2615 keV and the annihilation line in three raw spectra (2013 to 2017) | 5 (+4 off-grid) | yes (measured here; statistical and scale errors) |
+| [k-alpha-x-ray-lines](k-alpha-x-ray-lines/README.md) | `xray.k_alpha` | K-alpha-1 energy and doublet splitting of 89 elements, Mg to Fm (NIST X-ray Transition Energies, measured column) | 89 (+3 off-grid) | yes (published measurements and errors) |
 
 The observables and their fields are in [OBSERVABLES.md](OBSERVABLES.md).
 
