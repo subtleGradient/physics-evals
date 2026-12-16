@@ -1,0 +1,25 @@
+# A. D. V. Di Virgilio et al., "Underground Sagnac gyroscope with sub-prad/s rotation rate sensitivity: toward
+# General Relativity tests on Earth", arXiv:2003.11819v2 (Phys. Rev. Research 2, 032069 (2020)).
+# Text from pdftotext; the mean frequencies stand only in the legends of Fig. 2 (p.4), which pdftotext does
+# not extract, and were read on the page image (pdftoppm, 130 dpi).
+source_file: 12_arxiv-tabletop-classic-experiments/sagnac/GINGERINO-underground-Sagnac_2003.11819.pdf
+text: pdftotext-layout
+ring: {printed: "GINGERINO [17] is a 3.6 m-side", side_m: 3.6, where: p.2, what: "square ring laser, horizontal, underground at Gran Sasso"}
+scale_factor:
+  value: 5.6890
+  printed: "In the calculation, a scale factor S = 5.6890 × 106 rad/s/Hz is used, whose accuracy is dictated by the machining"
+  exponent: 6
+  where: p.3
+  what: "S = 4A/(L lambda) of eq. (1), f_s = S Omega cos(beta); its unit is Hz per (rad/s) (the paper prints rad/s/Hz)"
+latitude_rad: {value: 0.7409, printed: "one. The latitude of the underground laboratory is 0.7409 rad, whereas the analysis indicates a value of 0.7420 rad,", where: p.3}
+latitude_from_analysis_rad: {value: 0.7420, printed: "one. The latitude of the underground laboratory is 0.7409 rad, whereas the analysis indicates a value of 0.7420 rad,", where: p.3}
+orientation_offset_mrad: {value: 1, printed: "corresponding to an extra ≃ 1 mrad in the absolute orientation of the ring cavity.", where: p.3}
+orientation_statement: {printed: "is mainly due to the orientation of the cavity, in particular to the deviations of its plane with respect to the horizontal", where: p.3}
+relativistic_shift_uhz: {value: 0.130, printed: "to a shift in fs of 0.130 µHz.[5]", where: p.2, what: "expected general-relativistic contribution; far below this eval's error"}
+mean_frequencies_hz:
+  where: "Fig. 2, legends, p.4 (70 days from October 1, 2019)"
+  read_from: page image
+  sagnac_raw: {hz: 280.4008, legend: "omega_S0, mean value=280.4008", what: "the beat frequency after the first step (backscatter removed)"}
+  laser_systematics_subtracted: {hz: 280.4043, legend: "laser systematics subtracted, mean value=280.4043"}
+  geodetic: {hz: 280.3999, legend: "F_geo, mean value=280.3999", what: "after the regression, which is cross-calibrated to the IERS expectation at one data point; not an independent number"}
+  iers_expectation: {hz: 280.3999, legend: "F_IERS, mean value=280.3999"}

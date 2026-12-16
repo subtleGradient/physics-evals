@@ -1,0 +1,54 @@
+id: electromagnetism/sagnac-earth-rotation
+title: Beat frequency of a ring laser at rest on the rotating Earth (GINGERINO, Gran Sasso, 2019)
+question: >
+  Two laser beams travel in opposite senses around a square ring of mirrors that lies horizontally in a
+  laboratory at the given latitude and is fixed to the ground.  The ring's geometry is summarized by its
+  scale factor, four times its area divided by its perimeter and by the laser wavelength.  The two beams
+  are made to interfere.  At what frequency do they beat?
+observable: light.sagnac_beat_frequency
+era: einstein
+era_note: Sagnac's rotating interferometer (1913) and the Michelson-Gale measurement of the Earth's rotation with light (1925) tested how light travels in a rotating frame; the data are a ring laser of 2019.
+inputs:
+  ring_scale_factor_hz_per_rad_s: "4A/(L lambda): four times the area enclosed by the light path over its perimeter and the wavelength; a beat frequency per unit rotation rate about the normal of the ring, Hz per rad/s"
+  latitude_rad: geographic latitude of the laboratory, rad (the ring is horizontal, so this is the angle between its plane's normal and the equatorial plane)
+  earth_rotation_rate_rad_s: sidereal rotation rate of the Earth, rad/s
+outputs:
+  beat_frequency_hz:
+    unit: Hz
+    meaning: mean beat frequency of the two counter-propagating beams
+    prior: {kind: uniform, lo: -500.0, hi: 500.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: The prior spans the beat of a ring of this size at either pole; zero (light carried round with the Earth) is at its centre.
+probes:
+  jitter: {inputs: [ring_scale_factor_hz_per_rad_s, latitude_rad, earth_rotation_rate_rad_s], rel: 0.001, cases: 1}
+data:
+  - path: data/classic-experiments/gingerino_2020.yaml
+    sha256: 19df57df63a0de6d18ff8ac229d5ebf3a69b0f6700bf3b9ca74750125bd8bc5e
+    source: "typed from arXiv:2003.11819v2 (owner's file Uploads/12_arxiv-tabletop-classic-experiments/sagnac/GINGERINO-underground-Sagnac_2003.11819.pdf), pp.2-3; the mean frequencies read on the page image of Fig. 2 (p.4); checked by data/classic-experiments/check_typed_numbers.py except the figure legends"
+    cite: "A. D. V. Di Virgilio et al., Underground Sagnac gyroscope with sub-prad/s rotation rate sensitivity, Phys. Rev. Research 2, 032069 (2020), arXiv:2003.11819"
+theory_laden:
+  - "The target is the mean of the measured beat frequency over 70 days (280.4008 Hz, legend of Fig. 2a), after
+    the authors' removal of backscatter and before their regression against the expected Earth-rotation
+    signal.  The regression output (280.3999 Hz) is calibrated to the expectation at one data point and is
+    not used.  Subtracting modelled laser systematics moves the mean by 3.5 mHz, a hundredth of the error."
+  - "Error model, fixed before any theory was run: the ring's orientation.  The authors state that the
+    uncertainty of the proportionality between beat and rotation 'is mainly due to the orientation of the
+    cavity', and that their analysis indicates 'an extra ~ 1 mrad in the absolute orientation'.  One
+    milliradian is taken as the one-sigma error of the angle and turned into a frequency with
+    S Omega cos(latitude): 0.31 Hz, one part in 900.  This 1 mrad is the authors' reading of the very difference
+    between the expected and the measured mean, so a pass here says that the difference is of a size the
+    experimenters find unremarkable, not that the rate was checked to better than that."
+  - "The scale factor is the authors' (from the design side of 3.6 m and the wavelength, good to the
+    machining of the monument, 'tenths of millimeter'); the area, perimeter and wavelength are not given
+    separately in the source."
+  - "The Earth's rotation rate is an input (astropy's constant, 7.292115e-5 rad/s).  Polar motion, the
+    length of day and local tilts move the beat by less than 1e-4 Hz."
+  - "The ring is taken as horizontal and at rest on the ground; the general-relativistic terms (0.13 microhertz
+    according to the source) are far below the error."
+status_quo_note: >
+  Special relativity in a rotating frame, or equally a stationary ether: the two beams take different times
+  round a rotating loop, and the beat is (4A/(L lambda)) times the rotation rate through the ring,
+  S Omega sin(latitude) = 280.02 Hz.  Measured: 280.40 Hz, 1.3 standard errors above.  An ether carried round
+  with the Earth gives no beat at all and fails by 900 standard errors.

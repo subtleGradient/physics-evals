@@ -1,0 +1,7 @@
+# Added for evals/electromagnetism by pk-classic-em; theory.yaml is untouched.
+observables:
+  light.sagnac_beat_frequency:
+    status: derived
+    module: modules/sagnac.py
+    from: [light at c in the ether frame, a ring of mirrors rotating with respect to the ether]
+    note: f = (4A/(L lambda)) Omega sin(latitude), first order in the rotation; the same as special relativity's.

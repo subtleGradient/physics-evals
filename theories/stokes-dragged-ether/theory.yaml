@@ -22,5 +22,10 @@ observables:
     module: modules/drag.py
     from: ["the ether inside a moving body moves with the body", "light has speed c/n relative to the ether in the body", "Galilean addition of velocities"]
     note: x = 1, whatever the refractive index.
+  light.sagnac_beat_frequency:
+    status: derived
+    module: modules/sagnac.py
+    from: ["the ether near the Earth's surface is at rest with respect to the Earth, including its rotation"]
+    note: zero.  (An ether dragged in translation but not in rotation would be a different theory; Stokes's ether is irrotational far from the Earth and at rest at its surface.)
 references:
   - "G. G. Stokes, On the aberration of light, Phil. Mag. 27, 9 (1845), as described in the introduction of Michelson and Morley, Am. J. Sci. 31, 377 (1886) and of their 1887 paper (owner's Uploads/20_wikisource-original-papers)"

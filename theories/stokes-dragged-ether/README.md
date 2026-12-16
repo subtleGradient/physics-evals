@@ -15,15 +15,17 @@ the surface of the Earth the ether would be at rest with respect to the laborato
 | observable | answer | how |
 |---|---|---|
 | `light.drag_coefficient` | 1 | light in flowing water moves at c/n + w |
+| `light.sagnac_beat_frequency` | 0 | a ring fixed to the ground does not turn with respect to the ether at the ground |
 
 ## Known failures
 
-`electromagnetism/fizeau-drag`: the measured coefficient is 0.434 ± 0.02, not 1. Stellar aberration is
+`electromagnetism/fizeau-drag`: the measured coefficient is 0.434 ± 0.02, not 1.
+`electromagnetism/sagnac-earth-rotation`: a ring laser on the ground beats at 280.4 Hz, not 0. Stellar aberration is
 the other classical objection (a carried ether must be irrotational and slip at the Earth's surface, which
 Lorentz showed to be incompatible for an incompressible ether); no eval here asks it.
 
 ## What is not claimed
 
-The row answers one observable. The null result of the Michelson-Morley experiment, which this ether was
+The row answers two observables. The null result of the Michelson-Morley experiment, which this ether was
 kept alive to explain, is not answered here: the isotropy eval of the Lorentz pack asks for the response to
 a handle (the ratio of the limiting speed of matter to that of light) that this theory does not contain.

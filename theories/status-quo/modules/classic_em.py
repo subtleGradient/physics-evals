@@ -87,3 +87,18 @@ def gyromagnetic_g_factor(inputs, ctx):
     if SCANDIUM <= z <= ZINC:
         return {"gyromagnetic_g_factor": ELECTRON_SPIN_G}
     raise Abstain("only the rare earths (Hund's rules) and the iron group (quenched orbital moment) are worked out")
+
+
+# ---------------------------------------------------------------- light in a rotating frame
+
+@observable("light.sagnac_beat_frequency")
+def sagnac_beat_frequency(inputs, ctx):
+    """A closed light path of area A and perimeter L turns at Omega_n about its normal.  In the
+    inertial frame the mirrors move by v = Omega_n r during the transit, so the two senses differ
+    in round-trip time by 4 A Omega_n / c^2 (first order; the same in the rotating frame from the
+    Lorentz transformation, where it is the failure of clock synchronization round the loop).  In
+    a laser cavity each sense resonates at its own frequency, the fractional difference being the
+    fractional difference of optical length, and the beat is 4 A Omega_n / (L lambda).
+    On the Earth a horizontal ring at latitude phi has Omega_n = Omega sin(phi)."""
+    rate_through_ring = inputs["earth_rotation_rate_rad_s"] * math.sin(inputs["latitude_rad"])
+    return {"beat_frequency_hz": inputs["ring_scale_factor_hz_per_rad_s"] * rate_through_ring}
