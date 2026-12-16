@@ -26,6 +26,9 @@ observables:
     note: >
       The visible mass is what the borrowed law needs to produce the given dynamical mass at the inner
       radius.  The wave is then delayed less than the light by 2 G (M_dynamical - M_visible)/c^3 ln(D/r).
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# The class claims galaxies (rotation curves and lensing as with dark matter), the solar system as Newton, and gravitational waves in the field of the visible matter; only the GW170817 comparator is implemented (README.md).
+scope: [galaxies, dynamics, gravity]
 references:
   - "the enhancement function is that of theories/mond"
   - "LIGO, Virgo, Fermi GBM, INTEGRAL, arXiv:1710.05834, Sec. 4.3 (the test)"

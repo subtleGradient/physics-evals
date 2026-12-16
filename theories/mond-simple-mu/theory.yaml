@@ -23,6 +23,9 @@ observables:
     module: modules/dynamics.py
     from: ["mu(g/a0) g = g_N with mu(x) = x/(1+x), spherical symmetry, no external field"]
     note: g - g_N = [sqrt(g_N^2 + 4 a0 g_N) - g_N]/2, which tends to a0 for g_N >> a0
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# The same law as theories/mond with another interpolating function: the claim is MOND's (galaxies and the solar system); only the solar-system comparator is implemented here (README.md).
+scope: [galaxies, gravity, dynamics]
 references:
   - "Milgrom 1983, as cited by Fienga & Minazzoli (the modified dynamics)"
   - "Fienga & Minazzoli, arXiv:2303.01821, Sec. 4.7, Eq. (163): mu g = g_N, with mu a function of g/a0"

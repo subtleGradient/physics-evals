@@ -52,6 +52,9 @@ observables:
     status: postulated
     module: modules/galaxies.py
     from: ["light follows the same potential as in general relativity (assumed, not derived)"]
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# Milgrom's law claims galaxies and, since it reduces to Newton at high acceleration, the solar system (gravity, dynamics); it has no cosmology of its own (Milgrom 1983; README.md).
+scope: [galaxies, gravity, dynamics]
 references:
   - Milgrom 1983, ApJ 270, 365
   - McGaugh, Lelli & Schombert 2016, PRL 117, 201101 (the interpolating function)

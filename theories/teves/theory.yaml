@@ -140,6 +140,9 @@ observables:
   lorentz.doppler_two_laser_resonance: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["all matter and light couple to one physical metric; the frame of the vector field is invisible to them"]}
   lorentz.photon_time_of_flight: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["light on the null cone of the physical metric at every frequency"]}
   freefall.eotvos_parameter: {status: postulated, module: modules/lorentz.py, from: ["universal coupling of matter to the physical metric (assumed by the theory)"], note: "zero by assumption; does not respond to the eval's handle"}
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A relativistic completion of MOND claims everything general relativity does, cosmology included (Bekenstein 2004; Will 2014 Sect. 3.3.5); the cosmology is not implemented here and reads as no answer.
+scope: [gravity, dynamics, galaxies, cosmology, lorentz]
 references:
   - "C. M. Will, Living Rev. Relativity 17, 4 (2014), arXiv:1403.7377, Sect. 3.3.5, Eqs. 48-55 (on this machine)"
   - "M. Kramer et al., Phys. Rev. X 11, 041050 (2021), arXiv:2112.06795, Sects. I and VII B (on this machine): falsified by GW170817 and by the double pulsar"

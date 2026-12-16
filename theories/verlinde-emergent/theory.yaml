@@ -54,6 +54,9 @@ observables:
     module: modules/dynamics.py
     from: ["Eq. 17 of Brouwer et al. 2021 and its stated regime g_bar < a0"]
     note: abstains wherever g_N > a0, which is everywhere in the solar system
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# Emergent gravity claims galaxies (the apparent dark matter around a baryonic mass) and ordinary gravity, which it recovers where g_B >> a0; no cosmology and, by its README, no statement about the solar-system anomaly beyond the one implied here (Verlinde 2016; README.md).
+scope: [galaxies, gravity]
 references:
   - "M. M. Brouwer et al., Astron. Astrophys. 650, A113 (2021), arXiv:2106.11677, Sect. 2.4 and Sect. 5.4 (on this machine: Uploads/35_reference-pdfs-3/)"
   - "E. Verlinde, SciPost Phys. 2, 016 (2017), arXiv:1611.02269 (not on this machine; known here through Brouwer et al.)"

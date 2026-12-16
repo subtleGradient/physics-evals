@@ -125,6 +125,9 @@ observables:
     module: modules/relativity.py
     borrows: status-quo
     from: ["the paper's argument that the condensate loses coherence near a star, so that no phonon force acts in the solar system (recalled from memory, criterion not re-derived)", "general relativity with a cosmological constant otherwise"]
+# Scope, as the theory's authors stated it (what is claimed, not what the implementation answers):
+# A dark-matter model inside general relativity: its claim is galaxies (the superfluid phase) and cosmology (cold dark matter at large scales); gravity itself is assumed, not claimed, and the borrowed gravity cells are scored as answers (Berezhiani & Khoury 2015; README.md).
+scope: [galaxies, cosmology]
 references:
   - "L. Berezhiani and J. Khoury, Phys. Rev. D 92, 103510 (2015), arXiv:1507.01019, 'Theory of dark matter superfluidity' (not on this machine; everything attributed to it here is from memory)"
   - "L. Berezhiani, B. Famaey and J. Khoury, JCAP 09 (2018) 021, arXiv:1711.05748 (finite-temperature model and other fiducial values; not on this machine, not implemented)"
