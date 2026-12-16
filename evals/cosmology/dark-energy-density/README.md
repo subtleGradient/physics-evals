@@ -59,7 +59,7 @@ perfect, mutation detected).
 |---|---|---|---|---|
 | causal-sets | 0.225 (median of a zero-mean Gaussian of s.d. 1/3) | FAIL, 41.7 sigma | FAIL, 104 sigma | PASS, 1.1 sigma (spread 0.42 dex; vagueness 44%) |
 | superfluid-vacuum | 0.5 ("of order the matter density" read as equality, flat universe; implied) | FAIL, 11.8 sigma | FAIL, 29 sigma | PASS, 0.3 sigma (spread 0.5 dex, our reading of "of order"; vagueness 46%) |
-| vacuum-zero-point-planck-cutoff | 1.4e120 | FAIL, 10363 sigma (120 decades) | not applicable: does not use H0 | states no spread |
+| vacuum-zero-point-planck-cutoff | 9.6e119 (1.4e120 times the measured density) | FAIL, 10363 sigma (120 decades) | not applicable: does not use H0 | states no spread |
 | status-quo | declines: Lambda is an input | | | |
 
 The 1.07% column is computed by hand from the log-residual (0.483 dex for causal-sets, 0.137 dex for
