@@ -113,3 +113,29 @@ def particle_mass(inputs, ctx):
         own = run_down(ctx, True)
         return {"mass_gev": printed["m_higgs_gev"]}, {"sigma": {"mass_gev": abs(printed["m_higgs_gev"] - own["m_higgs_gev"])}}
     raise Abstain("out of scope: the 2006 calculation gives the Higgs and top masses only; the other masses are inputs of the model")
+
+
+@observable("unification.alpha_s")
+def alpha_s_from_unification(inputs, ctx):
+    """P1 alone, with the paper's one-loop running (5.3): the strong coupling at the Z mass that makes the three
+    couplings meet, given the other two there.
+
+        1/alpha_1(t) = 1/alpha_1(0) - 41 t / (12 pi),   1/alpha_2(t) = 1/alpha_2(0) + 19 t / (12 pi),
+        1/alpha_3(t) = 1/alpha_3(0) + 42 t / (12 pi),   t = log(mu / M_Z),
+
+    with alpha_1 = alpha / cos^2(theta_W) the hypercharge coupling in the paper's normalization and
+    alpha_2 = alpha / sin^2(theta_W).  P1 at the meeting scale: alpha_3 = alpha_2 = (5/3) alpha_1.
+    The paper does not print this number; it says (p. 53) that "the predicted unification of the coupling
+    constants does not hold exactly" and shows the three lines missing each other (Figure 1)."""
+    alpha = 1.0 / inputs["alpha_inverse_mz"]
+    sine_squared = inputs["sin2_theta_w_mz"]
+    inverse_1, inverse_2 = (1.0 - sine_squared) / alpha, sine_squared / alpha
+    step = 1.0 / (12.0 * math.pi)
+    # (3/5) (inverse_1 - 41 step t) = inverse_2 + 19 step t
+    t_meet = (0.6 * inverse_1 - inverse_2) / ((19.0 + 0.6 * 41.0) * step)
+    if t_meet <= 0.0:
+        raise Abstain("the hypercharge and weak couplings do not meet above the Z mass")
+    inverse_3 = inverse_2 + 19.0 * step * t_meet - 42.0 * step * t_meet
+    if inverse_3 <= 0.0:
+        raise Abstain("the strong coupling required at the Z mass is not perturbative")
+    return {"alpha_s_mz": 1.0 / inverse_3}

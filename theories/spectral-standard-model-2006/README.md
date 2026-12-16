@@ -56,6 +56,13 @@ harness's W mass). Stated uncertainty: the difference from the top-only case, 9.
 |---|---|---|---|
 | particle/higgs-mass | 169.1 +- 10.1 GeV | 125.20 +- 0.11 | FAIL; within its own +-: FAIL (4.3 of its own sigma) |
 | particle/top-mass | 183.1 +- 9.3 GeV | 172.56 +- 0.31 | FAIL; within its own +-: PASS (1.1 of its own sigma, vagueness 49%) |
+| particle/gauge-coupling-unification | alpha_s(M_Z) = 0.071 | see the eval | FAIL, 66 sigma (our arithmetic, flagged `implied`) |
+
+The third line is the relation g3^2 = g2^2 = (5/3) g1^2 alone, run with the printed one-loop equation (5.3): the strong
+coupling that it requires at the Z mass, given the other two. The paper does not print this number; it says that
+"the predicted unification of the coupling constants does not hold exactly" and shows the three lines missing each
+other (p. 53, Figure 1). The cell puts a number on that sentence. It is minimal SU(5)'s failure (`theories/su5-gut`
+gets 0.074 at two loops).
 
 ## What is honest to claim, and what is not
 

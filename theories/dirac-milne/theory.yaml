@@ -102,6 +102,10 @@ observables:
     status: derived
     module: modules/cosmology.py
     note: "abstains: out of scope, no inflation and no computed spectrum of perturbations"
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/cosmology.py
+    note: "abstains: out of scope, the model has no vacuum energy (Omega_Lambda = 0, Eq. 22)"
 references:
   - "A. Benoit-Levy and G. Chardin, Introducing the Dirac-Milne universe, Astron. Astrophys. 537, A78 (2012), arXiv:1110.3054 (on this machine)"
   - "E. A. Milne, Relativity, Gravitation and World-Structure (Oxford, 1935): the empty coasting universe (theories/milne)"

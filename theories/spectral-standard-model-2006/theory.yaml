@@ -70,6 +70,15 @@ observables:
       which the theory does not fix.  Higgs: as the paper computed it, which the reproduction shows took the
       measured top Yukawa coupling as an input; the stated uncertainty is the difference from the run that uses the
       model's own
+  unification.alpha_s:
+    status: derived
+    stated: false
+    module: modules/spectral_action.py
+    from: ["g3^2 = g2^2 = (5/3) g1^2 at the unification scale (hep-th/0610241, p. 52)", "one-loop running as printed (Eqs. 5.2, 5.3), nothing but the Standard Model in between"]
+    note: >
+      the strong coupling at the Z mass that the relation requires.  Our arithmetic: the paper prints no such
+      number and says that the unification 'does not hold exactly' (p. 53, Figure 1).  One loop only, no stated
+      uncertainty; the same physics as theories/su5-gut at one loop
 references:
   - "A. H. Chamseddine, A. Connes and M. Marcolli, Gravity and the standard model with neutrino mixing, arXiv:hep-th/0610241 (~/Uploads/01c_arxiv-outsider-toes/noncommutative-geometry-sm/src__hep-th_0610241.pdf), Sect. 5"
   - "A. H. Chamseddine and A. Connes, Resilience of the Spectral Standard Model, arXiv:1208.1030 (same folder): 'invalidates our previous prediction of Higgs mass in the range 160-180 GeV'"

@@ -95,3 +95,9 @@ def bao_absolute(inputs, ctx):
 def primordial_spectrum(inputs, ctx):
     raise Abstain("out of scope: the model has no inflation (the paper removes the need for it, p. 2) and computes no spectrum of perturbations; "
                   "structure formation 'has not been addressed' (p. 12)")
+
+
+@observable("cosmo.dark_energy_density")
+def dark_energy_density(inputs, ctx):
+    raise Abstain("out of scope: the model has no vacuum energy and no acceleration to explain (Omega_M = 0, Omega_Lambda = 0; "
+                  "arXiv:1110.3054 Eq. 22, p. 8); it declines rather than answer zero, as the eval asks")

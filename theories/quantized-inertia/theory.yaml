@@ -81,6 +81,10 @@ observables:
     status: derived
     module: modules/inertia.py
     note: "abstains: out of scope, the papers on this machine give no law for the deflection of light"
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/inertia.py
+    note: "abstains: out of scope, the cosmic acceleration is attributed to a minimum acceleration, not to a vacuum density (1004.3303, abstract)"
 references:
   - "M. E. McCulloch, Galaxy rotations from quantised inertia and visible matter only, arXiv:1709.04918 (~/Uploads/01b_arxiv-outsider-toes/quantized-inertia/src__1709.04918.pdf)"
   - "M. E. McCulloch, Minimum accelerations from quantised inertia, arXiv:1004.3303 (same folder, src__1004.3303.pdf)"

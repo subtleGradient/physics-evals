@@ -39,7 +39,7 @@ Two things a reader should know about Eq. 8:
 
 | eval | verdict | note |
 |---|---|---|
-| galaxies/sparc-rotation-curves | PASS by the eval's criterion, closeness 92.5%, chi2/dof 4.9 | nothing fitted |
+| galaxies/sparc-rotation-curves | PASS, at the edge: median chi2 per point of a galaxy 1.93 (band: PASS up to 2); holdout 2.26, TENSION | nothing fitted. `mond` with its fitted a0: 1.87 and 2.20; `newton`: 10.0 |
 | galaxies/sparc-rar-binned | TENSION, chi2/dof 3.6 | the relation the paper's Figure 1 compares with |
 | galaxies/sparc-btfr | TENSION, chi2/dof 2.1 | |
 | galaxies/sparc-outer-from-inner | FAIL, chi2/dof 14.7 | the row declines to fit a mass-to-light scale to the inner curve |
@@ -51,8 +51,10 @@ Two things a reader should know about Eq. 8:
 
 ## What is honest to claim, and what is not
 
-- Eq. 8 with one printed number describes the SPARC acceleration relation to within the tension band of the
-  evals. Its low-acceleration limit is the same as MOND's with a0 replaced by 2 c^2 / Theta; the printed value is
+- Eq. 8 with one printed number describes the SPARC rotation curves about as well as `theories/mond` does with a
+  fitted acceleration scale (median chi2 per point 1.93 against 1.87; on the held-out galaxies 2.26 against 2.20).
+  The pass is at the edge of the band and becomes a tension on the holdout, as MOND's does. On the binned
+  acceleration relation and the Tully-Fisher relation it is in tension (4.6 and 7.0 sigma). Its low-acceleration limit is the same as MOND's with a0 replaced by 2 c^2 / Theta; the printed value is
   1.9 times the a0 that `theories/mond` fits (1.1e-10 m/s^2), and the square-root interpolation is slower than MOND's, and the
   two differences partly cancel over the range of the data.
 - **The lensing cells are not a test of the theory as published.** Three evals ask the same observables from the

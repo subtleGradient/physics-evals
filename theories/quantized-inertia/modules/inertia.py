@@ -88,3 +88,9 @@ for name in ("lensing.galaxy_acceleration", "lensing.mass_ratio"):
     def decline(inputs, ctx, reason=NO_LIGHT):
         raise Abstain(reason)
     observable(name)(decline)
+
+
+@observable("cosmo.dark_energy_density")
+def dark_energy_density(inputs, ctx):
+    raise Abstain("out of scope: the author attributes the cosmic acceleration to the minimum acceleration 2 c^2 / Theta "
+                  "(arXiv:1004.3303, abstract), not to a vacuum energy density; no such density is defined")
