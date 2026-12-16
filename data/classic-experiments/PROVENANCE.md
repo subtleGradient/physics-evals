@@ -1,0 +1,16 @@
+# Classic experiments of mechanics and electromagnetism — numbers typed or copied from the sources
+
+Every file here was made on 2026-12-15 from a file supplied by the repository owner under
+`Uploads/12_arxiv-tabletop-classic-experiments/`, `Uploads/13_archive-org-original-classic-papers/` or
+`Uploads/20_wikisource-original-papers/`. Each number is kept as the string its source prints, with the
+page, table or section. Nothing here was typed from memory.
+
+The typing is checked by machine: `python3 data/classic-experiments/check_typed_numbers.py` finds every
+`printed:` string in the text of its source (pdftotext, the supplied OCR text, or the HTML with its tags
+removed) and checks that each `value:` is the number its string spells. The YAML and the strings were
+written by the same context; the files **have not yet been checked by a second reader**, as
+docs/PROCESS.md requires.
+
+| file | source | what is taken | how |
+|---|---|---|---|
+| `g_measurements_2015.yaml` | arXiv:1505.01774v2, Table II and Table III (p.5) | 21 rows of measurements of G with dates and methods; three lines of the paper's fits | copied by script from `pdftotext -layout` |

@@ -1,0 +1,12 @@
+# Mechanics pack (evals/mechanics): Newtonian gravitation and mechanics on the laboratory bench.
+# Owner: pk-classic-em.  No parameters.
+constants: [G]
+observables:
+  gravity.constant_measured:
+    status: postulated
+    module: modules/classic_mechanics.py
+    from: ["Newton's law of gravitation with one universal constant G (the weak-field limit of general relativity)"]
+    note: >
+      The same number for every experiment.  The value is a measured input; what is claimed is that it
+      does not depend on the date or the apparatus.  The published measurements contradict each other at
+      their stated errors, and the status quo has no calculation that says which are wrong.

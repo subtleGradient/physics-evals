@@ -1,0 +1,36 @@
+# Table II of arXiv:1505.01774v2 (Schlamminger, Gundlach and Newman, "Recent measurements of the gravitational
+# constant as a function of time"), page 5.  The rows below were copied by script from the output of
+# 'pdftotext -layout' (runs of blanks squeezed to one), not retyped; check_typed_numbers.py finds each row in the
+# PDF text again.  Columns as printed: identifier, G x 1e11 (m3 kg-1 s-2), sigma_G x 1e11, start, end and
+# average date of data taking (MM/DD/YYYY), end minus start (days), device, mode.  Digits are printed in
+# groups ("6.672 6" is 6.6726).
+source_file: 12_arxiv-tabletop-classic-experiments/gravitational-constant/G_recent-measurements-table_1505.01774.pdf
+text: pdftotext-layout
+where: Table II, p.5
+rows:
+  - printed: "NIST-82 6.672 6 0.000 5 08/29/1980 10/10/1980 09/19/1980 42 torsion balance time-of-swing"
+  - printed: "TR&D-96 6.672 9 0.000 5 04/19/1985 10/19/1995 06/09/1990 3835 torsion balance time-of-swing"
+  - printed: "LANL-97 6.674 0 0.000 7 01/01/1996 05/31/1996 03/15/1996 151 torsion balance time-of-swing"
+  - printed: "UW-00 6.674 255 0.000 092 03/10/2000 04/18/2000 03/29/2000 39 torsion balance acceleration servo"
+  - printed: "BIPM-01s 6.675 53 0.000 40 09/29/2000 11/02/2000 10/16/2000 34 torsion balance electrostatic servo"
+  - printed: "BIPM-01c 6.675 65 0.000 45 11/25/2000 12/13/2000 12/04/2000 18 torsion balance Cavendish"
+  - printed: "BIPM-01sc 6.675 59 0.000 27 09/29/2000 12/13/2000 11/02/2000 75 torsion balance Cavendish & servo"
+  - printed: "UWUP-02 6.674 22 0.000 98 01/12/2001 06/29/2001 03/06/2001 168 two pendulums"
+  - printed: "MSL-03 6.673 87 0.000 27 03/21/2002 11/01/2002 07/11/2002 225 torsion balance electrostatic servo"
+  - printed: "HUST-05 6.672 3 0.000 9 08/04/1997 10/15/1997 09/09/1997 72 torsion balance time-of-swing"
+  - printed: "UZH-06 6.674 25 0.000 12 07/31/2001 08/21/2001 08/21/2001 21 beam balance"
+  - printed: "HUST-09a 6.673 52 0.000 19 03/21/2007 05/20/2007 04/20/2007 60 torsion balance time-of-swing"
+  - printed: "HUST-09b 6.673 46 0.000 21 10/08/2008 11/16/2008 10/27/2008 39 torsion balance time-of-swing"
+  - printed: "JILA-10 6.672 34 0.000 14 05/12/2004 06/06/2004 05/28/2004 25 two pendulums"
+  - printed: "BIPM-13s 6.675 15 0.000 41 11/08/2007 01/16/2008 12/15/2007 69 torsion balance electrostatic servo"
+  - printed: "BIPM-13c 6.675 86 0.000 36 08/31/2007 09/10/2007 09/05/2007 10 torsion balance Cavendish"
+  - printed: "BIPM-13sc 6.675 54 0.000 16 08/31/2007 01/16/2008 10/25/2007 138 torsion balance Cavendish & servo"
+  - printed: "UCI-14a 6.674 35 0.000 10 10/04/2000 11/11/2000 10/23/2000 38 torsion balance time-of-swing"
+  - printed: "UCI-14b 6.674 08 0.000 15 03/25/2002 05/12/2002 04/18/2002 48 torsion balance time-of-swing"
+  - printed: "UCI-14c 6.674 55 0.000 13 04/08/2006 05/14/2006 04/26/2006 36 torsion balance time-of-swing"
+  - printed: "LENS-14 6.671 91 0.000 99 07/05/2013 07/12/2013 07/08/2013 7 atom interferometer"
+# Table III, p.5: the paper's own fits to these data, kept to check the reduction (build.py reproduces the last line).
+fits:
+  - {printed: "straight line n.a. n.a. 6.674 13 n.a. 335 16 10−61", what: "one constant: mean 6.67413, chi2 335, 16 degrees of freedom", mean: 6.67413, chi2: 335, ndf: 16}
+  - {printed: "sine, T free 0.77 11.2 6.673 58 02/21/00 77 13 10−11 global χ2 minimum", what: "best sinusoid, period 0.77 yr: chi2 77 for 13", chi2: 77, ndf: 13}
+  - {printed: "sine, fixed T 5.93 10.7 6.673 59 03/14/01 132 14 10−21", what: "sinusoid at the 5.9 yr period claimed by Anderson et al.: chi2 132 for 14", chi2: 132, ndf: 14}

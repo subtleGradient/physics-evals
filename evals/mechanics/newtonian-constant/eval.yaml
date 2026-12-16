@@ -1,0 +1,62 @@
+id: mechanics/newtonian-constant
+title: Seventeen laboratory measurements of Newton's constant, 1980 to 2013 - do they find one number?
+question: >
+  Seventeen experiments in nine laboratories measured the attraction between masses on a bench and each
+  reported a value of the constant G of Newton's law, with its error.  For each experiment you are told
+  when the data were taken, for how many days, and with what kind of apparatus.  What value of G does each
+  one find?  Only the differences between the seventeen answers are scored (their common level is left
+  free), so the question is whether, and how, the measured value depends on the date or on the method.
+observable: gravity.constant_measured
+era: newton
+era_note: Newton's law of gravitation with one universal constant (1687); Cavendish's torsion balance (1798) is the method of twelve of the seventeen.
+inputs:
+  mean_date_year: mean date of data taking of each experiment, as a year with a fraction (array of 17)
+  acquisition_span_days: days between the first and the last data of each experiment (array of 17)
+  method: "the apparatus and mode of each experiment, in the same order, separated by semicolons (a label: 'torsion balance time-of-swing', 'beam balance', 'two pendulums', 'atom interferometer', ...)"
+outputs:
+  g_1e11_si:
+    unit: 1e-11 m3 kg-1 s-2
+    meaning: the value of G each experiment reports, times 1e11 (array of 17); a constant added to all seventeen does not change the score
+    prior: {kind: uniform, lo: 6.66, hi: 6.69}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Published one-sigma errors, taken as independent between experiments; the common level is profiled out
+    (free_offset), so 16 degrees of freedom.  The prior is about eight times the full spread of the
+    seventeen values.
+data:
+  - path: data/classic-experiments/g_measurements_2015.yaml
+    sha256: 996e241839d8d8ea25fd3ec669ba894605aa7cf15e750d10b841d884c2a69f73
+    source: "rows of Table II (p.5) of arXiv:1505.01774v2, copied by script from pdftotext of the owner's file Uploads/12_arxiv-tabletop-classic-experiments/gravitational-constant/G_recent-measurements-table_1505.01774.pdf; checked by data/classic-experiments/check_typed_numbers.py"
+    cite: "S. Schlamminger, J. H. Gundlach and R. D. Newman, Recent measurements of the gravitational constant as a function of time, Phys. Rev. D 91, 121101 (2015), arXiv:1505.01774"
+theory_laden:
+  - "The common level is free.  Every theory on the board takes G from measurement (the CODATA value is an
+    adjustment of these very experiments and later ones), so its absolute value cannot be asked without
+    circularity.  What is scored is the pattern: a theory that says G is one universal constant answers with
+    seventeen equal numbers."
+  - "Error model, fixed before any theory was run: the one-sigma errors as each experiment published them
+    (statistical and systematic combined by its authors), independent between experiments.  This is the
+    treatment of Table III of the source, whose one-constant fit (chi-squared 335 for 16 degrees of freedom)
+    build.py reproduces.  It is known in advance that a single constant fails it: the eval was added knowing
+    that.  CODATA's treatment, which multiplies every error by a common factor until the set is consistent,
+    is not used for the verdict, because it makes one constant pass by construction; the factor these
+    seventeen would need (the Birge ratio, 4.6) is in the case meta."
+  - "Each value was reduced by its authors with Newton's inverse-square law for extended bodies (the mass
+    integrals of source and test masses) and, for the time-of-swing method, a model of the anelastic fibre.
+    A theory with another force law at 0.1 to 1 m would have to redo each reduction; it is asked only for
+    the number each experiment reports."
+  - "Experiments that share apparatus or people are treated as independent (HUST-09a and b; UCI-14a, b and
+    c, three fibres in one apparatus; the two BIPM balances).  Positive correlations among them would
+    change the chi-squared of a constant by an amount that is not computed here."
+  - "The BIPM experiments enter as the combined servo-and-Cavendish values (BIPM-01sc, BIPM-13sc), as in the
+    source's fits, not as four separate points."
+  - "The dates are the source's estimates (from the papers and from letters of the experimenters); it
+    suggests 20 % of the span as their uncertainty.  Dates are inputs here and carry no error."
+  - "Nothing after 2014 is included: the two HUST values of 2018 and later work are not in the owner's files."
+status_quo_note: >
+  One universal constant, so seventeen equal numbers, and that fails: chi-squared 335 for 16 degrees of
+  freedom, as the source itself prints.  The values scatter over 5 parts in 10^4 with quoted errors down
+  to 1.4 parts in 10^5.  The accepted reading is that several error budgets are incomplete; no accepted
+  theory and no rival on the board predicts the pattern.  The source shows that a sinusoid in time (a
+  claim of 2015 that G follows the 5.9-year variation of the length of day) does not fit either: 132 for 14.
