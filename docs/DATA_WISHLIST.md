@@ -227,6 +227,18 @@ section 4; Cornish and Moffat would give `moffat-nonsymmetric-gravity` a strong-
 and quantum-eraser data, the jet cross sections at hadron colliders, the optical constants of about four thousand
 materials, X-ray attenuation tables, Lande g factors and transition probabilities. Those need work, not new data.
 
+### asked for in the builders' final messages, after the list above was merged
+
+One line per builder, in the builder's words. What each would make possible is in the README of the row or pack named.
+
+- **fluid5** (builder of fluid4d): cluster mass profiles; BTFR at z = 1-2 with gas masses; a B-mode r measurement; a BMV (gravity-mediated entanglement) experiment.
+- **th-gravity** (modified-gravity rows and tests): Bullet cluster kappa and Sigma maps (Clowe et al.) for a no-dark-matter lensing test; Hernandez wide-binary bins.
+- **th-qg** (quantum-gravity and unification rows): the Super-K p → K+ nubar paper and a lattice matrix-element table (to score SUSY GUTs on the mode that hurts them); LHC superpartner limits; Planck maps + simulations for the CCC statistics; the Froggatt-Nielsen, Koide, Starobinsky and Buttazzo et al. PDFs to retire the remaining 'from memory' notes.
+- **pk-eras2** (second pass over the historical sources): Joule's 1850 paddle-wheel runs or Rowland 1879; Regnault's steam tables (with his calorie stated); Lummer-Pringsheim/Rubens-Kurlbaum spectra; Millikan 1913 Table XX typed from page images (58 drops); a scan of van der Bijl 1920 with tube characteristics; Richer's Cayenne pendulum log.
+- **pk-libs** (off-the-shelf codes): the McKeon et al. 2004 paper and its table (to check the Oregon pipe-friction numbers and get errors), Princeton Superpipe, sphere drag and Strouhal data, a motion-capture pendulum or bouncing-ball record with measured restitution (to test integrators), single-experiment sound speeds and densities of liquids, ngspice and OpenFOAM sources in Uploads.
+- **pk-zenodo** (Zenodo quantum records): the papers behind Zenodo 18234291 and 18833943 (so the layouts are documented and the hyperentangled HOM record can be built), and an independent measurement of photon indistinguishability for the quantum dot so that the no-laser HOM dip could be a prediction instead of the reference.
+- **fork2** (builder of the fork): light-by-light scattering (ATLAS) and vacuum birefringence (PVLAS) for the fork's vacuum non-linearity (E5); the KMOS3D Tully-Fisher evolution as an eval; distance duality (SN + BAO at equal z); Phipps-Taylor hydrogen Stern-Gerlach; Einstein-de Haas g' for Fe and Ni with modern errors; a cluster mass eval.
+
 ## 6. For the harness
 
 - A second, independent source for every typed number that now has one (the reviewer checked 270 against PDFs; about 20 came from memory).
