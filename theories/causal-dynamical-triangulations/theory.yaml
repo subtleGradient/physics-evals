@@ -1,0 +1,40 @@
+name: causal-dynamical-triangulations
+version: "0.1"
+kind: alternative
+summary: >
+  Causal dynamical triangulations: the gravitational path integral defined as a sum over triangulated
+  geometries that share a global time foliation, evaluated by Monte Carlo (Ambjorn, Jurkiewicz and Loll,
+  arXiv:hep-th/0404156 and hep-th/0505113; review arXiv:1203.3591).  Its results are about the geometry
+  that emerges: a four-dimensional universe (spatial slices of Hausdorff dimension 3.10 +- 0.15,
+  hep-th/0404156 p.7) whose large-scale shape is a de Sitter space (1203.3591 pp.86-92), and a spectral
+  dimension that runs from 4.02 +- 0.1 at large scales to 1.80 +- 0.25 at short ones (hep-th/0505113 p.8).
+  None of these is measured, so the row has no cell of its own.  The gravity pack and most of the dynamics
+  pack are general relativity's, borrowed as a postulate (the classical limit is assumed; the field of a
+  body is not computed).  The lorentz pack and the preferred-frame test are left out of scope: the
+  review itself says it remains to be shown that the time foliation does not contradict Lorentz
+  invariance at large distances (p.13).  On the board for its claims block: it is the one programme in
+  the uploads that obtains the number of dimensions as a result.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables: {}
+claims:
+  source: "Ambjorn, Jurkiewicz and Loll, arXiv:hep-th/0404156v4 and hep-th/0505113v2; Ambjorn, Goerlich, Jurkiewicz and Loll, arXiv:1203.3591v1 (pages in the notes)"
+  ftl: unspecified
+  ftl_note: "the building blocks have a light-cone structure; whether the time foliation leaves a preferred frame at large distances is open by the review's own statement (1203.3591 p.13)"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "a result, not an input: spatial Hausdorff dimension 3.10 +- 0.15 (hep-th/0404156 p.7); spectral dimension 4.02 +- 0.1 at large scales and 1.80 +- 0.25 at short ones (hep-th/0505113 p.8)"
+  entanglement: unspecified
+  entanglement_note: "pure gravity; no matter fields in the papers read"
+  unseen:
+    - name: a preferred foliation of spacetime into slices of equal proper time
+      share_of_energy_budget: null
+    - name: a positive cosmological constant, put into the path integral (hep-th/0404156 abstract)
+      share_of_energy_budget: null
+  untested_predictions:
+    - "The spectral dimension of spacetime falls from 4 to about 2 at short distances: 1.80 +- 0.25 (hep-th/0505113 p.8).  No measurement of a spectral dimension exists; it would show in the propagation of particles near the Planck scale."
+    - "Lorentz invariance at large distances, despite the foliation, is still to be shown (1203.3591 p.13).  Tested by the lorentz pack and dynamics/preferred-frame-gravity once the programme states its answer; the row is out of scope there until then."
+references:
+  - "J. Ambjorn, J. Jurkiewicz and R. Loll, Emergence of a 4D world from causal quantum gravity, Phys. Rev. Lett. 93, 131301 (2004), arXiv:hep-th/0404156 (~/Uploads/04b_arxiv-quantum-gravity-programs/cdt/src__hep-th_0404156.pdf): abstract p.1, p.7"
+  - "J. Ambjorn, J. Jurkiewicz and R. Loll, Spectral dimension of the universe, Phys. Rev. Lett. 95, 171301 (2005), arXiv:hep-th/0505113 (same folder, src__hep-th_0505113.pdf): Eqs. (11), (14), (15), pp.7-8"
+  - "J. Ambjorn, A. Goerlich, J. Jurkiewicz and R. Loll, Nonperturbative quantum gravity, Phys. Rep. 519, 127 (2012), arXiv:1203.3591 (same folder, rev__1203.3591.pdf): pp.13, 83, 86-92"

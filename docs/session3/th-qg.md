@@ -5,7 +5,7 @@ Written 2026-12-15 (PST).  Numbers are from runs made here that evening with
 
 ## What was committed
 
-Nine rows, two evals (both shown, not counted), two additive abstaining/answering fragments for
+Ten rows, two evals (both shown, not counted), two additive abstaining/answering fragments for
 `status-quo`, and the table `docs/THEORIES_FROM_UPLOADS_th-qg.md`.
 
 | row | kind | own cells | verdicts of own cells | borrowed cells |
@@ -18,6 +18,7 @@ Nine rows, two evals (both shown, not counted), two additive abstaining/answerin
 | logarithmic-nonlinear-vacuum | continuum | lorentz.photon_time_of_flight | TENSION 3.0 sigma (implied) | 8 PASS (three lorentz, five quantum) |
 | superfluid-vacuum | continuum | cosmo.dark_energy_density, lorentz.photon_time_of_flight | strict FAIL 11.8 sigma; PASS 0.3 sigma within a spread of 0.5 dex that is our reading of "of order", vagueness 46% (implied); PASS as a null (implied) | 8 PASS (three lorentz, five quantum) |
 | cosmic-fabric | continuum | none | | 5 PASS |
+| causal-dynamical-triangulations | alternative | none | | 12 PASS (gravity, dynamics without the preferred-frame test); lorentz pack out of scope on the programme's own statement |
 | swampland-quintessence | alternative | the cosmology pack (slope postulated, Omega_m and H0 fitted) | 14 PASS (counted ones in-sample), TENSION on the distance ladder (as Lambda-CDM), FAIL 6.1 sigma out of sample on desi-dr2-bao-absolute | 19 PASS (general relativity, on the assumption that the field does not couple to matter) |
 
 Evals:
@@ -122,13 +123,13 @@ in the uploads either state a number, or stop.
 | swampland-quintessence | the dark-energy equation of state against redshift (w = -0.84 today at slope 1), and a free-fall test once a coupling of the field to matter is stated | partly (DESI BAO, supernovae; no w(z) table) |
 | cosmic-fabric | limits on a scalar gravitational-wave polarization; the nonlinear theory is missing, so the perihelion cannot yet be asked | yes for the first |
 | analogue gravity (not a row) | the measured Hawking spectrum of an analogue black hole as numbers, with the horizon gradients: Munoz de Nova et al. 2019, Figs. 2 and 4b.  The arXiv PDF has the prediction (0.35 nK) in text and the measurement in figures only | figures only |
-| CDT (not a row) | none: a spectral dimension of 1.80 +- 0.25 at short distance has no measurement | |
+| causal-dynamical-triangulations | none exists: a spectral dimension of 1.80 +- 0.25 at short distance; and its own answer on Lorentz invariance at large distances, which the programme has still to state | |
 | Tajmar's rotating-superconductor signals (not a row) | the later null results of the same group and of others, as tables | no |
 
 ## Not built, and why
 
 See `docs/THEORIES_FROM_UPLOADS_th-qg.md`.  In brief: twistor theory (a reformulation, no
-prediction), CDT (general relativity plus an untestable spectral dimension), TEGR (a copy of general
+prediction), TEGR (a copy of general
 relativity), Jacobson (derives general relativity), Kleinert (no formula to test), analogue gravity
 (its scoreable content is the superfluid-vacuum row), Heim (no theory paper in the folder), NGT
 (no number for any eval).  A zero-point row with a supersymmetric or electroweak cutoff was asked
