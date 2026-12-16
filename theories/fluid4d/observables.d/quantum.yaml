@@ -1,0 +1,21 @@
+# The quantum-era laboratory, answered from two statements written in LEDGER.md before the evals were read:
+# (1) P1 with P4: a local classical medium, so Bell's bounds hold; the explicit models that reach them are
+#     Bell's and are borrowed from the row local-hidden-variables; Leggett's bound is the law of the row
+#     leggett-nonlocal-realism, written again in one line;
+# (2) P8: one matter excitation is a flow without spin.
+# Every cell that differs from quantum mechanics here is expected to fail, and the failures are the result.
+# Declined (not listed): the photoelectric effect, Compton scattering and Kaufmann's experiment (they need the
+# coupling of charge to the electromagnetic field, which went with P9), Franck-Hertz, the quantum Hall effect,
+# diffraction of molecules, photon attenuation.
+borrows:
+  local-hidden-variables: [modules/local_models.py]
+observables:
+  bell.chsh: {status: derived, module: modules/quantum.py, from: [P1, P4, "Bell 1964"], borrows: local-hidden-variables, note: "a local medium: Bell's sign model, which reaches the bound 2"}
+  bell.ch_ratio: {status: derived, module: modules/quantum.py, from: [P1, P4, "Clauser and Horne 1974"], borrows: local-hidden-variables, note: "a local medium: the ratio is at most 1; answered as 1"}
+  ghz.four_photon: {status: derived, module: modules/quantum.py, from: [P1, P4, "Mermin 1990"], borrows: local-hidden-variables, note: "a local medium: the local limit"}
+  bell.leggett: {status: derived, same_law_as: [leggett-nonlocal-realism], module: modules/quantum.py, from: [P1, P4, "Leggett 2003; Groeblacher et al. 2007, Eq. 9"], note: "a wave with a definite polarization and Malus's law is inside Leggett's class; answered with the class's bound"}
+  interference.delayed_choice: {status: derived, same_physics_as: status-quo, module: modules/quantum.py, from: [P4], note: "a wave takes both arms; visibility 1 with the output beam splitter, 0 without, whenever it was chosen.  The anticorrelation of single photons, which a wave does not give, is an input here and is not asked"}
+  matterwave.two_slit_fringes: {status: postulated, same_physics_as: status-quo, module: modules/quantum.py, from: ["P8 (postulated): the one-body Schroedinger equation in Madelung's variables"], note: "Fraunhofer pattern of the flow's density; the wavelength cancels in the ratio asked"}
+  atom.beam_magnetic_deflection: {status: derived, module: modules/quantum.py, from: [P8], note: "a flow without spin: 2l + 1 beams, one undeflected beam for l = 0"}
+  atom.lande_g_factor: {status: derived, module: modules/quantum.py, from: [P8], note: "orbital magnetism only: g = 1, or no splitting for l = 0"}
+  magnet.gyromagnetic_g_factor: {status: derived, module: modules/quantum.py, from: [P8], note: "orbital magnetism only: g' = 1"}

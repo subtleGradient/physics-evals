@@ -117,7 +117,9 @@ cells has no gravity in the galaxy cells.
 - *Keep P6, drop the dark matter of P5* (not done): the cosmology pack with Ω_m = Ω_b fails 12 of its
   16 evals outright and is in tension on one more; the acoustic scale is off by χ²/dof 1.7 × 10⁶, the
   BAO evals by 80 to 340, the binned supernova evals by 13 to 32 (derivations/07_output.txt, second
-  block). Six firm passes would be lost.
+  block). Of the six firm passes of the cosmology pack four would be lost (the binned supernovae of
+  Pantheon+ and of DES, DESI's BAO, the acoustic scale) and the distance-ladder cell would go from
+  TENSION to FAIL.
 
 | eval | counted | 0.4 | 0.5 |
 |---|---|---|---|
