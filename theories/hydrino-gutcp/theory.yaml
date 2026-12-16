@@ -1,0 +1,85 @@
+name: hydrino-gutcp
+version: "0.1"
+kind: alternative
+summary: >
+  R. Mills's "grand unified theory of classical quantum mechanics" as far as the one source on this machine
+  describes it (Rathke's critique, New J. Phys. 7, 127 (2005)): the electron of an atom is a classical
+  charge density on a sphere ("orbitsphere") whose radius for the known states of hydrogen is the radius of
+  the corresponding Bohr orbit; the theory is deterministic.  Its distinguishing claim is that hydrogen has
+  further states below the ground state ("hydrinos") with radius q a_H and binding energy W_1 / q^2 for
+  fractions q, reached without radiation in collisions with a catalyst.  No eval on this board asks about
+  those states, so the row cannot be separated from Bohr's atom here: its answers for the levels and the
+  ionization of one-electron atoms are Bohr's, borrowed and drawn as borrowed.  The critique finds that the
+  orbitsphere is not a solution of the theory's own wave equation and that the equation is not Lorentz
+  invariant; the README says what follows from that.  Mills's own books and papers are not on this machine,
+  so his closed formulas for other atoms and for particle masses are not scored.
+command: [python3, main.py]
+constants: [alpha, m_e, m_u, c, h, e]
+borrows:
+  bohr: [modules/atomic.py]
+  local-hidden-variables: [modules/local_realism.py]
+parameters: []
+claims:
+  source: "A. Rathke, A critical analysis of the hydrino model, arXiv:quant-ph/0505150 (~/Uploads/09_arxiv-hydrino-critique/hydrino-gutcp/crit__quant-ph_0505150.pdf), reporting R. L. Mills's claims; page numbers are of that PDF.  Mills's own texts are not on this machine"
+  ftl: forbidden
+  ftl_note: "Mills claims a Lorentz-invariant theory (as reported on p. 3); the critique finds the wave equation is not Lorentz invariant for a phase velocity other than c (p. 3)"
+  dimensions: {space: 3, time: 1}
+  entanglement: denied
+  entanglement_note: "our reading: the theory is presented as a deterministic, classical replacement of quantum mechanics (pp. 2-3); the source does not discuss Bell tests"
+  unseen:
+    - {name: "hydrogen atoms in states below the ground state (hydrinos), binding energy W_1 / q^2 (p. 2); one of Mills's titles cited there ties them to dark matter (ref. [8], p. 8), with no share given in the source", share_of_energy_budget: null}
+  untested_predictions:
+    - "Hydrogen has bound states of binding energy 13.6 eV / q^2 for fractions q = 1/2, 1/3, ... down to about 1/137 (p. 2): decided by an independent replication of the extreme-ultraviolet emission and calorimetry of hydrogen plasmas with a catalyst that Mills et al. report (refs. [1-22] of the critique); no such data set is on this machine"
+    - "The ordinary ground state of hydrogen is metastable (p. 2): decided by the same experiments, or by a bound on anomalous soft X-ray lines from hydrogen-rich plasmas"
+observables:
+  atom.level_energy:
+    status: postulated
+    borrows: bohr
+    module: modules/orbitsphere.py
+    from: ["the radius of the orbitsphere of a known state of hydrogen equals the radius of the corresponding Bohr orbit (Rathke p. 2)", "Bohr's energies for those radii (N. Bohr 1913; theories/bohr/modules/atomic.py, borrowed whole)"]
+    note: >
+      Bohr's answer.  The critique shows that the theory's quantisation condition admits the ground state only
+      and that its states with angular momentum do not solve its wave equation (pp. 4-5), so these levels are
+      taken over, not derived.  Intervals within one shell (fine structure, Lamb shift) are declined: the source
+      does not report Mills's treatment of them
+  atom.ionization_energy:
+    status: postulated
+    borrows: bohr
+    module: modules/orbitsphere.py
+    from: ["as above, one electron only: W = Z^2 W_1 / n^2"]
+    note: >
+      one-electron atoms from the level the eval names (n = 1 is the ordinary ground state; the theory holds
+      that lower states exist, which the eval does not ask about).  Two-electron atoms: declined, Mills's
+      formulas for them are not in the source on this machine
+  bell.correlations:
+    status: postulated
+    stated: false
+    borrows: local-hidden-variables
+    module: modules/orbitsphere.py
+    from: ["a deterministic theory without action at a distance, with freely chosen settings, obeys the CHSH inequalities (Bell 1964; theories/local-hidden-variables, borrowed whole)"]
+    note: our inference from the theory's stated determinism and Lorentz invariance; the source has no statement by Mills on Bell tests
+  bell.ch_ratio:
+    status: postulated
+    stated: false
+    borrows: local-hidden-variables
+    module: modules/orbitsphere.py
+    from: ["as bell.correlations (the Clauser-Horne bound)"]
+  bell.correlation_scan:
+    status: postulated
+    stated: false
+    borrows: local-hidden-variables
+    module: modules/orbitsphere.py
+    from: ["as bell.correlations"]
+  ghz.fourth_correlation:
+    status: postulated
+    stated: false
+    borrows: local-hidden-variables
+    module: modules/orbitsphere.py
+    from: ["as bell.correlations (elements of reality for each particle)"]
+  constants.alpha: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, Mills's own texts are not on this machine"}
+  constants.proton_electron_mass_ratio: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, Mills's own texts are not on this machine"}
+  particle.mass: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, Mills's own texts are not on this machine"}
+  lepton.anomalous_magnetic_moment: {status: derived, module: modules/orbitsphere.py, note: "abstains: out of scope, Mills's own texts are not on this machine"}
+references:
+  - "A. Rathke, A critical analysis of the hydrino model, New J. Phys. 7, 127 (2005), arXiv:quant-ph/0505150 (on this machine)"
+  - "R. L. Mills, The grand unified theory of classical quantum mechanics, Int. J. Hydrogen Energy 27, 565 (2002) (ref. [24] of the critique; not on this machine)"
