@@ -1,0 +1,75 @@
+id: cosmology/cmb-spectrum-firas
+title: Spectrum of the cosmic microwave background at 43 frequencies (COBE/FIRAS monopole, Fixsen et al. 1996)
+question: >
+  Away from the Milky Way the sky glows uniformly at millimetre wavelengths.  The Planck curve that fits the
+  glow best has a temperature of 2.728 K.  How bright is the sky at each of 43 frequencies between 2 and 21
+  waves per centimetre (68 to 640 GHz)?
+observable: cmb.monopole_spectrum
+inputs:
+  frequency_per_cm: frequency as a wavenumber, 1/cm (array; multiply by 100 c for hertz)
+  temperature_K: temperature of the best-fitting Planck curve, kelvin (2.728, the source's calibration)
+outputs:
+  brightness_kjy_sr:
+    unit: kJy/sr
+    meaning: >
+      specific intensity of the uniform (monopole) sky background at each frequency, per unit frequency, in
+      kilojansky per steradian (1 kJy = 1e-23 W m^-2 Hz^-1); the Galaxy's own emission is not part of it
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+7}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    43 numbers in one case: the published residuals (Table 4) added to the Planck function at 2.728 K, with
+    the published 1-sigma error of each channel on the diagonal.  The source's fit left two things free, the
+    temperature and the amplitude of a Galactic spectrum; both are given back to every theory as two fully
+    correlated modes of the covariance (a temperature shift of 0.010 K times dB/dT; the printed Galactic
+    spectrum at the pole times ten).  A theory is therefore judged on the shape of its spectrum, not on
+    2.728 K and not on the Galaxy.  Written before any theory was run.
+probes:
+  jitter: {inputs: [frequency_per_cm, temperature_K], rel: 0.001, cases: 1}
+data:
+  - path: data/firas-monopole/fixsen1996_table4.csv
+    sha256: 31845118fd1527e14a65ef248640666db27d4b9b97cad8ba2a59a416f788f983
+    source: extracted from arXiv:astro-ph/9605054v1, Table 4 (p.29); checked against the chi-squared and rms printed on p.23 by data/firas-monopole/check_typed_numbers.py
+    cite: "Fixsen, Cheng, Gales, Mather, Shafer & Wright, arXiv:astro-ph/9605054 (1996)"
+  - path: data/firas-monopole/fixsen1996.yaml
+    sha256: 7962c1b2a7d9305d4207742e9f0ee786993d690a774426ebd927eadd4f43a5cf
+    source: typed from arXiv:astro-ph/9605054v1, p.14, p.22-25 and Table 2 (p.27)
+    cite: the same paper
+selected_for: [wien-1896, rayleigh-jeans, tired-light]
+favoured: >
+  Planck's law, and every cosmology in which the radiation was once in equilibrium and has only been
+  redshifted since by a stretching of all wavelengths: for them the answer is the Planck function and
+  nothing else.  The eval does not distinguish among expanding models.  The failures of Wien's and of
+  Rayleigh's law on a black-body spectrum were known; so was the textbook objection to tired light; hence
+  selected_for.
+theory_laden:
+  - "Not a table of measured intensities.  The paper prints residuals from a three-term fit, I0 - B(T0) -
+    dT dB/dT - G0 g(nu) (Eq. 3, p.22; Fig. 5), not the spectrum.  The eval rebuilds the spectrum as the Planck
+    function at 2.728 K plus the residual, computed with the SI values of h, k and c.  What was fitted away
+    cannot be tested: a deviation shaped like dB/dT (a different temperature) or like the Galactic
+    spectrum g(nu) is invisible, and the covariance says so."
+  - "Galaxy.  g(nu) is a model, nu^2 B_nu(9 K) with fitted amplitude, chosen because it 'produces a lower
+    chi2'; the paper notes it could equally be 'a cosmic background (uniform component) with a spectrum
+    similar to the Galactic spectrum' (p.22-23).  A theory with a uniform dust-like component is not tested here."
+  - "Calibration.  FIRAS compares the sky with an external black-body calibrator; the calibrator is taken to
+    be black and its thermometers set the temperature scale (2 mK systematic, p.23; an earlier analysis
+    quoted 2.726 +- 0.010 K, p.14; the eval's temperature mode uses the larger).  The frequency scale is set
+    by interstellar lines (p.14)."
+  - "Errors.  The 1-sigma uncertainties of Table 4 are scored as independent between channels; the paper
+    gives no channel-to-channel covariance.  Its own chi-squared for a pure black body is 46 for 40 degrees
+    of freedom."
+  - "Dipole and sky cut.  The monopole is what is left after a dipole (taken to be the Doppler effect of the
+    Sun's motion) and the Galactic plane are removed."
+  - "The two famous numbers of this paper, y = (-1 +- 7)e-6 and mu = (-1 +- 4)e-5 (Table 2), are fits of two
+    particular distortion shapes to these same residuals.  They are not scored separately: that would count
+    the spectrum twice.  A theory with a Compton or chemical-potential distortion shows it in the 43 numbers."
+  - "Units.  Channel centres are printed to 0.01 cm^-1; the theory is asked at the centre, not averaged over
+    the channel."
+status_quo_note: >
+  Photons in equilibrium with matter have the Planck distribution (quantum statistics of the field), and a
+  Robertson-Walker expansion keeps a Planck distribution Planckian with T proportional to 1/a: the answer is
+  B_nu(T).  The standard model also predicts distortions from hot electrons along the line of sight and from
+  damped sound waves, below this measurement's errors; the status-quo row does not compute them.
+year: 1996
+sectors: [thermal, quantum, cosmology]
