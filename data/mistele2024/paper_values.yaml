@@ -1,0 +1,73 @@
+# Numbers typed from Mistele, McGaugh, Lelli, Schombert & Li 2024, "Indefinitely Flat Circular Velocities and
+# the Baryonic Tully-Fisher Relation from Weak Lensing", ApJL 969, L3 = arXiv:2406.09685.
+# PDF on this machine: Uploads/35_reference-pdfs-3/2406.09685_Mistele-flat-circular-velocities-BTFR-weak-lensing.pdf
+# (sha256 b1b90dcf8ce90fd508aecad66ffd1e8044076aef0c2dfd72c06296376e21fc06).  Page numbers are those printed on
+# the PDF pages (= PDF page index); every number was read with pdftotext -layout on 2026-12-15 and the Table 2
+# rows were matched against that text by a regular expression.  Nothing here was typed from memory.
+source: arXiv:2406.09685
+values:
+  hubble_constant_km_s_mpc:
+    value: 73.0
+    where: "p. 1, Sect. 2 (right column, last lines): 'For distance dependent quantities, we adopt a Hubble constant H0 = 73 km/s/Mpc'"
+  typical_lens_redshift:
+    value: 0.2
+    where: "p. 12, Appendix C, below Eq. (C11): 'assuming z = 0.2 for a typical lens galaxy'.  The paper does not print the mean redshift of its lens sample; the KiDS-bright lenses have 0.1 < z < 0.5."
+  mass_bin_edges_log10_msun:
+    value: [9.0, 10.5, 10.8, 11.1, 11.5]
+    where: "p. 2, Sect. 2: 'we use bin edges log10 Mb/Msun = [9.0, 10.5, 10.8, 11.1, 11.5]'; repeated in the note of Table 1, p. 6"
+  hot_gas_relation_etg:
+    value: {log10_prefactor: -5.414, exponent: 0.47}
+    where: "p. 2, Eq. (1): M_g,hot / M_* = 10^-5.414 (M_*/Msun)^0.47, for ETGs"
+  cold_gas_relation_ltg:
+    value: {prefactor: 11550.0, exponent: -0.46, molecular_term: 0.07}
+    where: "p. 2, Eq. (2): M_g,cold / M_* = (1/X) (11550 (M_*/Msun)^-0.46 + 0.07), for LTGs"
+  hydrogen_fraction:
+    value: {constant: 0.75, coefficient: 38.2, mass_scale_msun: 1.5e+24, exponent: 0.22}
+    where: "p. 2, Eq. (3): X = 0.75 - 38.2 (M_* / (1.5e24 Msun))^0.22"
+  radial_bins:
+    value: {number: 15, inner_edge_kpc_h70: 30.0, outer_edge_kpc_h70: 3000.0}
+    where: "p. 2, Sect. 3.1: '15 logarithmic bins between 0.3 Mpc/h70 and 3 Mpc/h70'.  The printed inner edge '0.3 Mpc/h70' cannot be right: the first five bin centres printed in Table 1 (p. 6), log10 R/kpc = 1.53, 1.66, 1.80, 1.93, 2.06, are spaced by 2/15 dex and start at 34 kpc, which is what 15 bins between 0.03 and 3 Mpc/h70 give for H0 = 73 (centres 10^(1.5256 + k x 0.13333) kpc).  The value 30 here is that reading, not the printed one."
+  table1_first_bin_centres_log10_kpc:
+    value: [1.53, 1.66, 1.80, 1.93, 2.06]
+    where: "p. 6, Table 1, column 'log10 R' of the five printed rows (sample 'All'); used only to check the bin grid"
+  vflat_inner_radius_kpc:
+    value: 50.0
+    where: "p. 3, Sect. 3.2: 'We average over the radii 50 kpc < R < 1000 kpc, where the lower cutoff is chosen such that the baryonic mass of the lenses can effectively be treated as a point mass'"
+  vflat_outer_radius_kpc:
+    value: {robust: 300.0, extended: 1000.0}
+    where: "p. 6, Sect. 4.3: 'Our results are most robust over the radial range 50 kpc < R < 300 kpc ... We also show the result from averaging over 50 kpc < R < 1000 kpc'; column 'Sample' of Table 2, p. 8"
+  mass_to_light_systematic_dex:
+    value: 0.1
+    where: "p. 8, note of Table 2: 'The uncertainty on the mean Mb is statistically negligible for the lensing data, but we adopt 0.1 dex as a systematic uncertainty in M*/L'"
+  etg_stellar_mass_correction:
+    value: 1.4
+    where: "p. 2, Sect. 2: 'we adopt the stellar masses of Brouwer et al. (2021) for LTGs and correct the stellar masses of ETGs by a factor of 1.4' (not used by build.py; recorded because it is what separates these masses from those of data/kids-brouwer2021)"
+  isolated_lens_counts:
+    value: {LTG: [24297, 17183, 22083, 11570], ETG: [1795, 5439, 14220, 32440]}
+    where: "p. 2, Sect. 2: 'the four mass bins contain [24297, 17183, 22083, 11570] LTG lenses and [1795, 5439, 14220, 32440] ETG lenses' (reported in meta only)"
+# Table 2, p. 8, 'Baryonic Tully-Fisher Data': the 22 weak-lensing rows in printed order (the 8 'Kinematic' rows
+# that follow them in the table are SPARC averages and are not typed).  Columns: Sample (type and radial range),
+# log10 Mb [Msun] (properly averaged baryonic mass, Appendix A), Vflat +- statistical error [km/s].
+table2:
+  - {row: 1, sample: All, r_max_kpc: 300, log10_mb_msun: 10.10, v_flat_kms: 137.3, e_v_flat_kms: 11.5}   # Table 2 row 1: 'All (R < 300 kpc)'
+  - {row: 2, sample: All, r_max_kpc: 300, log10_mb_msun: 10.66, v_flat_kms: 182.1, e_v_flat_kms: 10.8}   # Table 2 row 2: 'All (R < 300 kpc)'
+  - {row: 3, sample: All, r_max_kpc: 300, log10_mb_msun: 10.96, v_flat_kms: 204.7, e_v_flat_kms: 8.2}   # Table 2 row 3: 'All (R < 300 kpc)'
+  - {row: 4, sample: All, r_max_kpc: 300, log10_mb_msun: 11.29, v_flat_kms: 260.2, e_v_flat_kms: 6.2}   # Table 2 row 4: 'All (R < 300 kpc)'
+  - {row: 5, sample: LTG, r_max_kpc: 300, log10_mb_msun: 10.08, v_flat_kms: 137.4, e_v_flat_kms: 11.9}   # Table 2 row 5: 'LTG (R < 300 kpc)'
+  - {row: 6, sample: LTG, r_max_kpc: 300, log10_mb_msun: 10.66, v_flat_kms: 180.1, e_v_flat_kms: 13.6}   # Table 2 row 6: 'LTG (R < 300 kpc)'
+  - {row: 7, sample: LTG, r_max_kpc: 300, log10_mb_msun: 10.95, v_flat_kms: 200.5, e_v_flat_kms: 11.9}   # Table 2 row 7: 'LTG (R < 300 kpc)'
+  - {row: 8, sample: LTG, r_max_kpc: 300, log10_mb_msun: 11.23, v_flat_kms: 236.1, e_v_flat_kms: 15.9}   # Table 2 row 8: 'LTG (R < 300 kpc)'
+  - {row: 9, sample: ETG, r_max_kpc: 300, log10_mb_msun: 10.68, v_flat_kms: 197.4, e_v_flat_kms: 17.7}   # Table 2 row 9: 'ETG (R < 300 kpc)'
+  - {row: 10, sample: ETG, r_max_kpc: 300, log10_mb_msun: 10.97, v_flat_kms: 211.0, e_v_flat_kms: 11.3}   # Table 2 row 10: 'ETG (R < 300 kpc)'
+  - {row: 11, sample: ETG, r_max_kpc: 300, log10_mb_msun: 11.30, v_flat_kms: 266.5, e_v_flat_kms: 6.7}   # Table 2 row 11: 'ETG (R < 300 kpc)'
+  - {row: 12, sample: All, r_max_kpc: 1000, log10_mb_msun: 10.11, v_flat_kms: 135.8, e_v_flat_kms: 9.6}   # Table 2 row 12: 'All (R < 1000 kpc)'
+  - {row: 13, sample: All, r_max_kpc: 1000, log10_mb_msun: 10.66, v_flat_kms: 175.3, e_v_flat_kms: 9.3}   # Table 2 row 13: 'All (R < 1000 kpc)'
+  - {row: 14, sample: All, r_max_kpc: 1000, log10_mb_msun: 10.96, v_flat_kms: 211.0, e_v_flat_kms: 6.6}   # Table 2 row 14: 'All (R < 1000 kpc)'
+  - {row: 15, sample: All, r_max_kpc: 1000, log10_mb_msun: 11.29, v_flat_kms: 259.4, e_v_flat_kms: 5.1}   # Table 2 row 15: 'All (R < 1000 kpc)'
+  - {row: 16, sample: LTG, r_max_kpc: 1000, log10_mb_msun: 10.08, v_flat_kms: 131.8, e_v_flat_kms: 10.4}   # Table 2 row 16: 'LTG (R < 1000 kpc)'
+  - {row: 17, sample: LTG, r_max_kpc: 1000, log10_mb_msun: 10.66, v_flat_kms: 169.4, e_v_flat_kms: 12.1}   # Table 2 row 17: 'LTG (R < 1000 kpc)'
+  - {row: 18, sample: LTG, r_max_kpc: 1000, log10_mb_msun: 10.95, v_flat_kms: 197.5, e_v_flat_kms: 10.1}   # Table 2 row 18: 'LTG (R < 1000 kpc)'
+  - {row: 19, sample: LTG, r_max_kpc: 1000, log10_mb_msun: 11.23, v_flat_kms: 238.9, e_v_flat_kms: 12.8}   # Table 2 row 19: 'LTG (R < 1000 kpc)'
+  - {row: 20, sample: ETG, r_max_kpc: 1000, log10_mb_msun: 10.68, v_flat_kms: 199.4, e_v_flat_kms: 14.5}   # Table 2 row 20: 'ETG (R < 1000 kpc)'
+  - {row: 21, sample: ETG, r_max_kpc: 1000, log10_mb_msun: 10.97, v_flat_kms: 227.2, e_v_flat_kms: 8.7}   # Table 2 row 21: 'ETG (R < 1000 kpc)'
+  - {row: 22, sample: ETG, r_max_kpc: 1000, log10_mb_msun: 11.30, v_flat_kms: 264.7, e_v_flat_kms: 5.6}   # Table 2 row 22: 'ETG (R < 1000 kpc)'

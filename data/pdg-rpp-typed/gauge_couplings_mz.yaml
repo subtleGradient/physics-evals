@@ -1,0 +1,36 @@
+# The three gauge couplings at the Z mass in the MS-bar scheme, typed from PDG review articles that are on
+# the owner's machine as PDF.  Each entry gives the file, the PDF page (equal to the printed page number), the
+# sentence, table or equation, and what the number rests on.  Typed 2026-12-15 by popular-alts from
+# pdftotext output; re-read against the PDFs by a second reader (audit-2, 2026-12-15 16:39 PST): all three match.
+# Used by evals/particle/gauge-coupling-unification.
+sources:
+  rpp2024:
+    file: 12_reference-pdfs-papers-books/reference-pdfs/books-and-reviews/pdg_RPP2024_PhysRevD.110.030001.pdf
+    sha256: c008923136013458e907c1a3aebf91c01ec2662b9e4b997f1dc1fe8b0a1d93d9
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024), Sec. 10 (Electroweak Model and Constraints on New Physics)"
+  qcd2025:
+    file: 12_reference-pdfs-papers-books/reference-pdfs/books-and-reviews/pdg_rpp2025_qcd.pdf
+    sha256: 7cbb5c5ef1d217fd0a13544db36d031e600f4e4df7309af6c859a0b988ed6ada
+    cite: "Particle Data Group, 'Quantum Chromodynamics' review, 2025 update"
+values:
+  alpha_inverse_msbar_mz:
+    value: 127.930
+    error: 0.008
+    source: rpp2024
+    page: 186
+    where: "Sec. 10.2.2, after Eq. (10.9): 'In the modified minimal subtraction (MS-bar) scheme (used for this Review), and with alpha_s(M_Z) = 0.1187 +- 0.0017 we have alpha-hat^(4)(m_tau)^-1 = 133.450 +- 0.006 and alpha-hat^(5)(M_Z)^-1 = 127.930 +- 0.008'"
+    what: inverse of the electromagnetic coupling at the Z mass, MS-bar, five quark flavours (top decoupled); obtained from alpha at zero momentum with the leptonic running (computed) and the hadronic vacuum polarization (from e+ e- -> hadrons data and perturbative QCD)
+  sin2_theta_w_msbar_mz:
+    value: 0.23129
+    error: 0.00004
+    source: rpp2024
+    page: 188
+    where: "Table 10.2, row 'MS-bar, s-hat_Z^2': 0.23129 +- 0.00004"
+    what: weak mixing angle at the Z mass, MS-bar; the value of the Standard Model global fit to all electroweak data (it uses the Standard Model's radiative corrections, the top and Higgs masses and, weakly, alpha_s)
+  alpha_s_mz_world_average:
+    value: 0.1180
+    error: 0.0009
+    source: qcd2025
+    page: 42
+    where: "Sec. 9.4, Eq. (9.25): 'alpha_s(m_Z^2) = 0.1180 +- 0.0009 (PDG 2025 average)'"
+    what: world average of the strong coupling at the Z mass, MS-bar, five flavours; an unweighted average of sub-field averages (tau decays, quarkonia, PDF fits, e+ e- jets, hadron colliders, electroweak fit) combined with the lattice average

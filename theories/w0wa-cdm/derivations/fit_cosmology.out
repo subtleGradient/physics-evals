@@ -1,0 +1,46 @@
+joint fit on cosmology/cmb-temperature, cosmology/cosmic-chronometers, cosmology/des-dovekie-nodes, cosmology/desi-dr2-bao, cosmology/pantheonplus-nodes, cosmology/planck2018-acoustic-scale, cosmology/shoes-distance-ladder
+  w0 = -1, wa = 0 (flat Lambda-CDM):  Omega_m = 0.2950  H0 = 68.846   chi2 = 117.97
+  all four free:  Omega_m = 0.2972 +- 0.0086   w0 = -0.8801 +- 0.0408   wa = -0.4135 +- 0.2191   H0_km_s_mpc = 68.5828 +- 0.4392   chi2 = 109.95
+  correlation w0-wa = -0.714,  Omega_m-w0 = +0.163
+  chi2(Lambda-CDM) - chi2(w0, wa free) = 8.02 for two extra parameters
+  wa = 0 (constant w):  Omega_m = 0.2833  w0 = -0.9219  H0 = 68.620   chi2 = 111.58
+  declared (rounded): Omega_m = 0.297, w0 = -0.88, wa = -0.4, H0_km_s_mpc = 68.55   (chi2 rises by 0.011)
+
+for the record, NOT used for the declared values: the same fit without cosmology/shoes-distance-ladder
+  Omega_m = 0.3094   w0 = -0.8756   wa = -0.3607   H0_km_s_mpc = 67.5251   chi2 = 80.87;   Lambda-CDM: chi2 = 89.51  (Delta = 8.64)
+
+chi2 of every cosmology eval at the declared values:
+  cosmology/cmb-temperature              chi2 =     24.64  dof =    40   no fitted number enters
+  cosmology/cosmic-chronometers          chi2 =      6.60  dof =    15   fitted on this
+  cosmology/des-dovekie                  chi2 =   1630.66  dof =  1819   no fitted number enters (uncounted)
+  cosmology/des-dovekie-nodes            chi2 =     15.35  dof =    19   fitted on this
+  cosmology/des-sn5yr                    chi2 =   1642.60  dof =  1828   out of sample (uncounted)
+  cosmology/des-sn5yr-nodes              chi2 =     25.58  dof =    19   out of sample (uncounted)
+  cosmology/desi-dr1-bao                 chi2 =     12.39  dof =    11   out of sample (uncounted)
+  cosmology/desi-dr2-bao                 chi2 =     11.74  dof =    12   fitted on this
+  cosmology/desi-dr2-bao-absolute        chi2 =     14.49  dof =    13   out of sample (uncounted)
+  cosmology/pantheonplus                 chi2 =   1403.15  dof =  1589   out of sample (uncounted)
+  cosmology/pantheonplus-nodes           chi2 =     27.11  dof =    19   fitted on this
+  cosmology/planck2018-acoustic-scale    chi2 =      0.02  dof =     1   fitted on this
+  cosmology/sdss-eboss-bao               chi2 =     10.16  dof =    12   out of sample (uncounted)
+  cosmology/shoes-distance-ladder        chi2 =     24.49  dof =     4   fitted on this
+  cosmology/union3-nodes                 chi2 =     25.22  dof =    21   out of sample (uncounted)
+
+the same at the Lambda-CDM fit (w0 = -1, wa = 0), for comparison:
+
+chi2 of every cosmology eval at the declared values:
+  cosmology/cmb-temperature              chi2 =     24.64  dof =    40   no fitted number enters
+  cosmology/cosmic-chronometers          chi2 =      6.33  dof =    15   fitted on this
+  cosmology/des-dovekie                  chi2 =   1637.02  dof =  1819   out of sample (uncounted)
+  cosmology/des-dovekie-nodes            chi2 =     21.71  dof =    19   fitted on this
+  cosmology/des-sn5yr                    chi2 =   1652.43  dof =  1828   out of sample (uncounted)
+  cosmology/des-sn5yr-nodes              chi2 =     35.39  dof =    19   out of sample (uncounted)
+  cosmology/desi-dr1-bao                 chi2 =     12.38  dof =    11   out of sample (uncounted)
+  cosmology/desi-dr2-bao                 chi2 =     10.34  dof =    12   fitted on this
+  cosmology/desi-dr2-bao-absolute        chi2 =     10.35  dof =    13   out of sample (uncounted)
+  cosmology/pantheonplus                 chi2 =   1407.13  dof =  1589   out of sample (uncounted)
+  cosmology/pantheonplus-nodes           chi2 =     31.13  dof =    19   fitted on this
+  cosmology/planck2018-acoustic-scale    chi2 =      0.04  dof =     1   fitted on this
+  cosmology/sdss-eboss-bao               chi2 =     10.10  dof =    12   out of sample (uncounted)
+  cosmology/shoes-distance-ladder        chi2 =     23.79  dof =     4   fitted on this
+  cosmology/union3-nodes                 chi2 =     29.55  dof =    21   out of sample (uncounted)

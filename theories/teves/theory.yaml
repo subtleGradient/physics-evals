@@ -15,7 +15,10 @@ parameters:
   - name: a0_m_s2
     value: 1.1e-10
     status: fitted
-    fitted_on: ["galaxies/sparc-rotation-curves (dev split, 104 galaxies), by theories/mond/derivations/fit_a0.py"]
+    fitted_on:
+      - "galaxies/sparc-rotation-curves (dev split, 104 galaxies), by theories/mond/derivations/fit_a0.py"
+      - "galaxies/sparc-rar-binned (the function nu was fitted to this relation by McGaugh, Lelli and Schombert 2016)"
+      - "galaxies/sparc-outer-from-inner (same galaxies, same function)"
     note: >
       MOND acceleration scale, m/s^2.  Copied from theories/mond, whose module and interpolating function are
       borrowed; not refitted here.

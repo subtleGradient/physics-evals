@@ -1,0 +1,115 @@
+"""The "Cosmological Lensing Effect" distance laws of the CLE Preprint, kept in the fork with one change (F6, below)
+and one inference that fails (the temperature of the background radiation, at the end).
+
+Source (pinned): Cosmological Lensing Effect/CLE Preprint.tex
+  https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex
+
+Everything follows from the exponential potential v0(r) = c (1 - exp(-r/K)) and
+the redshift inversion v0 = c z/(1 + z), which give the "true" coordinate
+r_true(z) = K ln(1 + z)                                              [L242]
+and, through the refractive index n = (1 - v0^2/c^2)^-1, the "optical" distance
+r_opt(z) = K [z/2 + ln(2z + 1)/4]                                    [L266-L269]
+
+The manuscript then states, observable by observable, which of the two enters:
+
+  supernovae      d_L(z; K) = (1 + z) r_opt(z; K)                    [L474]
+  BAO, transverse D_M = r_opt                                        [L266-L269]
+  BAO, radial     D_H = d r_true/dz = K/(1 + z)                      [L265]
+  BAO, volume     D_V = (z r_true^2 d r_true/dz)^(1/3)               [L270]
+  chronometer     tau(z) = (K/c)/(1 + z)                             [L530-L533]
+
+These assignments are the manuscript's; they are implemented as written and
+are not derived here from the model's metric (the luminosity distance of that
+metric is a different function).  Distances are returned in units of K: the
+supernova and BAO evals profile the overall scale, so K = R_h0 matters only for
+the expansion rate.
+
+The manuscript has a single redshift.  z_cmb is used wherever it writes z,
+including the (1 + z) factor of d_L (its scripts read the zHD column).
+"""
+import numpy as np
+from pe_cosmology import Distances, answer_bao, answer_distance_modulus, answer_distance_modulus_absolute
+from pe_theory import observable
+
+
+def r_true(z):
+    """r_true/K = ln(1 + z).   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L242"""
+    return np.log1p(z)
+
+
+def r_opt(z):
+    """r_opt/K = z/2 + ln(2z + 1)/4.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L266-L269"""
+    return z / 2 + np.log1p(2 * z) / 4
+
+
+def radial(z):
+    """D_H/K = d(r_true/K)/dz = 1/(1 + z).   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L265"""
+    return 1 / (1 + z)
+
+
+def volume(z):
+    """D_V/K = (z r_true^2 d r_true/dz)^(1/3).   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L270"""
+    return np.cbrt(z * r_true(z) ** 2 * radial(z))
+
+
+def luminosity(z_cmb, z_hel):
+    """d_L/K = (1 + z) r_opt(z), one redshift.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474"""
+    return (1 + z_cmb) * r_opt(z_cmb)
+
+
+# Departure F6 (transverse BAO distance).  The manuscript lists D_M = r_opt next to D_H = d r_true/dz and
+# D_V = (z r_true^2 d r_true/dz)^(1/3).  The three are not consistent: D_V is the volume average of D_M and D_H
+# only if D_M = r_true.  In an index that is spherically symmetric about the observer the rays are radial and
+# straight, so a transverse ruler at coordinate distance r_true subtends ruler / r_true; the fork therefore uses
+# the D_M that the manuscript's own D_V implies.  The supernova law d_L = (1 + z) r_opt is kept as printed.
+# With F6 the three BAO distances are D_M = K ln(1 + z), D_H = K/(1 + z) and their volume average: the same
+# functions as theories/rh-ct and theories/tired-light, whose BAO cells the fork's now equal.  The same geometric
+# argument applied to supernovae would give d_L = (1 + z) K ln(1 + z), which fits the supernovae worse than the
+# printed law; the fork does not do that, so its BAO and supernova distances are still not one geometry.
+LAWS = Distances(dm=r_true, dh=radial, dv=volume, dl=luminosity)
+
+
+@observable("cosmo.distance_modulus")
+def distance_modulus(inputs, ctx):
+    return answer_distance_modulus(LAWS, inputs)
+
+
+@observable("cosmo.distance_modulus_absolute")
+def distance_modulus_absolute(inputs, ctx):
+    """mu = 5 log10[(1 + z) r_opt(z; K) / Mpc] + 25 with the author's fitted K.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474
+    K = R_h0 = 4200.4 Mpc was fitted to Pantheon+ with the SH0ES calibration   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377"""
+    laws = Distances(dm=r_true, dh=radial, dv=volume, dl=luminosity, unit_mpc=ctx.parameters["R_h0_mpc"])
+    return answer_distance_modulus_absolute(laws, inputs)
+
+
+@observable("cosmo.bao")
+def bao(inputs, ctx):
+    return answer_bao(LAWS, inputs)
+
+
+@observable("cosmo.hubble_rate")
+def hubble_rate(inputs, ctx):
+    """Differential-age expansion rate from the manuscript's chronometer.
+
+    The proper age at redshift z is tau(z) = (K/c)/(1 + z)   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L530-L533
+    Cosmic chronometers measure -(1 + z)^-1 dz/dtau, which for this tau(z) is
+    (c/K)(1 + z): the same function the manuscript calls H_BAO   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L697
+    K = R_h0 is the author's fitted scale radius   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L377
+    """
+    z = np.asarray(inputs["z"], dtype=float)
+    h0 = ctx.constants["c"] / 1000 / ctx.parameters["R_h0_mpc"]          # km/s/Mpc
+    return {"H_km_s_Mpc": h0 * (1 + z)}
+
+
+@observable("cosmo.cmb_temperature")
+def cmb_temperature(inputs, ctx):
+    """What the static law implies (the manuscripts make no statement; this is the fork's inference, and it FAILS).
+
+    In the CLE nothing expands: the redshift of a source at coordinate distance r is exp(r/K) for whoever
+    observes it, and every observer is the centre of his own potential.  The medium is homogeneous and
+    static, so a thermometer placed in a cloud at redshift z is bathed in the same radiation as one placed
+    here: T(z) = T0.  The measured temperatures rise as 1 + z.  (A first version of this fork argued
+    T0 (1 + z) from Tolman's relation in a static potential; the independent review pointed out that this
+    needs a potential centred on us and nowhere else.  It was withdrawn.)  T0 is the measured temperature
+    today, an input.  The same answer, for the same reason, is theories/tired-light's."""
+    return {"T_K": ctx.constants["T_cmb"] * np.ones_like(np.asarray(inputs["z"], dtype=float))}

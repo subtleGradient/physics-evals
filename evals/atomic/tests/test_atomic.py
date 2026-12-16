@@ -55,9 +55,10 @@ class ForbiddenConstants(unittest.TestCase):
         result, answers = run.run_cell(manifest(["c", "alpha"]), self.alpha, process_factory=lambda: Refuses(0.0))
         self.assertEqual(result["circular"], ["alpha"])
         self.assertIn("circular", result["flags"])
-        self.assertEqual(result["score"]["all"]["verdict"], "ERROR")
+        # A constant the theory consumes is an input of the theory: the cell is out of scope, not an error.
+        self.assertEqual(result["score"]["all"]["verdict"], "ABSTAIN")
         self.assertEqual(result["requests"], 0)
-        self.assertIn("circular", answers["alpha"]["error"])
+        self.assertIn("is an input of this theory", answers["alpha"]["abstain"])
 
     def test_every_disguise_of_alpha_is_refused(self):
         for name in ("epsilon_0", "mu_0", "R_inf", "a_0"):

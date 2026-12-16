@@ -1,0 +1,8 @@
+# Neutrino masses and mixings: declared so that the board shows a stated reason instead of a blank.
+observables:
+  neutrino.oscillation_parameters:
+    status: derived
+    module: modules/neutrino.py
+    note: >
+      abstains; the masses and mixing angles of the neutrinos are inputs of the three-neutrino extension of
+      the Standard Model, not predictions of it

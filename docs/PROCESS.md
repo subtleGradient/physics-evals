@@ -19,7 +19,16 @@ The aim is the most real progress per minute, without a "perfect or nothing" gat
    against their sources, the evals for undeclared assumptions, the theories for
    undeclared fits, and the scoreboard as a stranger would. Every finding is
    answered in the repository. The first review changed the first table three
-   times ([journal/0005](../journal/0005-independent-review.md)).
+   times ([journal/0005](../journal/0005-independent-review.md)). The reviewer
+   starts when the first commits of a round land, not when the round is over: in
+   the second round the first findings arrived ten minutes in and each was fixed
+   within minutes, before anything was built on the mistake
+   ([journal/0007](../journal/0007-out-of-scope-a-fork-and-what-unified-means.md)).
+
+6. **Cold read.** A reader who has seen nothing else looks at the first screen of
+   [index.html](../index.html) for a minute and says what it claims, which rows look better or
+   worse than the text says they deserve, and which words had to be guessed. The reviewer of
+   step 5 knows too much to do this.
 
 ## What counts as progress
 
@@ -57,3 +66,32 @@ that removes a knob at no cost.
   other than the person who typed them.
 - The eval author does not tune the eval so that a favourite passes. Error models
   are justified in the eval's README before theories are run.
+- A textbook result adopted as a new postulate is `postulated`, not `derived`, and the
+  manifest names whose result it is. "Derived" needs the chain from the theory's earlier
+  postulates written out.
+- A stated uncertainty may cover what a theory's own postulates leave uncomputed (a
+  truncated series, a basis, a cutoff the postulate does not fix). It may not cover an
+  effect the postulates do not contain and that is known from the theory that does.
+- The same act gets the same treatment on every row. If one theory may take a number
+  as a fitted input and be scored, so may its rivals; if one is out of scope where it
+  would need an input, so is the other.
+- An unanswered eval is **out of scope** and scores zero. It is never left blank, and
+  it is never turned into an answer by restating the datum.
+- A row built in this repository declares `built_here: true` and is held to a stricter
+  test than a published theory: an answer identical to a published theory's is drawn
+  as that theory's, and an answer that is the status quo's calculation at a lower order
+  declares `same_physics_as`. Neither counts as what the row adds.
+- A union of other theories' answers is cheap to describe. The fixture `_patchwork` is
+  such a union with no idea behind it; a row that lands where it lands has shown
+  stapling, not unification. Unification is shown only by an eval that needs two
+  sectors in one calculation ([DATA_WISHLIST.md](DATA_WISHLIST.md), section 1).
+- On evals too small to probe, `./pe scan` looks for the scored number in the theory's
+  files; a match is flagged `carries-answer` and read by a person.
+- An eval added by someone who knew a theory's answer to it names that theory in
+  `selected_for`. The cell is a place to check a claim, not a pass that could have failed.
+- One survey is counted once. A second reduction of the same objects is shown, not summed;
+  when it disagrees with the counted one for a row built here, the row's README says so.
+- A systematic common to all cases of an eval is profiled as one offset, or the verdict is
+  reported under both treatments. Findings are checked like everything else: in the second
+  review the reviewer got a direction wrong once and overstated a result once, and corrected
+  both himself.

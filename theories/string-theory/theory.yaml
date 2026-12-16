@@ -1,0 +1,30 @@
+name: string-theory
+version: "0.2"
+kind: alternative
+summary: >
+  String theory (the critical superstring and its compactifications), scored on what it predicts for the
+  evals of this repository and on nothing else.  Its low-energy limit in a vacuum with massive moduli is
+  general relativity coupled to gauge fields and matter, so the gravity, dynamics and Lorentz packs are
+  answered by general relativity's modules, and the cosmology pack by flat Lambda-CDM with the same fitted
+  inputs the status quo uses (the cosmological constant among them): all borrowed from status-quo and
+  flagged as borrowed; nothing in those cells is a prediction of string theory.  The gauge group and the
+  particle masses and couplings depend on the choice of vacuum, which the theory does not make: those
+  questions are declined, with that reason.  No answer on this board distinguishes string theory from
+  the status quo; the data that would are listed in the README.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+observables:
+  particle.mass:
+    status: derived
+    module: modules/landscape.py
+    note: abstains; the Higgs and W masses depend on the vacuum (gauge group, couplings, supersymmetry-breaking scale)
+  qcd.alpha_s_running:
+    status: derived
+    module: modules/landscape.py
+    note: abstains; the gauge group and matter content that fix the running are not predicted without a vacuum
+references:
+  - "J. Polchinski, String Theory, vols. 1-2 (Cambridge, 1998): the massless spin-2 state and the low-energy effective action (vol. 1, Sect. 3.7; cited from memory, not on this machine)"
+  - "C. G. Callan, D. Friedan, E. J. Martinec and M. J. Perry, Nucl. Phys. B 262, 593 (1985): Einstein's equations from the vanishing of the sigma-model beta functions (from memory)"
+  - "T. Damour and A. M. Polyakov, Nucl. Phys. B 423, 532 (1994): a massless dilaton would violate the universality of free fall (from memory)"
+  - "G. Obied, H. Ooguri, L. Spodyneiko and C. Vafa, arXiv:1806.08362: the de Sitter swampland conjecture (from memory)"

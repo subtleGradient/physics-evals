@@ -1,0 +1,48 @@
+name: multiple-point-principle
+version: "0.1"
+kind: alternative
+summary: >
+  Froggatt and Nielsen's multiple-point principle (1996): the Higgs potential of the Standard Model has a
+  second, degenerate minimum at the Planck scale, so that the Higgs quartic coupling and its slope both
+  vanish there.  Two conditions fix two couplings: the top and the Higgs masses are both predicted, from
+  the gauge couplings alone.  The asymptotic-safety scenario of Shaposhnikov and Wetterich arrives at the
+  same two conditions.  Computed with the running and matching routines of theories/asymptotic-safety
+  (borrowed): two-loop running, tree-level matching, own uncertainty stated.  Nothing else on the board.
+command: [python3, main.py]
+constants: [c, hbar, G, eV, alpha, G_F, m_Z]
+borrows:
+  asymptotic-safety: [modules/higgs.py]
+parameters:
+  - name: alpha_s_mz
+    value: 0.1180
+    status: measured
+    source: "PDG QCD review, 2025 update, Eq. (9.25), p. 42: alpha_s(m_Z^2) = 0.1180 +- 0.0009 (typed with its page in data/pdg-rpp-typed/gauge_couplings_mz.yaml)"
+    note: strong coupling at the Z mass; the same number as in theories/asymptotic-safety
+  - name: alpha_s_mz_sigma
+    value: 0.0009
+    status: measured
+    source: "the same equation"
+    note: its error; enters the stated uncertainties only
+  - name: qcd_pole_mass_three_loop
+    value: 73.64
+    status: postulated
+    note: >
+      coefficient of (alpha_s/pi)^3 in the ratio of the pole mass to the MS-bar mass of a heavy quark with five
+      light flavours; copied from theories/asymptotic-safety, where its source is given.  FROM MEMORY.
+observables:
+  particle.mass:
+    status: derived
+    borrows: asymptotic-safety
+    module: modules/criticality.py
+    from: ["lambda(M_Planck) = 0 and beta_lambda(M_Planck) = 0 (degenerate second minimum at the Planck scale; postulate)",
+           "two-loop Standard-Model renormalization-group equations (routine borrowed from theories/asymptotic-safety)",
+           "tree-level matching of g', g2, lambda; three-loop QCD relation between the running and the pole mass of the top"]
+    approximation: >
+      two-loop running with tree-level matching of the quartic coupling and no electroweak correction to the
+      top Yukawa coupling (its size is estimated and returned in the theory's own sigma); the original paper
+      used lower orders and the state of the art is higher
+    note: the top quark and the Higgs boson; abstains for every other particle
+references:
+  - "C. D. Froggatt and H. B. Nielsen, Phys. Lett. B 368, 96 (1996), arXiv:hep-ph/9511371: 'Standard model criticality prediction: top mass 173 +- 5 GeV and Higgs mass 135 +- 9 GeV' (cited from memory, not on this machine)"
+  - "M. Shaposhnikov and C. Wetterich, Phys. Lett. B 683, 196 (2010), arXiv:0912.0208 (from memory)"
+  - "D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536: the state-of-the-art calculation of the two conditions (from memory)"

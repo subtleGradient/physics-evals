@@ -1,0 +1,42 @@
+# Numbers typed from Mistele, McGaugh, Lelli, Schombert & Li 2024, "Radial acceleration relation of galaxies with
+# joint kinematic and weak-lensing data", JCAP 04 (2024) 020 = arXiv:2310.15248.
+# PDF on this machine: Uploads/35_reference-pdfs-3/2310.15248_Mistele-RAR-kinematic-weak-lensing.pdf
+# (sha256 e047040f3eaa7d934171d6411f149a2aa81cb0f3933322ac7731e7c6795d156f).  'p.' is the page number PRINTED at the foot of the page
+# ('- 11 -'); the PDF page index is one more (the title page is unnumbered).  Every number was read with
+# pdftotext -layout on 2026-12-15 and the 15 table rows were matched against that text by a regular expression
+# (0 mismatches).  Nothing here was typed from memory.
+source: arXiv:2310.15248
+values:
+  stellar_mass_systematic_on_g_obs_dex:
+    value: 0.1
+    where: "p. 11 (PDF page 12), caption of Table 1: 'the additional, fixed 0.1 dex systematic uncertainties on gobs from uncertainties in the stellar masses (shown as a gray band in Fig. 2) are not listed here'; p. 10, caption of Fig. 2: 'an additional systematic uncertainty of about 0.2 dex in stellar mass [1]. For simplicity, we translate this 0.2 dex uncertainty into a ~0.1 dex uncertainty on gobs using the fact that gobs scales as sqrt(gbar)'"
+  isolation_reliable_log10_g_bar:
+    value: {all_lenses: -13.0, late_types: -14.0}
+    where: "p. 11 (PDF page 12), below Table 1: 'This region corresponds to gbar < 10^-13 m/s2 where the isolation criterion from Ref. [1] may no longer be reliable according to their estimate ... Our results from Sec. 5.2 indicate that LTGs are sufficiently isolated at even smaller gbar, down to gbar ~ 10^-14 m/s2'"
+  typical_lens_baryonic_mass_msun:
+    value: 5.0e+10
+    where: "p. 10 (PDF page 11), Sect. 5.1: 'a typical lens galaxy with Mb = 5 x 10^10 Msun' (used only to quote indicative radii in meta)"
+  isolation_radius_mpc_h70:
+    value: 4.0
+    where: "p. 5 (PDF page 6), Sect. 3: 'We use Risol = 4 Mpc/h70'; p. 11: 'Risol = 4 Mpc/h70 instead of Risol = 3 Mpc/h70'"
+# Table 1, p. 11 (PDF page 12): 'The weak-lensing radial acceleration relation from Fig. 2.  The accelerations gbar and
+# gobs are measured in m/s2.  Uncertainties on gobs are converted to log10 space using linear error propagation.  The
+# systematic uncertainties listed here come from interpolating between discrete radial bins and from extrapolating
+# beyond the last radial bin.'  Columns: log10 gbar, log10 gobs, statistical sigma of log10 gobs, systematic sigma of
+# log10 gobs.  All 15 rows, in printed order.
+table1:
+  - {row: 1, log10_g_bar: -11.41, log10_g_obs: -10.65, stat_dex: 0.06, sys_dex: 0.03}
+  - {row: 2, log10_g_bar: -11.65, log10_g_obs: -10.78, stat_dex: 0.06, sys_dex: 0.03}
+  - {row: 3, log10_g_bar: -11.90, log10_g_obs: -10.88, stat_dex: 0.06, sys_dex: 0.00}
+  - {row: 4, log10_g_bar: -12.15, log10_g_obs: -11.00, stat_dex: 0.06, sys_dex: 0.00}
+  - {row: 5, log10_g_bar: -12.39, log10_g_obs: -11.11, stat_dex: 0.05, sys_dex: 0.02}
+  - {row: 6, log10_g_bar: -12.64, log10_g_obs: -11.21, stat_dex: 0.05, sys_dex: 0.00}
+  - {row: 7, log10_g_bar: -12.89, log10_g_obs: -11.29, stat_dex: 0.05, sys_dex: 0.01}
+  - {row: 8, log10_g_bar: -13.13, log10_g_obs: -11.47, stat_dex: 0.05, sys_dex: 0.02}
+  - {row: 9, log10_g_bar: -13.38, log10_g_obs: -11.59, stat_dex: 0.05, sys_dex: 0.01}
+  - {row: 10, log10_g_bar: -13.63, log10_g_obs: -11.76, stat_dex: 0.06, sys_dex: 0.03}
+  - {row: 11, log10_g_bar: -13.87, log10_g_obs: -11.93, stat_dex: 0.07, sys_dex: 0.05}
+  - {row: 12, log10_g_bar: -14.12, log10_g_obs: -12.08, stat_dex: 0.07, sys_dex: 0.07}
+  - {row: 13, log10_g_bar: -14.37, log10_g_obs: -12.27, stat_dex: 0.08, sys_dex: 0.13}
+  - {row: 14, log10_g_bar: -14.61, log10_g_obs: -12.44, stat_dex: 0.08, sys_dex: 0.25}
+  - {row: 15, log10_g_bar: -14.86, log10_g_obs: -12.85, stat_dex: 0.12, sys_dex: 0.67}

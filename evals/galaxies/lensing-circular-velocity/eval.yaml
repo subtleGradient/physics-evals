@@ -1,0 +1,98 @@
+id: galaxies/lensing-circular-velocity
+title: Circular speed of isolated galaxies from weak lensing, averaged over 50 to 1000 kpc (Mistele et al. 2024)
+question: >
+  Given the baryonic mass of a sample of isolated galaxies, what circular speed does the weak lensing of
+  background galaxies imply between 50 kpc and 1 Mpc (asked at 247 kpc), far beyond the reach of
+  rotation curves?
+observable: galaxy.tully_fisher
+counts: false
+inputs:
+  stellar_mass_msun: stellar mass of the stack (from the properly averaged baryonic mass of Table 2 by inverting the authors' gas scaling relation for the galaxy type), Msun
+  gas_mass_msun: gas mass of the stack (cold gas for late types, hot corona for early types; baryonic minus stellar), Msun
+  radius_outer_kpc: radius at which the speed is asked, the geometric mean of the centres of the ten radial bins the authors averaged over (247 kpc), kpc
+  v_baryon_outer_kms: Newtonian circular speed sqrt(G M_b / R) of the baryons taken as a point mass at radius_outer_kpc, km/s
+  redshift: typical lens redshift (0.2)
+outputs:
+  v_flat_kms:
+    unit: km/s
+    meaning: >
+      circular speed sqrt(g_obs R) with g_obs the radial acceleration that a general-relativistic, spherically
+      symmetric lens would need to produce the measured stacked tangential shear (deprojected excess surface
+      density, Eq. 5 of the paper), averaged over radial bins between 50 and 1000 kpc
+    prior: {kind: loguniform, lo: 1.0, hi: 1000.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error on each speed combines the published statistical error with the authors' 0.1 dex mass-to-light
+    systematic moved to the speed axis (see theory_laden).  The error model is partly ours, so the verdict is
+    a band: PASS up to chi2/dof 2, TENSION up to 4, FAIL beyond.
+holdout_fraction: 0.3
+probes:
+  jitter: {inputs: [stellar_mass_msun, gas_mass_msun, v_baryon_outer_kms], rel: 0.001, cases: 4}
+data:
+  - path: data/mistele2024/paper_values.yaml
+    sha256: 2f55e2ada3020cb307e6d81255a6a8365c311efcc66f9f8ee9adabb6b8e0355e
+    source: typed from arXiv:2406.09685 (Table 2 and text) with page references
+    cite: Mistele, McGaugh, Lelli, Schombert & Li 2024, ApJL 969, L3
+theory_laden:
+  - "Shear to speed.  The tabulated speed is not a speed of anything: it is sqrt(g_obs R), where g_obs = G M(R)/R^2
+    comes from the stacked excess surface density DeltaSigma = Sigma_crit x tangential shear through the
+    deprojection g_obs(R) = 4 G Int_0^(pi/2) DeltaSigma(R / sin theta) d theta (Eq. 5).  That uses the thin-lens
+    formula of general relativity, angular-diameter distances of a flat Lambda-CDM model (H0 = 73 km/s/Mpc,
+    Omega_m = 0.2793), SPHERICAL SYMMETRY, and the assumption that light and slow matter follow the same
+    potential (so that 'lensing mass' and 'dynamical mass' are one thing).  A theory in which light couples to the
+    potential differently must say what shear it predicts and push it through the same formula; a theory answering
+    with its dynamical circular speed is making the equal-potentials assumption, and should say so."
+  - "Extrapolation inside the deprojection.  The integral needs DeltaSigma beyond the last measured radius (about
+    3 Mpc); the authors extrapolate and quote the effect as a systematic that matters 'only close to R_max, in
+    practice around 1 Mpc'.  Table 2 gives statistical errors only, so this systematic is NOT in the error bars
+    here; it bears on the outermost of the ten radial bins of this eval."
+  - "Isolation.  Lenses have no neighbour with more than 10% of their stellar mass within 4 Mpc/h70 in 3D, judged
+    with photometric redshifts (sigma_z about 0.02 (1+z), i.e. of order 100 Mpc along the line of sight).  Brouwer et
+    al. (2021) found with mock catalogues that their 3 Mpc criterion is reliable only out to 0.3 Mpc; the authors
+    here argue, from the stability of the result under changes of the criterion, that theirs 'may be reliable'
+    out to about 1 Mpc and call 300 kpc 'a conservative lower bound'.  Missed neighbours ADD signal at large
+    radius (the two-halo term), which flattens a declining curve: this is the effect a Lambda-CDM advocate would
+    contest, and it is not in the error bars.  Four of the ten radial bins of this eval lie beyond the radius (0.3 Mpc) that Brouwer et al. vouch for.  Isolated galaxies (8 to 42% of the parent sample, depending on mass and type) are not typical galaxies."
+  - "One radius for an average.  The authors average V_c(R) over the radial bins with centres between 50 and 1000 kpc
+    with weights 1/sigma^2 that are not published.  A theory is asked for the speed at ONE radius, the geometric mean of
+    the ten bin centres (247 kpc; equal weight per logarithmic bin).  For an exactly flat curve this changes nothing; for
+    a curve that falls with radius the answer depends on the unknown weights.  The printed excerpt of Table 1 (sample
+    'All', 34 to 115 kpc) shows statistical errors shrinking by 20 to 51% over that range, which would weight large radii more.
+    The bin grid itself is reconstructed (15 logarithmic bins, 0.03 to 3 Mpc/h70) because the text prints '0.3 Mpc/h70',
+    which the bin centres of Table 1 contradict."
+  - "Masses.  Stellar masses from KiDS nine-band photometry rescaled to the Schombert & McGaugh (2014) population model
+    (early types multiplied by 1.4), gas from scaling relations (Eqs. 1-3), all at photometric redshifts; the tabulated
+    mass is the authors' 'properly averaged' M_b,eff (their Appendix A), built to be exact if V^4 is proportional to M_b.
+    The split into stars and gas given to the theory is ours: the scaling relation for the galaxy type inverted at
+    M_b,eff.  The baryons are a point mass; the hot corona of early types (35 to 63% of their stellar mass by Eq. 1) is
+    extended, and baryons beyond the galaxy are not counted."
+  - "Error model (ours, fixed before any theory was run).  sigma^2 = (published statistical error)^2 + (slope x 0.1 dex x
+    ln10 x V)^2, with 'slope' the least-squares slope of log V on log M_b over these seven rows (0.24), as in
+    galaxies/sparc-btfr.  The 0.1 dex is the authors' systematic on the stellar mass-to-light ratio; it is really ONE mode
+    common to all rows (at least to all rows of a galaxy type), and it is NOT modelled as such: the cases of this
+    observable are scalars, the harness has no covariance between cases, and the term is added in quadrature to each row
+    as if independent.  Consequences, stated plainly: the per-row errors are inflated from 5-18 km/s to 13-20 km/s, so a
+    wrong SHAPE (slope with mass, or a type dependence) looks less significant than it is; and the chi-squared of a wrong
+    NORMALISATION is not the chi-squared of a common-mode fit either (with seven independent inflated errors a uniform
+    offset of 1 sigma_sys costs about 7 x 0.6 = 4 units; with a true common mode it would cost about 1).  Read the verdict
+    with both in mind; the per-case residuals in the results file are the honest thing to look at."
+  - "Stacking and redshift.  Each row is a weighted mean over 5,000 to 32,000 lenses at redshifts 0.1 to 0.5; the paper
+    does not print the mean redshift of a bin, and the value given (0.2) is the one the authors call 'typical' in their
+    Appendix C.  The late-type and early-type samples are disjoint sets of lenses and are treated as independent; they
+    share the source galaxies and the shear calibration."
+  - "counts: false -- same lenses as galaxies/kids-lensing-rar; shown for reference, not summed.  The KiDS-1000 isolated
+    lens sample and shear catalogue are already counted there (Brouwer et al.'s reduction, 36 to 285 kpc, with covariance),
+    and galaxies/lensing-btfr scores the same lenses over the nested range 50 to 300 kpc (six of the ten radial bins averaged here)."
+  - "Who is favoured.  The paper is by the group that proposed the radial acceleration relation and the baryonic
+    Tully-Fisher relation, and its reduction (what to stack, the mass average built for V^4 proportional to M, a single
+    'flat' speed per stack) is the one natural to that picture.  The MOND family (mond, fluid4d, asymmetric-tensor-fork,
+    verlinde-emergent) is therefore favoured by construction of the question.  The status quo's answer is its one-halo
+    recipe (abundance matching, one concentration) extrapolated to 0.1-1 Mpc, without a two-halo term and without the
+    scatter of halo mass inside a stack: its cell is APPROXIMATE, and a failure there is a failure of that recipe."
+status_quo_note: >
+  In Lambda-CDM the speed at these radii is that of the halo expected for the stellar mass (abundance matching,
+  a concentration relation) plus the baryons; an NFW halo's circular speed peaks at about twice its scale radius and
+  falls beyond.  The status-quo theory answers with the speed of one such halo at radius_outer_kpc.  It does not add
+  the two-halo term, and it does not average over the scatter of halo mass at fixed stellar mass within a stack.

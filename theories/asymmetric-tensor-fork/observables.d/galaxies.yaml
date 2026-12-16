@@ -1,0 +1,47 @@
+# Galactic sector of the fork.  R_h0_mpc (the manuscripts' Hubble radius) is declared in _shared.yaml.
+# Kept: a0 = c^2/(2 pi R_h0), the two asymptotes, nothing per galaxy.  Changed (F1): a smooth local law.
+constants: [c, pc, GM_sun]
+parameters:
+  - name: yield_law
+    value: exp
+    status: fitted
+    fitted_on: [galaxies/sparc-rar-binned, galaxies/sparc-rotation-curves, galaxies/sparc-outer-from-inner]
+    note: >
+      The form of the smooth law, nu(y) = 1/(1 - exp(-sqrt(y))).  It is the function McGaugh, Lelli and Schombert
+      (2016) fitted to the SPARC galaxies, holdout included, so no split of the SPARC evals is clean for it: those
+      cells are in-sample.  I did not fit it again (derivations/compare_yield_laws.py only compares), but I chose it
+      knowing that.  The shape is charged 10 bits in theory.yaml.  a0 is not fitted to galaxies.
+observables:
+  galaxy.rotation_curve:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "kept: a0 = c^2/(2 pi R_h0), Newtonian above, v^4 = a0 G M below"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1716
+      - "changed (F1): g = g_N/(1 - exp(-sqrt(g_N/a0))) pointwise, in place of the abrupt switch at r_t"
+    note: No number beyond R_h0; the form of the law is charged (theory.yaml).  Calibration data are ignored.
+  galaxy.radial_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "the same law (F1)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1716
+  galaxy.tully_fisher:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "kept as printed: v_rot^4 = a0(z) G M_bar with a0(z) = a0/(1+z), the far limit of F1"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1711-L1716
+  lensing.galaxy_acceleration:
+    status: postulated
+    module: modules/galaxies.py
+    from:
+      - "changed: light is refracted by the one scalar admittance (K2), so lensing sees the mass of F1; the cylindrical index and its terminal ring are dropped"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1755
+    note: thin-lens projection of the apparent mass of F1 (modules/medium.py); a0 at the lens redshift
+  lensing.mass_ratio:
+    status: derived
+    module: modules/galaxies.py
+    from:
+      - "n_iso = (1 - 2 G M/(r c^2))^-1 gives the deflection 4 G M/(b c^2) for the mass that attracts bodies"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1760

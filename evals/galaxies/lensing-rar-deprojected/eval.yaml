@@ -1,0 +1,82 @@
+id: galaxies/lensing-rar-deprojected
+title: Radial acceleration relation from weak lensing, deprojected, out to about 2 Mpc (Mistele et al. 2023)
+question: >
+  Around isolated galaxies, at distances where the visible matter alone would produce the Newtonian
+  acceleration g_bar (from 4e-12 down to 1.4e-15 m/s^2, i.e. from about 40 kpc to about 2 Mpc for a typical
+  lens), what radial acceleration does the weak lensing of background galaxies imply?
+observable: galaxy.radial_acceleration
+counts: false
+inputs:
+  g_bar_m_s2: Newtonian acceleration G M_b / R^2 of the lens's stars and gas taken as a point mass, m/s^2 (array; bin centres)
+outputs:
+  g_obs_m_s2:
+    unit: m/s^2
+    meaning: >
+      G M(R) / R^2 with M(R) the mass inside the sphere of radius R that a general-relativistic, spherically
+      symmetric lens would need in order to produce the measured stacked tangential shear (deprojected excess
+      surface density, Eq. 2.3 of the paper); mean over the lenses contributing to each bin of g_bar
+    prior: {kind: loguniform, lo: 1.0e-15, hi: 1.0e-9}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    Residuals in log10.  Covariance = published statistical and systematic errors of each point (taken as
+    independent between points; their covariance is not published) plus the authors' fixed 0.1 dex
+    stellar-mass systematic as one mode common to all 15 points.  The error model is partly ours, so the
+    verdict is a band: PASS up to chi2/dof 2, TENSION up to 4, FAIL beyond.
+probes:
+  jitter: {inputs: [g_bar_m_s2], rel: 0.001, cases: 1}
+data:
+  - path: data/mistele2023/paper_values.yaml
+    sha256: 4f243cbe032de06e85fc821a5fdab7bf12a41f48f7e31a1a414fc022e583ec43
+    source: typed from arXiv:2310.15248 (Table 1 and text) with page references
+    cite: Mistele, McGaugh, Lelli, Schombert & Li 2024, JCAP 04, 020
+theory_laden:
+  - "Shear to acceleration.  g_obs is not an acceleration of anything: it is G M(R)/R^2 obtained from the stacked excess
+    surface density DeltaSigma = Sigma_crit x tangential shear through g_obs(R) = 4 G Int_0^(pi/2) DeltaSigma(R / sin theta)
+    d theta (Eq. 2.3).  That uses the thin-lens formula of general relativity, Lambda-CDM angular-diameter distances,
+    SPHERICAL SYMMETRY, and the assumption that light and slow matter follow the same potential.  A theory in which
+    light couples differently must state the shear it predicts and push it through the same formula; a theory that
+    answers with its dynamical acceleration law is making the equal-potentials assumption.  (galaxies/kids-lensing-rar
+    asks for 4 G DeltaSigma itself and so avoids the deprojection; this eval asks for the deprojected quantity because
+    that is what the paper tabulates.)"
+  - "Extrapolation.  The integral runs to infinite radius; beyond the last measured bin (g_bar = 1e-15 m/s^2) the
+    authors extrapolate, and between bins they interpolate.  The 'systematic' column of the table is their estimate of
+    both; it grows from 0.00-0.03 dex to 0.13, 0.25 and 0.67 dex in the last three points, which therefore carry almost
+    no weight.  We add it in quadrature to the statistical error, independently for each point; in truth the
+    extrapolation moves the outer points together."
+  - "Isolation.  Lenses have no neighbour with more than 10% of their stellar mass within 4 Mpc/h70, judged with
+    photometric redshifts.  By the estimate of Brouwer et al. (2021), which the authors 'conservatively adapt' [sic], the
+    criterion may fail for g_bar < 1e-13 m/s^2 (beyond about 0.3 Mpc): EIGHT of the 15 points.  The authors argue that
+    late types are isolated down to 1e-14 (four points lie below that) and are 'concerned' about early types already at
+    1e-13; the table is for both types together.  Missed neighbours ADD signal at large radius and make g_obs fall
+    more slowly, towards a sqrt(g_bar) law and away from an isolated halo.  This is not in the error bars.  All 15
+    points are scored as tabulated; the count of doubtful points is in meta, and the per-point residuals are in the
+    results file."
+  - "The abscissa.  g_bar = G M_b / R^2 per lens, with M_b = stars (KiDS nine-band photometry at photometric redshifts,
+    rescaled to the Schombert & McGaugh population model, early types x 1.4) + gas from scaling relations (cold gas for
+    late types, a hot corona for early types), as a point mass.  Each point is a weighted mean over lenses of different
+    mass, seen at different radii; a theory is asked for its law at the bin centre, which is exact only if g_obs depends
+    on g_bar alone.  A theory whose answer depends on mass, redshift or environment has no input here to use."
+  - "Stellar-mass scale.  The authors quote 0.2 dex on stellar mass and translate it to a fixed 0.1 dex on g_obs, 'using
+    the fact that g_obs scales as sqrt(g_bar)'.  We take their 0.1 dex as one sigma of a mode common to all points.
+    The translation assumes the square-root law; for a theory with another slope the same mass error is a different
+    shift (Newton: 0.2 dex), and the eval does not rescale it."
+  - "Correlations.  Neighbouring points share shear data through the deprojection integral; the covariance is not
+    published and the points are scored as independent apart from the common mode.  Positive correlations would make
+    a smooth offset less significant, and a point-to-point wiggle more significant, than this eval reports."
+  - "Who is favoured.  The paper is by the group that proposed the radial acceleration relation; the reduction (binning
+    by g_bar, stacking all masses together) is the one natural to a law g_obs(g_bar), and the MOND family (mond, teves,
+    fluid4d, asymmetric-tensor-fork, verlinde-emergent) is favoured by the form of the question.  Lambda-CDM has no law
+    g_obs(g_bar): the status-quo theory abstains on this observable and is shown OUT OF SCOPE, which is not a failure
+    of Lambda-CDM to fit these data (the paper itself does not test a halo model against this table)."
+  - "counts: false -- same lenses as galaxies/kids-lensing-rar; shown for reference, not summed.  The seven points with
+    g_bar > 1e-13 cover the range that eval already counts (with Brouwer et al.'s reduction and covariance); the eight
+    points below it are the range beyond 0.3 Mpc that no counted eval contains, and also the range where isolation is
+    in doubt."
+  - "No holdout: one block of 15 correlated points.  The acceleration scale of mond and the laws that borrow it was
+    fitted to SPARC rotation curves, not to these data."
+status_quo_note: >
+  Lambda-CDM predicts this relation only as an average over a galaxy population (halo masses, concentrations,
+  neighbours) that the question does not specify; the status-quo theory abstains.  An isolated NFW halo has
+  g falling as ln(r)/r^2 at large radius, i.e. g_obs roughly proportional to g_bar there, steeper than the data.

@@ -22,6 +22,13 @@ def _select(available, patterns):
     return chosen
 
 
+def command_scan(arguments):
+    from . import answer_scan
+    answered = {key for key, result in scoreboard.load_results().items() if result["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR")}
+    answer_scan.main(theory_module.discover(), answered, weak=arguments.weak)
+    return 0
+
+
 def command_list(arguments):
     print("evals:")
     for eval_id in evalspec.discover():
@@ -94,8 +101,8 @@ def command_run(arguments):
         for line in lines:
             if line:
                 print(line, flush=True)
-    scoreboard.build(record=arguments.record)
-    print(f"scoreboard written to scoreboard/SCOREBOARD.md ({time.time() - started:.1f} s)")
+    _write_page(scoreboard.build(record=arguments.record))
+    print(f"scoreboard written to scoreboard/SCOREBOARD.md and index.html ({time.time() - started:.1f} s)")
     return 0
 
 
@@ -114,8 +121,18 @@ def command_selftest(arguments):
     return 1 if failed else 0
 
 
+def _write_page(board):
+    """index.html in the repository root, from the board just built.  A failure here must not lose a run."""
+    try:
+        from . import html
+        html.write_index(board)
+    except Exception as error:
+        print(f"index.html not written: {type(error).__name__}: {error}", file=sys.stderr)
+    return board
+
+
 def command_scoreboard(arguments):
-    board = scoreboard.build(record=arguments.record)
+    board = _write_page(scoreboard.build(record=arguments.record))
     print(f"{len(board['theories'])} theories x {len(board['evals'])} evals -> scoreboard/SCOREBOARD.md")
     return 0
 
@@ -137,15 +154,21 @@ def command_doctor(arguments):
             evaluation = evalspec.load(eval_id)
             problems = selftest_module.check_provenance(evaluation)
             print(f"  {'ok  ' if not problems else 'WARN'} {eval_id}: {len(evaluation.cases)} cases{'; ' + '; '.join(problems) if problems else ''}")
+        except evalspec.DataMissing as error:
+            print(f"  SKIP {eval_id}: {error}")
         except Exception as error:
             print(f"  FAIL {eval_id}: {type(error).__name__}: {error}")
     return 0
 
 
 def command_report(arguments):
-    from . import report
-    scoreboard.build()
+    from . import html, report
+    board = scoreboard.build()
     print("wrote " + ", ".join("scoreboard/" + name for name in report.build()))
+    html.write_index(board)                 # the double-clickable page in the repository root
+    print("wrote index.html")
+    if arguments.screenshot:
+        print("wrote " + ", ".join("scoreboard/" + name for name in html.screenshot()))
     return 0
 
 
@@ -174,7 +197,12 @@ def main(argv=None):
     dev.set_defaults(function=command_dev_data)
     commands.add_parser("oracle", help="regenerate the oracle fixture").set_defaults(function=lambda arguments: print(f"{write_oracle()} answers") or 0)
     commands.add_parser("doctor", help="check sandbox, data and evals").set_defaults(function=command_doctor)
-    commands.add_parser("report", help="draw scoreboard/matrix.png, net_bits.png and progress.png").set_defaults(function=command_report)
+    scan = commands.add_parser("scan", help="list numbers a theory carries that equal a number it is scored on")
+    scan.add_argument("--weak", action="store_true", help="compare literals from three digits on (for evals with coarse targets; expect coincidences)")
+    scan.set_defaults(function=command_scan)
+    report = commands.add_parser("report", help="draw scoreboard/*.png and write index.html, the page to open in a browser")
+    report.add_argument("--screenshot", action="store_true", help="also draw scoreboard/index.png, index_board.png and index_full.png from index.html with headless Chrome")
+    report.set_defaults(function=command_report)
     arguments = parser.parse_args(argv)
     return arguments.function(arguments)
 

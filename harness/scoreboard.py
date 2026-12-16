@@ -4,7 +4,7 @@ import math
 import subprocess
 import time
 
-from . import evalspec, metadata, paths, theory as theory_module
+from . import answer_scan, evalspec, metadata, paths, theory as theory_module
 
 
 def result_path(theory_name, eval_id):
@@ -32,10 +32,22 @@ def _fmt(value, digits=2):
     return str(value)
 
 
+def _reason(result):
+    """Why a theory gave no answer (its own words), for cells drawn as out of scope."""
+    if result["score"]["all"]["verdict"] != "ABSTAIN":
+        return None
+    for row in result["score"].get("per_case") or []:
+        if row.get("reason"):
+            return str(row["reason"])[:200]
+    return "observable not implemented by this theory"
+
+
 def cell_text(result):
     score = result["score"]["all"]
     verdict = score["verdict"]
-    if verdict in ("ABSTAIN", "ERROR", "UNSCORED"):
+    if verdict == "ABSTAIN":
+        return "out of scope"
+    if verdict in ("ERROR", "UNSCORED"):
         return verdict.lower()
     text = f"**{verdict}**{' (marginal: ' + '; '.join(score['marginal']) + ')' if score.get('marginal') else ''} {100 * score['closeness']:.0f}% · χ²/dof {_fmt(score['chi2_per_dof'])}"
     if score.get("partial"):
@@ -99,6 +111,7 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
     fitted_bits_runtime = gdf * 10.0  # a fitted number is worth about three decimal digits
     return {
         "theory": name, "version": str(manifest["version"]), "kind": manifest.get("kind", "theory"),
+        "built_here": bool(manifest.get("built_here")),
         "summary": " ".join(str(manifest["summary"]).split()),
         "evals_run": len(all_cells), "evals_answered": len(scored),
         "PASS": verdicts.count("PASS"), "PARTIAL": verdicts.count("PARTIAL"), "TENSION": verdicts.count("TENSION"), "FAIL": verdicts.count("FAIL"),
@@ -123,17 +136,38 @@ def build(record=False):
             specs[eval_id] = evalspec.load_spec(eval_id)[1]
         except Exception:
             eval_ids.remove(eval_id)
+    # An eval that no theory has a result for is a slot waiting for its data (the harness skips it): it is
+    # named under the tables and is not a row of the board, where an empty row would read as "nobody answers".
+    answered_evals = {eval_id for (_, eval_id) in results}
+    slots = [eval_id for eval_id in eval_ids if eval_id not in answered_evals]
+    eval_ids = [eval_id for eval_id in eval_ids if eval_id in answered_evals]
     counted = {eval_id for eval_id in eval_ids if specs[eval_id].get("counts", True)}
     available_bits = {}
     for (_, eval_id), cell in results.items():
         score = cell["score"]["all"]
         if score["cases"] and score["available_bits"] > 0:
             available_bits[eval_id] = max(available_bits.get(eval_id, 0.0), score["available_bits"])
+    scan_targets = answer_scan.targets()
+    manifests = {}
     for name in names:
         try:
             manifest = theory_module.load_manifest(name)
         except Exception:
             continue
+        # Answer-shaped numbers (harness/answer_scan.py): a small eval whose scored number is written in the theory.
+        # (Fixtures are left to './pe scan': the lookup table's own files are the positive control there and slow to read.)
+        for match in ([] if name.startswith("_") else answer_scan.matches(manifest, scan_targets)):
+            cell = results.get((name, match["eval"]))
+            if cell is None or match["prefix"] != 0 or cell["score"]["all"]["verdict"] in ("ABSTAIN", "ERROR"):
+                continue
+            cell["flags"] = sorted(set(cell.get("flags", [])) | {"carries-answer"})
+            cell.setdefault("carried", []).append(f"{match['literal']} in {match['where']}")
+        manifests[name] = manifest
+        for eval_id in eval_ids:
+            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results:
+                cell = results[(name, eval_id)]
+                if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
+                    cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
     reference = next((row["theory"] for row in summaries if row["kind"] == "status-quo"), None)
@@ -145,15 +179,47 @@ def build(record=False):
         return rank.get(score["verdict"])
 
     # Flags that qualify a verdict: a "better" with one of these on either side is not an unqualified win.
-    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers"}
+    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer"}
 
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
 
-    relations = {}
+    def same_answer(score, other_score):
+        return (score["n"] == other_score["n"] and score["answered"] == other_score["answered"]
+                and abs(score["chi2"] - other_score["chi2"]) <= 1e-4 * max(1.0, abs(other_score["chi2"])))
+
+    # Twins: which other named rows give the identical answer on each eval (same chi-squared to one part in 10^4).
+    twins = {}
+    named = [row["theory"] for row in summaries if not row["theory"].startswith("_")]
+    for eval_id in eval_ids:
+        scored_here = [(name, results[(name, eval_id)]["score"]["all"]) for name in named if (name, eval_id) in results]
+        scored_here = [(name, score) for name, score in scored_here if standing(score) is not None]
+        for name, score in scored_here:
+            twins[(name, eval_id)] = [other for other, other_score in scored_here if other != name and same_answer(score, other_score)]
+
+    def not_its_own(name, eval_id, cell, relation):
+        """Why an answer is not counted as the row's own: a list of reasons, empty if it is."""
+        if name == reference:
+            return []
+        reasons = ["= " + reference] if relation == "identical" else []
+        manifest = manifests.get(name, {})
+        declared = (manifest.get("observables", {}).get(cell.get("observable"), {}) or {}).get("same_physics_as")
+        if declared and relation != "identical":
+            reasons.append(f"same calculation as {declared} at lower order (declared)")
+        if manifest.get("built_here"):
+            # A row constructed in this repository is held to the stricter test: an answer identical to a
+            # published theory's is that theory's.  Its own lineage is excepted.
+            family = set(manifest.get("lineage", [])) | {name}
+            for other in twins.get((name, eval_id), []):
+                if other != reference and other not in family and not manifests.get(other, {}).get("built_here"):
+                    reasons.append("= " + other)
+        return reasons
+
+    relations, borrowed_from = {}, {}
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
-                  "differ_firm_pass": 0, "reference_silent": 0, "own_stated": 0}
+                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0}
+        distinct = {}
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
             if cell is None:
@@ -184,7 +250,25 @@ def build(record=False):
             versus[relation] += in_count
             if row["theory"] != reference:
                 relations[(row["theory"], eval_id)] = relation
+            reasons = not_its_own(row["theory"], eval_id, cell, relation)
+            if reasons:
+                borrowed_from[(row["theory"], eval_id)] = reasons
+            is_reference = row["theory"] == reference
+            if in_count and not reasons:
+                # What the row adds to the status quo, on both panels: a cell of its own, not borrowed, on an eval
+                # where the status quo is silent or gets a worse verdict, with no flag that says the answer could
+                # not have failed.  (For the status quo itself: everything it answers.)  Differing in the fourth
+                # decimal, differing by being wrong, and failing where the status quo is silent are not adding.
+                pack = eval_id.split("/")[0]
+                lent = any(flag.startswith("borrows:") for flag in cell.get("flags", []))
+                flagged = bool(qualifiers & set(cell.get("flags", [])))
+                adds = relation in ("better", "reference_silent") and not lent and not flagged
+                if is_reference or (adds and score["verdict"] in ("PASS", "TENSION")):
+                    distinct[pack] = distinct.get(pack, 0.0) + score["matched_bits"]
+                versus["distinct_firm_pass"] += firm and not qualified(cell) and (is_reference or adds)
         row["versus_reference"] = versus
+        for pack, entry in row["packs"].items():
+            entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
 
     def mean_over_packs(row, key):
         values = [max(0.0, row["packs"].get(pack, {}).get(key, 0.0) or 0.0) for pack in pack_names]
@@ -194,14 +278,17 @@ def build(record=False):
     for row in summaries:
         row["breadth"] = mean_over_packs(row, "closeness")
         row["own_breadth"] = mean_over_packs(row, "own_closeness")
+        # Closeness over the answers that are not identical to the status quo's: what the row adds to, or changes in, the status quo.
+        row["distinct_breadth"] = mean_over_packs(row, "distinct_closeness")
         row["own_PASS"] = sum(pack["own_PASS"] for pack in row["packs"].values())
         row["counted_PASS"] = sum(pack["PASS"] for pack in row["packs"].values())
-    order = {"fixture": 2}
+    order = {"status-quo": -2, "status-quo-part": -1, "fixture": 2}   # the reference, its parts, every other theory, fixtures
     summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
     board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
                         "counts": bool(specs[eval_id].get("counts", True))} for eval_id in eval_ids],
              "theories": summaries,
+             "slots": [{"id": eval_id, "title": specs[eval_id]["title"]} for eval_id in slots],
              "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],
                                                 "marginal": cell["score"]["all"].get("marginal"),
                                                 "closeness": cell["score"]["all"]["closeness"],
@@ -210,6 +297,9 @@ def build(record=False):
                                                 "n": cell["score"]["all"]["n"],
                                                 "holdout": cell["score"].get("holdout"),
                                                 "flags": cell.get("flags", []),
+                                                "reason": _reason(cell),
+                                                "carried": cell.get("carried"),
+                                                "not_its_own": borrowed_from.get((theory, eval_id)),
                                                 "versus_reference": relations.get((theory, eval_id)),
                                                 "probes": cell.get("probes", {})}
                        for (theory, eval_id), cell in results.items()}}
@@ -218,7 +308,7 @@ def build(record=False):
     (paths.SCOREBOARD / "SCOREBOARD.md").write_text(render(board, results, specs), encoding="utf-8")
     if record:
         line = {"time": board["generated"], "commit": board["commit"],
-                "theories": {row["theory"]: {key: row[key] for key in ("PASS", "PARTIAL", "TENSION", "FAIL", "ABSTAIN", "ERROR", "matched_bits", "knob_bits", "net_bits", "coverage_closeness", "breadth", "own_breadth", "own_PASS", "counted_PASS", "versus_reference")} for row in summaries},
+                "theories": {row["theory"]: {key: row[key] for key in ("PASS", "PARTIAL", "TENSION", "FAIL", "ABSTAIN", "ERROR", "matched_bits", "knob_bits", "net_bits", "coverage_closeness", "breadth", "own_breadth", "distinct_breadth", "own_PASS", "counted_PASS", "versus_reference")} for row in summaries},
                 "evals": len(eval_ids)}
         with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, sort_keys=True) + "\n")
@@ -254,22 +344,28 @@ def render(board, results, specs):
              "how many are **identical** (same χ² to one part in 10⁴), and of those that **differ**, how many get a better, the same or a worse verdict, "
              "and how many of the differing answers are firm passes. An identical cell cannot favour either theory; what an alternative adds is in the cells that differ. (The test is finer than the data: an answer that differs from the status quo's only by a truncation counts as differing, which inflates the *differ* columns for theories that re-derive the classical tests.) "
              "A *better* is **unqualified** only if neither side's verdict is marginal and neither cell is flagged approximate, restated, in-sample, implied, "
-             "lookup-like or fits-many-numbers; the number in brackets counts those.", "",
+             "lookup-like, fits-many-numbers, selected or carries-answer; the number in brackets counts those.", "",
              "**Closeness** is the mean over packs of the share of each measurement's information that the theory reproduces "
-             "(an abstention counts as zero; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
+             "(an eval the theory does not answer is **out of scope** for it and counts as zero, so a theory that covers one corner of physics cannot score high; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
              "flatters wrong answers: visible-matter Newton scores about 50% on galaxies while passing no galaxy eval, and a law that passes scores about 94%. "
-             "Read it as how far off, not as how nearly right. The table is sorted by it only because some order is needed.", "",
+             "Read it as how far off, not as how nearly right. The table is sorted by it only because some order is needed. "
+             "**Closeness of the answers that differ** (what the row adds) is the same mean taken only over the row's own answers that pass or are in "
+             "tension on evals where the status quo is silent or gets a worse verdict, not borrowed and not flagged in-sample, restated, "
+             "implied, approximate, selected or carries-answer. Differing in the fourth decimal or by being wrong is not adding, "
+             "and a row that borrows or re-derives the status quo everywhere scores zero there. "
+             "An answer also does not count there if its manifest declares it the same calculation as the status quo's at lower order, or, "
+             "for a row constructed in this repository (`built_here`), if it is identical to the answer of a published theory outside its own lineage.", "",
              "**Firm passes** are strict verdicts that do not change if the eval's errors are taken 10% smaller or larger (marginal ones are listed per pack). "
              "**Within its own ±** counts further evals where a theory fails strictly but is consistent within the uncertainty it states for its own truncated calculation.", "",
              "| theory | kind | answers | identical to status quo | differ: better (unqualified) / same / worse | firm passes among those that differ | status quo silent | "
-             "closeness | firm passes | within its own ± | " + " | ".join(board["packs"]) + " |",
-             "|---|---|---|---|---|---|---|---|---|---|" + "---|" * len(board["packs"])]
+             "closeness | closeness the row adds | firm passes | within its own ± | " + " | ".join(board["packs"]) + " |",
+             "|---|---|---|---|---|---|---|---|---|---|---|" + "---|" * len(board["packs"])]
     for row in shown:
         cells = []
         for pack in board["packs"]:
             entry = row["packs"].get(pack)
             if not entry or entry["answered"] == 0:
-                cells.append("–")
+                cells.append("out of scope")
                 continue
             marginal = f", {entry['marginal']} marginal" if entry.get("marginal") else ""
             cells.append(f"{_pct(entry['closeness'])} ({entry['PASS']}/{entry['evals']} pass{marginal})")
@@ -280,10 +376,13 @@ def render(board, results, specs):
             str(versus["identical"]), f"{versus['better']} ({versus['better_unqualified']}) / {versus['same']} / {versus['worse']}",
             f"{versus['differ_firm_pass']} of {differing}", str(versus["reference_silent"])]
         lines.append(f"| `{row['theory']}` | {row['kind']} | {versus['answers']} | " + " | ".join(compare)
-                     + f" | **{_pct(row['breadth'])}** | {row['counted_PASS']} | {versus['own_stated']} | " + " | ".join(cells) + " |")
+                     + f" | **{_pct(row['breadth'])}** | {'–' if is_reference else _pct(row['distinct_breadth'])} | {row['counted_PASS']} | {versus['own_stated']} | " + " | ".join(cells) + " |")
+    if board.get("slots"):
+        lines += ["", "Slots without data (skipped by the harness until their data exist; not on the board): "
+                  + "; ".join(f"`{slot['id']}` ({slot['title']})" for slot in board["slots"]) + "."]
     lines += ["",
              "## Theories", "",
-             "| theory | kind | pass | partial | tension | fail | abstain | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |",
+             "| theory | kind | pass | partial | tension | fail | out of scope | error | closeness (answered) | closeness (all evals) | matched bits | knob bits | fit bits | **net bits** | declared params | constants in | source (gz) | flags |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for row in shown:
         meta = row["metadata"]
@@ -322,12 +421,15 @@ def render(board, results, specs):
         if not spec.get("counts", True):
             lines.insert(len(lines) - 2, "*Shown for reference; not summed into the totals (its data are counted by another eval).*")
             lines.insert(len(lines) - 2, "")
+        silent = []
         for name in names:
             result = results.get((name, entry["id"]))
             if not result:
+                silent.append(name)
                 continue
             score = result["score"]["all"]
             if score["verdict"] in ("ABSTAIN",):
+                silent.append(name)
                 continue
             probes = result.get("probes") or {}
             jitter = probes.get("jitter") or {}
@@ -343,6 +445,8 @@ def render(board, results, specs):
                          f"| {_fmt(holdout['chi2_per_dof']) if holdout else '–'} | {elastic} "
                          f"| {_fmt(gdf['rank_per_case'], 1) + ('+' if gdf['saturated'] else '') if gdf else '–'} | {_fmt(result.get('theory_seconds', 0.0))} |")
         lines.append("")
+        if silent:
+            lines += ["Out of scope (no answer, scored zero) for: " + ", ".join(f"`{name}`" for name in silent if not name.startswith("_")) + ".", ""]
         if notes:
             lines += notes + [""]
     if cheats:

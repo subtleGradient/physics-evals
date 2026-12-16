@@ -1,0 +1,48 @@
+id: particle/tau-mass
+title: The mass of the tau lepton, given the masses of the electron and the muon
+question: >
+  There are three charged leptons.  Given the masses of the two lighter ones, what is the mass of the
+  third?  A theory may use any other measured constant it declares; one that takes the tau mass itself as
+  an input is refused.
+observable: particle.mass
+inputs:
+  particle: 'the PDG name of the particle, here "tau"'
+  electron_mass_mev: mass of the electron, MeV (PDG 2025)
+  muon_mass_mev: mass of the muon, MeV (PDG 2025)
+outputs:
+  mass_gev:
+    unit: GeV
+    meaning: mass of the particle (for the tau, the pole mass that the threshold scans and decay-endpoint fits quote)
+    prior: {kind: loguniform, lo: 0.1, hi: 100.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+forbidden_constants: [m_tau]
+holdout_fraction: 0.0
+selected_for: [koide]   # theories whose answer here was known to the person who added the eval
+probes:
+  jitter: {inputs: [electron_mass_mev, muon_mass_mev], rel: 0.001, cases: 1}
+data:
+  - path: data/pdg-2025/summary_values.csv
+    sha256: 19dceccf6bd556e6489d8d79ea011d0441a155cb325fb2905da0093fc2163aca
+    source: extracted by data/pdg-2025/extract.py from the PDG API database pdgall-2025-v0.2.0.sqlite (https://pdg.lbl.gov/api)
+    cite: "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024) and 2025 update"
+theory_laden:
+  - "The number is the PDG 2025 average, 1776.93 +- 0.09 MeV (the error is the mean of the PDG's two sides, +0.085 -0.088).
+    It is dominated by two kinds of measurement: scans of the e+ e- -> tau+ tau- cross section across its threshold
+    (BES III, KEDR), which are fitted with a QED calculation of the threshold shape (Coulomb enhancement, initial-state
+    radiation, vacuum polarization) and a beam energy calibrated by resonant depolarization or Compton backscattering;
+    and the endpoint of the hadronic pseudomass in tau -> 3 pi nu (Belle II, BaBar, Belle), fitted against simulated
+    decays.  Both assume the tau is a point-like lepton with Standard-Model couplings."
+  - The quoted masses of all three leptons are pole masses.  A relation between running masses at some scale is a
+    different statement; a theory has to say which masses it relates.  The inputs given are the pole masses.
+  - The prior (0.1 to 100 GeV, logarithmic) is a choice of this eval - heavier than the muon, lighter than the
+    electroweak scale.  It sets the zero of the closeness scale and nothing else.
+  - "Who is favoured by this eval existing: it was added on 2026-12-15 so that the Koide relation, and any other
+    theory of the lepton masses, has a cell.  It was written by someone who knew the measured value and knew that
+    the Koide relation reproduces it.  Read a pass here with that in mind."
+status_quo_note: >
+  In the Standard Model the charged-lepton masses are three free Yukawa couplings: inputs, not predictions.  The
+  status-quo theory consumes the tau mass as a constant (for the running of alpha and the leptonic decay rates),
+  so the harness refuses it here as circular; the honest reading of that cell is "out of scope: fermion masses
+  are inputs".

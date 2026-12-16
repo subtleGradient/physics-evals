@@ -1,0 +1,26 @@
+name: koide
+version: "0.1"
+kind: alternative
+summary: >
+  Koide's relation (1981-83) between the pole masses of the three charged leptons:
+  (m_e + m_mu + m_tau) / (sqrt(m_e) + sqrt(m_mu) + sqrt(m_tau))^2 = 2/3.  An unexplained empirical
+  relation, taken as a postulate; there is no accepted theory behind it.  It gives the tau mass from the
+  electron and muon masses and answers nothing else on the board.
+command: [python3, main.py]
+constants: []
+parameters: []
+charges:
+  - bits: 12
+    reason: >
+      the relation was found by inspecting the three measured masses: the functional form (square roots, a
+      symmetric ratio) and the value 2/3 were selected with the tau mass known to about two parts in a thousand
+      (1784 +- 3 MeV at the time, from memory), which is some nine bits of the answer, plus the choice of form
+      among comparably simple ones.  The figure is the implementer's estimate.
+observables:
+  particle.mass:
+    status: postulated
+    module: modules/leptons.py
+    from: ["Q = (m_e + m_mu + m_tau) / (sqrt(m_e) + sqrt(m_mu) + sqrt(m_tau))^2 = 2/3 (postulate)"]
+    note: the tau only, from the electron and muon masses the eval supplies; abstains for every other particle
+references:
+  - "Y. Koide, Lett. Nuovo Cimento 34, 201 (1982); Phys. Lett. B 120, 161 (1983); Phys. Rev. D 28, 252 (1983) (cited from memory, not on this machine)"

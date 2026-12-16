@@ -1,0 +1,54 @@
+# Lorentz pack.  The four null statements are kept from the manuscripts; gw.polarization_content is changed (F2);
+# lorentz.electron_kinetic_anisotropy is added by postulate (matter has the medium's one wave speed) with the status quo's calculation, borrowed.
+constants: [c, m_p, m_n, m_e, m_u]
+borrows: {status-quo: [modules/lorentz.py]}
+observables:
+  lorentz.electron_kinetic_anisotropy:
+    status: postulated
+    module: modules/lorentz.py
+    borrows: status-quo
+    from: ["postulated with F2: the electron is a vortex of the medium (K6) and has the medium's one wave speed (K1) as its limiting speed"]
+    note: Zero. The manuscripts make no statement; the response to a different matter speed is the status quo's calculation.
+  lorentz.light_speed_anisotropy:
+    status: postulated
+    module: modules/lorentz.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/FutureTargets.lean#L294-L306
+    note: >
+      Zero.  Section 16.1 lists the Michelson-Morley null among "hypothesized physical equivalencies ... presented
+      not as closed derivations, but as a theoretical roadmap" (L2215); the Lean theorem assumes the contraction
+      L = L_0 alpha_s and the light speed c alpha_s and concludes equal transit times.  Nothing ties the
+      contraction to the matter of the rod, so the answer does not respond to the eval's handle.
+  lorentz.doppler_two_laser_resonance:
+    status: postulated
+    module: modules/lorentz.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1429-L1438
+      - "resonance condition with a free time-dilation factor: arXiv:1409.7951 Eqs. (1)-(2) (not in the manuscripts)"
+    note: >
+      The manuscripts state the time-dilation factor alpha_s = sqrt(1 - v^2/c^2) and no Doppler law.  The module
+      inserts that factor into the experiment's resonance condition; the result equals the relativistic one.
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/lorentz.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: Zero; the stated vacuum wave equation is d'Alembert's, which has one speed for all frequencies.
+  freefall.eotvos_parameter:
+    status: postulated
+    module: modules/lorentz.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L2662
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1472-L1486
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Applications/Geometry.lean#L269-L275
+    note: >
+      Zero.  The manuscripts assert that inertial and gravitational density cancel; the Lean statement
+      derives a_grav = -a_kin from three assumed equalities.  Composition does not enter.
+  gw.polarization_content:
+    status: postulated
+    module: modules/lorentz.py
+    from:
+      - "F2 (departure): Einstein's equations for the symmetric part; the compression is a constraint, the two radiating modes are transverse and traceless"
+      - "the manuscripts state the opposite (longitudinal): https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830"
+    note: Tensor only.  The answer equals the status quo's.

@@ -1,0 +1,27 @@
+name: general-relativity
+version: "0.2"
+kind: status-quo-part
+summary: >
+  General relativity alone: Einstein's field equations and matter coupled to the metric only (the
+  Einstein equivalence principle).  One part of the patchwork that theories/status-quo is.  It is the
+  theory of the gravity, dynamics and lorentz packs.  What the universe and the galaxies contain, and
+  the value of the cosmological constant, are inputs to the equations and not predictions, so the
+  cosmology and galaxy packs are out of scope except for the two questions whose answer does not depend
+  on those inputs.  It has nothing to say about atoms, nuclei or particles.
+command: [python3, main.py]
+constants: [T_cmb]
+parameters: []
+observables:
+  lensing.mass_ratio:
+    status: derived
+    module: modules/metric_only.py
+    from: ["the two metric potentials of slowly moving matter are equal (post-Newtonian gamma = 1)"]
+    note: one, whatever the lens is made of; the same argument and the same answer as theories/status-quo
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/metric_only.py
+    from: ["photons on null geodesics of a homogeneous, isotropic metric; photon number conserved"]
+    note: T(z) = T_cmb (1 + z) whatever the expansion history and the matter content
+references:
+  - "A. Einstein, Die Feldgleichungen der Gravitation, Sitzungsber. Preuss. Akad. Wiss. (1915) 844"
+  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz)"

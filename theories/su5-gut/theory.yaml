@@ -1,0 +1,27 @@
+name: su5-gut
+version: "0.1"
+kind: historical
+summary: >
+  Minimal SU(5) grand unification (Georgi and Glashow 1974) with the Standard Model's particle content and
+  nothing else up to the unification scale: the three gauge couplings are one coupling there, and their
+  running down to the Z mass (Georgi, Quinn and Weinberg 1974) relates them.  Given alpha and the weak mixing
+  angle it predicts alpha_s(M_Z) of about 0.07, far from the measured 0.118: the couplings do not meet.  The
+  model also predicts proton decay at a rate excluded since the 1980s (no eval here).  Kept as the famous
+  miss next to susy-gut.
+command: [python3, main.py]
+constants: []
+parameters: []
+observables:
+  unification.alpha_s:
+    status: derived
+    module: modules/unification.py
+    from: ["one simple gauge group: the three couplings are equal at its breaking scale, hypercharge normalized as in SU(5)",
+           "renormalization-group running with the Standard Model's content (one Higgs doublet), two loops in the gauge couplings",
+           "no new particles between the Z mass and the unification scale"]
+    approximation: >
+      two-loop running in the gauge couplings only (Yukawa terms dropped), no threshold corrections at the
+      unification scale; half the difference between two loops and one loop is returned as sigma
+references:
+  - "H. Georgi and S. L. Glashow, Phys. Rev. Lett. 32, 438 (1974); H. Georgi, H. R. Quinn and S. Weinberg, Phys. Rev. Lett. 33, 451 (1974) (cited from memory, not on this machine)"
+  - "U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991): the LEP couplings do not meet in the Standard Model and do in the MSSM (from memory)"
+  - "M. E. Machacek and M. T. Vaughn, Nucl. Phys. B 222, 83 (1983): two-loop coefficients (from memory)"

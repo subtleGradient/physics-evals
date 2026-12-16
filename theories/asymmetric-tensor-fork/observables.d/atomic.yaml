@@ -1,0 +1,26 @@
+# Atomic sector of the fork (F4: the author's reduced-mass factor on every atom; nothing else changed).
+# alpha and m_e are inputs, as in the manuscripts.
+constants: [alpha, m_e, m_u, c, h, e]
+observables:
+  atom.level_energy:
+    status: postulated
+    module: modules/atomic.py
+    from:
+      - "kept: E_n = -Z^2 alpha^2 m_e c^2 / (2 n^2)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4026-L4030
+      - "changed (F4): times the reduced-mass factor the author applies to helium"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4054-L4064
+    note: >
+      Bohr's levels with reduced mass, in the vocabulary of the medium.  Abstains on intervals within a shell
+      (fine structure, Lamb shift): neither the manuscripts nor the fork state any.
+  atom.ionization_energy:
+    status: postulated
+    module: modules/atomic.py
+    from:
+      - "one electron, ground level: the printed E_bind = m_e c^2 (1 - sqrt(1 - (Z alpha)^2)), times the reduced-mass factor (F4)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4031
+      - "two electrons, ground shell: the printed closure [(Z - 5/16)^2 + 9/160 - Z^2/2] mu_M alpha^2 m_e c^2, evaluated at the Z it is written with"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4054-L4064
+    note: >
+      The author evaluates the two-electron closure at Z = 2 only; its use at other Z is the fork's.  The term 9/160
+      is asserted in the manuscripts, not derived.  Abstains for excited two-electron levels.

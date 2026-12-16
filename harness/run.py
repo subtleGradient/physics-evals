@@ -225,7 +225,9 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
         excluded = [name for name in evaluation.spec.get("forbidden_constants", []) if name in manifest["constants"]]
         if excluded:
             for case in evaluation.cases:
-                answers[case["id"]] = {"error": f"circular: the theory consumes {', '.join(excluded)}, which this eval asks it to predict"}
+                # Not an error of the theory: a quantity it takes as an input is one it does not predict.
+                answers[case["id"]] = {"abstain": f"out of scope: {', '.join(excluded)} is an input of this theory (a measured constant it consumes), "
+                                                  "which this eval asks it to predict"}
             result.update({"sandboxed": None, "probes": {}, "requests": 0, "theory_seconds": 0.0, "circular": excluded})
         else:
             timeout = float(evaluation.spec.get("timeout_s", 120))

@@ -1,0 +1,22 @@
+name: loop-quantum-gravity
+version: "0.2"
+kind: alternative
+summary: >
+  Loop quantum gravity, scored on what it predicts for the evals of this repository.  It is a
+  quantization of general relativity with no new fields; its classical limit is assumed (not shown) to be
+  general relativity, so the gravity, dynamics and Lorentz packs are answered by general relativity's
+  modules, borrowed from status-quo and flagged as borrowed.  The present-day position of the programme,
+  that the discreteness of area and volume does not break Lorentz invariance, is what this row answers on
+  lorentz/vacuum-dispersion-grb (zero lag, borrowed); the early claim of an energy-dependent speed of
+  light is the separate row lqg-linear-dispersion.  The cosmology pack is answered by flat Lambda-CDM with
+  the same fitted inputs the status quo uses (borrowed; nothing there is a prediction of this theory).
+  Matter content and couplings are inputs of the theory, not predictions: not answered.
+command: [python3, main.py]
+constants: [c]
+parameters: []
+observables: {}
+references:
+  - "C. Rovelli, Quantum Gravity (Cambridge, 2004); T. Thiemann, Modern Canonical Quantum General Relativity (Cambridge, 2007) (cited from memory, not on this machine)"
+  - "C. Rovelli and L. Smolin, Nucl. Phys. B 442, 593 (1995): discrete spectra of area and volume (from memory)"
+  - "R. Gambini and J. Pullin, Phys. Rev. D 59, 124021 (1999), arXiv:gr-qc/9809038: nonstandard optics from quantum space-time (from memory)"
+  - "C. Rovelli and S. Speziale, Phys. Rev. D 67, 064019 (2003), arXiv:gr-qc/0205108: a discrete area spectrum does not by itself break Lorentz invariance (from memory)"

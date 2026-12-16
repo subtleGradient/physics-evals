@@ -1,0 +1,26 @@
+# Gravity that moves.  Departure F2: the symmetric part of the tensor obeys Einstein's equations (postulated;
+# the author's static line element is already their solution).  What follows from them is general relativity's
+# and is borrowed from status-quo's module, not rewritten and not claimed as derived by the fork.
+# Own statements: the wave speed (kept from the manuscripts) and the solar-system excess of the yield law F1.
+constants: [c, pc, day, julian_year]
+borrows: {status-quo: [modules/dynamics.py]}
+observables:
+  gw.speed:
+    status: derived
+    module: modules/dynamics.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+    note: Zero. Kept - one d'Alembert operator with the speed c for both parts of the tensor.
+  orbit.anomalous_acceleration:
+    status: postulated
+    module: modules/dynamics.py
+    from:
+      - "F1: g - g_N = g_N/(exp(sqrt(g_N/a0)) - 1), with a0 = c^2/(2 pi R_h0)"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1677
+    note: exponentially small for every planet; no cosmological-constant term
+  gw.potential_delay: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "waves of the symmetric part follow the null geodesics that light follows (F2, F3)"}
+  binary.orbital_decay: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "quadrupole formula of Einstein's equations; the manuscripts name radiation and give no rate"}
+  binary.post_keplerian: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo}
+  freefall.self_gravity: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo}
+  gravity.constant_drift: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "G is a constant of the medium; the manuscripts let a0, not G, depend on epoch"}
+  gravity.preferred_frame: {status: postulated, module: modules/dynamics.py, from: [F2], borrows: status-quo, note: "the rest frame u_mu of the continuum is postulated not to enter the field equations"}

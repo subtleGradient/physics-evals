@@ -1,0 +1,15 @@
+name: strong-phenomenology
+version: "0.1"
+kind: status-quo-part
+summary: >
+  The fitted models that the status quo uses where the strong interaction cannot be computed from QCD in
+  practice: a macroscopic-microscopic nuclear mass formula with shell corrections, a charge-radius formula,
+  the effective-range expansion of neutron-proton scattering, and the PDG/COMPETE Regge form of the total
+  proton-proton cross section.  One part of the patchwork that theories/status-quo is, with every answer
+  borrowed from it unchanged.  These are not the Standard Model and not one theory: they are fits, with
+  every coefficient declared.  Everything outside nuclei and hadron scattering is out of scope.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - "theories/status-quo (modules borrowed: nuclear, nuclear_nn, particle; fit scripts in its derivations/)"

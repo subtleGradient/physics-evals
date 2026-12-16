@@ -1,0 +1,76 @@
+id: matter/bec-vortex-dipole
+title: Vortex dipole in a trapped Bose-Einstein condensate of rubidium-87 (Middelkamp et al. 2011; Freilich et al. 2010) - where the pair stands still, and how fast it oscillates
+question: >
+  A disk-shaped cloud of a dilute superfluid (a Bose-Einstein condensate of atoms of given mass) is held in
+  a harmonic trap with given radial and axial frequencies and has a given radius.  It contains two vortices
+  of opposite circulation, placed symmetrically about the centre.  (a) At what distance from each other,
+  in units of the radius of the cloud, do the two vortices stand still?  (b) Displaced a little and
+  symmetrically from there, they circle about those points: at what frequency, in units of the frequency
+  at which a single vortex near the centre of the same cloud would circle the centre?
+observable: superfluid.vortex_dipole
+counts: false
+counts_note: >
+  Shown but not summed into any total: the matter pack is a preview until it has at least three measured
+  evals with error models stated in advance.  This is the first such eval in the pack (two measured numbers
+  with the published errors); alone it would carry a whole pack's share of every theory's total.
+inputs:
+  atom_mass_kg: mass of one atom, kg (rubidium-87)
+  radial_trap_frequency_hz: trap frequency in the plane of the disk, Hz (frequency, not angular frequency)
+  axial_trap_frequency_hz: trap frequency along the axis of the disk, Hz
+  thomas_fermi_radius_m: radius of the cloud in the plane of the disk, where its density falls to zero, metres
+outputs:
+  equilibrium_separation_over_radius:
+    unit: "1"
+    meaning: distance between the two vortices at which both are at rest, divided by the radius of the cloud
+    prior: {kind: uniform, lo: 0.0, hi: 2.0}
+  oscillation_over_precession_frequency:
+    unit: "1"
+    meaning: frequency of the small in-phase oscillation of the two vortices about their rest points, divided by the precession frequency of a single vortex close to the centre of the same cloud
+    prior: {kind: loguniform, lo: 0.1, hi: 30.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Two numbers, each with the error the paper prints and nothing added.  The prior for the separation is
+    everything geometry allows (two points inside a disk are between 0 and 2 radii apart); the prior for
+    the frequency ratio is a factor 300 around order one.
+probes:
+  jitter: {inputs: [thomas_fermi_radius_m, radial_trap_frequency_hz, axial_trap_frequency_hz, atom_mass_kg], rel: 0.01, cases: 1}
+data:
+  - path: data/bec-vortex-dipole/middelkamp2011.yaml
+    sha256: 9c90866bdb569003d9cce2464859d0d9b69396a5a57ac75a3c688f17f4722dc5
+    source: typed from arXiv:1104.0092v1 pp.1-3 (text only; page and surrounding words with every number); atomic mass from data/ame2020 and data/codata-2022
+    cite: S. Middelkamp et al., Phys. Rev. A 84, 011605(R) (2011); the separation is quoted there from D. V. Freilich et al., Science 329, 1182 (2010)
+theory_laden:
+  - "The frequency is printed in units of a computed number.  The paper gives the oscillation frequency as
+    1.66(5) times Omega_0-bar, where Omega_0 is the precession frequency of a single vortex at the centre
+    as the authors calculate it from their Eq. (1) (Fetter and Svidzinsky) with a chemical potential
+    deduced from the atom number at each moment, averaged over the run.  The denominator is therefore a
+    Gross-Pitaevskii calculation, not a measurement.  The same group measured single-vortex precession
+    (Freilich et al. 2010) and report agreement with that formula, but no number for it is in a file on this
+    machine.  A theory whose single-vortex precession differs from Eq. (1) is asked a slightly different
+    question from the one the data answer."
+  - "The radius is approximate and was not constant.  It is printed as '~ 17 um' with no error, and the atom
+    number fell during a run (atoms are extracted for each image), so the radius shrank.  The separation is
+    printed as a fraction of the radius at each moment.  In the Gross-Pitaevskii point-vortex model the two
+    answers depend on the radius only through a logarithm: a 10 per cent error in the radius moves the
+    separation by 0.009 radii (about half the printed error) and the frequency ratio by 0.005.  No error is
+    added for it."
+  - "Two experiments under one set of inputs.  The separation 0.432(17) is quoted from Freilich et al. (2010),
+    the frequency from the runs of the 2011 paper; both are from the same apparatus and the trap and radius
+    given are those of the 2011 paper.  The paper calls 0.432 an 'average equilibrium distance'."
+  - "The oscillation was not small.  The authors say of the frequency that it 'compares reasonably with the
+    prediction ... given the relatively large amplitude of the observed vortex motion'.  The question asks
+    for the small-amplitude frequency; the datum is a finite-amplitude one, and the printed error does not
+    include the difference."
+  - "Vortex positions are read from images of a fraction of the atoms taken after expansion, scaled back to
+    the trap by the ratio of radii; straight, axis-parallel vortex lines and zero temperature are assumed in
+    the authors' interpretation (they name vortex bending and thermal dissipation as neglected)."
+  - "The errors are the paper's one-standard-deviation figures in brackets; how they were obtained is not
+    stated.  The two numbers are treated as independent."
+status_quo_note: >
+  Gross-Pitaevskii hydrodynamics reduces to point vortices with circulation h/m that precess in the
+  inhomogeneous cloud and advect each other; the authors' version of it gives 0.436 and 1.52 with an
+  interaction factor b = 1.35 taken from a numerical study.  With the interaction of a uniform fluid
+  (velocity hbar/(m d), which is b = 2 in their Eq. 2) the same model gives about 0.52 and 1.57.  Two data
+  points cannot be split; there is no holdout.

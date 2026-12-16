@@ -1,0 +1,32 @@
+# Numbers typed by hand on 2026-12-15 from
+#   S. Middelkamp, P. J. Torres, P. G. Kevrekidis, D. J. Frantzeskakis, R. Carretero-Gonzalez, P. Schmelcher,
+#   D. V. Freilich and D. S. Hall, "Guiding-center dynamics of vortex dipoles in Bose-Einstein condensates",
+#   arXiv:1104.0092v1 (published as Phys. Rev. A 84, 011605(R) (2011)).
+#   PDF: Uploads/35_reference-pdfs-3/1104.0092_Middelkamp-Freilich-Hall-vortex-dipole-dynamics.pdf
+#   sha256 beee0fdd9ed7078fffaaff81f60be6fb3204e926f3bf535fce8e37285c089255, read with pdftotext.
+# Every number has the page of that PDF and the words around it.  Nothing is read from a figure.
+# A number in brackets after a value, as in 0.432(17), is the paper's one-standard-deviation error in the last digits.
+condensate:
+  species: {mass_number: 87, element: Rb, where: "p.1, right column, 'Experiment': 'an oblate 87Rb condensate of ~6 x 10^5 atoms in the |F = 1, mF = -1> state'"}
+  atom_number_approx: {value: 6.0e+5, where: "p.1, right column: '~ 6 x 10^5 atoms' (approximate; not used as an input)"}
+  radial_trap_frequency_hz: {value: 35.8, sigma: 0.2, where: "p.1, right column: 'effective frequencies {omega_r, omega_z} = 2 pi . {35.8(2), 101.2(5)} Hz'"}
+  axial_trap_frequency_hz: {value: 101.2, sigma: 0.5, where: "p.1, right column: same sentence"}
+  thomas_fermi_radius_m: {value: 17.0e-6, where: "p.1, right column: 'The Thomas-Fermi radius of the condensate is R_perp ~ 17 um' (printed with a tilde and no error)"}
+measured:
+  equilibrium_separation_over_radius:
+    value: 0.432
+    sigma: 0.017
+    where: "p.2, right column, after Eq. (3): 'in remarkable agreement with the experimental value 0.432(17) R_perp [11]'; [11] is Freilich et al., Science 329, 1182 (2010)"
+  oscillation_over_precession_frequency:
+    value: 1.66
+    sigma: 0.05
+    where: "p.3, left column bottom to right column top: 'The measured oscillation frequency is 1.66(5) Omega_0-bar, where the overbar denotes the average value during the experiment.'"
+# Not used to score anything: what the paper's own model gives, kept so that a reader can see the comparison the authors made.
+authors_model:
+  interaction_factor_b: {value: 1.35, where: "p.2, right column, after Eq. (2): 'for our experimental conditions, b = 1.35 [18]'"}
+  equilibrium_separation_over_radius: {value: 0.436, where: "p.2, right column: 'Equation (3) yields an average equilibrium distance of 0.436 R_perp'"}
+  oscillation_over_precession_frequency: {value: 1.52, where: "p.3, right column top: 'compares reasonably with the prediction of 1.52 Omega_0 from Eq. (4), given the relatively large amplitude of the observed vortex motion'"}
+# Not from the paper: the atomic mass, from files already vendored in this repository.
+atom_mass:
+  rb87_micro_u: {value: 86909180.529, where: "data/ame2020/mass_1.mas20.txt line 975 (A = 87, Rb): atomic mass '86 909180.529' micro-u, uncertainty 0.006"}
+  atomic_mass_constant_kg: {value: 1.66053906892e-27, where: "data/codata-2022/codata_allascii.txt line 22: 'atomic mass constant 1.660 539 068 92 e-27 kg'"}

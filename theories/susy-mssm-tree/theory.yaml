@@ -1,0 +1,23 @@
+name: susy-mssm-tree
+version: "0.1"
+kind: historical
+summary: >
+  The minimal supersymmetric standard model at tree level: the light Higgs boson is lighter than the Z,
+  m_h <= m_Z |cos 2 beta|.  The prediction of the 1980s, excluded by LEP (which found no Higgs boson below
+  114 GeV) unless loops are included; kept as a historical row next to susy-mssm, which includes the
+  top and stop loop.  The answer is the bound at the declared tan beta.
+command: [python3, main.py]
+constants: [m_Z]
+parameters:
+  - name: tan_beta
+    value: 10
+    status: postulated
+    note: ratio of the two Higgs vacuum expectation values, a free parameter; the same benchmark as theories/susy-mssm.  No value brings the answer above m_Z.
+observables:
+  particle.mass:
+    status: derived
+    module: modules/higgs.py
+    from: ["supersymmetry: the Higgs quartic coupling is (g^2 + g'^2)/8", "tree-level two-doublet potential, decoupling limit"]
+    note: light Higgs only (the upper bound, saturated); abstains for the W
+references:
+  - "K. Inoue, A. Kakuto, H. Komatsu and S. Takeshita, Prog. Theor. Phys. 67, 1889 (1982); R. A. Flores and M. Sher, Ann. Phys. 148, 95 (1983) (cited from memory, not on this machine)"

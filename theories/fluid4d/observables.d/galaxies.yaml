@@ -8,7 +8,7 @@ parameters:
   - name: response_law
     value: bose
     status: fitted
-    fitted_on: ["galaxies/sparc-rotation-curves (dev split)", "dynamics/solar-system-extra-acceleration (as a bound)"]
+    fitted_on: ["galaxies/sparc-rotation-curves (dev split here; all of SPARC by McGaugh, Lelli and Schombert 2016)", galaxies/sparc-rar-binned, galaxies/sparc-outer-from-inner, "dynamics/solar-system-extra-acceleration (as a bound)"]
     note: >
       nu(y) = 1/(1 - exp(-sqrt(y))), selected among {additive, simple, standard, bose}: it fits the dev split
       best and is the only one besides 'standard' that leaves no measurable extra acceleration at Saturn.  It
@@ -25,6 +25,14 @@ charges:
     reason: >
       the response law was selected with data: two bits for the choice among four candidates, ten for one
       continuous shape parameter, which is what a fitting function chosen on these galaxies is worth
+  - bits: 3
+    reason: >
+      the factor 1/(2 pi) in a0 = c^2 sqrt(Lambda/3) / (2 pi) is asserted, not derived: a choice among a
+      handful of simple factors, informed by galaxy data
+  - bits: 1
+    reason: >
+      a0 is tied to the equilibrium tension, sqrt(Lambda/3), where the known coincidence is stated with the
+      Hubble rate H0: a second choice between two candidates, not derived
 observables:
   galaxy.rotation_curve: {status: postulated, module: modules/galaxies.py, from: [P6]}
   galaxy.radial_acceleration: {status: postulated, module: modules/galaxies.py, from: [P6]}

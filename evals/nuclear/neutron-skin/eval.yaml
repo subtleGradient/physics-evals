@@ -1,0 +1,62 @@
+id: nuclear/neutron-skin
+title: Neutron-skin thickness of 208Pb and 48Ca (PREX, CREX)
+question: >
+  A nucleus has Z protons and N neutrons.  By how much does the root-mean-square radius of the
+  neutrons exceed that of the protons?
+observable: nucleus.neutron_skin
+inputs:
+  Z: number of protons
+  N: number of neutrons
+outputs:
+  neutron_skin_fm:
+    unit: fm
+    meaning: R_n - R_p, the rms radius of the point-neutron distribution minus that of the point-proton distribution, ground state
+    prior: {kind: uniform, lo: -0.5, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: published errors (for 48Ca the experimental and model errors in quadrature); two independent experiments, no correlation assumed
+holdout_fraction: 0.0
+split_note: two numbers; nothing is held out and nothing may be fitted to them
+probes_note: >
+  No jitter probe (integer inputs).  Eight off-grid nuclides are asked and not scored.  An eval of two
+  numbers cannot be probed in any serious way; it is guarded by the answer scan (./pe scan) and by
+  reading the theory's source.
+data:
+  - path: data/neutron-skins/prex_crex.yaml
+    sha256: 4eb197e86847423c2c32ae12ef7f7beafd6024128d27463af7d0c847050c4fc2
+    source: typed from arXiv:2102.10767v2 (abstract p.1, Table III p.5) and arXiv:2205.11593v2 (abstract p.1, Table III p.5); see data/neutron-skins/PROVENANCE.md
+    cite: "D. Adhikari et al. (PREX), Phys. Rev. Lett. 126, 172502 (2021); D. Adhikari et al. (CREX), Phys. Rev. Lett. 129, 042501 (2022) (journal reference from memory; the PDF is the arXiv version)"
+theory_laden:
+  - "Neither experiment measures a radius.  Each measures one number: the parity-violating asymmetry of
+    elastic electron scattering at one momentum transfer (0.3977 fm^-1 for 208Pb, 0.8733 fm^-1 for 48Ca).
+    From it the weak form factor at that one point follows, assuming the Standard Model's weak neutral
+    current, the measured weak charges of the proton and neutron, and a Coulomb-distorted-wave calculation
+    with radiative corrections."
+  - "From one point of a form factor to a radius is a model step.  The collaborations take a family of
+    nuclear density functionals, read off the correlation between the form factor at the measured q and
+    R_n - R_p, and quote the skin with a model error (0.012 fm for PREX-2, 0.024 fm for CREX, where q is
+    larger and the step is longer).  A theory whose neutron density has an unusual shape is not covered by
+    that spread.  The cleaner comparison would be with the form factor itself; the eval asks for the skin
+    because that is what a simple theory can state."
+  - "The skin is defined for point nucleons.  Going from the weak and charge distributions to point
+    neutrons and protons uses the nucleon form factors and spin-orbit currents (CREX, p.5)."
+  - "The 208Pb number is the combination of PREX-1 and PREX-2 as the paper prints it (0.283 +- 0.071 fm);
+    PREX-2 alone is 0.278 +- 0.078 (exp.) +- 0.012 (theo.).  For 48Ca the two printed errors are added in
+    quadrature (0.035 fm), a choice of this eval."
+  - "Other determinations of these skins exist (proton and pion scattering, antiprotonic atoms, dipole
+    polarizability, coherent pion photoproduction) and mostly give a thinner skin for 208Pb, 0.15 to 0.20
+    fm (from memory, not on this machine).  They are more model-dependent and are not used.  The two
+    results here are in mild tension with each other within the density functionals the papers show."
+  - "Who is favoured by this eval existing: nobody on the board.  It was added on 2026-12-15 because the
+    simplest picture of the nucleus (one drop, one radius) says the skin is zero, and the builder knew
+    that both measured skins are positive."
+status_quo_note: >
+  Standard practice is a self-consistent mean-field (density-functional) calculation, which gives 0.12 to
+  0.30 fm for 208Pb depending on the slope of the symmetry energy; ab initio calculations give 0.14 to 0.20
+  fm (both ranges from memory, not from a file on this machine).  The status-quo theory on this board has only a formula for the charge radius and no neutron
+  density, so it does not declare the observable: out of scope.
+counts: false
+counts_note: >
+  Two numbers with errors of 25 to 30 per cent: a blind draw from the prior passes about one time in 24,
+  so this eval cannot be shown to be a test at the standard of the others.  Shown for reference, not summed.

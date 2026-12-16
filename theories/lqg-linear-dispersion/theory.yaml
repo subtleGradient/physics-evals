@@ -1,0 +1,44 @@
+name: lqg-linear-dispersion
+version: "0.2"
+kind: historical
+summary: >
+  The early phenomenological claim drawn from loop quantum gravity (Gambini and Pullin 1999; Alfaro,
+  Morales-Tecotl and Urrutia 2000-2002): the granularity of quantum space makes the speed of light depend
+  on energy at first order in E/E_Planck.  Implemented as v = c (1 - xi E/E_Planck) with xi = 1, which is
+  what lorentz/vacuum-dispersion-grb tests; everything else is the assumed classical limit, general
+  relativity, borrowed from status-quo as in theories/loop-quantum-gravity.  Kept as a historical row: the
+  programme no longer claims this (the area spectrum is argued to be compatible with Lorentz invariance),
+  and the Fermi-LAT limits of 2009-2013 disfavour it.  On this eval's data, which are the limits that allow
+  for intrinsic lags of the source, E_QG > 1.8 E_Planck at 95% and xi = 1 is 3.4 standard deviations from
+  the preferred value (derivations/bound_on_xi.out); the board's verdict is TENSION and not FAIL because its
+  statistic is chi2 per degree of freedom over eight numbers, of which one burst's linear coefficient
+  carries the constraint.  The cosmology pack is answered as in loop-quantum-gravity (borrowed Lambda-CDM).
+command: [python3, main.py]
+constants: [c, pc, hbar, G, eV]
+parameters: 
+  - name: xi_linear
+    value: 1
+    status: postulated
+    note: >
+      dimensionless coefficient of the first-order term, v = c (1 - xi E/E_Planck).  The weave calculations
+      give a coefficient "of order one" that depends on the state; one is the conventional benchmark
+      (E_QG = E_Planck), not a number from a paper.  Positive = high energies late.  The implementer knew the
+      Fermi-LAT limits (E_QG above a few E_Planck for GRB 090510) when writing this; the value was not chosen
+      to pass or to fail them.
+observables:
+  lorentz.photon_time_of_flight:
+    status: postulated
+    stated: false
+    module: modules/dispersion.py
+    from: ["dispersion relation linear in E/E_Planck from a semiclassical weave state (Gambini & Pullin 1999)", "time of flight in an expanding universe (the eval's Eq. 3, n = 1)", "xi = 1 (postulated)"]
+    note: >
+      helicity-independent reading of a result whose original sign is helicity-dependent; the coefficient is a
+      benchmark, so the cell is marked implied
+references:
+  - "C. Rovelli, Quantum Gravity (Cambridge, 2004); T. Thiemann, Modern Canonical Quantum General Relativity (Cambridge, 2007) (cited from memory, not on this machine)"
+  - "C. Rovelli and L. Smolin, Nucl. Phys. B 442, 593 (1995): discrete spectra of area and volume (from memory)"
+  - "R. Gambini and J. Pullin, Phys. Rev. D 59, 124021 (1999), arXiv:gr-qc/9809038: nonstandard optics from quantum space-time (from memory)"
+  - "C. Rovelli and S. Speziale, Phys. Rev. D 67, 064019 (2003), arXiv:gr-qc/0205108: a discrete area spectrum does not by itself break Lorentz invariance (from memory)"
+  - "J. Alfaro, H. A. Morales-Tecotl and L. F. Urrutia, Phys. Rev. Lett. 84, 2318 (2000); Phys. Rev. D 65, 103509 (2002) (from memory)"
+  - "G. Amelino-Camelia, J. Ellis, N. E. Mavromatos, D. V. Nanopoulos and S. Sarkar, Nature 393, 763 (1998): the gamma-ray-burst test and the parametrization (from memory)"
+  - "V. Vasileiou et al., Phys. Rev. D 87, 122001 (2013), arXiv:1305.3463: the Fermi-LAT limits (the eval's source, on this machine as data/lorentz-tests/vasileiou2013.yaml)"

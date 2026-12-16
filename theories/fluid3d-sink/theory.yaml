@@ -1,6 +1,7 @@
 name: fluid3d-sink
 version: "1"
 kind: continuum
+built_here: true         # constructed in this repository (see docs/SCORING.md, "answers that differ")
 superseded_by: fluid3d-river
 summary: >
   First draft of the continuum model, kept as it failed.  A classical ideal

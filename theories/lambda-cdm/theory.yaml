@@ -1,0 +1,15 @@
+name: lambda-cdm
+version: "0.1"
+kind: status-quo-part
+summary: >
+  Flat Lambda-CDM alone: general relativity with cold dark matter and a cosmological constant, with its
+  fitted numbers declared (Omega_m, H0, n_s, and the halo relations taken from simulations and abundance
+  matching).  One part of the patchwork that theories/status-quo is, with every answer borrowed from it
+  unchanged.  It is the theory of the cosmology and galaxy packs and contains general relativity, so it
+  answers gravity, dynamics and lorentz as well; it has nothing to say about atoms, nuclei or particles.
+command: [python3, main.py]
+constants: []
+parameters: []
+references:
+  - "Planck Collaboration 2018 results VI, arXiv:1807.06209 (base Lambda-CDM)"
+  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz, cosmology, galaxies)"

@@ -204,11 +204,17 @@ median rule, for the reasons and with the cautions given in
   are not on this machine (the PDFs filed under those arXiv numbers are the
   SPARC data paper and the KMOS3D Tully-Fisher paper). The error model rests on
   the SPARC data paper instead.
-- **The lensing signal beyond 0.3 Mpc**, where theories differ most (an NFW
-  halo ends, a √g_bar law does not, the asymmetric-tensor law stops at
-  v/H0), is not scored because the authors' isolation criterion is unreliable
-  there. It needs the spectroscopic GAMA sample with its larger errors, or the
-  Mistele et al. (2024) reanalysis, whose data are not on this machine.
+- **The lensing signal beyond 0.3 Mpc** is now on the board, uncounted, from two later
+  reductions of the same KiDS-1000 lenses (Mistele et al. 2023, 2024: `lensing-btfr`,
+  `lensing-circular-velocity`, `lensing-rar-deprojected`). They are not summed because
+  `kids-lensing-rar` already counts that survey. They are the only test of the MOND-like laws on
+  data those laws were not shaped on: the shape holds to 1 Mpc, the zero point is low by 9 to 15%
+  in speed, and the verdict depends on how the stellar-mass systematic is treated (see the
+  sensitivity table in `lensing-btfr/README.md`). A flatness test point by point needs the full
+  Table 1 of Mistele et al. (2024) with its covariance, and a ΛCDM mock of the stacked signal so
+  that the status quo can answer; neither is on this machine.
+- **Disks at redshift 4 to 5** (Rizzo et al. 2020, Lelli et al. 2021) were read and not used:
+  one tabulated flat velocity, and baryonic masses that are outputs of a fit to the same curve.
 
 ## A caveat on the holdout of the SPARC evals
 

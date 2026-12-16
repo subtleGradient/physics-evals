@@ -1,0 +1,11 @@
+sample  log10Mb   A(50-300)      C(50-1000)     w      B(300-1000) implied   B/A
+LTG     10.08    137.4 +- 11.9    131.8 +- 10.4   0.76    113.7 +- 21.4        0.83 +- 0.17
+LTG     10.66    180.1 +- 13.6    169.4 +- 12.1   0.79    128.8 +- 26.5        0.71 +- 0.16
+LTG     10.95    200.5 +- 11.9    197.5 +- 10.1   0.72    189.8 +- 19.1        0.95 +- 0.11
+LTG     11.23    236.1 +- 15.9    238.9 +- 12.8   0.65    244.1 +- 21.6        1.03 +- 0.11
+ETG     10.68    197.4 +- 17.7    199.4 +- 14.5   0.67    203.5 +- 25.3        1.03 +- 0.16
+ETG     10.97    211.0 +- 11.3    227.2 +-  8.7   0.59    250.8 +- 13.6        1.19 +- 0.09
+ETG     11.30    266.5 +-  6.7    264.7 +-  5.6   0.70    260.5 +- 10.2        0.98 +- 0.05
+weighted mean of B/A over the seven samples: 0.99 +- 0.03   (chi2 about the mean 9.2 for 6 dof)
+for reference, between the bin-centre geometric means 134 kpc (inner six bins) and 620 kpc (outer four):
+  a flat curve gives 1.00; a point mass alone gives sqrt(134/620) = 0.46

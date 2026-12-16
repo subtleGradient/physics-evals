@@ -1,0 +1,24 @@
+_oracle                      page 'adds'  92.9%   stricter  39.1%   told 541979   atomic/fine-structure-constant[PASS,reference_silent]; atomic/helium-ionization[PASS,better,lookup-like]; atomic/heliumlike-term-values[PASS,better,lookup-like]; atomic/hydrogen-levels[PASS,better,lookup-like]; atomic/proton-electron-mass-ratio[PASS,reference_silent]; cosmology/planck2018-acoustic-scale[PASS,better,lookup-like]; cosmology/planck2018-primordial[PASS,better,lookup-like]; cosmology/s
+_halofit                     page 'adds'  12.3%   stricter  12.3%   told   7491   galaxies/sparc-rotation-curves[PASS,better]
+mond                         page 'adds'  11.7%   stricter  11.7%   told     27   galaxies/kids-lensing-rar[PASS,better]; galaxies/sparc-rotation-curves[PASS,better,in-sample]
+fluid4d                      page 'adds'  11.6%   stricter  11.6%   told    220   galaxies/kids-lensing-rar[PASS,better]; galaxies/sparc-rotation-curves[PASS,better,in-sample]
+asymmetric-tensor            page 'adds'   2.6%   stricter   0.6%   told     40   cosmology/shoes-distance-ladder[PASS,better,in-sample]; galaxies/kids-lensing-rar[TENSION,better]; particle/higgs-mass[FAIL,reference_silent,implied]
+asymmetric-tensor-fork       page 'adds'   1.4%   stricter   0.6%   told     51   cosmology/shoes-distance-ladder[PASS,better,in-sample]; galaxies/kids-lensing-rar[PASS,better]
+milne                        page 'adds'   1.2%   stricter   0.5%   told     10   cosmology/shoes-distance-ladder[PASS,better,in-sample]
+rh-ct                        page 'adds'   1.2%   stricter   0.5%   told     10   cosmology/shoes-distance-ladder[PASS,better,in-sample]
+starobinsky-inflation        page 'adds'   0.2%   stricter   0.2%   told     23   cosmology/planck2018-primordial[PASS,better]
+verlinde-emergent            page 'adds'   0.1%   stricter   0.1%   told     27   galaxies/kids-lensing-rar[PASS,better]
+eddington                    page 'adds'   0.1%   stricter   0.1%   told      0   atomic/fine-structure-constant[FAIL,reference_silent]; atomic/proton-electron-mass-ratio[FAIL,reference_silent]
+koide                        page 'adds'   0.1%   stricter   0.1%   told     12   particle/tau-mass[PASS,reference_silent,selected]
+liquid-drop                  page 'adds'   6.4%   stricter   0.1%   told    120   nuclear/excitation-energies[FAIL,reference_silent,in-sample]; nuclear/light-nuclei-binding[FAIL,reference_silent]
+tribimaximal-mixing          page 'adds'   0.1%   stricter   0.1%   told      6   particle/neutrino-oscillations[FAIL,reference_silent]
+asymptotic-safety            page 'adds'   0.0%   stricter   0.0%   told    502   particle/higgs-mass[FAIL,reference_silent,approximate]
+susy-gut                     page 'adds'   0.0%   stricter   0.0%   told    130   particle/gauge-coupling-unification[TENSION,reference_silent,approximate+selected]
+susy-mssm                    page 'adds'   0.0%   stricter   0.0%   told     23   particle/higgs-mass[FAIL,reference_silent,approximate]
+asymmetric-tensor-tables     page 'adds'   0.1%   stricter   0.0%   told   1033   nuclear/excitation-energies[FAIL,reference_silent,lookup-like]; nuclear/light-nuclei-binding[FAIL,reference_silent,lookup-like]
+_noise                       page 'adds'   0.0%   stricter   0.0%   told      0   atomic/fine-structure-constant[FAIL,reference_silent,nondeterministic]; atomic/proton-electron-mass-ratio[FAIL,reference_silent,nondeterministic]; nuclear/excitation-energies[FAIL,reference_silent,nondeterministic]; nuclear/light-nuclei-binding[FAIL,reference_silent,nondeterministic]; particle/gauge-coupling-unification[FAIL,reference_silent,nondeterministic+rough-response]; particle/higgs-mass[FA
+susy-mssm-tree               page 'adds'   0.0%   stricter   0.0%   told      3   particle/higgs-mass[FAIL,reference_silent]
+su5-gut                      page 'adds'   0.0%   stricter   0.0%   told     63   particle/gauge-coupling-unification[FAIL,reference_silent,approximate+selected]
+w0wa-cdm                     page 'adds'   7.8%   stricter   0.0%   told     60   
+tired-light                  page 'adds'   0.0%   stricter   0.0%   told     10   
+teves                        page 'adds'  17.1%   stricter   0.0%   told     83   

@@ -1,0 +1,38 @@
+name: starobinsky-inflation
+version: "0.1"
+kind: alternative
+summary: >
+  Starobinsky's R + R^2 gravity (1980), the simplest f(R) extension of general relativity and the
+  best-known model of inflation with a definite prediction: the R^2 term acts as a scalar field with a
+  plateau potential, and slow roll on it gives the spectral index n_s = 1 - 2/N and the tensor-to-scalar
+  ratio r = 12/N^2 for N e-folds.  Computed here from the potential at first order in slow roll, with N = 55
+  postulated and its conventional range returned as the theory's own uncertainty.  It answers
+  cosmology/planck2018-primordial, where the status quo can only restate its fitted n_s, and nothing else:
+  at today's curvatures the R^2 term is negligible and the theory is general relativity.
+command: [python3, main.py]
+constants: []
+parameters:
+  - name: efolds_at_reference_pivot
+    value: 55
+    status: postulated
+    note: >
+      number of e-folds of inflation remaining when the scale k = 0.05/Mpc left the horizon.  It depends on
+      the reheating history; 55 is the middle of the conventional range 50 to 60 (the range the Planck
+      inflation papers draw for this model), not a number derived here.  n_s = 1 - 2/N moves by 0.0007 per
+      e-fold.  The implementer knew Planck's n_s = 0.965 when writing this; 55 was not chosen by comparing
+      values of N against it, but the conventional range was itself drawn by people who knew the data.
+  - name: efolds_half_range
+    value: 5
+    status: postulated
+    note: half-width of that range; propagated into the stated sigma of n_s (about 0.003) and r (about 0.0007)
+observables:
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/inflation.py
+    from: ["action R + R^2/(6 M^2)", "Einstein-frame potential (3/4) M^2 (1 - exp(-sqrt(2/3) phi))^2 (textbook result, not re-derived)",
+           "slow roll at first order", "N = 55 e-folds (postulated)"]
+    note: n_s and r; the scalaron mass M drops out
+references:
+  - "A. A. Starobinsky, Phys. Lett. B 91, 99 (1980) (cited from memory, not on this machine)"
+  - "V. F. Mukhanov and G. V. Chibisov, JETP Lett. 33, 532 (1981): the spectrum of perturbations in this model (from memory)"
+  - "Planck Collaboration 2020, A&A 641, A10 (arXiv:1807.06211): constraints on inflation; R^2 inflation and its range of N (from memory)"

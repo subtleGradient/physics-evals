@@ -1,0 +1,66 @@
+id: matter/water-clausius-clapeyron
+title: Slope of the vapour-pressure curve of water from its latent heat and volume change (NIST WebBook, 278 K to 638 K)
+question: >
+  A liquid and its vapour coexist at a given temperature.  Turning one kilogram of liquid into vapour at
+  that temperature takes a measured amount of heat and increases the volume by a measured amount.  By how
+  much does the pressure of coexistence rise per kelvin?
+observable: phase.coexistence_slope
+counts: false
+counts_note: >
+  Shown but not summed into any total.  The table is computed from one fitted free energy (IAPWS-95), so
+  the Clausius-Clapeyron relation holds in it by construction: the data cannot
+  disagree with thermodynamics, and counting the eval would hand the status quo a free pass.  It is kept
+  for what it does test: whether a theory contains this piece of thermodynamics at all, and how far an
+  approximate rival (isothermal sound, an ideal-gas shortcut) is from a consistent description of water.
+  It becomes a counted eval when the targets are raw measurements (see the README for which).
+inputs:
+  temperature_k: thermodynamic temperature of the coexisting phases, K
+  latent_heat_j_kg: heat absorbed per kilogram going from liquid to vapour at that temperature and its saturation pressure (vapour enthalpy minus liquid enthalpy), J/kg
+  volume_change_m3_kg: volume of a kilogram of saturated vapour minus that of a kilogram of saturated liquid, m^3/kg
+outputs:
+  vapour_pressure_slope_pa_k:
+    unit: Pa/K
+    meaning: dp/dT along the coexistence line at that temperature
+    prior: {kind: loguniform, lo: 1.0, hi: 1.0e+7}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The errors are ours (rounding of a five-figure table and numerical differencing, see theory_laden), so
+    the verdict is a band in chi-squared per degree of freedom: PASS up to 2, TENSION up to 4, FAIL beyond.
+split_note: >
+  Split by temperature, not by hash: the 12 cases above 523 K (saturation pressure above 4 MPa, where the
+  vapour is far from an ideal gas and the liquid volume is no longer negligible) are the holdout.
+probes:
+  jitter: {inputs: [temperature_k, latent_heat_j_kg, volume_change_m3_kg], rel: 0.001, cases: 4}
+data:
+  - path: data/nist-webbook-water/saturation_273-647K.tsv
+    sha256: c788b62a30181e7cfc022700b39fda36ff8c64e12b8b0d38cb99eee49b584d28
+    source: NIST Chemistry WebBook (SRD 69), Thermophysical Properties of Fluid Systems, water, saturation properties in steps of 1 K; copied from the owner's upload, see data/nist-webbook-water/PROVENANCE.md
+    cite: Lemmon, Bell, Huber & McLinden, NIST Chemistry WebBook, NIST SRD 69, doi:10.18434/T4D303; the formulation is Wagner & Pruss, J. Phys. Chem. Ref. Data 31, 387 (2002)
+theory_laden:
+  - "The table is not a set of measurements.  Every column is computed from one Helmholtz free energy
+    (IAPWS-95) whose coefficients were fitted to the measurements of many laboratories, and the saturation
+    line is found by equating the pressure and the Gibbs energy of the two phases.  A table built that way
+    obeys the Clausius-Clapeyron relation by construction.  The eval therefore asks whether a theory
+    contains equilibrium thermodynamics; it cannot show thermodynamics wrong.  The empirical content is
+    one step removed: a single free energy does reproduce the separately measured vapour pressures,
+    calorimetric latent heats and densities of water, each within its experimental error."
+  - "Target by differencing.  The slope is p times the five-point central derivative of ln p over
+    T - 2 K ... T + 2 K (rows 1 K apart).  No smoothing, no fit."
+  - "Error model (ours).  Each printed number is taken to be off by a uniform rounding error of one unit
+    of its fifth significant figure divided by sqrt(12).  The error of a target is the quadrature sum of:
+    that rounding propagated through the stencil; a truncation bound, the distance between the five-point
+    and the three-point derivative; and the rounding of the three inputs (latent heat and volume change
+    are differences of two printed numbers), because a correct theory inherits the error of what it is
+    given.  The total is between 7e-5 and 2e-3 of the slope.  The uncertainty of the IAPWS-95 formulation
+    against nature (of order 0.03 % in vapour pressure, more in the heat) is not included: the question
+    is put to the table, and both sides of the comparison come from it."
+  - "Temperature is the ITS-90 temperature, taken as thermodynamic; the difference (a few mK) is below
+    the error model."
+  - "The top of the range stops at 638 K: within 6 K of the critical point (647.1 K) the latent heat and
+    the volume change vanish and the pressure curve is not smooth enough for a 1 K stencil."
+status_quo_note: >
+  Equality of the Gibbs energy of the two phases along the coexistence line gives dp/dT = L/(T dv), with no
+  number of its own (Clapeyron 1834, Clausius 1850).  It holds for any substance and any first-order
+  transition.  The ideal-gas shortcut dp/dT = L p/(R T^2) is not asked: the pressure is not an input.

@@ -56,6 +56,21 @@ candidates on the dev split) is declared as a charge,
 
 and is added to the theory's knob bits.
 
+Three more keys say whose an answer is:
+
+    built_here: true                    # top level: the theory was constructed in this repository
+    lineage: [earlier-theory]           # top level: the rows it descends from
+    observables:
+      atom.level_energy:
+        status: postulated
+        same_physics_as: status-quo     # the status quo's calculation at a lower order, reimplemented
+
+A `built_here` row is held to a stricter test than a published theory: an answer identical to a
+published theory's outside its lineage is drawn as that theory's and does not count as what the
+row adds. An observable marked `same_physics_as` keeps its own score and does not count there either.
+A textbook result adopted as a new postulate is `postulated`, with the name of whose result it is
+in `from:`.
+
 Status words, used consistently:
 
 - **derived**: follows from the theory's stated postulates by calculation in this repository.

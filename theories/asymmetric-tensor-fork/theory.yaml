@@ -1,0 +1,39 @@
+name: asymmetric-tensor-fork
+version: "0.1"
+kind: continuum
+lineage: [asymmetric-tensor]
+built_here: true
+summary: >
+  Claude's fork of the Asymmetric Metric-Tensor continuum model (extraction in
+  theories/asymmetric-tensor, manuscripts at github.com/lilalittle/asymmetric-tensor,
+  commit 1e07bee).  Not endorsed by the model's author.  Kept: the continuum with a
+  non-symmetric metric, the scalar admittance and the areal static line element, light
+  as refraction, one acceleration scale a0 = c^2/(2 pi R_h0) and no number per galaxy,
+  the static expansion law.  Changed: a smooth yield law in galaxies (the galaxy cells
+  are then MOND's with a0 computed from the Hubble radius instead of fitted), Einstein's
+  equations adopted by postulate for the symmetric part (two transverse wave modes; the
+  rest of that sector is borrowed from status-quo), reduced mass in the atom, one BAO
+  distance.  Dropped: the strong-coupling and Higgs formulas.  See README.md.
+command: [python3, main.py]
+constants: []
+parameters: []
+charges:
+  - bits: 10
+    reason: >
+      departure F1: the smooth yield law nu(y) = 1/(1 - exp(-sqrt(y))) is the function McGaugh, Lelli and
+      Schombert (2016) fitted to the SPARC galaxies, holdout included: one continuous shape parameter
+      (the same charge theories/mond carries for the same function)
+  - bits: 3
+    reason: >
+      kept from the manuscripts: the factor 1/(2 pi) in a0 = c^2/(2 pi R_h0) is asserted, and the near-equality of the
+      galactic acceleration scale with c H0/(2 pi) was known before the model (Milgrom 1983): a choice among a handful
+      of simple factors, informed by galaxy data
+  - bits: 2
+    reason: >
+      departure F6: D_M = r_true for BAO is one of about three self-consistent readings of the manuscript's list of
+      distances; it was chosen on a geometric argument, but the score of the same distance law (theories/rh-ct) on
+      the same BAO data was known to me when I chose
+references:
+  - https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010
+  - ../asymmetric-tensor/README.md
+  - "McGaugh, Lelli & Schombert 2016, PRL 117, 201101 (the form of the smooth yield law)"

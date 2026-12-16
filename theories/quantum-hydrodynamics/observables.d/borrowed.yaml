@@ -1,0 +1,25 @@
+# Hand-written (the sync script of the other status-quo parts was not extended to this one).
+# Keep in step with theories/status-quo/observables.d/quantumfluids.yaml.
+constants: [hbar]
+borrows:
+  status-quo:
+  - modules/quantumfluids.py
+parameters:
+  - name: vortex_interaction_b
+    value: 1.35
+    status: postulated
+    note: >
+      copied with its status word from theories/status-quo/observables.d/quantumfluids.yaml; read the note
+      there.  Quoted from Middelkamp et al. (2011), the paper that also reports the data; not fitted here;
+      a uniform fluid has b = 2 and then fails the separation by 5.4 sigma.
+observables:
+  superfluid.vortex_dipole:
+    status: postulated
+    module: modules/borrowed.py
+    borrows: status-quo
+    from: ["Gross-Pitaevskii theory of a dilute condensate: circulation quantized in units of h/m",
+           "point-vortex reduction with the drift of a vortex in a Thomas-Fermi cloud (Fetter and Svidzinsky 2001), quoted, not derived here",
+           "interaction factor b = 1.35 quoted from Middelkamp et al. (2011)"]
+    note: >
+      borrowed unchanged from theories/status-quo (modules/quantumfluids.py): rest separation and
+      oscillation frequency of a vortex dipole from the point-vortex equations of motion

@@ -1,0 +1,18 @@
+# Particle sector of the fork: the electron anomaly kept with a stated uncertainty (F5); two formulas dropped.
+constants: [alpha]
+observables:
+  lepton.anomalous_magnetic_moment:
+    status: postulated
+    module: modules/particle.py
+    from:
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L727
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1803
+    note: a_e = alpha/(2 pi) with the stated uncertainty (alpha/pi)^2; asserted in the manuscripts, not derived from the tensor; abstains for the muon
+  qcd.alpha_s_running:
+    status: postulated
+    module: modules/particle.py
+    note: "abstains: DROPPED in the fork (alpha_s = m_e c^2/E, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867)"
+  particle.mass:
+    status: postulated
+    module: modules/particle.py
+    note: "abstains: DROPPED in the fork (Higgs mass v/2 from lambda_EW = 1/8, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821)"

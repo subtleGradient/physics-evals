@@ -1,0 +1,69 @@
+# lambda-cdm
+
+Flat Lambda-CDM by itself, as one part of the patchwork that [status-quo](../status-quo/) is.
+
+## What the theory is
+
+General relativity with two additions to the matter that is seen: cold dark matter and a
+cosmological constant, in a spatially flat universe. It is general relativity with its inputs
+supplied, so it answers everything [general-relativity](../general-relativity/) answers, and the
+cosmology and galaxy packs as well.
+
+Its numbers are fitted, and they are declared here exactly as the status quo declares them
+(copied by `derivations/sync_from_status_quo.py`, which fails with `--check` if the copy is stale):
+
+- Omega_m and H0, fitted jointly to the counted cosmology evals; n_s, fitted to the number that
+  `cosmology/planck2018-primordial` quotes (that cell is flagged as a restatement);
+- N_eff = 3.046, a Standard-Model calculation that this row takes as a postulate;
+- the baryon density and the redshifts of last scattering and of the drag epoch, which the evals supply;
+- ten numbers of the halo recipe (stellar-to-halo mass relation and concentration), fitted by their
+  authors to simulations and abundance matching, and two prior widths chosen on a dev split.
+
+Of the six fitted parameters of base Lambda-CDM, two (the amplitude of the fluctuations and the
+optical depth) are asked for by no eval here and do not appear.
+
+## What is borrowed
+
+Everything. The modules `gravity.py`, `dynamics.py`, `lorentz.py`, `cosmology.py` and `galaxies.py` of
+theories/status-quo are borrowed and declared, so every cell of this row is drawn as identical to the
+status quo's. The row adds no evidence; it shows which part of the patchwork earns which cells.
+
+## Out of scope, by pack
+
+| pack | | reason |
+|---|---|---|
+| gravity, dynamics, lorentz | answered | general relativity; `solar-system-extra-acceleration` is the push of the fitted cosmological constant |
+| cosmology | answered | the Friedmann equation with the fitted Omega_m and H0 |
+| galaxies | answered, except `sparc-rar-binned` | NFW halos from the halo recipe; the model has no law g_obs(g_bar) and declines that one |
+| atomic | out of scope | general relativity with a dark sector has no quantum theory of matter |
+| nuclear | out of scope | the same |
+| particle | out of scope | the same |
+
+## What fails inside its own packs
+
+The Cepheid distance ladder is in tension with the H0 that the CMB acoustic scale requires (the Hubble
+tension, 3.9 sigma in this fit). The galaxy pack is the weak one, because the halo recipe is a
+population average. Of the five galaxy evals the row answers, two pass (the outer rotation curve with a
+halo fitted per galaxy to the inner curve, and the lensing-to-dynamical mass ratio, which needs no
+halo); the rotation curves predicted without per-galaxy fitting are in tension; the Tully-Fisher
+relation and the weak-lensing acceleration relation fail strictly.
+
+## Last run
+
+Run with probes, all evals, in the sandbox (`./pe run -t lambda-cdm -q`). Closeness is over the counted evals of a pack, an
+unanswered eval counting as zero; a firm pass is a strict PASS that is not flagged as marginal.
+
+| pack | closeness | firm passes / counted evals | strict verdicts, every eval of the pack | status quo, closeness |
+|---|---|---|---|---|
+| atomic | 0.0% | 0 / 5 | 9 unanswered | 76.3% |
+| cosmology | 96.4% | 5 / 8 | 15 PASS, 1 TENSION | 96.4% |
+| dynamics | 99.9% | 7 / 7 | 8 PASS | 99.9% |
+| galaxies | 86.8% | 1 / 3 | 2 PASS, 1 TENSION, 2 FAIL, 1 unanswered | 86.8% |
+| gravity | 99.9% | 6 / 6 | 6 PASS | 99.9% |
+| lorentz | 99.8% | 6 / 6 | 6 PASS | 99.8% |
+| nuclear | 0.0% | 0 / 5 | 8 unanswered | 61.1% |
+| particle | 0.0% | 0 / 8 | 8 unanswered | 96.5% |
+
+Mean closeness over the 8 packs: **60.4%** (status quo: 89.6%). Firm passes on counted evals: 25, of which 0 are not borrowed. Numbers carried: 206 knob bits, 18 declared parameters.
+
+Every pack it answers equals the status quo's to the digit, as it must: the code is the same.

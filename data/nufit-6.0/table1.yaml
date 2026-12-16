@@ -1,0 +1,29 @@
+# Numbers typed from I. Esteban, M. C. Gonzalez-Garcia, M. Maltoni, I. Martinez-Soler, J. P. Pinheiro, T. Schwetz,
+# "NuFit-6.0: Updated global analysis of three-flavor neutrino oscillations", arXiv:2410.05380v2 (28 Oct 2025).
+# PDF: Uploads/38_reference-pdfs-4-invalidation-suite/2410.05380_NuFIT-6.0-neutrino-global-fit.pdf
+# Everything below is from Table 1, printed page 6 (page 8 of the PDF file), read with pdftotext -layout.
+# Each entry is [best-fit point, +1 sigma, -1 sigma, lower end of the 3 sigma range, upper end of the 3 sigma range],
+# typed as printed, in the units printed in the table (dm2_21 in 1e-5 eV^2, dm2_3l in 1e-3 eV^2).
+# Caption of Table 1: "The numbers in the 1st (2nd) column are obtained assuming NO (IO), i.e., relative to the
+# respective local minimum. Note that Delta m^2_3l = Delta m^2_31 > 0 for NO and Delta m^2_3l = Delta m^2_32 < 0 for IO."
+# Only the normal-ordering columns are typed.  The angles in degrees and delta_CP are not typed (not used).
+# Nothing here was typed from memory.
+source: arXiv:2410.05380v2
+table: "Table 1, printed p.6 (PDF p.8)"
+units: {dm2_21: 1.0e-5 eV^2, dm2_3l: 1.0e-3 eV^2}
+columns: [best_fit, plus_1sigma, minus_1sigma, range_3sigma_lo, range_3sigma_hi]
+variants:
+  ic24_with_sk_atm:            # lower half of Table 1: "IC24 with SK atmospheric data"; header "Normal Ordering (best fit)"
+    header: "Normal Ordering (best fit)"
+    sin2_theta12: [0.308, 0.012, 0.011, 0.275, 0.345]
+    sin2_theta23: [0.470, 0.017, 0.013, 0.435, 0.585]
+    sin2_theta13: [0.02215, 0.00056, 0.00058, 0.02030, 0.02388]
+    dm2_21: [7.49, 0.19, 0.19, 6.92, 8.05]
+    dm2_3l: [2.513, 0.021, 0.019, 2.451, 2.578]
+  ic19_without_sk_atm:         # upper half of Table 1: "IC19 without SK atmospheric data"; header "Normal Ordering (Delta chi2 = 0.6)"
+    header: "Normal Ordering (Delta chi2 = 0.6)"
+    sin2_theta12: [0.307, 0.012, 0.011, 0.275, 0.345]
+    sin2_theta23: [0.561, 0.012, 0.015, 0.430, 0.596]
+    sin2_theta13: [0.02195, 0.00054, 0.00058, 0.02023, 0.02376]
+    dm2_21: [7.49, 0.19, 0.19, 6.92, 8.05]
+    dm2_3l: [2.534, 0.025, 0.023, 2.463, 2.606]
