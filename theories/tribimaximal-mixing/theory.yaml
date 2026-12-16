@@ -25,3 +25,18 @@ observables:
     note: the three angles only; the mass-squared splittings are left unanswered (the pattern does not involve the masses)
 references:
   - "P. F. Harrison, D. H. Perkins and W. G. Scott, Phys. Lett. B 530, 167 (2002) (cited from memory, not on this machine)"
+claims:
+  source: "our reading of Harrison, Perkins and Scott (2002), the reference of this manifest (cited there from memory)"
+  ftl: unspecified
+  ftl_note: "a pattern of three mixing angles; no statement"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "assumed, not claimed: the row says nothing about the number of dimensions"
+  entanglement: unspecified
+  entanglement_note: "no statement of its own (neutrino oscillation is a quantum interference effect)"
+  unseen: []
+  energy_budget: "not addressed"
+  unexplained:
+    - "why the pattern should hold (the discrete flavour symmetries were proposed afterwards)"
+    - "the neutrino masses"
+  untested_predictions: []
+  untested_note: "none is listed: its three angles are the question of the neutrino eval, and the one that is zero decides against it"

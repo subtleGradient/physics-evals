@@ -39,3 +39,25 @@ references:
   - "S. Dimopoulos and H. Georgi, Nucl. Phys. B 193, 150 (1981); S. Dimopoulos, S. Raby and F. Wilczek, Phys. Rev. D 24, 1681 (1981): supersymmetric SU(5) and its coupling unification (cited from memory, not on this machine)"
   - "U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991); J. Ellis, S. Kelley and D. V. Nanopoulos, Phys. Lett. B 260, 131 (1991); P. Langacker and M. Luo, Phys. Rev. D 44, 817 (1991): unification of the LEP couplings in the MSSM (from memory)"
   - "S. P. Martin and M. T. Vaughn, Phys. Rev. D 50, 2282 (1994): two-loop coefficients of the MSSM (from memory)"
+claims:
+  source: "our reading of Dimopoulos and Georgi (1981) and Dimopoulos, Raby and Wilczek (1981), the references of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "a local relativistic quantum field theory"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "ordinary space and time; the anticommuting coordinates of superspace are not dimensions anything moves through"
+  entanglement: real
+  unseen:
+    - name: "a superpartner for every known particle, none of them observed"
+      share_of_energy_budget: null
+    - name: "a second Higgs doublet: four more Higgs bosons besides the one found"
+      share_of_energy_budget: null
+    - name: "the gauge bosons and colour-triplet Higgs particles of the unified group, at the unification scale"
+      share_of_energy_budget: null
+    - name: "quarks and gluons: never observed free, only inside hadrons and as jets"
+      share_of_energy_budget: null
+    - name: "the constant Higgs field that fills empty space and gives the masses"
+      share_of_energy_budget: null
+  unseen_note: "no gravity in the row, so no share is assigned; the lightest superpartner is often proposed as the dark matter (from memory), which this row does not use"
+  untested_predictions:
+    - "The proton decays, chiefly to a kaon and an antineutrino (from memory): decided by the next large underground detectors"
+    - "Superpartners exist near the declared scale of 1 TeV: decided by the LHC; no eval here, and by the manifest's own statement this is where the theory is in trouble"

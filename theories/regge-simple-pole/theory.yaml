@@ -25,3 +25,19 @@ observables:
 references:
   - "A. Donnachie and P. V. Landshoff, Phys. Lett. B 296, 227 (1992)"
   - "Particle Data Group, Phys. Rev. D 110, 030001 (2024), Sec. 20.2, Eqs. (20.5)-(20.7)"
+claims:
+  source: "our reading of Donnachie and Landshoff (1992) and of the Particle Data Group review, Sec. 20.2 (references of this manifest)"
+  ftl: forbidden
+  ftl_note: "relativistic scattering theory whose analyticity expresses causality (our reading)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "no statement of its own"
+  unseen:
+    - name: "the pomeron: an exchanged object with the quantum numbers of the vacuum, to which no observed particle is assigned"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  unexplained:
+    - "the five fitted numbers"
+    - "what happens where the power law would exceed the unitarity bound"
+  untested_predictions:
+    - "Total cross sections go on rising as the same small power of the energy above the LHC, where a squared logarithm would rise more slowly: decided by a collider above the LHC or by cosmic-ray air showers"

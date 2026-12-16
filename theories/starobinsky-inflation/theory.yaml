@@ -36,3 +36,16 @@ references:
   - "A. A. Starobinsky, Phys. Lett. B 91, 99 (1980) (cited from memory, not on this machine)"
   - "V. F. Mukhanov and G. V. Chibisov, JETP Lett. 33, 532 (1981): the spectrum of perturbations in this model (from memory)"
   - "Planck Collaboration 2020, A&A 641, A10 (arXiv:1807.06211): constraints on inflation; R^2 inflation and its range of N (from memory)"
+claims:
+  source: "our reading of Starobinsky (1980) and Mukhanov and Chibisov (1981), the references of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "a metric theory of gravity (our reading)"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  entanglement_note: "the primordial perturbations are quantum fluctuations of the vacuum stretched by inflation (Mukhanov and Chibisov; our reading)"
+  unseen:
+    - name: "the scalaron: the extra scalar degree of freedom of the R^2 term, which drove inflation and has since decayed"
+      share_of_energy_budget: null
+  unseen_note: "the row answers the primordial spectrum only and declares no share of today's energy budget"
+  untested_predictions:
+    - "The tensor-to-scalar ratio is r = 12/N^2, about 0.004 at the postulated N = 55 (the row's own number): decided by the B-mode polarisation of the microwave background at a sensitivity near 0.001, which the next satellite and ground experiments aim for"

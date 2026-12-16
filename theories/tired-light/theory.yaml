@@ -37,3 +37,18 @@ observables:
     note: a universe that is the same at all times has the same radiation temperature at all redshifts
 references:
   - Zwicky 1929, Proc. Natl. Acad. Sci. 15, 773 ("On the red shift of spectral lines through interstellar space")
+claims:
+  source: "our reading of F. Zwicky, Proc. Natl. Acad. Sci. 15, 773 (1929), the reference of this manifest"
+  ftl: unspecified
+  ftl_note: "a static Euclidean universe; no statement about signals"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "a process by which light loses energy in proportion to the distance travelled without being scattered or blurred"
+      share_of_energy_budget: null
+  unexplained:
+    - "the microwave background and its temperature in the past"
+    - "what the universe contains: the row states no density of anything"
+  untested_predictions: []
+  untested_note: "none is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure"

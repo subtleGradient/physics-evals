@@ -24,3 +24,16 @@ observables:
     note: quadratic, high energies late; no linear term (the lattice has inversion symmetry)
 references:
   - "A.-L. Cauchy, Memoire sur la dispersion de la lumiere (1836)"
+claims:
+  source: "our reading of Cauchy (1836), the reference of this manifest, and of the row's own summary"
+  ftl: unspecified
+  ftl_note: "the row states only how the speed of the medium's waves depends on wavelength (shorter waves are slower); it says nothing about matter"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "a medium that fills space and carries light, made of elements a fixed distance apart"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  untested_predictions: []
+  untested_note: "none is listed: its one prediction is the question of lorentz/vacuum-dispersion-grb"

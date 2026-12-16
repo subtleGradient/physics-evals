@@ -46,3 +46,23 @@ observables:
 references:
   - "Y. Okada, M. Yamaguchi and T. Yanagida, Prog. Theor. Phys. 85, 1 (1991); J. Ellis, G. Ridolfi and F. Zwirner, Phys. Lett. B 257, 83 (1991); H. E. Haber and R. Hempfling, Phys. Rev. Lett. 66, 1815 (1991) (cited from memory, not on this machine)"
   - "M. Carena, S. Heinemeyer, C. E. M. Wagner and G. Weiglein, Eur. Phys. J. C 26, 601 (2003): the no-mixing and m_h-max benchmark scenarios (from memory)"
+claims:
+  source: "our reading of the references of this manifest (Okada, Yamaguchi and Yanagida 1991 and others, cited there from memory); textbook statements otherwise"
+  ftl: forbidden
+  ftl_note: "a local relativistic quantum field theory"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "ordinary space and time; the anticommuting coordinates of superspace are not dimensions anything moves through"
+  entanglement: real
+  unseen:
+    - name: "a superpartner for every known particle, none of them observed"
+      share_of_energy_budget: null
+    - name: "a second Higgs doublet: four more Higgs bosons besides the one found"
+      share_of_energy_budget: null
+    - name: "quarks and gluons: never observed free, only inside hadrons and as jets"
+      share_of_energy_budget: null
+    - name: "the constant Higgs field that fills empty space and gives the masses"
+      share_of_energy_budget: null
+  unseen_note: "no gravity in the row, so no share is assigned; the lightest superpartner is often proposed as the dark matter (from memory), which this row does not use"
+  untested_predictions:
+    - "Top squarks exist near 1 TeV (the row's benchmark): decided by the LHC; no eval here, and by the manifest's own statement this is where the model is in trouble"
+    - "Four more Higgs bosons exist, two neutral and two charged: decided by searches at the LHC and its successors"

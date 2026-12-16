@@ -25,3 +25,20 @@ references:
   - "H. Georgi and S. L. Glashow, Phys. Rev. Lett. 32, 438 (1974); H. Georgi, H. R. Quinn and S. Weinberg, Phys. Rev. Lett. 33, 451 (1974) (cited from memory, not on this machine)"
   - "U. Amaldi, W. de Boer and H. Furstenau, Phys. Lett. B 260, 447 (1991): the LEP couplings do not meet in the Standard Model and do in the MSSM (from memory)"
   - "M. E. Machacek and M. T. Vaughn, Nucl. Phys. B 222, 83 (1983): two-loop coefficients (from memory)"
+claims:
+  source: "our reading of Georgi and Glashow (1974) and Georgi, Quinn and Weinberg (1974), the references of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "a local relativistic quantum field theory"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - name: "twelve more gauge bosons (X and Y) at the unification scale, which turn quarks into leptons"
+      share_of_energy_budget: null
+    - name: "quarks and gluons: never observed free, only inside hadrons and as jets"
+      share_of_energy_budget: null
+    - name: "the constant Higgs field that fills empty space and gives the masses"
+      share_of_energy_budget: null
+  unseen_note: "no gravity, so no share of the energy budget is assigned to anything"
+  untested_predictions:
+    - "The proton decays, chiefly to a positron and a neutral pion, at a rate fixed by the unification scale: no eval here; the underground detectors decided against the minimal model in the 1980s (this manifest's summary)"
+    - "Magnetic monopoles with a mass near the unification scale exist (from memory): decided by monopole searches in large underground and under-ice detectors; none has been found"

@@ -148,3 +148,18 @@ references:
   - "M. Kramer et al., Phys. Rev. X 11, 041050 (2021), arXiv:2112.06795, Sects. I and VII B (on this machine): falsified by GW170817 and by the double pulsar"
   - "J. D. Bekenstein, Phys. Rev. D 70, 083509 (2004) (not on this machine; known here through Will's review)"
   - "S. Boran, S. Desai, E. O. Kahya and R. P. Woodard, Phys. Rev. D 97, 041501 (2018), 'GW170817 falsifies dark matter emulators' (not on this machine; from memory)"
+claims:
+  source: "our reading of C. M. Will, arXiv:1403.7377, Sect. 3.3.5 (on this machine) and of this row's own gw.speed answer; Bekenstein (2004) is known here through Will"
+  ftl: allowed
+  ftl_note: "matter and light follow the physical metric, gravitational waves the Einstein metric: a gravitational wave crosses a galaxy ahead of light that left with it (the row's own answer, which GW170817 decided against).  Both cones are fixed by fields, so no causal loop closes (our reading)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "a unit timelike vector field and a scalar field besides the metric"
+      share_of_energy_budget: null
+  unseen_note: "no dark matter in galaxies; the row has no cosmology and declares no share"
+  unexplained:
+    - "the mass missing in clusters of galaxies and the acoustic peaks of the microwave background (not answered by the row)"
+  untested_predictions: []
+  untested_note: "none is listed: the board's evals on GW170817 and the double pulsar decide against it (this manifest's references)"

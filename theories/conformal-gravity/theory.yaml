@@ -62,3 +62,17 @@ references:
   - "P. D. Mannheim and D. Kazanas, Astrophys. J. 342, 635 (1989): the exact exterior solution (cited from memory, not on this machine)"
   - "P. D. Mannheim and J. G. O'Brien, Phys. Rev. Lett. 106, 121101 (2011); Phys. Rev. D 85, 124020 (2012): fits to 111 galaxies and the three constants (from memory)"
   - "P. D. Mannheim, Prog. Part. Nucl. Phys. 56, 340 (2006): review (from memory)"
+claims:
+  source: "our reading of Mannheim and Kazanas (1989) and Mannheim (2006), the references of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "a metric theory; light cones are those of the metric (our reading)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "the row is the classical theory; Mannheim argues that the quantum theory is consistent (from memory), which is not used here"
+  unseen: []
+  unseen_note: "the theory claims to need no dark matter; the row implements rotation curves only, so the zero is what it invokes, not what it has been shown to explain"
+  unexplained:
+    - "lensing by galaxies and clusters, the acoustic peaks of the microwave background and the expansion history: claims exist in the literature and none is implemented here"
+  untested_predictions:
+    - "Every rotation curve falls beyond about 100 kpc, because of the universal quadratic potential (this manifest's parameter kappa): decided by the speeds of gas or satellites around isolated galaxies at such radii"
+    - "Light is deflected by the linear potential as well as the Newtonian one, so the lensing mass of a galaxy differs from that of a dark halo with the same rotation curve: decided by galaxy-galaxy weak lensing (the row does not compute it)"

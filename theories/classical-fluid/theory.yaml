@@ -25,3 +25,18 @@ observables:
 references:
   - "L. Euler, Principes generaux du mouvement des fluides, Mem. Acad. Sci. Berlin 11 (1757) 274"
   - "H. Helmholtz, J. reine angew. Math. 55 (1858) 25; W. Thomson (Kelvin), Trans. R. Soc. Edinburgh 25 (1869) 217"
+claims:
+  source: "our reading of Euler (1757), Helmholtz (1858) and Kelvin (1869), the references of this manifest"
+  ftl: unspecified
+  ftl_note: "Galilean mechanics of a laboratory fluid: no limiting speed appears in it and it says nothing about light"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen: []
+  energy_budget: "not addressed"
+  unexplained:
+    - "why circulation in a superfluid comes in units of h/m"
+    - "the size of a vortex core"
+    - "viscosity"
+  untested_predictions: []
+  untested_note: "none is listed: on the one question this board asks of it the row declines, because without hbar the answer is not definite"

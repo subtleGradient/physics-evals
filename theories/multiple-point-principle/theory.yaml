@@ -46,3 +46,20 @@ references:
   - "C. D. Froggatt and H. B. Nielsen, Phys. Lett. B 368, 96 (1996), arXiv:hep-ph/9511371: 'Standard model criticality prediction: top mass 173 +- 5 GeV and Higgs mass 135 +- 9 GeV' (cited from memory, not on this machine)"
   - "M. Shaposhnikov and C. Wetterich, Phys. Lett. B 683, 196 (2010), arXiv:0912.0208 (from memory)"
   - "D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536: the state-of-the-art calculation of the two conditions (from memory)"
+claims:
+  source: "our reading of Froggatt and Nielsen (1996), the reference of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "the Standard Model, a local relativistic quantum field theory, up to the Planck scale"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  entanglement_note: "as in the Standard Model"
+  unseen:
+    - name: "a second minimum of the Higgs potential at the Planck scale, with exactly the energy of the one we live in"
+      share_of_energy_budget: null
+    - name: "quarks and gluons: never observed free, only inside hadrons and as jets"
+      share_of_energy_budget: null
+    - name: "the constant Higgs field that fills empty space and gives the masses"
+      share_of_energy_budget: null
+  untested_predictions:
+    - "No new particle changes the running of the couplings between the Fermi scale and the Planck scale: decided against it by any such particle found"
+    - "Our vacuum is exactly degenerate with the second one, neither stable with room to spare nor metastable: decided by the top-quark mass from a threshold scan at an electron-positron collider, with the strong coupling and the matching known to the same precision"

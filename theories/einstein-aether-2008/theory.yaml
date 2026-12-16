@@ -73,3 +73,16 @@ observables:
       theory.  Neutron-star cases: weak-field value, with the unknown sensitivity term as sigma.
 references:
   - "T. Jacobson, 'Einstein-aether gravity: a status report', arXiv:0801.1547, Secs. 2, 4, 6 and Fig. 1"
+claims:
+  source: "our reading of T. Jacobson, arXiv:0801.1547, Secs. 2, 4 and 6 (the reference of this manifest)"
+  ftl: allowed
+  ftl_note: "all mode speeds are at or above the speed of light, and the tensor waves are half a per cent faster (this manifest's summary); a preferred frame exists, so no causal loop closes (our reading of Jacobson)"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "the aether: a unit timelike vector field that fills space and defines a local state of rest"
+      share_of_energy_budget: null
+  unseen_note: "the row answers no galaxy or cosmology question and declares no share"
+  untested_predictions:
+    - "Gravitational waves have five polarisations, each kind with its own speed: decided by a detector network that separates polarisations and arrival times (the speed of the tensor waves is already decided against this row by the gw.speed evals of this board)"

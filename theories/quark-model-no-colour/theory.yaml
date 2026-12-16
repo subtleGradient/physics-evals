@@ -26,3 +26,20 @@ observables:
 references:
   - M. Gell-Mann, Phys. Lett. 8, 214 (1964)
   - G. Zweig, CERN-TH-401 and CERN-TH-412 (1964)
+claims:
+  source: "our reading of Gell-Mann (1964) and Zweig (1964), the references of this manifest"
+  ftl: unspecified
+  ftl_note: "a classification of hadrons; no statement"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "assumed, not claimed: the row says nothing about the number of dimensions"
+  entanglement: unspecified
+  entanglement_note: "no statement"
+  unseen:
+    - name: "quarks: constituents with charges 2/3 and -1/3, never observed free"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  unexplained:
+    - "why quarks are not seen free"
+    - "how three identical quarks can share one state (the problem colour solved)"
+  untested_predictions: []
+  untested_note: "none is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure"

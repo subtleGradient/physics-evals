@@ -26,3 +26,18 @@ references:
   - "A. S. Eddington, The Charge of an Electron, Proc. R. Soc. A 122, 358 (1929) (first 1/136, later 1/137)"
   - "A. S. Eddington, Relativity Theory of Protons and Electrons (Cambridge, 1936)"
   - "A. S. Eddington, Fundamental Theory (Cambridge, 1946)"
+claims:
+  source: "our reading of A. S. Eddington, Relativity Theory of Protons and Electrons (1936) and Fundamental Theory (1946), the references of this manifest (content recalled from memory)"
+  ftl: forbidden
+  ftl_note: "built on relativity and quantum theory as they stood in the 1930s (our reading)"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "the sixteen dimensions of the summary are those of his algebra, not of space"
+  entanglement: unspecified
+  entanglement_note: "no statement that we know of"
+  unseen: []
+  energy_budget: "not addressed"
+  unexplained:
+    - "every constant other than the two it counts"
+  untested_predictions:
+    - "The number of protons and of electrons in the universe is an exact integer, 136 x 2^256 (from memory): nothing measures it"
+  untested_note: "its two answers on this board, the fine-structure constant and the mass ratio, are tested here and fail"

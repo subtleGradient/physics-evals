@@ -57,3 +57,23 @@ references:
   - "S. Weinberg, in General Relativity: An Einstein Centenary Survey (1979); M. Reuter, Phys. Rev. D 57, 971 (1998) (from memory)"
   - "G. Degrassi et al., JHEP 08 (2012) 098, arXiv:1205.6497; D. Buttazzo et al., JHEP 12 (2013) 089, arXiv:1307.3536: the state-of-the-art calculation and the collected beta functions (from memory)"
   - "K. G. Chetyrkin and M. Steinhauser, Nucl. Phys. B 573, 617 (2000); K. Melnikov and T. van Ritbergen, Phys. Lett. B 482, 99 (2000): the three-loop pole-mass relation (from memory)"
+claims:
+  source: "our reading of Weinberg (1979), Reuter (1998) and Shaposhnikov and Wetterich (2010), the references of this manifest (cited there from memory)"
+  ftl: forbidden
+  ftl_note: "a quantum field theory of the metric whose low-energy limit is general relativity (our reading)"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "four at the scales of any experiment; calculations in the programme find that the effective (spectral) dimension falls to two near the Planck length (from memory)"
+  entanglement: real
+  entanglement_note: "a quantum field theory (our reading)"
+  unseen:
+    - name: "an interacting fixed point of gravity at and above the Planck energy, far beyond any experiment"
+      share_of_energy_budget: null
+    - name: "dark energy: a cosmological constant"
+      share_of_energy_budget: 0.705
+      note: "1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+    - name: "cold dark matter"
+      share_of_energy_budget: 0.248
+      note: "Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+  untested_predictions:
+    - "No new particle changes the running of the couplings between the Fermi scale and the Planck scale (the assumption behind its Higgs-mass answer): decided against it by any such particle found at a collider or in a dark-matter search"
+    - "The effective dimension of spacetime falls from four to two near the Planck length: no proposed measurement reaches it"

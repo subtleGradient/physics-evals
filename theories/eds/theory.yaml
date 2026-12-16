@@ -55,3 +55,16 @@ observables:
 references:
   - Harrison 1970, Phys. Rev. D 1, 2726; Zel'dovich 1972, MNRAS 160, 1P (scale-invariant spectrum)
   - Einstein & de Sitter 1932, Proc. Natl. Acad. Sci. 18, 213
+claims:
+  source: "our reading of Einstein and de Sitter (1932), the reference of this manifest; the share is computed from this row's fitted H0"
+  ftl: forbidden
+  ftl_note: "general relativity"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "pressureless matter at the critical density, most of it not in any form that has been seen"
+      share_of_energy_budget: 0.898
+      note: "1 - Omega_b (radiation neglected), with Omega_b = omega_b_h2 / h^2 = 0.1019 at this row's fitted H0 = 46.85; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml).  The fitted H0 is far below the distance-ladder value quoted in the parameters of status-quo, and the share depends on it"
+  untested_predictions: []
+  untested_note: "none is listed: the model has one number and the cosmology pack tests what follows from it; the supernova Hubble diagram decided against it"

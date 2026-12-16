@@ -104,3 +104,19 @@ references:
   - "R. H. Dicke, Rev. Mod. Phys. 29, 363 (1957), 'Gravitation without a principle of equivalence' (not on this machine; cited from memory)"
   - "H. E. Puthoff, Found. Phys. 32, 927 (2002), 'Polarizable-vacuum (PV) approach to general relativity' (not on this machine; cited from memory)"
   - "P. Boonserm, T. Ngampitipan, A. Simpson and M. Visser, Phys. Rev. D 98, 084048 (2018), 'Exponential metric represents a traversable wormhole' (listed in the bibliography of Barcelo, Liberati and Visser, gr-qc/0505065 v3, which is on this machine; the paper itself is not)"
+claims:
+  source: "our reading of Dicke (1957) and Puthoff (2002), the references of this manifest (cited there from memory), and of this row's own derivations"
+  ftl: forbidden
+  ftl_note: "light travels at c/K and matter more slowly (our reading).  The static solution has no horizon and has a throat: Boonserm et al. (2018) title it a traversable wormhole, which is a passage, not a signal outside the light cone"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "the vacuum as a polarizable medium whose refractive index K is gravity"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  unexplained:
+    - "galaxies and cosmology (not answered by the row)"
+  untested_predictions:
+    - "A compact object has no horizon, so waves that fall in can come out again: decided by a search for delayed echoes after the ringdown of black-hole mergers"
+    - "Its gravitational waves are scalar: decided by a detector network that separates polarisations (no eval here)"

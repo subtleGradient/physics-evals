@@ -37,3 +37,19 @@ references:
   - "E. Schroedinger, Quantisierung als Eigenwertproblem, Ann. Phys. 79, 361 (1926)"
   - "E. A. Hylleraas, Z. Phys. 54, 347 (1929) (the helium ground state)"
   - "theories/bohr (one-electron formula); theories/status-quo (two-electron machinery)"
+claims:
+  source: "our reading of Schroedinger (1926) and Hylleraas (1929), the references of this manifest; textbook statements otherwise"
+  ftl: unspecified
+  ftl_note: "non-relativistic: the Coulomb force is instantaneous and no limiting speed appears; measurements on one of two entangled particles do not change the statistics of the other"
+  dimensions: {space: 3, time: 1}
+  dimensions_note: "physical space; the wave function of N particles lives in 3N dimensions"
+  entanglement: real
+  entanglement_note: "the helium wave function of this row does not factor into one function per electron; the word is Schroedinger's of 1935 (from memory)"
+  unseen:
+    - name: "the wave function in configuration space: never observed itself, only the statistics it gives"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  unexplained:
+    - "the fine structure, spin-dependent forces, and the emission of light (no radiation field)"
+  untested_predictions:
+    - "Superposition holds for bodies of any mass: decided by interference experiments with ever heavier objects (large molecules, nanoparticles, levitated spheres)"

@@ -86,3 +86,16 @@ observables:
 references:
   - "A. Kamenshchik, U. Moschella and V. Pasquier, Phys. Lett. B 511, 265 (2001) (the Chaplygin gas as dark energy; not on this machine, cited from memory)"
   - "M. C. Bento, O. Bertolami and A. A. Sen, Phys. Rev. D 66, 043507 (2002) (the generalized gas, p = -A/rho^alpha; not on this machine, cited from memory)"
+claims:
+  source: "our reading of Kamenshchik, Moschella and Pasquier (2001) and Bento, Bertolami and Sen (2002), the references of this manifest (cited there from memory); the share is computed from this row's declared parameters"
+  ftl: forbidden
+  ftl_note: "general relativity on a homogeneous background"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "one dark fluid with pressure p = -A / rho^alpha that plays both dark matter and dark energy"
+      share_of_energy_budget: 0.952
+      note: "1 - Omega_b for a flat universe (radiation, below 0.001, neglected), with Omega_b = omega_b_h2 / h^2 = 0.0475 from this row's declared omega_b_h2 = 0.02237 and H0 = 68.62"
+  untested_predictions:
+    - "The fluid has a sound speed of its own, c_s^2 = alpha A_s c^2 today (one line from p = -A / rho^alpha; negative at this row's fitted alpha, which in linear theory means that its small-scale perturbations grow without limit): decided by the galaxy power spectrum, which this background-only row does not compute and for which no eval here exists (the literature holds that this test excludes all but alpha very close to zero; from memory)"

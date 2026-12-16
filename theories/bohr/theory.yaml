@@ -28,3 +28,19 @@ observables:
 references:
   - "N. Bohr, On the Constitution of Atoms and Molecules, Philosophical Magazine 26, 1-25 (Part I) and 476-502 (Part II) (1913)"
   - "N. Bohr, The Spectra of Helium and Hydrogen, Nature 92, 231 (1913) (the reduced-mass correction)"
+claims:
+  source: "our reading of N. Bohr, Phil. Mag. 26, 1 and 476 (1913), the reference of this manifest"
+  ftl: unspecified
+  ftl_note: "Newtonian mechanics with an instantaneous Coulomb force and electron speeds small compared with that of light; the model makes no statement beyond that"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "it predates the notion; one electron on a definite orbit"
+  unseen:
+    - name: "definite circular orbits of the electron on which it does not radiate, never observed as such"
+      share_of_energy_budget: null
+  energy_budget: "not addressed"
+  unexplained:
+    - "why an orbiting charge does not radiate (postulated)"
+    - "the intensities of the lines and every atom with more than one electron"
+  untested_predictions: []
+  untested_note: "none is listed: every statement this row makes is tested by an eval on this board or was decided long ago; it is kept as a calibrated failure"

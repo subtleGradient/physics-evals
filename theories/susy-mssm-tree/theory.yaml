@@ -21,3 +21,21 @@ observables:
     note: light Higgs only (the upper bound, saturated); abstains for the W
 references:
   - "K. Inoue, A. Kakuto, H. Komatsu and S. Takeshita, Prog. Theor. Phys. 67, 1889 (1982); R. A. Flores and M. Sher, Ann. Phys. 148, 95 (1983) (cited from memory, not on this machine)"
+claims:
+  source: "our reading of the references of this manifest (Inoue et al. 1982; Flores and Sher 1983, cited there from memory)"
+  ftl: forbidden
+  ftl_note: "a local relativistic quantum field theory"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  unseen:
+    - name: "a superpartner for every known particle, none of them observed"
+      share_of_energy_budget: null
+    - name: "a second Higgs doublet: four more Higgs bosons besides the one found"
+      share_of_energy_budget: null
+    - name: "quarks and gluons: never observed free, only inside hadrons and as jets"
+      share_of_energy_budget: null
+    - name: "the constant Higgs field that fills empty space and gives the masses"
+      share_of_energy_budget: null
+  unseen_note: "no gravity in the row, so no share is assigned"
+  untested_predictions: []
+  untested_note: "none of its own: its one statement, a Higgs boson lighter than the Z, is the question of the Higgs-mass eval, and the row susy-mssm carries what is still open"

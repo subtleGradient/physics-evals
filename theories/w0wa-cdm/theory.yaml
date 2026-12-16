@@ -86,3 +86,21 @@ observables:
 references:
   - "M. Chevallier and D. Polarski, Int. J. Mod. Phys. D 10, 213 (2001); E. V. Linder, Phys. Rev. Lett. 90, 091301 (2003): the parametrization (cited from memory, not on this machine)"
   - "DESI Collaboration, DR2 results II (arXiv:2503.14738): the BAO measurements of cosmology/desi-dr2-bao and the reported preference for w0 > -1, wa < 0 (cited from memory for the claim; the data are the eval's)"
+claims:
+  source: "our reading of Chevallier and Polarski (2001) and Linder (2003), the references of this manifest (cited there from memory); the shares are computed from this row's fitted parameters"
+  ftl: forbidden
+  ftl_note: "general relativity on a homogeneous background"
+  dimensions: {space: 3, time: 1}
+  entanglement: unspecified
+  entanglement_note: "a classical theory; it makes no statement"
+  unseen:
+    - name: "dark energy with an equation of state that changes in time, w(a) = w0 + wa (1 - a)"
+      share_of_energy_budget: 0.703
+      note: "1 - Omega_m for a flat universe, with Omega_m = 0.297 as declared in this row's parameters (radiation, below 0.001, neglected)"
+    - name: "cold dark matter"
+      share_of_energy_budget: 0.249
+      note: "Omega_m - Omega_b = 0.297 - 0.0476, with Omega_b = omega_b_h2 / h^2; H0 = 68.55 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml)"
+  unexplained:
+    - "what the dark energy is: the row is a parametrization, not a theory of it"
+  untested_predictions:
+    - "At this row's fitted w0 and wa the equation of state is below -1 at redshifts above 0.43 (where w0 + wa z/(1+z) = -1) and above -1 since: decided by baryon acoustic oscillations and supernovae from the full DESI sample and the space surveys that follow"
