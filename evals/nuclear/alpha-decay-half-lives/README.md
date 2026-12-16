@@ -67,3 +67,17 @@ left to the theory. Q comes largely from alpha-particle energies, so the input i
 decay having been seen. The 43 nuclides dropped by rule 3 include well-measured ones whose small competing
 branch is printed without an error; the rule is blunt. The same Geiger–Nuttall form that suggested the
 error propagation is what a tunnelling theory predicts, but the term is small.
+
+**First run (added after the answers; nothing above was changed by it).** The status quo answers with Gamow's
+WKB integral through a Coulomb barrier that ends where two uniformly charged spheres touch, the radii taken
+from its own charge-radius formula and the measured radius of ⁴He; no number is fitted to alpha decay.
+Its half-lives are too short by 1.1 decades on average (a factor of 13) with a scatter of 0.4 decades about
+that offset, the same on the holdout (40 nuclides) as on the dev split; closeness 34 %; strict verdict FAIL;
+stated verdict FAIL, because its stated error (0.06 decades) covers the radius formula only and not the
+formation probability of the alpha particle, which it takes as 1. The row `geiger-nuttall-1911`, one
+straight line in log Q with two numbers fitted on the dev split, has a scatter of 3.7 decades (4.1 on the
+holdout) and closeness 24 %; its stated verdict passes only because it states that scatter as its error.
+The row `classical-barrier` declines all 133 cases with the reason that it predicts no decay (the barrier
+is 3.6 to 14 times the decay energy). What is honest to claim: tunnelling with no fitted number takes the
+scatter from 3.7 to 0.4 decades and leaves a factor of 13 that is nuclear structure. What is not: that any
+row here passes, or that closeness alone (34 against 24 %) shows the mechanism.
