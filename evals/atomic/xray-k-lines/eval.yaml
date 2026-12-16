@@ -1,0 +1,151 @@
+id: atomic/xray-k-lines
+title: K-alpha X-ray lines of 72 elements, magnesium to uranium (NIST X-ray transition energies, direct measurements)
+question: >
+  Knock an electron out of the innermost shell of a heavy atom and the atom answers
+  with an X-ray of a sharp energy, the K-alpha line; Moseley used it in 1913 to count
+  the charge of the nucleus.  Given the nuclear charge Z, what is the energy of the
+  stronger component of the line (K-alpha-1), in eV?  And by how much does it exceed
+  its weaker companion (K-alpha-2)?  From 1.25 keV and 0.25 eV in magnesium to
+  98 keV and 3.8 keV in uranium.
+observable: atom.k_alpha_xray
+inputs:
+  nuclear_charge: charge number Z of the nucleus; the atom is neutral apart from the vacancy
+  mass_number: mass number of the isotope measured (given for uranium only, where the table lists two isotopes)
+outputs:
+  k_alpha1_ev:
+    unit: eV
+    meaning: energy of the K-L3 line (K-alpha-1), eV
+    prior: {kind: loguniform, lo: 100.0, hi: 1.0e+6}
+  k_alpha_splitting_ev:
+    unit: eV
+    meaning: energy of the K-L3 line minus that of the K-L2 line (the K-alpha doublet), eV
+    prior: {kind: loguniform, lo: 0.001, hi: 1.0e+5}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The uncertainties printed in the table (0.003 to 12 eV; parts in 10^6 to 10^4).  Only a relativistic
+    many-body calculation with radiative corrections reaches them; every simpler account is expected to FAIL
+    the strict verdict, and closeness (in log energy) carries the ranking.
+holdout_fraction: 0.0
+split_note: Nothing is offered for fitting.  A row that declares a screening number fitted to K-alpha data has seen the kind of data asked about.
+probes_note: >
+  Integer input, no jitter probe.  Off-grid questions: twelve elements for which the table has no direct
+  measurement of the line or no page (boron, oxygen, phosphorus, technetium, promethium, hafnium, polonium,
+  radon, francium, actinium, and the elements 104 and 110).
+data:
+  - note: >
+      NIST X-ray Transition Energies database, one page per element as uploaded (query "all transitions",
+      energies in eV).  Reference of the compilation, from memory and not in the upload: R. D. Deslattes,
+      E. G. Kessler Jr., P. Indelicato, L. de Billy, E. Lindroth and J. Anton, Rev. Mod. Phys. 75, 35 (2003).
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z010_Ne_all-transitions_eV.html, root: uploads, sha256: 61754c5001aac4773aed3a060f4c8ab16f1353dfa36218a45226819fed12d55d}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z011_Na_all-transitions_eV.html, root: uploads, sha256: 0756695dfea9b9747d0f84ba435d14501c236a973951bfe82adddcd4a39cd318}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z012_Mg_all-transitions_eV.html, root: uploads, sha256: 54d797ad4710b93ed8872327b4c671e6402af32b61b7082b7198fd82533f5481}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z013_Al_all-transitions_eV.html, root: uploads, sha256: f1fae458e11beec5b131048365a9da985f5f2b6b3c34f77c0ce4f2886c01a8e3}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z014_Si_all-transitions_eV.html, root: uploads, sha256: 6dfa2bdc1165e0424e7cf2a6896ef6a29c817e13e9000b352bcddde882e43a2b}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z015_P_all-transitions_eV.html, root: uploads, sha256: a32f12eab31e7ae0c2c2911a2812e9aa08de746c87cd4abd0dce6c5e35ad9009}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z016_S_all-transitions_eV.html, root: uploads, sha256: 4709ef323ff90a846cba6579073933631f7f54c6698d2ff5b828f09c07aba6bb}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z017_Cl_all-transitions_eV.html, root: uploads, sha256: 01964374e691664bb74e711574b284d1834f336efceca027e69ef4eb21c37299}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z018_Ar_all-transitions_eV.html, root: uploads, sha256: e898cf03c121410fadbdc964912988fcc3ad43525cc97930c1fc9ec10f8ac998}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z019_K_all-transitions_eV.html, root: uploads, sha256: e62b58f69d2642bd246cbe7df7e911cd32ed81e2a65a47b17509c7c7abd7369d}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z020_Ca_all-transitions_eV.html, root: uploads, sha256: 934d29b8bbb57b4b4e009465bbfca2189fc223d012a713c1dc007e81409cfa62}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z021_Sc_all-transitions_eV.html, root: uploads, sha256: ea5e535b79a24b6e8e7fd17a88708aa25d794ba0b08cec0c4c8257fa409caa16}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z022_Ti_all-transitions_eV.html, root: uploads, sha256: 8071cda317049b3f1b8b4e2800823b9ae5da2f1edf6df14daef1e14bbde340d8}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z023_V_all-transitions_eV.html, root: uploads, sha256: 79d410aecbdb8afdaf8e70b2838606eec5cc7f188416eec65e9c8d38728a5fbe}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z024_Cr_all-transitions_eV.html, root: uploads, sha256: 2ed5a525fef7ce0881ebebc433b0a6f5df2a7d738aa8be2b9f5aa063c7ede737}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z025_Mn_all-transitions_eV.html, root: uploads, sha256: e3d0f67e877aa6f4a4199d41349f7678287029dba8e8c598c0cae9304faaf788}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z026_Fe_all-transitions_eV.html, root: uploads, sha256: ad86a82d91c2ad2300e0b2d4247d65facb04be2f2a508505c93d32ad333ca587}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z027_Co_all-transitions_eV.html, root: uploads, sha256: d021d8a8cae4578481dd8c45f626dc51c76a4b49d97819f731c82ad5a8ee9761}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z028_Ni_all-transitions_eV.html, root: uploads, sha256: 0a5da008d70b5f1045f571d65ca3002c5c8252c44b6cbfbb837803a5c5b84c9e}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z029_Cu_all-transitions_eV.html, root: uploads, sha256: 87329589842682e3712b327a3590dac8d0d17380e4940b22554b228cbaf80b99}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z030_Zn_all-transitions_eV.html, root: uploads, sha256: 8d635e21765b232fd71b4d6a4a7de992cca547955d4c34911d6885b784d7449b}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z031_Ga_all-transitions_eV.html, root: uploads, sha256: fabbac96b042111d660ae578191e8be192631300f1bf5eb71c0d4ef0b51c57ce}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z032_Ge_all-transitions_eV.html, root: uploads, sha256: d676049ad0d78e4615331056f059dce16a47efd07590150478f0716954260827}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z033_As_all-transitions_eV.html, root: uploads, sha256: f19adf31c2e76a42e900bdab9cafe6c601c25debd068a6ee189381deedd5dee2}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z034_Se_all-transitions_eV.html, root: uploads, sha256: 57850c12a8754cdb60ba9af2568dd2494931695abe85c728797147273ba698a1}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z035_Br_all-transitions_eV.html, root: uploads, sha256: 73930255cd36c67bd87528a5b9f1334638efcffc6135fe2eb0082cdb8a070c00}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z036_Kr_all-transitions_eV.html, root: uploads, sha256: ab264f5bfe5bc42a9256c26cc1a6bc191a80602348849421f0ee7ad2cc949181}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z037_Rb_all-transitions_eV.html, root: uploads, sha256: 03e29563346d592ba3e86108434f79d5980b98081ec37f7e567a249e93a874b2}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z038_Sr_all-transitions_eV.html, root: uploads, sha256: 6a18fc016c0033646589248a59aeb6108aa0a9fb5edaeb177792557b91134e3a}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z039_Y_all-transitions_eV.html, root: uploads, sha256: f3747938282a4d985ef86c71d7068ca4299ea1f22d8c1aca95d1912429b747e3}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z040_Zr_all-transitions_eV.html, root: uploads, sha256: 6579c135f3da7f2f7a1c0f0a598013c7725fd8a870b7761a57806722b5a6c5a4}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z041_Nb_all-transitions_eV.html, root: uploads, sha256: abcdec6f9997d3c73839889ebecbd13f77951b15bc0de50bf91ad69e3ac27ec8}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z042_Mo_all-transitions_eV.html, root: uploads, sha256: c87313010ee1de628e130932dfaa2d908cb32b485f34665787f72c22f3632070}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z043_Tc_all-transitions_eV.html, root: uploads, sha256: 5061f16873264168f1e6999a149dc763674c1b907b84a8ee71e4593867c85201}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z044_Ru_all-transitions_eV.html, root: uploads, sha256: de268d22d334f67bb91503df8fa11a3859caa308cf79e0ed9e1f843223dacbf1}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z045_Rh_all-transitions_eV.html, root: uploads, sha256: 340cc6a2cb5dda8dd17bcf0691fa661fe2e4b635b126269d7472891060fd7cf9}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z046_Pd_all-transitions_eV.html, root: uploads, sha256: 946b3a3fb3861ba5a26a5b992dd091bf14372ef51599bab129591b49341f0a3a}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z047_Ag_all-transitions_eV.html, root: uploads, sha256: 7b254798c5c017744afa9687ab3b54fb25d9f64dc1ec0f3ba05c2f7389126638}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z048_Cd_all-transitions_eV.html, root: uploads, sha256: 72d70b0c99614c6326807d3ab66bdb8c4efe043392821eedd37e91c73a2be0aa}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z049_In_all-transitions_eV.html, root: uploads, sha256: aca82063683d224cef31bae9ca865b6d2de748829570d6f8b056da90d732974d}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z050_Sn_all-transitions_eV.html, root: uploads, sha256: dc33900e8ca84e6447933b1d26b00691286338b7f0f3fbe2be6a85d7d1e62e20}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z051_Sb_all-transitions_eV.html, root: uploads, sha256: 941560722040d75c77356977cca8121969b5240b162b3c2e8eda59af99fa0f0f}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z052_Te_all-transitions_eV.html, root: uploads, sha256: db2a94715cf0d8967e9f926e5bf1a829dc2267580a1915710d1a6085527a0840}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z053_I_all-transitions_eV.html, root: uploads, sha256: 2f1854493d6f25d1e9173f6a32aeac10868f7df1db9b6c74153c6f7263647a65}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z054_Xe_all-transitions_eV.html, root: uploads, sha256: a35bb47e8815b607de738329e9d9a990ffb9405d897c0c55347bfb32e44affd5}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z055_Cs_all-transitions_eV.html, root: uploads, sha256: c575d0c8497ef6e239c093e4dfa92672829559de8d2e666273d98d3063fe4386}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z056_Ba_all-transitions_eV.html, root: uploads, sha256: 4c7aaffbc15c635ca277cd9d19886ab69e07d5a06c7cc8e18c5598c105bca65a}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z057_La_all-transitions_eV.html, root: uploads, sha256: 6138c38dfc961beff3fd4320c4bc9056251d8c5c50be6ac89b74cbcf1b5c79f7}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z058_Ce_all-transitions_eV.html, root: uploads, sha256: 3d643126644c092ed51a1dee032dd0a6e953ef4ef172720e12c5ddc850411ffe}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z059_Pr_all-transitions_eV.html, root: uploads, sha256: bdbf15fe29b311ca89a8a6f05f767487a8c801f0091b15b76265032a84b89fa9}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z060_Nd_all-transitions_eV.html, root: uploads, sha256: 001f9ddcea5e87b1af48207b3b0a5fd247e57ec70d7447e6c8b1e7b916f6a310}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z061_Pm_all-transitions_eV.html, root: uploads, sha256: 50f4d24af89380361d36c232d7f5fddf104a58743015b9b43ee5df9e4f05ad78}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z062_Sm_all-transitions_eV.html, root: uploads, sha256: 4617332b61da4ce35c7f4c0854ded4d29f8e5558dc0f7c0e66fbca0716647756}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z063_Eu_all-transitions_eV.html, root: uploads, sha256: 8873b58300f5e64849bcb52e36a32a01e89d847d8bcfd278caa6f6264af34a39}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z064_Gd_all-transitions_eV.html, root: uploads, sha256: d5da6b3bda30c5bf927771a5e82c7d3867e723bef661eba25b05abe915fcaf21}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z065_Tb_all-transitions_eV.html, root: uploads, sha256: 24d4cb8d56d83e63cfd42b09db7c6f454d3170d0b7bdb242bd74826da157c86e}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z066_Dy_all-transitions_eV.html, root: uploads, sha256: 99604ad58537e781e81ed7b0af16d70a698201a9573e3768c6dfe70ea16c7f01}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z067_Ho_all-transitions_eV.html, root: uploads, sha256: 34295c1eb50d35d92caf935f5bbb3d3d9460f91d89e35a3f0ea5877b9bce66c4}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z068_Er_all-transitions_eV.html, root: uploads, sha256: d2500c95d6855ccd05fe4f4304f2c75472023c0d4b5d3a45b507555ef5f97a1f}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z069_Tm_all-transitions_eV.html, root: uploads, sha256: cd6c3351d684fc54744c6e19eb3760cb355a87e3962e60ec23b5f01a867faff4}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z070_Yb_all-transitions_eV.html, root: uploads, sha256: 8f135869ccb68d27991c4c3c5deca6e307428ef95309a7989177018ab131cda7}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z071_Lu_all-transitions_eV.html, root: uploads, sha256: 78fe9b522e2ebf4829f48fc40d5580aa3668eb51766cd7526fe35080ed4e8067}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z072_Hf_all-transitions_eV.html, root: uploads, sha256: 3e7fad46052d93bb84a9cf6f53d1db06c41759265746a18c8ed9b1d0ee18730b}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z073_Ta_all-transitions_eV.html, root: uploads, sha256: 630e857e872791530a2115f9772b217bd4fbf3bb549d2e66bb3d57bf7524a000}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z074_W_all-transitions_eV.html, root: uploads, sha256: 27d52b72116f14e24f7b71d585ccd32e63976cabf46e84593d2b908797cac8eb}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z075_Re_all-transitions_eV.html, root: uploads, sha256: 20b08c9a2c092f2f879fe24013a35eb9ab4d00c61e580b4ee8f95dbc5ae7b463}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z076_Os_all-transitions_eV.html, root: uploads, sha256: b187a48043d32c30e28b23f7c4bbef0e40bbcf1936ad77ccc088545a37d7b83f}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z077_Ir_all-transitions_eV.html, root: uploads, sha256: 721c1c40da6d51cd18dc5209adfd4db8a1641e077d78a4ee23d2f872520de430}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z078_Pt_all-transitions_eV.html, root: uploads, sha256: 038e43ca451d644137f070dbbd59e829e491d41320d3379ed2692dd3ba32d582}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z079_Au_all-transitions_eV.html, root: uploads, sha256: 8783f4658589b2b47f0020e17cd072f2486a39ae4b6f36fc12ea4ff1070740a6}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z080_Hg_all-transitions_eV.html, root: uploads, sha256: 6e4ed13eb58e56c43adaa33bcf2b040416bafd3f82589eaaba12acd4c86afb14}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z081_Tl_all-transitions_eV.html, root: uploads, sha256: cc2143eb06b117cf8673d4fc22a287c7e7d8c4d52654e24d644d474bd62dd50d}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z082_Pb_all-transitions_eV.html, root: uploads, sha256: 4307cb583dabf2e88f5b74559b9a703ced35ba6a9980a272c75e2c095ea3c895}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z083_Bi_all-transitions_eV.html, root: uploads, sha256: 981194c4dee0c5b324f43a1193fb0fdd0e111e6d64f217259ca08c96c90a7259}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z084_Po_all-transitions_eV.html, root: uploads, sha256: 558caf0a4e4724fbf309ba92231f5de694463b216c8dd54d187e43dfc9763654}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z085_At_all-transitions_eV.html, root: uploads, sha256: 383eb06321bca5fc3864e0ecce2661de1b31134f5695c3bc15c3da2a48407731}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z086_Rn_all-transitions_eV.html, root: uploads, sha256: 327b94016d8d4ca800348931040332544e7ee859e59982f0f54cb5827bf7788a}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z087_Fr_all-transitions_eV.html, root: uploads, sha256: eedece999f0fb8a3d4ce27062c02c3146ca331f15589ca1b41e3f999e04c524e}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z088_Ra_all-transitions_eV.html, root: uploads, sha256: 59caf5b0bd9d7fa34710bde7cf26443bf480871c518c1f0943f9460b9abd1296}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z089_Ac_all-transitions_eV.html, root: uploads, sha256: 3b419b8ee657745a40450c9de0b67b346cf3ec3cde98b1511ed247a74585c49b}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z090_Th_all-transitions_eV.html, root: uploads, sha256: 28d97c6b197bd004a8057637e539dd679352060b4ad7eb704242c9df85f4d634}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z091_Pa_all-transitions_eV.html, root: uploads, sha256: aeb4aa49ccefacda2d3e052fd6c74f41fee58738627ac567a16e4ebaf085f3ee}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z092_U_all-transitions_eV.html, root: uploads, sha256: 4a17da006b7eacaacbc6ce3821536fe3bcd73ec655fcfb0fd8f792a6637acd45}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z093_Np_all-transitions_eV.html, root: uploads, sha256: b38b6af93dfef2f7a36bf8b9069da67519dd5f06a9e6bf78cc4a9a9712ea1ba9}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z094_Pu_all-transitions_eV.html, root: uploads, sha256: 4ac61520792adf8dc10362271cec7d8904b0c67b3cee9f470759439a2e824604}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z095_Am_all-transitions_eV.html, root: uploads, sha256: f2ae47659ca3c51bb261f34123d6226419de831e35cf2431dd78e549a8d44019}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z096_Cm_all-transitions_eV.html, root: uploads, sha256: 889aaafe7b27bbec26029903536eeb146e046d250dd5915783e243a87d9fac07}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z097_Bk_all-transitions_eV.html, root: uploads, sha256: 9768260f45b653848680f236be7fce029be4b0b4dc614d1d4653690134dfa5c1}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z098_Cf_all-transitions_eV.html, root: uploads, sha256: 2bcca5abc4a3152c55f614a9f51bfa43c49b24300d0032c7290cb318f1908508}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z099_Es_all-transitions_eV.html, root: uploads, sha256: ec957ec6ab6efc9cf7293b72d6530f22f08a3ff6d68beae3f60e1d0f149a47a4}
+  - {path: 07_nist-photon-cross-sections-xcom/xray-transition-energies/z100_Fm_all-transitions_eV.html, root: uploads, sha256: 6d487f10c56c827512d7da9c9b7acba4aaaefbd891d4be051b58357a35c23755}
+theory_laden:
+  - "Only the column 'Experimental, Direct' is used.  Each entry is a wave-length measured by crystal
+    diffraction, converted to energy with the lattice spacing of silicon and hc as adopted by the compilers;
+    a number in parentheses is the uncertainty of the last digits as printed."
+  - "The measurements are mostly on solids.  Chemical state shifts the line by up to about 1 eV in light
+    elements; the eval treats the element as a free atom and makes no allowance."
+  - "The line has a natural width (1 eV in light elements, 60 eV and more in heavy ones) and an asymmetric
+    shape from multi-vacancy satellites; the tabulated energy is that of the peak as defined by the compilers."
+  - "The splitting is the difference of two tabulated numbers with their uncertainties added in quadrature;
+    errors common to both lines (the lattice spacing) would cancel and are not removed, so its error is an
+    upper estimate.  The two questions of an element share the K-L3 measurement and are scored as independent."
+  - "Rows marked as blends (neon, sodium) are left out.  Uranium appears twice (233U, 238U; the lines differ by
+    2 eV, an effect of nuclear size)."
+status_quo_note: >
+  A relativistic self-consistent-field calculation of the atom with and without the vacancy (Dirac-Fock),
+  with Breit interaction, QED and nuclear-size corrections: the 'Theoretical' column of the same table,
+  which agrees with the measurements to about 1 eV.  Nobody redoes that by hand; the textbook estimate is
+  Moseley's law, (3/4) Ry (Z - 1)^2, good to a few per cent for light elements and 10 per cent low in lead.
+era: einstein
+era_note: "Moseley's law (1913-14) ordered the elements by nuclear charge and was the first quantitative success of Bohr's atom beyond hydrogen; the doublet is Sommerfeld's relativistic fine structure (1916)."
