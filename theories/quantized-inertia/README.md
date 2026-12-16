@@ -113,8 +113,8 @@ digits he gave. FAIL on both: χ²/dof 1.6 × 10⁴ (125σ) and 162 (17.8σ). Th
 reductions of the same Gaia stars and are shown, not counted, so no total of the row moves; what changes is that the
 claims block no longer lists wide binaries as untested. What this does and does not show: the printed formula has no
 external-field term and assumes equal masses, and it is the authors' own (their Fig. 1 compares it with 83 binaries
-of Gaia DR2 and finds agreement); against either later reduction it predicts far too large a boost, most of all
-where the two reductions disagree least with it, at the widest separations.
+of Gaia DR2, p.4); against either later reduction it predicts far too large a boost (the abstract
+says the model "can predict these wide binaries").
 
 ## Why the lensing cells are out of scope, and what that hides
 
