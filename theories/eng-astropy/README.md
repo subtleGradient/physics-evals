@@ -55,5 +55,5 @@ restate it. ERFA has no routine for the Shapiro delay, gyroscope precession or c
 Everything else is out of scope.
 
 **Reproduce.** `uv pip install --python .venv-eng/bin/python --only-binary :all: astropy`, then
-`./pe run -t eng-astropy -e 'cosmology/*' -e 'electromagnetism/blackbody*' --no-probes`. To compare two
+`./pe run -t eng-astropy -e 'cosmology/*' -e 'electromagnetism/blackbody*' -e 'gravity/solar-light*' -e 'electromagnetism/stellar*' --no-probes --no-board`. To compare two
 rows answer by answer: `python3 theories/eng-camb/derivations/compare.py eng-astropy status-quo 'cosmology/*'`.

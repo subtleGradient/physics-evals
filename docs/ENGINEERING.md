@@ -115,7 +115,7 @@ and they need different codes.
 
 | task | what it needs | installed code that can do it | state |
 |---|---|---|---|
-| small disturbances of a fluid at rest or in a given steady flow (sound speed, dispersion, rays bent or dragged by a flow) | linear hyperbolic system, smooth fields | **py-pde** (finite differences, any equations written as text) | done for sound: `eng-pypde` |
+| small disturbances of a fluid at rest or in a given steady flow (sound speed, dispersion, rays bent or dragged by a flow) | linear hyperbolic system, smooth fields | **py-pde** (finite differences, any equations written as text) | done: sound speed (`eng-pypde`, on the board) and a pulse climbing out of a sink flow (below) |
 | a superfluid with quantized vortices (Gross-Pitaevskii equation) | complex field, 2D or 3D, long integration, ideally split-step spectral | **py-pde** (explicit Runge-Kutta; slow but correct), **taichi** or **warp** or **jax** (write a split-step solver in about 40 lines, compiled), **fluidsim** (pseudo-spectral, other equations built in) | one stationary vortex done (below); the vortex-dipole eval not attempted |
 | weakly compressible viscous flow at low Mach number (a vortex, a slow sink, flow past a body) | lattice Boltzmann | **lbmpy** + **pystencils** (Erlangen; generates C kernels, needs gcc: present), **pylbm**, **XLB** (JAX) | lbmpy runs and is right on a standard test: the kinetic energy of a Taylor-Green vortex array after 400 steps is 0.5243 of its start against 0.5259 from exp(-4 nu k^2 t) (`theories/eng-pypde/derivations/taylor_green_lbmpy.py`, 7 s); pylbm and XLB not run |
 | compressible flow with a sonic surface or shocks (a sink with a horizon, a transonic vortex) | shock-capturing finite volume or high-order flux reconstruction | **PyFR** (Imperial College; Euler and Navier-Stokes on unstructured meshes, used in aerospace research) | tried, does not run here: it starts once the `mpich` wheel supplies an MPI library and it imports a hand-written Gmsh mesh of a periodic box, but its CPU backend then needs the C library `libxsmm.so`, which has no wheel (the PyPI package of that name is an empty placeholder) and whose source this machine cannot reach; the `gmsh` wheel itself needs `libGLU`, a system library that is absent |
@@ -149,6 +149,32 @@ length xi = hbar / sqrt(m g n0) and the bulk density n0:
 So an installed code holds an irrotational flow with speed hbar / (m r) round a core one healing length
 wide, with the circulation quantized to a quarter of a per cent on a coarse grid. This is the object a
 superfluid model of anything is built from. It is a stationary state; nothing here tests dynamics.
+
+### Worked example: sound in the compressible flow into a sink
+
+`theories/eng-pypde/derivations/sink_sound.py` takes the steady, spherically symmetric, isothermal inflow
+of a gas into a sink with no body force (continuity and Bernoulli: v^2/2 - ln|v| - 2 ln r = 1/2 in units of
+the sound speed c and of the radius r* where the inflow becomes sonic), and lets py-pde integrate the
+linearized equations for a sound pulse on that background (798 radial points from 1.02 to 9 r*, 30 s).
+The pulse is released at r = 1.6 r*, where the inflow has Mach number 0.24.
+
+| time (r*/c) | outgoing peak, PDE | ray dr/dt = c + v0 | the same pulse in a fluid at rest |
+|---|---|---|---|
+| 1 | 2.442 | 2.440 | 2.6 |
+| 2 | 3.367 | 3.366 | 3.6 |
+| 3 | 4.319 | 4.324 | 4.6 |
+| 4 | 5.296 | 5.298 | 5.6 |
+
+Two things come out. First, the field equations reproduce the ray picture that the rows `fluid3d-sink`
+and `fluid3d-river` assume (sound moves at c relative to the flow) to 0.005 r* or better, and the pulse is
+0.3 r*/c late after four time units: the sink's analogue of a signal delay. Second, a limit that belongs
+to the equations and not to the code: from continuity and Bernoulli,
+dv/dr = 2 c^2 v / (r (v^2 - c^2)), which diverges where |v| = c. **A barotropic flow into a sink with no
+body force has no steady continuation inside its sonic sphere.** A fluid model that wants a horizon (a
+surface where the inflow exceeds the wave speed) has to supply what makes the flow pass through it: a
+body force, a different equation of state, or a sink of finite size. The river model of a black hole
+prescribes v = -sqrt(2GM/r) and does not ask whether any fluid flows that way; this is the first
+question a CFD code would put to it.
 
 **What the vortex-dipole eval would take.** The experiment's condensate has a Thomas-Fermi radius of
 9.4 oscillator lengths (from the eval's inputs: 17 micrometres, 35.8 Hz, rubidium-87) and a healing length

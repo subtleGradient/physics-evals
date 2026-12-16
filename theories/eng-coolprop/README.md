@@ -47,5 +47,5 @@ carry the flag `library`. The row is of kind `engineering`: it cannot win a badg
 - Everything else on the board is out of scope.
 
 **Reproduce.** `uv venv .venv-eng --python 3.12 && uv pip install --python .venv-eng/bin/python --only-binary :all: CoolProp`,
-then `./pe run -t eng-coolprop -e 'matter/*' -e 'mechanics/*' --no-probes`. Without the virtualenv the row
+then `./pe run -t eng-coolprop -e 'matter/*' -e 'mechanics/*' --no-probes --no-board`. Without the virtualenv the row
 declines every question and says why.

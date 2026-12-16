@@ -47,5 +47,5 @@ questions the board does not yet ask (the CMB power spectra, the matter power sp
 on the heights of the acoustic peaks would be the place where this row does work no closed formula can.
 
 **Reproduce.** `uv pip install --python .venv-eng/bin/python --only-binary :all: camb`, then
-`./pe run -t eng-camb -e 'cosmology/*' --no-probes` and
+`./pe run -t eng-camb -e 'cosmology/*' --no-probes --no-board` and
 `python3 theories/eng-camb/derivations/compare.py eng-camb status-quo 'cosmology/*'`.

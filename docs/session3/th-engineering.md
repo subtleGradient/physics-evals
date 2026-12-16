@@ -13,8 +13,9 @@ Thirteen rows of kind `engineering`, each with `main.py` (restarts under `.venv-
 `eng-coolprop`, `eng-iapws97`, `eng-astropy`, `eng-camb`, `eng-rebound`, `eng-reboundx`, `eng-pymunk`,
 `eng-mujoco`, `eng-qutip`, `eng-pyscf`, `eng-pythia8`, `eng-pypde`, `eng-xraylib`.
 
-Also `theories/eng-camb/derivations/compare.py` (answer-by-answer comparison of any two rows) and
-`theories/eng-pypde/derivations/vortex_gpe.py` (the worked vortex example).
+Also `theories/eng-camb/derivations/compare.py` (answer-by-answer comparison of any two rows) and three
+scripts under `theories/eng-pypde/derivations/`: `vortex_gpe.py` (a quantized vortex), `sink_sound.py`
+(sound in the flow into a sink) and `taylor_green_lbmpy.py` (a check that the lattice-Boltzmann code runs).
 
 ## What is honest to claim
 
