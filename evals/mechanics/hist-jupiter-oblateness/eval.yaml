@@ -1,0 +1,71 @@
+id: mechanics/hist-jupiter-oblateness
+title: "The flattening of Jupiter from its rotation and its outermost satellite (Principia, Book III, Prop. XIX; Pound's micrometer, 1719)"
+question: >
+  A large fluid planet turns on its axis in a known time.  A small satellite circles it in a known time at a
+  known number of the planet's equatorial radii.  By what fraction of its equatorial diameter is the planet's
+  polar diameter shorter?
+observable: planet.flattening_from_rotation
+era: newton
+era_note: "the figure of a rotating, gravitating fluid body (Principia 1687; Pound's measurements of 1719 are in the third edition of 1726)"
+selected_for: [status-quo]
+inputs:
+  rotation_period_s: time of one turn of the planet with respect to the stars, seconds
+  satellite_period_s: sidereal period of a small satellite on a nearly circular orbit, seconds
+  satellite_orbit_radius_in_planet_radii: mean distance of that satellite from the planet's centre, in equatorial radii of the planet
+outputs:
+  flattening:
+    unit: "1"
+    meaning: (equatorial diameter - polar diameter) / equatorial diameter of the planet's visible disc
+    prior: {kind: loguniform, lo: 0.001, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+probes:
+  jitter: {inputs: [rotation_period_s, satellite_period_s, satellite_orbit_radius_in_planet_radii], rel: 0.005, cases: 1}
+probes_note: >
+  Three inputs; the answer must move with each (a faster turn or a more distant satellite of the same period
+  means more flattening).  Three invented planets are asked as well.
+data:
+  - path: data/hist2-principia/jupiter_figure.yaml
+    sha256: b679ced7e9e3627feeb6e6f86690ca0f0eebc3d0e455ef814ce5623e0c0c537f
+    source: typed from the Project Gutenberg HTML of Motte's translation (ebook 76404), Book III, Proposition XIX; checked by data/hist2-principia/check_typed_numbers.py
+    cite: I. Newton, Philosophiae Naturalis Principia Mathematica, 3rd edition (1726), translated by A. Motte (1729)
+  - path: data/hist-principia/book3.yaml
+    sha256: ba1d354d40ca247ecadd0fa6f5d5e9e9a110fefe40e25c8d1deca194b6fa04c0
+    source: typed by pk-eras from the same HTML, Book III, Phaenomenon I (period and distances of Jupiter's outermost satellite); checked by data/hist-principia/check_typed_numbers.py
+    cite: same
+theory_laden:
+  - "What is input and what is predicted.  Inputs: two periods and one ratio of lengths seen in a telescope.
+    Predicted: the shape of the disc.  Target: Pound's micrometer measurements of the two diameters on four
+    nights of 1719, which use none of the inputs.  How matter is distributed inside the planet is not given:
+    that is the theory's to say, and it is what the eval decides (a uniform planet is flatter than a planet that
+    is dense at the centre)."
+  - "The satellite's distances are also targets of mechanics/hist-kepler-third-law (with a free scale, as a
+    test of the 3/2 power).  Here one of them is an input that fixes the scale (the planet's mass over its
+    radius cubed).  Pound's diameters are used nowhere else."
+  - "The distances in Phaenomenon I are in semi-diameters of Jupiter as seen in the telescopes of the 1660s to
+    1690s.  If those telescopes enlarged the disc (Newton says elsewhere that they did), the distances in radii
+    are too small and every theory's flattening comes out too large.  The four observers' spread (23 to 25.3)
+    is in the error; a bias common to the four is not."
+  - "Pound's diameters are in parts of his micrometer; only their ratio is used.  Any enlargement of the disc
+    common to both diameters makes the measured flattening too small.  Newton himself adds 3 seconds of arc to
+    both diameters before he compares.  Not corrected here."
+  - "Error model, fixed before any theory was run.  Target: the mean of the four nights, with their sample
+    standard deviation over sqrt 4 (4.9 per cent).  Input: the mean of the four observers' distances of the
+    outermost satellite, with their standard deviation over sqrt 4 (2.0 per cent), entering as its cube
+    (6.1 per cent).  In quadrature, 7.8 per cent.  The periods are taken as exact."
+  - "The cube: the ratio of centrifugal force to gravity at the equator is (satellite period / rotation period)^2
+    / (distance in radii)^3 by the third law, and for a slowly turning body the flattening is proportional to
+    it in every theory of a gravitating fluid.  A theory in which the flattening is not proportional to that
+    ratio would be scored with an input error that is not its own."
+  - "Cassini's observation of 1691 ('greater by about a fifteenth part', a flattening of 1/16 = 0.0625) is
+    printed in the same place without replicates.  It is not in the target; the README gives the verdicts
+    with it as a fifth value."
+  - "Only the outermost satellite is used, as the one whose elongation is largest and least affected by the
+    size of the disc.  The choice was made before any theory was run."
+status_quo_note: >
+  A self-gravitating fluid in slow rotation takes the shape of a level surface of gravity plus centrifugal
+  potential; the flattening is proportional to m = omega^2 R^3 / (G M), with a coefficient between 1/2 (all the
+  mass at the centre) and 5/4 (uniform density, Newton's case) that depends on how the density rises inward.
+  For a cold planet of hydrogen and helium the status quo takes pressure proportional to density squared (a
+  polytrope of index 1), for which the coefficient is 15 / (2 pi^2) = 0.76.
