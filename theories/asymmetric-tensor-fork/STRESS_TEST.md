@@ -14,7 +14,7 @@ and a predictions-first ledger did not protect against it. The reviewers did.
 
 - It is not blind. Every famous outcome was known to me; "predictions first" here fixes the derivation and the
   reading before the scoring, not before the experiment.
-- One reviewer, two hours. He read the ledger and the modules, not every line of the README.
+- Two reviewers, about ninety minutes. They read the ledger, the modules and the author's passages in question, not every line of the README.
 - The fork's inferences (Bell, Stern–Gerlach, g′) are mine. The author may reject them; his own row says nothing
   on these evals and is out of scope there. A failure of the fork on an "implied" cell is a failure of my reading
   until he confirms it.
