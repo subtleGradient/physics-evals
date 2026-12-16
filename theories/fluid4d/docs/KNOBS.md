@@ -8,6 +8,9 @@ Fates: **REMOVED** (and what replaced it), **DERIVED** (the chain from earlier p
 out), **KEPT** (why it cannot go), **DROPPED WITH ITS CELLS** (the cells become out of scope and score
 zero; an honest gap is preferred to a borrowed fit).
 
+This file lives in `docs/` because a file in the row's root can be read by the running theory and is
+charged as an opaque file (36 kbit for this one, measured when it was first put there).
+
 Costs are read, not remembered: `python3 theories/fluid4d/derivations/ledger.py` prints the
 description length by component (the harness's `complexity.description`), each file compressed
 alone, the parameter bits, and the tally of the last run of this row in `results/fluid4d/`. A
@@ -43,6 +46,7 @@ larger, on a counted eval.
 | `upsilon_scatter_dex` = 0.1 | prior width on one stellar mass scale per galaxy when part of a curve is offered | 3.3 bits, measured (Lelli et al. 2016, Sec. 5.3) | `galaxies/sparc-outer-from-inner` | **KEPT.** It is a property of stars, not of the medium; `mond` carries the same. |
 | `r0_fm`, `a_volume_mev`, `a_surface_mev`, `a_asymmetry_mev`, `a_pairing_mev` | the liquid drop's five coefficients | 79.7 bits, fitted by `liquid-drop` | `nuclear/*` | **DROPPED WITH ITS CELLS** (P11 below). |
 | six `sigma_*` of the drop | rms residuals of that fit, returned as uncertainties | 39.9 bits, fitted | `nuclear/*` | **DROPPED WITH ITS CELLS.** |
+| `response_law` counts as the third "fitted" parameter in the tallies below: it is a word, not a number. | | | | |
 | literal `0.05` (/Mpc) in modules/cosmology.py | the scale at which N is counted | 0 bits (one digit) | the tilt | **KEPT.** A convention, Planck's pivot. |
 | literals in modules/twoelectron.py, fluctuations.py | grid sizes, basis sizes | 23.3 bits | `atomic/*` | **DROPPED WITH ITS CELLS** (P8 to P10 below). |
 
@@ -111,6 +115,10 @@ P6 give one function; what the model is on a Bell test.)
 
 ## Log of the cuts
 
-| commit | knob | description bits | parameters (fitted) | charge bits | firm passes (borrowed code / this directory's code) | note |
-|---|---|---|---|---|---|---|
-| start, 0.4 | | 126,460 | 18 (14) | 19 | 26 (24 / 2) | last run of 2026-12-15 |
+Firm passes are given as: all (run from borrowed code / from this directory's code / **of those, not identical to
+the status quo's or a published row's answer**). The last number is the one to watch; retyping is not owning.
+
+| knob | description bits | parameters (fitted) | charge bits | counted evals answered | firm passes | strict FAILs (counted) | note |
+|---|---|---|---|---|---|---|---|
+| start, 0.4 | 126,460 | 18 (14) | 19 | 37 of 84 | 26 (24 / 2 / **0**) | 7 | the 0.4 row on the board of this session (84 counted evals; it was 37 of 52 on the last board of session 2). The two from this directory's code are the primordial tilt (= `starobinsky-inflation`) and lensing mass = dynamical mass (= `general-relativity` and others). |
+| P11, the liquid drop: dropped with its cells | 120,597 | 7 (3) | 19 | 33 of 84 | 26 (24 / 2 / **0**) | 3 | 11 fitted numbers (119.6 bits) and `liquid-drop`'s module (9,400 bits alone) gone; four counted nuclear FAILs become out of scope. `modules/out_of_scope.py` is new and costs own bits: it carries the reasons. |
