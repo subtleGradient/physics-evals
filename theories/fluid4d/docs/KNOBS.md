@@ -170,6 +170,22 @@ tying a₀ to Λ. It was written after galaxy data had been seen, the two candid
 (the reviewer's point; accepted). What the argument does give is a prediction: a₀ does not change
 with redshift, where a₀ = cH(z)/2π would.
 
+That prediction has one check on this machine, made after the choice and on a table the choice never
+read ([derivations/08_high_redshift_bound.py](../derivations/08_high_redshift_bound.py); the choice is
+recorded in derivations/03, which reads the SPARC dev split only). Because ν(y) ≥ y^(−1/2), no disc's
+largest circular speed can be below (G M_bar a₀)^(1/4). On the 135 KMOS3D discs (Übler et al. 2017,
+z = 0.6 to 2.5, VizieR table, unmodified):
+
+| tie | below the bound | below by more than twice the mass error | median margin at z > 1.9 |
+|---|---|---|---|
+| a₀ from Λ, constant (this model) | 5 of 135 | 0 | +0.164 dex |
+| a₀ = cH(z)/2π | 32 of 135; 21 of 46 at z > 1.9 | 15; 11 of 46 at z > 1.9 | +0.016 dex |
+
+The table has no error on the speeds, only the paper's 0.15 dex on baryonic masses is used, and the
+tabulated speed is a modelled maximum with a pressure-support correction. So this is weak: it says the
+tie to H(z) is in difficulty at z > 1.9 and the tie to Λ is not contradicted. A bound that is met
+confirms little. It does not remove the bit.
+
 ### Can P6 give one function with no choice?
 
 No. P1 to P5 and the statement above constrain ν at its two ends and not in between. At high
@@ -225,4 +241,5 @@ cheaper and would have hidden the model's largest failure.
 | the quantum question: decided (a local classical field theory), Bell and GHZ cells answered with the local bounds | 110,026 | 7 (3) | 16 | 34 of 85 | 26 (24 / 2 / **0**) | 4 | `local-hidden-variables/modules/local_realism.py` borrowed (+13,568 bits): four counted FAILs (Munich 5.7σ, NIST 5.7σ, Innsbruck χ²/dof 47, GHZ χ²/dof 9950), all = `local-hidden-variables`. Delayed choice (shown) from this directory's code: FAIL, = `semiclassical-radiation`. `claims:` block added: ftl forbidden, 3 + 1 dimensions, entanglement denied and refuted, unseen 95% of the energy budget, four untested predictions. |
 | the new packs: electromagnetism (declared out of scope but for what needs only the one cone) and mechanics (the Newtonian limit) | 117,978 | 7 (3) | 16 | 38 of 86 | 30 (28 / 2 / **0**) | 4 | not a cut: cells the postulates answer and nobody had asked. `status-quo/modules/history_em.py` and `history_mechanics.py` borrowed; Fizeau's drag written here and declared `same_physics_as: status-quo`. Four more counted firm passes (aberration, Fizeau, Moon test, third law), every one the status quo's, Newton's or special relativity's. Eleven electromagnetic observables declined: no charge, no field, no quantum of light. Cavendish's density declined: G is consumed. Cost: 7,952 bits. |
 | the stellar mass scale fitted per galaxy at run time: removed | 116,071 | 6 (3) | 16 | 38 of 86 | 30 (28 / 2 / **0**) | 4 | the model fits nothing at run time. `galaxies/sparc-outer-from-inner` (shown): marginal PASS χ²/dof 6.34 → TENSION 12.73; no counted cell changes. |
-| out-of-scope reasons for the evals that landed during the session; README rewritten for 0.5 | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | `modules/out_of_scope.py` names 70 observables with seven reasons and costs 9.9 kbit alone: saying no is charged. `cosmo.dark_energy_density` is declined (Λ is fitted); run backwards, the tie a₀(Λ) would give Ω_Λ = 1.06 against 0.705 (derivations/07, part e). |
+| out-of-scope reasons for the evals that landed during the session; README rewritten for 0.5 | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | `modules/out_of_scope.py` names 57 observables with eight reasons and costs 9.5 kbit alone: saying no is charged. `cosmo.dark_energy_density` is declined (Λ is fitted); run backwards, the tie a₀(Λ) would give Ω_Λ = 1.06 against 0.705 (derivations/07, part e). |
+| (no knob) a check of the Λ tie on data the choice never read | 117,159 | 6 (3) | 16 | 38 of 87 | 30 (28 / 2 / **0**) | 4 | derivations/08: on the KMOS3D discs the bound v_max ≥ (G M_bar a₀)^(1/4) is met with a constant a₀ (0 of 135 beyond twice the mass error) and not with a₀ = cH(z)/2π (11 of 46 at z > 1.9). Not scored; the bit stays. |
