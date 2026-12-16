@@ -1,0 +1,32 @@
+# The present density of dark energy in the base Lambda-CDM fit of Planck 2018, and what the causal-set papers
+# print about it.  Each entry: value, digits (as printed), printed (the string as pdftotext -layout gives it,
+# whitespace collapsed), page (of the PDF file).  check_typed_numbers.py looks for each printed string on its page.
+# Nothing here was typed from memory.
+root: "."
+
+planck2018:
+  pdf: 35_reference-pdfs-3/1807.06209_Planck2018-VI-cosmological-parameters.pdf
+  cite: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, arXiv:1807.06209, Table 2, column TT,TE,EE+lowE+lensing (68% limits)"
+  what: parameters of the base Lambda-CDM model fitted to the Planck temperature, polarization and lensing spectra
+  numbers:
+    hubble_constant_km_s_mpc: {value: 67.36, digits: "67.36", printed: "67.27 ± 0.60 67.36 ± 0.54 67.66 ± 0.42", page: 16, note: "fifth of six columns of the H0 row"}
+    hubble_constant_error: {value: 0.54, digits: "0.54", printed: "67.27 ± 0.60 67.36 ± 0.54 67.66 ± 0.42", page: 16}
+    omega_lambda: {value: 0.6847, digits: "0.6847", printed: "0.6834 ± 0.0084 0.6847 ± 0.0073 0.6889 ± 0.0056", page: 16, note: "fifth of six columns of the Omega_Lambda row"}
+    omega_lambda_error: {value: 0.0073, digits: "0.0073", printed: "0.6834 ± 0.0084 0.6847 ± 0.0073 0.6889 ± 0.0056", page: 16}
+
+ahmed2002:
+  pdf: 04a_arxiv-quantum-gravity-programs/causal-sets/src__astro-ph_0209274.pdf
+  cite: "M. Ahmed, S. Dodelson, P. B. Greene and R. Sorkin, Everpresent Lambda, arXiv:astro-ph/0209274v1 (13 Sep 2002)"
+  what: statements of the prediction (not targets; quoted in the README and in theories/causal-sets)
+  numbers:
+    naive_mismatch_orders: {value: 120, digits: "one hundred and twenty", printed: "This estimate is some one hundred and twenty orders of magnitude larger than the observed", page: 1, note: "the authors' statement of the naive expectation rho_Lambda ~ (8 pi G)^-2; the value is the words"}
+    alpha_figure_2: {value: 0.01, digits: "0.01", printed: "has been set to 0.01", page: 5, note: "amplitude parameter alpha used for Figure 2"}
+    alpha_figure_3: {value: 0.02, digits: "0.02", printed: "Here α = 0.02", page: 6, note: "alpha used for Figure 3"}
+
+zwane2018:
+  pdf: 04a_arxiv-quantum-gravity-programs/causal-sets/test__1703.06265.pdf
+  cite: "N. Zwane, N. Afshordi and R. D. Sorkin, Cosmological tests of Everpresent Lambda, arXiv:1703.06265v4 (22 May 2018)"
+  what: the later phenomenological model fitted to CMB and BAO data (not targets; quoted in the README)
+  numbers:
+    model2_alpha: {value: 0.8824, digits: "0.8824", printed: "We see that for α =0.8824 and µ = 0.9804 there exists a history of dark energy that is a good fit to the CMB + BAO", page: 8, note: "page 8 of the PDF file; a fitted value of the amplitude in the authors' Model 2, whose definition of alpha differs from the 2002 paper's"}
+    model2_typical_abs_omega: {value: 0.7, digits: "0.7", printed: "is 0.7 for this model", page: 8, note: "the sentence reads: Since the typical value of |Omega_de| is 0.7 for this model, there is nothing unusual"}

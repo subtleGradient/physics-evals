@@ -1,0 +1,61 @@
+id: cosmology/cosmological-constant-magnitude
+title: How dense is the dark energy, given how fast the universe expands today (a preview, not counted)
+question: >
+  The expansion of the universe is accelerating.  If that is due to an energy density of empty space, how large
+  is it today, as a mass density in kilograms per cubic metre?  The theory is told today's expansion rate.  A
+  theory that takes this density as a fitted parameter has nothing to answer; one whose density can have either
+  sign gives its typical magnitude.
+observable: cosmo.dark_energy_density
+inputs:
+  hubble_constant_km_s_mpc: today's expansion rate, km/s/Mpc (the Planck 2018 base Lambda-CDM value, consistent with the target)
+outputs:
+  dark_energy_density_kg_m3:
+    unit: kg/m^3
+    meaning: magnitude of the present energy density of empty space (cosmological constant or what plays its role), divided by c^2
+    prior: {kind: loguniform, lo: 1.0e-60, hi: 1.0e+100}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One number.  The verdict is of little use here: a theory that claims an order of magnitude will carry a
+    stated spread as wide as its answer.  The closeness, which ignores stated uncertainties and is measured on
+    the logarithmic prior (160 decades, from far below the observed value to above the Planck density), is the
+    informative figure.
+probes:
+  jitter: {inputs: [hubble_constant_km_s_mpc], rel: 0.001, cases: 1}
+selected_for: [causal-sets]
+counts: false
+counts_note: >
+  the target is a parameter of the Lambda-CDM fit to the Planck spectra, already counted by the cosmology evals
+  that use those spectra, and the eval was written to hold one programme's order-of-magnitude claim
+holdout_fraction: 0.0
+data:
+  - path: data/qg-programmes/dark_energy_density.yaml
+    sha256: 1b8870377ca13aea028f918b9d6bc67e81155bab30db22e0d0eec8fc8db35d4f
+    source: "typed from arXiv:1807.06209 Table 2 (page in the file); the PDF is ~/Uploads/35_reference-pdfs-3/1807.06209_Planck2018-VI-cosmological-parameters.pdf"
+    cite: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, arXiv:1807.06209"
+theory_laden:
+  - "The target is not a measurement of a density.  It is Omega_Lambda x 3 H0^2 / (8 pi G) with Omega_Lambda =
+    0.6847 +- 0.0073 and H0 = 67.36 +- 0.54 km/s/Mpc, both parameters of the base Lambda-CDM model fitted to the
+    Planck 2018 temperature, polarization and lensing spectra.  It assumes general relativity, a spatially flat
+    Robertson-Walker metric, cold dark matter and a dark energy that is constant in time."
+  - "Error model (fixed before any theory was run).  The relative errors of Omega_Lambda and of H0^2 are added
+    linearly (2.7%), because the two are correlated in the fit and the paper's table does not give the
+    correlation.  Distance-ladder values of H0 are 8% higher, which would raise the target by 17%; nothing here
+    resolves that."
+  - "That the acceleration is due to a density of empty space at all is an assumption.  A theory in which it is
+    an effect of inhomogeneity, of a modified law of gravity or of a scalar field in motion has no such density
+    to report and should abstain."
+  - "The sign is not asked.  The observed value is positive; a theory that predicts a magnitude with either sign
+    equally likely is not penalised for that here, which flatters it by one bit."
+  - "The input is chosen to agree with the target (same fit).  A theory that predicts the density from the
+    expansion rate must respond to it; the jitter probe checks that."
+  - "Who is favoured by this eval existing: the causal-set programme, whose heuristic argument gave the order
+    of magnitude before the acceleration was observed and for which the eval was written (selected_for).  The
+    estimate that a density of empty space should be the Planck density, too large by some 120 orders of
+    magnitude, is not put on the board as a row: no programme here stands behind it as a prediction."
+status_quo_note: >
+  In the standard cosmological model the density of dark energy is a fitted parameter, and quantum field theory
+  does not predict its value.  The status quo has nothing to answer: out of scope.
+era: modern
+era_note: "the acceleration was found in 1998; the argument scored here dates from about 1990"
