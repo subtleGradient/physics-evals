@@ -1,5 +1,5 @@
-id: atomic/rydberg-from-e-m-h-1917
-title: "The Rydberg constant of hydrogen from the electron's charge, its charge-to-mass ratio and Planck's constant, none of them measured on a spectrum (Millikan 1917)"
+id: atomic/rydberg-from-e-m-h-1924
+title: "The Rydberg constant of hydrogen from the electron's charge, its charge-to-mass ratio and Planck's constant, none of them measured on a spectrum (Millikan, The Electron, 2nd ed. 1924)"
 question: >
   The charge of the electron is measured with oil drops, its charge-to-mass ratio by deflecting beta rays,
   and Planck's constant from the short-wavelength limit of X-rays.  None of the three is a measurement on a spectrum.  What is the
@@ -30,9 +30,9 @@ probes:
   jitter: {inputs: [electron_charge_esu, charge_to_mass_emu_per_g, planck_constant_erg_s], rel: 0.001, cases: 1}
 data:
   - path: data/millikan-the-electron/rydberg_test.yaml
-    sha256: e2e12a7efcddfd1188f3f92aae48d25e8028dfd57cb0a987385c2945a9f50e90
+    sha256: a6ca5c0827c2a5aa164c002b4d1b50bc701559a7f68cb670994b7d6b81380ad4
     source: "typed from Project Gutenberg ebook 73297, printed p. 214 (lines 9730-9750 of the .htm file; the numbers are in the data-tex attributes of the formula images); see data/millikan-the-electron/PROVENANCE.md"
-    cite: "R. A. Millikan, The Electron (University of Chicago Press, 1917; second edition), chapter IX, p. 214, quoting his own e (1917), Duane's h from X-rays and Bucherer's e/m"
+    cite: "R. A. Millikan, The Electron, 2nd ed. (University of Chicago Press, 1924), chapter IX, p. 214, quoting his own e (1917), Duane's h from X-rays and Bucherer's e/m"
 theory_laden:
   - "Error model (from the source; fixed before any theory was run).  Millikan gives the accuracy of each input: e to one part
     in 1,000, Duane's h to one part in 700, Bucherer's e/m to 0.1 per cent.  In Bohr's formula N = 2 pi^2 e^5 / (h^3 (e/m))
@@ -44,14 +44,18 @@ theory_laden:
     h is written as (h/e) e, the formula goes as e^2 and the error is smaller than stated; sigma is the larger."
   - "Millikan's e is 0.6 per cent below today's value (the viscosity of air he used was too low; a statement from the
     later literature, not from a file here) and his h is low by a similar amount through h/e; the two errors cancel
-    to a large extent in the formula.  The eval scores the inputs and the target as printed in 1917."
+    to a large extent in the formula.  The eval scores the inputs and the target as printed."
   - "Units.  e is in electrostatic units and e/m in electromagnetic units per gram, as printed; their ratio involves
     the speed of light, which a theory takes from its constants."
-  - "Two misprints of the transcription (a comma for a decimal point in e; the exponent of Millikan's computed N) are
-    corrected as described in the provenance file."
+  - "Two misprints (a comma for a decimal point in e, which is the book's own in both editions; the exponent of Millikan's
+    computed N) are corrected as described in the provenance file."
+  - "Edition.  The numbers are those of the second edition (1924).  The first edition (1917) makes the same test with
+    other numbers: observed N = 3.290e15, h = 6.545e-27 (the mean of two determinations), computed 3.294e15.  The computed
+    value was 0.12 % above the observed one in 1917 and is 0.27 % below it in 1924; both are well inside the error.  The
+    first-edition numbers are in the data file and are not scored."
 status_quo_note: >
   The ground-state energy of hydrogen is m e^4 / (2 hbar^2) in Gaussian units, so N = 2 pi^2 m e^4 / h^3, times
   1/(1 + m/M) for the motion of the proton.  With the inputs as given: 3.279e15 Hz, 0.3 per cent below the
   spectroscopic 3.2888e15.
-year: 1917
+year: 1924
 sectors: [quantum, electromagnetism]

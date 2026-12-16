@@ -128,4 +128,4 @@ The first evals on the board from before 1975. Years are those printed in the so
 Evals added by other helpers in the same session carry their own keys and are not listed here.
 
 Added later the same day: `electromagnetism/stellar-aberration-1729` (year 1729, before 1800, sectors: electromagnetism; Bradley's discovery as dated in Lodge's lecture).
-`atomic/rydberg-from-e-m-h-1917` (year 1917, 1900-1929, sectors: quantum, electromagnetism; Millikan's e of 1917 with Duane's h and Bucherer's e/m).
+`atomic/rydberg-from-e-m-h-1924` (year 1924, 1900-1929, sectors: quantum, electromagnetism; the numbers of the second edition of Millikan's *The Electron*: his e of 1917 with Duane's h and Bucherer's e/m).

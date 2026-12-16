@@ -23,4 +23,4 @@ Added with the history-of-physics evals:
 
 | observable | inputs (main) | outputs | evals |
 |---|---|---|---|
-| `atom.rydberg_frequency` | `electron_charge_esu`, `charge_to_mass_emu_per_g`, `planck_constant_erg_s` (as measured without spectroscopy; Gaussian and electromagnetic units as printed in 1917) | `rydberg_frequency_hz`: N, where the lines of atomic hydrogen have frequency N (1/n1² − 1/n2²) | atomic/rydberg-from-e-m-h-1917 |
+| `atom.rydberg_frequency` | `electron_charge_esu`, `charge_to_mass_emu_per_g`, `planck_constant_erg_s` (as measured without spectroscopy; Gaussian and electromagnetic units as printed) | `rydberg_frequency_hz`: N, where the lines of atomic hydrogen have frequency N (1/n1² − 1/n2²) | atomic/rydberg-from-e-m-h-1924 |

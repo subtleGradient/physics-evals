@@ -28,8 +28,8 @@ pinned by [tests/test_atomic.py](tests/test_atomic.py):
 
 ## A historical eval (added in the third session)
 
-[rydberg-from-e-m-h-1917](rydberg-from-e-m-h-1917/README.md) asks for the Rydberg constant of hydrogen from the electron's
-charge, its charge-to-mass ratio and Planck's constant as measured by 1917 without spectroscopy (Millikan, *The Electron*,
-p. 214), with the errors Millikan states for them: 0.67 % on the prediction. The other hydrogen evals hand a theory today's
-constants; this one is the test that could have failed in 1917, and it needs the quantum and the electric force in one
+[rydberg-from-e-m-h-1924](rydberg-from-e-m-h-1924/README.md) asks for the Rydberg constant of hydrogen from the electron's
+charge, its charge-to-mass ratio and Planck's constant as measured without spectroscopy (Millikan, *The Electron*,
+second edition of 1924, p. 214), with the errors Millikan states for them: 0.67 % on the prediction. The other hydrogen evals hand a theory today's
+constants; this one is the test that could have failed when it was made, and it needs the quantum and the electric force in one
 formula (`sectors: [quantum, electromagnetism]`). Counted; one number.

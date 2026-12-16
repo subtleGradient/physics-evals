@@ -1,4 +1,4 @@
-"""One case: the Rydberg frequency of hydrogen from e, e/m and h as measured by 1917 (Millikan, The Electron, p. 214).
+"""One case: the Rydberg frequency of hydrogen from e, e/m and h as printed in 1924 (Millikan, The Electron, 2nd ed., p. 214).
 
 Sigma: the published relative accuracies of the three inputs, carried with the powers 5 (e), 3 (h)
 and 1 (e/m) of Bohr's formula, in quadrature.  Fixed before any theory was run (see eval.yaml).
