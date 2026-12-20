@@ -1,14 +1,14 @@
 """Non-relativistic quantum mechanics of one and two electrons around a point nucleus.
 
 One electron.  The Schroedinger equation in a Coulomb field has the levels of Bohr's model,
-E_n = -(1/2) mu c^2 (Z alpha)^2 / n^2 with the reduced mass mu, whatever l and j.  The formula is
-borrowed from theories/bohr.
+E_n = -(1/2) mu c^2 (Z alpha)^2 / n^2 with the reduced mass mu, whatever l and j: the same numbers as
+Bohr's model, computed here.
 
 Two electrons.  The non-relativistic Hamiltonian, solved by the Hylleraas variational calculation of
-theories/status-quo/modules/atomic_twoelectron.py (borrowed), with the reduced-mass scaling and the
+modules/atomic_twoelectron.py (copied from the status quo in turn 5, run here), with the reduced-mass scaling and the
 mass-polarization term (mu/M) <p1.p2>.  Of that module's answer this theory keeps the part that is
 Schroedinger's and drops the rest: no Breit-Pauli terms of order alpha^2, no radiative terms of order
-alpha^3, no higher orders.  For the levels 1s.nl with l >= 1 the borrowed routine is called with its
+alpha^3, no higher orders.  For the levels 1s.nl with l >= 1 the routine is called with its
 fine-structure constant set to zero, which removes its relativistic kinetic term and leaves first-order
 penetration, exchange and core polarization.
 
@@ -17,15 +17,28 @@ C5+.  The stated uncertainty covers the numerical truncation only, so that the m
 a failure and not as a wide error bar.
 """
 import math
+import pathlib
+import sys
 
-from pe_theory import Abstain, borrow, observable
+from pe_theory import Abstain, observable
 
-bohr = borrow("bohr", "modules/atomic.py", only=[])
-bethe = borrow("status-quo", "modules/atomic_bethe.py", only=[])
-two = borrow("status-quo", "modules/atomic_twoelectron.py", only=[])
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import atomic_bethe as bethe            # noqa: E402  (same directory; registers nothing)
+import atomic_twoelectron as two        # noqa: E402  (same directory; registers nothing)
 
 
-observable("atom.level_energy")(bohr.level_energy)      # registered here, so that a borrower of this module can leave it out
+def binding_joule(ctx, inputs, n):
+    """(1/2) mu c^2 (Z alpha)^2 / n^2 with the reduced mass of electron and nucleus."""
+    electron = ctx.constants["m_e"]
+    nucleus = inputs["nuclear_mass_u"] * ctx.constants["m_u"]
+    reduced = electron * nucleus / (electron + nucleus)
+    return reduced * (ctx.constants["c"] * ctx.constants["alpha"] * inputs["nuclear_charge"]) ** 2 / 2 / n ** 2
+
+
+@observable("atom.level_energy")
+def level_energy(inputs, ctx):
+    joule = binding_joule(ctx, inputs, inputs["ref_n"]) - binding_joule(ctx, inputs, inputs["n"])
+    return {"energy_cm1": joule / (ctx.constants["h"] * ctx.constants["c"]) / 100}
 
 
 @observable("atom.ionization_energy")
@@ -33,7 +46,7 @@ def ionization_energy(inputs, ctx):
     electrons = round(inputs["electrons"])
     constants = ctx.constants
     if electrons == 1:
-        return {"ionization_energy_ev": bohr.binding_joule(ctx, inputs, inputs["n"]) / constants["e"]}
+        return {"ionization_energy_ev": binding_joule(ctx, inputs, inputs["n"]) / constants["e"]}
     if electrons != 2:
         raise Abstain("atoms with more than two electrons are not implemented")
     z = inputs["nuclear_charge"]

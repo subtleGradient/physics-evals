@@ -12,20 +12,19 @@ no relativity and no radiation field. No parameter.
 ## What is claimed
 
 - One electron: the levels are Bohr's, E_n = -(1/2) mu c^2 (Z alpha)^2 / n^2, for every l and j. On the
-  hydrogen evals this row is identical to the bohr row, and the code is borrowed from it.
+  hydrogen evals this row is identical to the bohr row (computed here, not borrowed).
 - Two electrons: the non-relativistic energy of the Hylleraas variational calculation. This is what
   Bohr's model could not do and what Dirac's one-electron equation does not address.
 
-## What is borrowed
+## Where the code comes from
 
-- `modules/atomic.py` of theories/bohr, for the one-electron formula.
-- `modules/atomic_twoelectron.py` and `modules/atomic_bethe.py` of theories/status-quo, for the
-  two-electron machinery. Only the non-relativistic part of the status quo's answer is used: the
-  Breit-Pauli terms of order alpha^2, the radiative terms of order alpha^3 and the higher orders are
-  left out, and for the levels 1s.nl with l >= 1 the borrowed routine is called with its fine-structure
-  constant set to zero.
-
-The only code of this row is the thirty lines of `modules/atomic.py` that select those parts.
+Nothing is borrowed (turn 5).  `modules/atomic_twoelectron.py` and `modules/atomic_bethe.py` were copied
+from theories/status-quo, which had them for its own two-electron atoms: the Hylleraas calculation is this
+theory's Schroedinger equation, so the row owns and is charged for it.  Only the non-relativistic part is
+used: the Breit-Pauli terms of order alpha^2, the radiative terms of order alpha^3 and the higher orders are
+left out, and for the levels 1s.nl with l >= 1 the routine is called with its fine-structure constant set
+to zero.  Until turn 5 the one-electron formula was borrowed from theories/bohr and the two-electron files
+from theories/status-quo.
 
 ## What fails
 
