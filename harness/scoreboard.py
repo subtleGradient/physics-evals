@@ -217,13 +217,6 @@ def build(record=False):
             described = complexity.description(manifest)
         except Exception:                                           # a row being edited while the board is built
             described = None
-        for eval_id in eval_ids:
-            # A blessed row is never 'selected': every eval on a textbook experiment was added knowing the textbook answer,
-            # and docking the consensus by each author's candour would make its count depend on who wrote the eval.
-            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results and not manifest.get("blessed"):
-                cell = results[(name, eval_id)]
-                if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
-                    cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
         summaries.append(theory_summary(name, manifest, results, eval_ids, counted, available_bits))
         summaries[-1]["complexity"] = described
         summaries[-1]["claims"] = ledger.normal_claims(manifest)
@@ -240,7 +233,8 @@ def build(record=False):
         return rank.get(score["verdict"])
 
     # Flags that qualify a verdict: a "better" with one of these on either side is not an unqualified win.
-    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "selected", "carries-answer", "insensitive"}
+    qualifiers = {"approximate", "restated", "in-sample", "implied", "lookup-like", "fits-many-numbers", "carries-answer", "insensitive",
+                  "discontinuous", "order-dependent", "matches-measurement"}
 
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
@@ -505,14 +499,14 @@ def render(board, results, specs):
              "than the best verdict among the blessed rows that answer the eval, "
              "and how many of the differing answers are firm passes. An identical cell cannot favour either theory; what an alternative adds is in the cells that differ. (The test is finer than the data: an answer that differs from a blessed row's only by a truncation counts as differing, which inflates the *differ* columns for theories that re-derive the classical tests.) "
              "A *better* is **unqualified** only if neither side's verdict is marginal and neither cell is flagged approximate, restated, in-sample, implied, "
-             "lookup-like, fits-many-numbers, selected or carries-answer; the number in brackets counts those.", "",
+             "lookup-like, fits-many-numbers, carries-answer, discontinuous, order-dependent or matches-measurement; the number in brackets counts those.", "",
              "**Closeness** is the mean over packs of the share of each measurement's information that the theory reproduces "
              "(an eval the theory does not answer is **out of scope** for it and counts as zero, so a theory that covers one corner of physics cannot score high; borrowed and identical cells are included, so read it after the comparison columns). It is a logarithmic measure on wide priors and "
              "flatters wrong answers: visible-matter Newton scores about 50% on galaxies while passing no galaxy eval, and a law that passes scores about 94%. "
              "Read it as how far off, not as how nearly right. The table is sorted by it only because some order is needed. "
              "**Closeness of the answers that differ** (what the row adds) is the same mean taken only over the row's own answers that pass or are in "
              "tension on evals where every other blessed row is silent or gets a worse verdict, not borrowed and not flagged in-sample, restated, "
-             "implied, approximate, selected or carries-answer. Differing in the fourth decimal or by being wrong is not adding, "
+             "implied, approximate, carries-answer or a hard-coding detector flag. Differing in the fourth decimal or by being wrong is not adding, "
              "and a row that borrows or re-derives the blessed rows everywhere scores zero there. "
              "An answer also does not count there if its manifest declares it the same calculation as another row's at lower order, or, "
              "for a row constructed in this repository (`built_here`), if it is identical to the answer of a published theory outside its own lineage.", "",

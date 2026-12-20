@@ -97,7 +97,7 @@ A theory chooses the packs of physics it covers, and is judged within them (`har
 - **Its own, within scope.** A firm pass is the row's own unless it runs borrowed code, is identical to the answer of a
   blessed row (or, for a row built here, a published row, or cannot be told apart from one by the eval's data), is
   declared a lower-order copy of another row's calculation, or carries a flag that it could not have failed
-  (in-sample, restated, implied, approximate, selected, carries-answer, lookup-like, fits-many-numbers, insensitive).
+  (in-sample, restated, implied, approximate, carries-answer, lookup-like, fits-many-numbers, insensitive, discontinuous, order-dependent, matches-measurement).
   An answer repeated by a row that extends this row (`extends:`) does not take it away: general relativity keeps
   Mercury when ΛCDM, which extends it, gives the same number. (This differs from *adds*, below: a pass that no
   other blessed row has.)
@@ -143,7 +143,6 @@ Flags on a cell:
 | `order-dependent` | the same measured questions, asked of a fresh process in another order, get other answers: the answer depends on the position of the question in the session, not on the question |
 | `matches-measurement` | half or more of the answered numbers (non-zero, non-integer targets) equal the measured central values to a thousandth of their error bars (measurement and the theory's own stated uncertainty combined). An honest prediction misses a measurement by about its error, because the measurement does; it lands this close once in a thousand. Catches copied numbers on evals with nothing to perturb, which the literal scan misses when the digits are spelled out of literals |
 | `borrows:X` | the calculation is theory X's module, reused |
-| `selected` | the eval was added by someone who knew this theory's answer to it (the eval's `selected_for` names the theory): the cell is a place to check a claim, and a pass there is not counted among the passes that could have failed |
 | `carries-answer` | on an eval with at most 12 scored numbers, a literal of four or more digits or a declared parameter value that the theory can read equals a scored number to the literal's own precision (`./pe scan` lists them, with matches that need a unit prefix). A fitted parameter is supposed to match: the cell is then a restatement. Otherwise read the source |
 | `in-sample` | a parameter of the theory was fitted to this eval (its `fitted_on` names it); read the holdout column |
 | `restated` | as many numbers were fitted to this eval as it has data, or the manifest says the answer restates it: the cell cannot fail and is not counted as a firm pass |
@@ -194,7 +193,7 @@ at lower order (`same_physics_as`); or, for a row constructed in this repository
 lineage (each cell lists these twins). `distinct_firm_pass` ("adds: firm passes no other blessed row
 has", the solid marker of the earlier all-evals chart) counts firm passes of the row's own on evals
 that no other blessed row also passes firmly, on cells that are not borrowed and carry none
-of the qualifying flags (marginal, in-sample, restated, implied, approximate, selected,
+of the qualifying flags (marginal, in-sample, restated, implied, approximate,
 carries-answer, lookup-like, fits-many-numbers). Both were introduced by the second review,
 after the first versions rewarded, in turn, borrowing, differing in the fourth decimal, and
 differing by being wrong ([journal/0007](../journal/0007-out-of-scope-a-fork-and-what-unified-means.md)).
@@ -265,7 +264,7 @@ cell runs borrowed code is declared in the manifest and not measured by the harn
 `review/audit3b_borrow_flags.py`, measures it and is run before every full run); `built_here`
 is itself a declaration; a probe cannot tell a weak real dependence on an input from a token
 one (a guess with an exponent of 0.06 on any input is "smooth"), so on one-number evals the
-defence stays `selected_for` and a reader; the measure is of this implementation
+defence is the `matches-measurement` detector and a reader; the measure is of this implementation
 and not of the theory in the abstract (a terse programmer looks more elegant than a verbose
 one; canonical form and compression remove most of that, and what is left is the same for
 every row written here); a compressor stronger than gzip and xz could still save a row a few

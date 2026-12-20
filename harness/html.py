@@ -440,7 +440,7 @@ def pareto_svg(board, rows, metric="closeness", top_value=100.0, step=10.0, unit
 MIN_SCOPE = 5                    # counted evals in scope below which a row is drawn but cannot be on the frontier
 SCOPE_STATES = [                 # (key, colour or CSS background, word, explanation); the order of the segments of a bar
     ("own", "#1b7837", "own firm pass", "a firm pass that is the row's own: not borrowed, not identical to another blessed or published row's answer, and could have failed"),
-    ("firm", "#8fcf9b", "firm pass, not its own", "a firm pass on an answer that is borrowed, identical to another row's, or flagged as unable to fail (in-sample, restated, selected, ...)"),
+    ("firm", "#8fcf9b", "firm pass, not its own", "a firm pass on an answer that is borrowed, identical to another row's, or flagged as unable to fail (in-sample, restated, carries-answer, ...)"),
     ("rest", "#f5b83d", "neither", "answered, neither a firm pass nor a fail: a marginal pass, a tension, a partial answer, an error"),
     ("fail", "#d9412f", "FAIL", "excluded by the strict test: the theory is wrong there"),
     ("todo", "repeating-linear-gradient(135deg,#d9412f 0 2px,#f6d2cc 2px 6px)", "TODO", "the theory claims the pack, abstains, and says it plans a fix (reason starting 'todo:'): an owned, acknowledged failure; counts as a fail on the strict side"),

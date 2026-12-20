@@ -100,8 +100,11 @@ that removes a knob at no cost.
   sectors in one calculation ([DATA_WISHLIST.md](DATA_WISHLIST.md), section 1).
 - On evals too small to probe, `./pe scan` looks for the scored number in the theory's
   files; a match is flagged `carries-answer` and read by a person.
-- An eval added by someone who knew a theory's answer to it names that theory in
-  `selected_for`. The cell is a place to check a claim, not a pass that could have failed.
+- Foreknowledge is never punished (turn 5): every theory writer is assumed to know every
+  measured fact. An eval may name in `selected_for` the rows it was mined against (an
+  invalidation test); that is information for the reader and changes no score. What is
+  controlled is what a theory can read at runtime (the sandbox) and whether its answers
+  are hard-coded (the probes and detectors in docs/SCORING.md).
 - One survey is counted once. A second reduction of the same objects is shown, not summed;
   when it disagrees with the counted one for a row built here, the row's README says so.
 - A systematic common to all cases of an eval is profiled as one offset, or the verdict is
@@ -119,8 +122,6 @@ that removes a knob at no cost.
   shown, and every row is told which it fails.
 - A reviewer who can work out what a row's cell will read before the row is written says so
   first; the rule for that cell is then fixed before the number exists.
-- The reference row is never `selected_for`: every textbook eval was added knowing the
-  textbook answer. That is said once, here and on the page, instead of on every cell.
 - Helpers run partial runs with `--no-board`; only the lead builds the page, and never while a
   helper's script is editing a row in place.
 - In a shared working tree nobody runs `git revert HEAD`, `git add -A` or `commit -a`:
