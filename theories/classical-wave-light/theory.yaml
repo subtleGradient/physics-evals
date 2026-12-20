@@ -1,6 +1,8 @@
 name: classical-wave-light
 version: "0.1"
 kind: historical
+scope: [electromagnetism, radiation]
+tags: [superseded, domain:electromagnetism, domain:radiation, era:1800-1899]
 summary: >
   Light as a continuous electromagnetic wave acting on classical point electrons (Maxwell; Lorentz's
   electron theory; J. J. Thomson's theory of scattering), with no quanta.  An electron in the wave is
