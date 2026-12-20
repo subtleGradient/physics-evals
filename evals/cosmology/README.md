@@ -14,6 +14,7 @@ the same objects as a counted eval in another form or another analysis. Registry
 | How fast did the universe expand? (absolute) | cosmic-chronometers | |
 | How far away are nearby supernovae, in megaparsecs? (absolute) | shoes-distance-ladder | |
 | At what angle is the sound horizon seen in the CMB? | planck2018-acoustic-scale | |
+| How high are the second and third acoustic peaks relative to the first? (turn 5: dark matter at recombination) | cmb-acoustic-peak-heights | |
 | How hot was the CMB in the past? | cmb-temperature | |
 | What is the tilt of the primordial spectrum; are there tensor modes? | planck2018-primordial | |
 | Do distant clocks run slow by (1 + z)? (session 3, pk-decisive) | supernova-spectral-aging, supernova-time-dilation | |

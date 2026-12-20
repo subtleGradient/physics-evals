@@ -1,0 +1,10 @@
+# Turn 5 (invalidation evals): the acoustic peak heights of the microwave background.
+observables:
+  cmb.acoustic_peak_height_ratios:
+    status: fitted
+    module: modules/cmb_peaks.py
+    from:
+    - a photon-baryon fluid oscillating in potential wells deepened by cold dark matter (the Boltzmann hierarchy)
+    - fits to CMBFAST spectra (Hu et al. 2001; Page et al. 2003, arXiv:astro-ph/0302220, Eqs. 7 and 9)
+    approximation: fitting formulas to a Boltzmann code, 2 % (H2) and 1 % (H3) accurate; stated as the row's sigma
+    note: uses Omega_m, H0 (fitted on the distance evals) and n_s (fitted to Planck); omega_m = 0.1398
