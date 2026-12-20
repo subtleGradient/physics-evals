@@ -123,16 +123,6 @@
   invalidates: [maxwell-electrodynamics, vacuum-zero-point-planck-cutoff, stochastic-electrodynamics]
   notes: "Zero-point fluctuations, or (in Schwinger's and Jaffe's reading) retarded van der Waals forces. Either reading must give the number."
 
-- id: quantum/casimir-parallel-plates-bressi-2002
-  question: "Casimir pressure between two parallel plates 0.5 to 3 micrometres apart."
-  observable: casimir.pressure_parallel_plates
-  era: 1975-today
-  region: west
-  year: 2002
-  data: {status: found, sources: ["https://arxiv.org/abs/quant-ph/0203002"]}
-  blocker: "Only 15 % precision; needs an eval author."
-  invalidates: [maxwell-electrodynamics, vacuum-zero-point-planck-cutoff]
-
 - id: quantum/quantum-zeno-itano-1990
   question: "Fraction of beryllium ions left in the initial level after a pi pulse interrupted by n measurement pulses."
   observable: zeno.survival_fraction
@@ -152,16 +142,6 @@
   data: {status: found, sources: ["https://arxiv.org/abs/0704.2529"]}
   blocker: "Needs an eval author; the theory class it tests must be stated per row."
   invalidates: [local-hidden-variables, leggett-nonlocal-realism]
-
-- id: quantum/kochen-specker-contextuality-ions-2009
-  question: "Value of the state-independent contextuality witness on trapped ions (non-contextual models give <= 4)."
-  observable: contextuality.witness
-  era: 1975-today
-  region: west
-  year: 2009
-  data: {status: found, sources: ["https://arxiv.org/abs/0904.1655"]}
-  blocker: "Needs an eval author."
-  invalidates: [local-hidden-variables, superdeterminism]
 
 - id: quantum/leggett-garg-superconducting-qubit-2010
   question: "Leggett-Garg correlator K of a weakly measured superconducting qubit (macrorealism gives K <= 1)."
@@ -1537,16 +1517,6 @@
 # ---------------------------------------------------------------------------------------------------------------
 # galaxies and cosmology
 # ---------------------------------------------------------------------------------------------------------------
-- id: galaxies/bullet-cluster-offset
-  question: "Offset between the lensing mass peaks and the X-ray gas of 1E 0657-558 (8 sigma)."
-  observable: cluster.lensing_gas_offset
-  era: 1975-today
-  region: west
-  year: 2006
-  data: {status: partial, sources: ["https://arxiv.org/abs/astro-ph/0608407"]}
-  blocker: "The convergence and surface-density maps are figures; the data files are not located (DATA_WISHLIST item 3). Needs Tom or the authors."
-  invalidates: [mond, verlinde-emergent, mog-stvg, teves]
-
 - id: galaxies/cluster-mass-profiles-xcop
   question: "Hydrostatic mass profiles of 12 X-COP clusters to R500, against their gas and stellar mass."
   observable: cluster.mass_profile
@@ -1578,16 +1548,6 @@
   data: {status: found, sources: ["https://arxiv.org/abs/1301.0822", "https://arxiv.org/abs/1308.5894"]}
   blocker: "Needs an eval author; a rare a-priori prediction."
   invalidates: [mond, lambda-cdm]
-
-- id: cosmology/cmb-acoustic-peaks
-  question: "Planck 2018 binned TT, TE and EE power spectra: positions and heights of the acoustic peaks (the third peak measures dark matter)."
-  observable: cmb.binned_power_spectra
-  era: 1975-today
-  region: west
-  year: 2018
-  data: {status: found, sources: ["https://pla.esac.esa.int/", "https://arxiv.org/abs/1807.06209"]}
-  blocker: "Files COM_PowerSpect_CMB-*-binned_R3.0x.txt on the Planck Legacy Archive (small); the covariance needs the plik likelihood. DATA_WISHLIST item 4."
-  invalidates: [steady-state-1948, quasi-steady-state, plasma-cosmology-alfven-klein, tired-light, mond, lerner-static-euclidean, rh-ct]
 
 - id: cosmology/bicep-keck-tensor-ratio
   question: "Upper limit on the tensor-to-scalar ratio r (r < 0.036, BICEP/Keck 2018)."
