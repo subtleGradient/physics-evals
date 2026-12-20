@@ -56,7 +56,7 @@ failed (not fitted to the same data, not on an eval added because the answer was
 answer taken as exact: by default a pass up to 3σ, a fail beyond 5σ, a tension between. From top to bottom:
 
 - **What this run shows**: two sentences, then a short table (the status quo; one of its parts; string theory,
-  whose every answer here is the status quo's; `_patchwork`, the control; `fluid4d`, the continuum model built here;
+  whose every answer here is the status quo's; `fluid4d`, the continuum model built here;
   `asymmetric-tensor-fork`; the model it forks, as extracted) with seven numbers each:
   answers, firm passes, of them its own, fails, neither, out of scope, and cost in thousands of bits (kbit). Then a
   few sentences written by hand after the run.
@@ -167,8 +167,7 @@ What is on it:
   `fluid4d`, built here by invalidation, with its failed drafts kept on the board
   ([journal/0004](journal/0004-a-continuum-model-by-invalidation.md)).
 - **Fixtures**: `_noise` (the floor of every eval), `_oracle` (a lookup table of the answers, the
-  ceiling and the reference cheat), `_patchwork` (published rows stapled together with no idea behind them:
-  the control for `fluid4d`, and where a union lands), and the red team's cheats (`theories/_cheat_*`,
+  ceiling and the reference cheat), and the red team's cheats (`theories/_cheat_*`,
   [redteam/](redteam/)).
 
 ## What the board says about unification
