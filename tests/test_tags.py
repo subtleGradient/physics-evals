@@ -110,6 +110,7 @@ class Manifests(unittest.TestCase):
         self.write("a", tags=["blessed"])
         self.write("b", tags=["fringe"])
         self.assertFalse((paths.THEORIES / "status-quo").exists())
+        self.assertFalse(hasattr(theory, "REFERENCE"))
         self.assertEqual(theory.blessed_names(), ["a"])
 
 

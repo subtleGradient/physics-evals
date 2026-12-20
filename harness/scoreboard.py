@@ -4,7 +4,6 @@ import math
 import subprocess
 import time
 
-from .theory import REFERENCE
 from . import answer_scan, complexity, ledger, evalspec, metadata, paths, theory as theory_module
 
 
@@ -114,6 +113,8 @@ def theory_summary(name, manifest, results, eval_ids, counted=None, available_bi
     return {
         "theory": name, "version": str(manifest["version"]), "kind": manifest.get("kind", "theory"),
         "built_here": bool(manifest.get("built_here")), "superseded_by": manifest.get("superseded_by"),
+        "tags": list(manifest.get("tags") or []), "blessed": bool(manifest.get("blessed")), "standing": manifest.get("standing"),
+        "extends": list(manifest.get("extends") or []), "scope": list(manifest.get("scope") or []),
         "summary": " ".join(str(manifest["summary"]).split()),
         "evals_run": len(all_cells), "evals_answered": len(scored),
         "PASS": verdicts.count("PASS"), "PARTIAL": verdicts.count("PARTIAL"), "TENSION": verdicts.count("TENSION"), "FAIL": verdicts.count("FAIL"),
@@ -217,9 +218,9 @@ def build(record=False):
         except Exception:                                           # a row being edited while the board is built
             described = None
         for eval_id in eval_ids:
-            # The reference row is never 'selected': every eval on a textbook experiment was added knowing the textbook
-            # answer, and docking the status quo by each author's candour would make its count depend on who wrote the eval.
-            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results and manifest.get("kind") != "status-quo":
+            # A blessed row is never 'selected': every eval on a textbook experiment was added knowing the textbook answer,
+            # and docking the consensus by each author's candour would make its count depend on who wrote the eval.
+            if name in (specs[eval_id].get("selected_for") or []) and (name, eval_id) in results and not manifest.get("blessed"):
                 cell = results[(name, eval_id)]
                 if cell["score"]["all"]["verdict"] not in ("ABSTAIN", "ERROR"):
                     cell["flags"] = sorted(set(cell.get("flags", [])) | {"selected"})
@@ -228,8 +229,9 @@ def build(record=False):
         summaries[-1]["claims"] = ledger.normal_claims(manifest)
         summaries[-1]["eras"] = ledger.eras_of_row(name, results, eval_ids, counted, specs)
     pack_names = sorted({eval_id.split("/")[0] for eval_id in counted})
-    # The reference is one row by name (harness/theory.py lets no other row declare its kind).
-    reference = next((row["theory"] for row in summaries if row["theory"] == REFERENCE and row["kind"] == "status-quo"), None)
+    # The reference is a set, not a row: the rows tagged 'blessed' (harness/theory.py), each read within its own domain.
+    # Every row, a blessed one included, is read against the blessed rows other than itself.
+    blessed = sorted(row["theory"] for row in summaries if row.get("blessed"))
     rank = {"FAIL": 0, "TENSION": 1, "PARTIAL": 2}
 
     def standing(score):
@@ -243,6 +245,19 @@ def build(record=False):
     def qualified(cell):
         return bool(cell["score"]["all"].get("marginal")) or bool(qualifiers & set(cell.get("flags", [])))
 
+    def strength(name, cell):
+        """How a blessed answer ranks for the blessed column: strict verdict, then unqualified, then closeness, then name."""
+        score = cell["score"]["all"]
+        closeness = score.get("closeness")
+        closeness = closeness if isinstance(closeness, (int, float)) and not math.isnan(closeness) else -1e9
+        return (standing(score), not qualified(cell), closeness, [-ord(letter) for letter in name])
+
+    def blessed_answers(eval_id, besides=None):
+        """[(name, cell)] of the blessed rows other than 'besides' that answer the eval, strongest first."""
+        found = [(name, results[(name, eval_id)]) for name in blessed if name != besides and (name, eval_id) in results]
+        found = [(name, cell) for name, cell in found if standing(cell["score"]["all"]) is not None]
+        return sorted(found, key=lambda item: strength(*item), reverse=True)
+
     # Twins: which other named rows give the same answer on each eval (same_answer, above).
     twins, close = {}, {}
     named = [row["theory"] for row in summaries if not row["theory"].startswith("_")]
@@ -254,11 +269,9 @@ def build(record=False):
             close[(name, eval_id)] = [other for other, other_cell in scored_here
                                       if other != name and other not in twins[(name, eval_id)] and not told_apart(cell, other_cell)]
 
-    def not_its_own(name, eval_id, cell, relation):
+    def not_its_own(name, eval_id, cell, relation, identical_to):
         """Why an answer is not counted as the row's own: a list of reasons, empty if it is."""
-        if name == reference:
-            return []
-        reasons = ["= " + reference] if relation == "identical" else []
+        reasons = ["= " + other for other in identical_to]
         manifest = manifests.get(name, {})
         declared = (manifest.get("observables", {}).get(cell.get("observable"), {}) or {}).get("same_physics_as")
         if declared and relation != "identical":
@@ -266,9 +279,9 @@ def build(record=False):
         if manifest.get("built_here"):
             # A row constructed in this repository is held to the stricter test: an answer identical to a
             # published theory's is that theory's.  Its own lineage is excepted.
-            family = set(manifest.get("lineage", [])) | {name}
+            family = set(manifest.get("lineage", [])) | set(manifest.get("extends", [])) | {name}
             for other in twins.get((name, eval_id), []):
-                if other != reference and other not in family and not manifests.get(other, {}).get("built_here"):
+                if other not in identical_to and other not in family and not manifests.get(other, {}).get("built_here"):
                     reasons.append("= " + other)
             near = [other for other in close.get((name, eval_id), []) if other not in family and not manifests.get(other, {}).get("built_here")]
             if near:
@@ -276,10 +289,10 @@ def build(record=False):
                 reasons.append(f"not told apart from {listed} by this eval (the answers are within three sigma of each other)")
         return reasons
 
-    relations, borrowed_from = {}, {}
+    relations, borrowed_from, compared_with = {}, {}, {}
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
-                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "reference_silent": 0, "own_stated": 0, "imported_answers": 0, "unimported_firm_pass": 0, "own_answer_firm_pass": 0, "unqualified_firm_pass": 0}
+                  "differ_firm_pass": 0, "distinct_firm_pass": 0, "blessed_silent": 0, "own_stated": 0, "imported_answers": 0, "unimported_firm_pass": 0, "own_answer_firm_pass": 0, "unqualified_firm_pass": 0}
         distinct = {}
         for eval_id in sorted(eval_ids):
             cell = results.get((row["theory"], eval_id))
@@ -293,57 +306,59 @@ def build(record=False):
             stated = score.get("stated")
             if score["verdict"] != "PASS" and stated and stated["verdict"] == "PASS":
                 versus["own_stated"] += in_count
-            other = results.get((reference, eval_id)) if reference else None
-            other_score = other["score"]["all"] if other else None
+            others = blessed_answers(eval_id, besides=row["theory"])
             firm = score["verdict"] == "PASS" and not score.get("marginal")
             versus["unqualified_firm_pass"] += bool(in_count and firm and not qualified(cell))
-            if other_score is None or standing(other_score) is None:
-                relation = "reference_silent"
-            elif same_answer(cell, other):
+            identical_to = [other for other, other_cell in others if same_answer(cell, other_cell)]
+            if not others:
+                relation = "blessed_silent"
+            elif identical_to:
                 relation = "identical"
+                compared_with[(row["theory"], eval_id)] = identical_to[0]
             else:
-                mine, theirs = standing(score), standing(other_score)
+                # Against the strongest blessed answer: 'better' means no other blessed row does as well.
+                best, best_cell = others[0]
+                compared_with[(row["theory"], eval_id)] = best
+                mine, theirs = standing(score), standing(best_cell["score"]["all"])
                 relation = "better" if mine > theirs else "worse" if mine < theirs else "same"
                 if in_count:
                     versus["differ_firm_pass"] += firm
-                    if relation == "better" and not qualified(cell) and not qualified(other):
+                    if relation == "better" and not qualified(cell) and not qualified(best_cell):
                         versus["better_unqualified"] += 1
             versus[relation] += in_count
-            if row["theory"] != reference:
-                relations[(row["theory"], eval_id)] = relation
-            reasons = not_its_own(row["theory"], eval_id, cell, relation)
+            relations[(row["theory"], eval_id)] = relation
+            reasons = not_its_own(row["theory"], eval_id, cell, relation, identical_to)
             if reasons:
                 borrowed_from[(row["theory"], eval_id)] = reasons
-            # Whose answer it is, by the answer and not by who typed the code: identical to the status quo's, a twin of a
-            # published row, the status quo's calculation at lower order, or run from borrowed code.
+            # Whose answer it is, by the answer and not by who typed the code: identical to another blessed row's, a twin
+            # of a published row, a blessed calculation at lower order, or run from borrowed code.
             taken = bool(reasons) or any(flag.startswith("borrows:") for flag in cell.get("flags", []))
             if in_count and taken:
                 versus["imported_answers"] += 1
-            if in_count and firm and (row["theory"] == reference or not taken):
+            if in_count and firm and not taken:
                 versus["own_answer_firm_pass"] += 1          # firm passes on answers that are nobody else's (the badges rank on it)
             # Firm passes the row computes itself: not run from another row's code and not declared a lower-order copy of
-            # the status quo's calculation.  (By declaration and code, so a theory that derives the status quo's answer
-            # from its own postulates keeps the pass; the description length charges a retyped module like a borrowed one.)
+            # another row's calculation.  (By declaration and code, so a theory that derives a blessed answer from its own
+            # postulates keeps the pass; the description length charges a retyped module like a borrowed one.)
             declared_copy = (manifests.get(row["theory"], {}).get("observables", {}).get(cell.get("observable"), {}) or {}).get("same_physics_as")
             if in_count and firm and not declared_copy and not any(flag.startswith("borrows:") for flag in cell.get("flags", [])):
                 versus["unimported_firm_pass"] += 1
-            if in_count and firm and not qualified(cell) and ledger.crosses(specs[eval_id].get("sectors")) and (row["theory"] == reference or not taken):
+            if in_count and firm and not qualified(cell) and ledger.crosses(specs[eval_id].get("sectors")) and not taken:
                 crossing = row["eras"]["cross-sector"]
                 crossing["own_PASS"] = crossing.get("own_PASS", 0) + 1
-            is_reference = row["theory"] == reference
             if in_count and not reasons:
-                # What the row adds to the status quo, on both panels: a cell of its own, not borrowed, on an eval
-                # where the status quo is silent or gets a worse verdict, with no flag that says the answer could
-                # not have failed.  (For the status quo itself: everything it answers.)  Differing in the fourth
-                # decimal, differing by being wrong, and failing where the status quo is silent are not adding.
+                # What the row adds to the consensus, on both panels: a cell of its own, not borrowed, on an eval where
+                # every other blessed row is silent or gets a worse verdict, with no flag that says the answer could not
+                # have failed.  Differing in the fourth decimal, differing by being wrong, and failing where the blessed
+                # rows are silent are not adding.  A blessed row is read the same way, against the other blessed rows.
                 pack = eval_id.split("/")[0]
                 lent = any(flag.startswith("borrows:") for flag in cell.get("flags", []))
                 flagged = bool(qualifiers & set(cell.get("flags", [])))
-                adds = relation in ("better", "reference_silent") and not lent and not flagged
-                if is_reference or (adds and score["verdict"] in ("PASS", "TENSION")):
+                adds = relation in ("better", "blessed_silent") and not lent and not flagged
+                if adds and score["verdict"] in ("PASS", "TENSION"):
                     distinct[pack] = distinct.get(pack, 0.0) + score["matched_bits"]
-                versus["distinct_firm_pass"] += firm and not qualified(cell) and (is_reference or adds)
-        row["versus_reference"] = versus
+                versus["distinct_firm_pass"] += firm and not qualified(cell) and adds
+        row["versus_blessed"] = versus
         for pack, entry in row["packs"].items():
             entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
 
@@ -355,20 +370,34 @@ def build(record=False):
     for row in summaries:
         row["breadth"] = mean_over_packs(row, "closeness")
         row["own_breadth"] = mean_over_packs(row, "own_closeness")
-        # Closeness over the answers that are not identical to the status quo's: what the row adds to, or changes in, the status quo.
+        # Closeness over the answers that add to the consensus: not identical to a blessed row's, where no other blessed row does as well.
         row["distinct_breadth"] = mean_over_packs(row, "distinct_closeness")
         row["own_PASS"] = sum(pack["own_PASS"] for pack in row["packs"].values())
         row["counted_PASS"] = sum(pack["PASS"] for pack in row["packs"].values())
         row["counted_FAIL"] = sum(pack.get("FAIL", 0) for pack in row["packs"].values())
-    order = {"status-quo": -2, "status-quo-part": -1, "engineering": -0.5, "fixture": 2}   # the reference, its parts, every other theory, fixtures
-    summaries.sort(key=lambda row: (order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
-    board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "reference": reference,
+    order = {"engineering": -0.5, "fixture": 2}                    # the blessed rows, engineering, every other theory, fixtures
+    summaries.sort(key=lambda row: (-1 if row.get("blessed") else order.get(row["kind"], 0), -row["breadth"] if not math.isnan(row["breadth"]) else 0))
+    # The blessed column: per eval, the strongest strict verdict among the blessed rows and the row that gave it.  It is a
+    # reference column only: never a row, never ranked, never on the chart, never a candidate for a badge.
+    blessed_cells = {}
+    for eval_id in eval_ids:
+        found = blessed_answers(eval_id)
+        if not found:
+            continue
+        name, cell = found[0]
+        score = cell["score"]["all"]
+        blessed_cells[eval_id] = {"theory": name, "verdict": score["verdict"], "marginal": score.get("marginal"),
+                                  "closeness": score["closeness"], "chi2_per_dof": score["chi2_per_dof"], "sigma": score["sigma"],
+                                  "n": score["n"], "flags": cell.get("flags", []),
+                                  "firm": [other for other, other_cell in found if other_cell["score"]["all"]["verdict"] == "PASS"
+                                           and not other_cell["score"]["all"].get("marginal")]}
+    board = {"generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "commit": _commit(), "packs": pack_names, "blessed": blessed, "blessed_cells": blessed_cells,
              "evals": [{"id": eval_id, "title": specs[eval_id]["title"], "observable": specs[eval_id]["observable"],
                         "counts": bool(specs[eval_id].get("counts", True)), "year": specs[eval_id].get("year"), "discovered": specs[eval_id].get("discovered"),
                         "era": ledger.era_of(ledger.dated(specs[eval_id])), "sectors": list(specs[eval_id].get("sectors") or [])}
                        for eval_id in eval_ids],
              "eras": [{"name": era[0], "what": era[3]} for era in ledger.ERAS],
-             "badges": ledger.badges(summaries, reference),
+             "badges": ledger.badges(summaries),
              "theories": summaries,
              "slots": [{"id": eval_id, "title": specs[eval_id]["title"]} for eval_id in slots],
              "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],
@@ -382,7 +411,8 @@ def build(record=False):
                                                 "reason": _reason(cell),
                                                 "carried": cell.get("carried"),
                                                 "not_its_own": borrowed_from.get((theory, eval_id)),
-                                                "versus_reference": relations.get((theory, eval_id)),
+                                                "versus_blessed": relations.get((theory, eval_id)),
+                                                "blessed_row": compared_with.get((theory, eval_id)),
                                                 "probes": cell.get("probes", {})}
                        for (theory, eval_id), cell in results.items()}}
     paths.SCOREBOARD.mkdir(exist_ok=True)
@@ -390,7 +420,7 @@ def build(record=False):
     (paths.SCOREBOARD / "SCOREBOARD.md").write_text(render(board, results, specs), encoding="utf-8")
     if record:
         line = {"time": board["generated"], "commit": board["commit"],
-                "theories": {row["theory"]: {key: row[key] for key in ("PASS", "PARTIAL", "TENSION", "FAIL", "ABSTAIN", "ERROR", "matched_bits", "knob_bits", "net_bits", "coverage_closeness", "breadth", "own_breadth", "distinct_breadth", "own_PASS", "counted_PASS", "versus_reference")} for row in summaries},
+                "theories": {row["theory"]: {key: row[key] for key in ("PASS", "PARTIAL", "TENSION", "FAIL", "ABSTAIN", "ERROR", "matched_bits", "knob_bits", "net_bits", "coverage_closeness", "breadth", "own_breadth", "distinct_breadth", "own_PASS", "counted_PASS", "versus_blessed")} for row in summaries},
                 "evals": len(eval_ids)}
         with (paths.SCOREBOARD / "history.jsonl").open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(line, sort_keys=True) + "\n")
@@ -422,9 +452,12 @@ def render(board, results, specs):
     lines = ["# Scoreboard", "",
              "Generated by `./pe scoreboard`; do not edit. How to read it: [docs/SCORING.md](../docs/SCORING.md).", "",
              "## What each theory says, and how it fares", "",
-             f"Counted evals only. The first columns compare each theory's answers with those of `{board['reference']}`, by the answers themselves and not by who wrote the code: "
-             "how many are **identical** (same χ² to one part in 10⁴), and of those that **differ**, how many get a better, the same or a worse verdict, "
-             "and how many of the differing answers are firm passes. An identical cell cannot favour either theory; what an alternative adds is in the cells that differ. (The test is finer than the data: an answer that differs from the status quo's only by a truncation counts as differing, which inflates the *differ* columns for theories that re-derive the classical tests.) "
+             "Counted evals only. There is no single reference row: the reference is the **blessed theories**, the rows tagged `blessed` (the consensus, each within its own domain: "
+             + (", ".join(f"`{name}`" for name in board.get("blessed") or []) or "none on this board") + "). "
+             "The first columns compare each theory's answers with those of the blessed rows (for a blessed row: of the other blessed rows), by the answers themselves and not by who wrote the code: "
+             "how many are **identical** to some blessed row's (the same numbers to a part in a thousand), and of those that **differ**, how many get a better, the same or a worse verdict "
+             "than the best verdict among the blessed rows that answer the eval, "
+             "and how many of the differing answers are firm passes. An identical cell cannot favour either theory; what an alternative adds is in the cells that differ. (The test is finer than the data: an answer that differs from a blessed row's only by a truncation counts as differing, which inflates the *differ* columns for theories that re-derive the classical tests.) "
              "A *better* is **unqualified** only if neither side's verdict is marginal and neither cell is flagged approximate, restated, in-sample, implied, "
              "lookup-like, fits-many-numbers, selected or carries-answer; the number in brackets counts those.", "",
              "**Closeness** is the mean over packs of the share of each measurement's information that the theory reproduces "
@@ -432,14 +465,14 @@ def render(board, results, specs):
              "flatters wrong answers: visible-matter Newton scores about 50% on galaxies while passing no galaxy eval, and a law that passes scores about 94%. "
              "Read it as how far off, not as how nearly right. The table is sorted by it only because some order is needed. "
              "**Closeness of the answers that differ** (what the row adds) is the same mean taken only over the row's own answers that pass or are in "
-             "tension on evals where the status quo is silent or gets a worse verdict, not borrowed and not flagged in-sample, restated, "
+             "tension on evals where every other blessed row is silent or gets a worse verdict, not borrowed and not flagged in-sample, restated, "
              "implied, approximate, selected or carries-answer. Differing in the fourth decimal or by being wrong is not adding, "
-             "and a row that borrows or re-derives the status quo everywhere scores zero there. "
-             "An answer also does not count there if its manifest declares it the same calculation as the status quo's at lower order, or, "
+             "and a row that borrows or re-derives the blessed rows everywhere scores zero there. "
+             "An answer also does not count there if its manifest declares it the same calculation as another row's at lower order, or, "
              "for a row constructed in this repository (`built_here`), if it is identical to the answer of a published theory outside its own lineage.", "",
              "**Firm passes** are strict verdicts that do not change if the eval's errors are taken 10% smaller or larger (marginal ones are listed per pack). "
              "**Within its own ±** counts further evals where a theory fails strictly but is consistent within the uncertainty it states for its own truncated calculation.", "",
-             "| theory | kind | answers | identical to status quo | differ: better (unqualified) / same / worse | firm passes among those that differ | status quo silent | "
+             "| theory | kind | answers | identical to a blessed row | differ: better (unqualified) / same / worse | firm passes among those that differ | blessed rows silent | "
              "closeness | closeness the row adds | firm passes | within its own ± | " + " | ".join(board["packs"]) + " |",
              "|---|---|---|---|---|---|---|---|---|---|---|" + "---|" * len(board["packs"])]
     for row in shown:
@@ -451,14 +484,13 @@ def render(board, results, specs):
                 continue
             marginal = f", {entry['marginal']} marginal" if entry.get("marginal") else ""
             cells.append(f"{_pct(entry['closeness'])} ({entry['PASS']}/{entry['evals']} pass{marginal})")
-        versus = row["versus_reference"]
-        is_reference = row["theory"] == board["reference"]
+        versus = row["versus_blessed"]
         differing = versus["better"] + versus["same"] + versus["worse"]
-        compare = ["–", "–", "–", "–"] if is_reference else [
-            str(versus["identical"]), f"{versus['better']} ({versus['better_unqualified']}) / {versus['same']} / {versus['worse']}",
-            f"{versus['differ_firm_pass']} of {differing}", str(versus["reference_silent"])]
-        lines.append(f"| `{row['theory']}` | {row['kind']} | {versus['answers']} | " + " | ".join(compare)
-                     + f" | **{_pct(row['breadth'])}** | {'–' if is_reference else _pct(row['distinct_breadth'])} | {row['counted_PASS']} | {versus['own_stated']} | " + " | ".join(cells) + " |")
+        compare = [str(versus["identical"]), f"{versus['better']} ({versus['better_unqualified']}) / {versus['same']} / {versus['worse']}",
+                   f"{versus['differ_firm_pass']} of {differing}", str(versus["blessed_silent"])]
+        kind = row["kind"] + (" · blessed" if row.get("blessed") else "")
+        lines.append(f"| `{row['theory']}` | {kind} | {versus['answers']} | " + " | ".join(compare)
+                     + f" | **{_pct(row['breadth'])}** | {_pct(row['distinct_breadth'])} | {row['counted_PASS']} | {versus['own_stated']} | " + " | ".join(cells) + " |")
     if board.get("slots"):
         lines += ["", "Slots without data (skipped by the harness until their data exist; not on the board): "
                   + "; ".join(f"`{slot['id']}` ({slot['title']})" for slot in board["slots"]) + "."]
@@ -480,15 +512,17 @@ def render(board, results, specs):
               "To compare economy, read knob bits, fit bits and declared parameters against the closeness table above.", "",
               "## Evals × theories", ""]
     names = [row["theory"] for row in shown]
-    lines.append("| eval | " + " | ".join(f"`{name}`" for name in names) + " |")
-    lines.append("|---|" + "---|" * len(names))
+    lines.append("| eval | blessed (best) | " + " | ".join(f"`{name}`" for name in names) + " |")
+    lines.append("|---|---|" + "---|" * len(names))
     for entry in board["evals"]:
-        cells = []
+        best = (board.get("blessed_cells") or {}).get(entry["id"])
+        cells = [f"{cell_text(results[(best['theory'], entry['id'])])} · `{best['theory']}`" if best else "no blessed answer"]
         for name in names:
             result = results.get((name, entry["id"]))
             cells.append(cell_text(result) if result else "not run")
         lines.append(f"| [{entry['id']}](../evals/{entry['id']}/) | " + " | ".join(cells) + " |")
     lines += ["", "Cell: verdict, closeness, χ² per degree of freedom, flags. Verdict rules are per eval (see its `eval.yaml`). "
+              "*Blessed (best)* is a reference column, not a row: the strongest strict verdict among the blessed rows on the eval, and the row that gave it. "
               "A verdict is absolute goodness of fit; where two theories both pass, the per-eval tables give Δχ² against the best.", "",
               "## Per eval", ""]
     for entry in board["evals"]:

@@ -32,17 +32,17 @@ class Eras(unittest.TestCase):
 
 class Badges(unittest.TestCase):
     def row(self, name, **extra):
-        base = {"theory": name, "kind": "alternative", "counted_PASS": 0, "FAIL": 0, "versus_reference": {"answers": 0},
+        base = {"theory": name, "kind": "alternative", "counted_PASS": 0, "FAIL": 0, "versus_blessed": {"answers": 0},
                 "complexity": {"description_bits": 10000.0, "imported_share": 0.0}, "claims": None, "eras": {}}
         base.update(extra)
         return base
 
     def test_a_superseded_draft_and_a_fixture_win_nothing(self):
-        rows = [self.row("status-quo", kind="status-quo", counted_PASS=30),
+        rows = [self.row("general-relativity", kind="established", blessed=True, counted_PASS=30, versus_blessed={"answers": 30}),
                 self.row("draft", counted_PASS=40, superseded_by="later"),
                 self.row("_oracle", kind="fixture", counted_PASS=52)]
-        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows, "status-quo")}
-        self.assertEqual(winners["least likely to get you fired if you pretend to believe it"], "status-quo")
+        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows)}
+        self.assertEqual(winners["least likely to get you fired if you pretend to believe it"], "general-relativity")
         self.assertNotIn("draft", winners.values())
         self.assertNotIn("_oracle", winners.values())
 

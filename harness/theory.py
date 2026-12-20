@@ -56,8 +56,6 @@ def discover(include_fixtures=True, valid_only=True):
 # the reference set: an answer identical to any of theirs is not another row's own, and an eval some blessed row
 # passes firmly is not one a row can add.  harness/scoreboard.py reads every row against that set.
 
-REFERENCE = "status-quo"          # retired with the next commit: the scoreboard still reads it
-
 STANDING_TAGS = ("blessed", "superseded", "research", "fringe", "engineering", "fixture")
 BLESSED = "blessed"
 # Kinds retired by turn 5.  A manifest that still declares one loads, with a warning, as kind 'established'; a row of
