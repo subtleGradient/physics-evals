@@ -1,18 +1,21 @@
 name: lqg-linear-dispersion
 version: "0.2"
 kind: historical
+scope: [lorentz]
+tags: [research, domain:lorentz, era:1975-today]
+extends: loop-quantum-gravity
 summary: >
   The early phenomenological claim drawn from loop quantum gravity (Gambini and Pullin 1999; Alfaro,
   Morales-Tecotl and Urrutia 2000-2002): the granularity of quantum space makes the speed of light depend
   on energy at first order in E/E_Planck.  Implemented as v = c (1 - xi E/E_Planck) with xi = 1, which is
-  what lorentz/vacuum-dispersion-grb tests; everything else is the assumed classical limit, general
-  relativity, borrowed from status-quo as in theories/loop-quantum-gravity.  Kept as a historical row: the
+  what lorentz/vacuum-dispersion-grb tests, the row's one cell; everything else is out of scope (the assumed
+  classical limit, general relativity, is not derived; until turn 5 it was borrowed from status-quo).  Kept as a historical row: the
   programme no longer claims this (the area spectrum is argued to be compatible with Lorentz invariance),
   and the Fermi-LAT limits of 2009-2013 disfavour it.  On this eval's data, which are the limits that allow
   for intrinsic lags of the source, E_QG > 1.8 E_Planck at 95% and xi = 1 is 3.4 standard deviations from
   the preferred value (derivations/bound_on_xi.out); the board's verdict is TENSION and not FAIL because its
   statistic is chi2 per degree of freedom over eight numbers, of which one burst's linear coefficient
-  carries the constraint.  The cosmology pack is answered as in loop-quantum-gravity (borrowed Lambda-CDM).
+  carries the constraint.
 command: [python3, main.py]
 constants: [c, pc, hbar, G, eV]
 parameters: 
@@ -52,11 +55,5 @@ claims:
   unseen:
     - name: "a granular structure of space at the Planck length, with a preferred state of rest"
       share_of_energy_budget: null
-    - name: "dark energy: a cosmological constant"
-      share_of_energy_budget: 0.705
-      note: "1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
-    - name: "cold dark matter"
-      share_of_energy_budget: 0.248
-      note: "Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
   untested_predictions:
     - "Empty space is birefringent: the two circular polarisations of light travel at speeds that differ in proportion to the energy (Gambini and Pullin 1999; from memory): decided by the polarisation of gamma rays from distant bursts (no eval here; the published limits are reported to be far stronger than the time-of-flight ones, from memory)"
