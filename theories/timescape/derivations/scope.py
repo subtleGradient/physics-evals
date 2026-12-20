@@ -6,8 +6,7 @@
 Two things, generated so that they can be regenerated when evals are added:
   * every observable an eval asks for that this row does not answer is declared and declined with a one-line
     reason (drawn as OUT OF SCOPE, scored zero);
-  * where the theory's authors say it reduces to Newtonian gravity, the two Newtonian answers of the mechanics
-    pack are borrowed from theories/newton and declared as borrowed.
+  * nothing is borrowed here (turn 5: no bolt-ons); the Newtonian answers of the mechanics pack are declined.
 An observable whose eval forbids a constant this row consumes is left undeclared (it shows as a plain abstention).
 """
 import sys
@@ -33,6 +32,9 @@ PACK_REASONS = {
     "electromagnetism": "{who} is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement",
     "galaxies": "{who} keeps non-baryonic dark matter in galaxies (Wiltshire 2007, abstract, p.1) and states no law for how it is distributed",
     "mechanics": "{who} has nothing of its own to say here",
+    "gravity": "for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'): it changes how the universe is averaged, not the field equations; those answers are the row general-relativity's, which this row extends, and are not repeated here",
+    "dynamics": "for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'): it changes how the universe is averaged, not the field equations; those answers are the row general-relativity's, which this row extends, and are not repeated here",
+    "lorentz": "for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'): it changes how the universe is averaged, not the field equations; those answers are the row general-relativity's, which this row extends, and are not repeated here",
     "cosmology": "the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine"
 }
 OBSERVABLE_REASONS = {
@@ -46,7 +48,7 @@ OBSERVABLE_REASONS = {
     "cosmo.surface_brightness_matched_pairs": "not answered in this row: the (1 + z)^4 dimming of surface brightness holds in any metric theory and the tracker solution gives the angular-size distance the question needs, so {who} has an answer (our reading; the sources on this machine do not treat the Tolman test); no module for it has been written",
     "binary.internal_acceleration_ratio": "not answered in this row: for a bound pair of stars the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'), whose answer is the row general-relativity's; it is not borrowed here"
 }
-NEWTON = "Wiltshire 2007 (arXiv:gr-qc/0702082), abstract, p.1: 'purely in general relativity'; for a bound two-body system at low speed general relativity is Newton's inverse-square law (our reading; the source does not discuss the solar system)"
+NEWTON = None
 NEWTON_OBSERVABLES = ["orbit.distance_from_period", "gravity.surface_fall_from_orbit"]
 
 

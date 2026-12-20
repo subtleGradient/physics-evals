@@ -91,10 +91,11 @@ geometric comparison that is our inference.
   that it is not, the cells say nothing, and no eval here can tell the two apart.
 - **No sound horizon.**  The CMB acoustic angle, which the author claims "at the level of a few percent"
   (p.51), needs the radiation-era solution of Duley, Nazer and Wiltshire 2013, which is not on this machine.
-- **Outside cosmology** the theory is general relativity by its author's statement (abstract, p.1).  The gravity,
-  dynamics and lorentz cells are general relativity's answers, borrowed from `status-quo` through
-  `derivations/borrow_general_relativity.py` and drawn as borrowed: they show consistency and say nothing about
-  timescape.
+- **Outside cosmology** the theory is general relativity by its author's statement (abstract, p.1), and the row
+  declares `extends: general-relativity`.  It borrows one cell from that row (`lensing.mass_ratio`, gamma = 1,
+  from `modules/metric_only.py`).  The gravity, dynamics and lorentz cells would be general relativity's answers
+  and say nothing about timescape; until turn 5 they were borrowed from `status-quo` (and two Newtonian cells
+  from `newton`), and now they are out of scope with a pointer to `general-relativity`.
 - The theory's most distinctive claims (clock-rate variance between walls and voids, a Hubble constant that
   varies with direction and depth below z = 0.033, CMB ellipticity) have no eval here.
 
