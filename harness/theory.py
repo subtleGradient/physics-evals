@@ -415,7 +415,7 @@ def _landrun_prefix(read, write, environment_keys):
 SANDBOX_EXEC = "/usr/bin/sandbox-exec"
 SEATBELT_READ = ["/usr/lib", "/usr/bin", "/bin", "/usr/libexec/rosetta", "/System/Library/Frameworks", "/System/Library/PrivateFrameworks",
                  "/System/Library/dyld", "/System/Volumes/Preboot/Cryptexes", "/private/var/db/dyld", "/private/var/db/timezone",
-                 "/usr/share/zoneinfo", "/private/etc/localtime", "/dev/null", "/dev/urandom", "/dev/random", "/dev/zero"]
+                 "/usr/share/zoneinfo", "/private/etc/localtime", "/private/etc/ssl", "/dev/null", "/dev/urandom", "/dev/random", "/dev/zero"]
 SEATBELT_WRITE = ["/dev/null"]
 _BACKEND = []
 
@@ -617,9 +617,13 @@ def ensure_built(manifest):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
             copy.mkdir(parents=True, exist_ok=True)
+            # A toolchain manager (elan) finds its toolchains under its home, not under the scratch HOME.
+            elan = os.environ.get("ELAN_HOME") or os.path.expanduser("~/.elan")
+            if os.path.isdir(elan):
+                environment["ELAN_HOME"] = elan
             environment.update({"HOME": scratch, "TMPDIR": scratch})
-            toolchain_roots = [str(Path(entry).parent) for entry in toolchains]
-            keys = ("PATH", "HOME", "LANG", "TMPDIR")
+            toolchain_roots = [str(Path(entry).parent) for entry in toolchains] + ([elan] if os.path.isdir(elan) else [])
+            keys = ("PATH", "HOME", "LANG", "TMPDIR", "ELAN_HOME")
             if sandbox_backend() == "seatbelt":
                 prefix = _seatbelt_prefix(toolchain_roots + ["/usr/libexec", "/Library/Developer/CommandLineTools"], [copy, scratch],
                                           command, environment, mask=False)
