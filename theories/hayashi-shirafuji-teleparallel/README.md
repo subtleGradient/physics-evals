@@ -9,11 +9,12 @@ Tegmark, Guth and Cabi worked out for Gravity Probe B
 - The Hayashi-Shirafuji Lagrangian admits the Schwarzschild metric and, to first order, the Kerr
   metric, with all of spacetime structure due to torsion (p.19).  So light deflection, Shapiro delay,
   redshift and the perihelion are general relativity's when bodies follow extremals (Table VI, p.21,
-  column "EHS in extremal scheme" at tau = 0).  These cells are **borrowed** from status-quo.
+  column "EHS in extremal scheme" at tau = 0).  These cells are computed here from that metric
+  (`modules/field.py`, with the shared geodesic code); until turn 5 they were borrowed from status-quo.
 - A gyroscope is transported with the full connection.  Averaged over a polar orbit its precession
   is general relativity's times 1 - sigma - 4 tau/3 (geodetic) and 1 - sigma (frame dragging)
-  (Table VI p.21, Eqs. 120-121 p.22).  At sigma = 1: **no precession**.  This is the row's one own
-  cell, and it is expected to fail: Gravity Probe B measured both effects.
+  (Table VI p.21, Eqs. 120-121 p.22).  At sigma = 1: **no precession**.  This is the row's
+  discriminating cell, and it is expected to fail: Gravity Probe B measured both effects.
 - The authors say (p.19) that after Flanagan and Rosenthal found defects in the Lagrangian the
   family "should therefore not be viewed as a viable physical model, but as a pedagogical toy
   model".  The row is therefore `kind: historical`: it shows that the gyroscope eval can tell a
