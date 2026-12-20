@@ -37,7 +37,7 @@ REASONS = {
         "proton: decay_signal_events",
     "out of scope: helium is made by nuclear and weak reactions in the first minutes; the model has an expansion history and no nuclei, no weak interaction and no neutron":
         "cosmo: primordial_helium",
-    "out of scope: the shape of the spectrum is Planck's law, which needs a quantum of light; the model has none (the cooling of the radiation with the expansion is borrowed, its spectrum is not claimed)":
+    "out of scope: the shape of the spectrum is Planck's law, which needs a quantum of light; the model has none (the cooling of the radiation with the expansion is a TODO, its spectrum is not claimed)":
         "cmb: monopole_spectrum",
     "out of scope: the pull is gravity, which the model has, but it is read as the phase of an atom's matter wave, and the model has no hbar and no matter waves":
         "matterwave: newton_constant",

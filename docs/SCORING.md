@@ -151,8 +151,9 @@ after the first versions rewarded, in turn, borrowing, differing in the fourth d
 differing by being wrong ([journal/0007](../journal/0007-out-of-scope-a-fork-and-what-unified-means.md)).
 
 **A union is cheap.** A row that takes each sector from a different published theory costs
-few bits and covers much. The fixture `_patchwork` does exactly that with no postulates; read
-any row's position on the Pareto panels against it.
+few bits and covers much. Such a row is not allowed on the board: a row may borrow only from a row it
+extends ([DECOMPOSITION.md](DECOMPOSITION.md)), and the fixture `_patchwork`, which stapled the
+sectors `fluid4d` once borrowed, was deleted with those borrows (turn 5).
 
 **Description length: the one complexity score** (`harness/complexity.py`, third session). "Bits
 told" charges numbers only, so importing general relativity, which has no fitted number, was

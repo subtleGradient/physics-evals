@@ -33,7 +33,7 @@ The aim is the most real progress per minute, without a "perfect or nothing" gat
 ## Before every full run
 
 Run `tools/pre_run_sync.sh`. A new eval, or a new module of `theories/status-quo`, makes the generated files stale:
-the borrowed and out-of-scope lists of the parts of the status quo and of `_patchwork` with [PARTS.md](PARTS.md), the
+the borrowed and out-of-scope lists of the parts of the status quo with [PARTS.md](PARTS.md), the
 generated scope and borrowed lists of the rows that have a `derivations/scope.py`, `sync_out_of_scope.py`,
 `sync_borrowed.py` or `sync.py` (with a `cut.yaml`), the generated rows of [evals/ERAS.md](../evals/ERAS.md) and [CLAIMS.md](CLAIMS.md). The script
 regenerates them in order and exits non-zero if a generator or its check fails, if a module of the status quo is in
@@ -93,9 +93,9 @@ that removes a knob at no cost.
   test than a published theory: an answer identical to a published theory's is drawn
   as that theory's, and an answer that is the status quo's calculation at a lower order
   declares `same_physics_as`. Neither counts as what the row adds.
-- A union of other theories' answers is cheap to describe. The fixture `_patchwork` is
-  such a union with no idea behind it; a row that lands where it lands has shown
-  stapling, not unification. Unification is shown only by an eval that needs two
+- A union of other theories' answers is cheap to describe, and is not a row: a row borrows
+  only from a row it extends (the fixture `_patchwork`, such a union, was deleted in turn 5
+  with the borrows of `fluid4d` it copied). Stapling is not unification. Unification is shown only by an eval that needs two
   sectors in one calculation ([DATA_WISHLIST.md](DATA_WISHLIST.md), section 1).
 - On evals too small to probe, `./pe scan` looks for the scored number in the theory's
   files; a match is flagged `carries-answer` and read by a person.

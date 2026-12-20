@@ -5,6 +5,46 @@ eval killed the simpler alternative. It is a synthesis of known results and is n
 mathematics. It was designed without reference to the Asymmetric Metric-Tensor model; the one thing
 the two share is noted under P6.
 
+**Version 0.6, read this first.** Up to 0.5 most of this row's answers were other rows' code: general
+relativity and flat ΛCDM run from the status quo, `mond`'s flux integral, `local-hidden-variables`' Bell
+cells, `semiclassical-radiation`'s coincidences, and Fizeau's drag typed again. A fixture, `_patchwork`,
+stapled the same sectors and landed on the same spot. Version 0.6 removes every borrow and every retyped
+copy, and the fixture with them. The row now answers only what this directory computes from P1 to P7.
+Where the postulates claim a domain and the row has not written the calculation, the cell is a **TODO**:
+it abstains with a reason that begins "todo:" and says what the row would need
+([modules/todo.py](modules/todo.py)). Where they do not claim it, the cell is out of scope, as before.
+Before and after, cell by cell: [docs/NARROWING.md](docs/NARROWING.md).
+
+**What this row is, as scored at 0.6.**
+
+- **Answered, all from this directory's code (15 evals, 8 of them counted):** the galaxy cells of P5 and
+  P6 (rotation curves, the radial acceleration relation, Tully–Fisher, weak lensing, distant discs), the
+  Sun's quadrupole in the Galaxy's field (a counted **FAIL at 7.6σ**, the row's own), the extra
+  acceleration at Saturn (the medium's tension Λ and P6, both computed here), lensing mass = dynamical
+  mass (one metric), the primordial tilt and the short-range law from P7, and delayed choice (P4 read as a
+  classical wave; shown, FAIL).
+- **TODO (46 evals that 0.5 answered with borrowed or retyped code):** the gravity, dynamics, mechanics
+  and Lorentz packs (P1 to P3 give Einstein's equations by Lovelock's theorem, and P2 and P4 give no rest
+  frame and one cone, but the medium's own solutions are not written here); the expansion history, the
+  BAO, the acoustic scale and the CMB temperature (the medium's expansion is not integrated here, and the
+  sound horizon needs a photon–baryon plasma the postulates do not describe); the light-cone cells of the
+  electromagnetism pack; the wide binaries (P6's flux integral); the Bell, GHZ and antibunching cells (no
+  source or detector of the medium's own; the reasons state the FAIL the postulates imply).
+- **Out of scope, unchanged:** atoms, nuclei, particles, charge, bulk matter, Λ itself, Cavendish's density.
+- **What 0.6 does not change:** the seven postulates, the six parameters, the 16 charged bits, and every
+  answer the row still gives (same numbers to the digit as at 0.5).
+
+What the board now says about the row is short (one run without probes, 2026-12-20). Of 105 counted
+evals it answers 8: four firm passes, all twins of a published answer (the primordial tilt,
+`starobinsky-inflation`'s; lensing mass = dynamical mass and the short-range zero, every metric theory's;
+the extra acceleration at Saturn, zero and in-sample for the choice of ν), two marginal passes of P6
+(KiDS lensing, distant discs), one marginal in-sample pass (SPARC rotation curves) and one FAIL, the Sun's
+quadrupole, which is P6's own. Its one cross-sector formula (a₀ from Λ) costs it fit quality on every
+galaxy eval, and the only counted cell P6 decides outside galaxies fails. The pages below keep the 0.5 analysis where it is still about the row's own
+cells; where they describe a borrowed cell, it is history.
+
+*The 0.5 text of this section, kept for the record:*
+
 **Version 0.5, read this first.** Version 0.4 answered atoms and nuclei by importing textbook
 quantum mechanics as three postulates and the liquid-drop formula with eleven fitted numbers. Version
 0.5 removes all of that. What is left is seven postulates about one medium, two fitted numbers, one
@@ -44,7 +84,7 @@ sectors. It has nothing on the board that is its own and passes firmly:
   spontaneous radiation", no "matter is neutral": the row has no charge and no wave function to say
   it with).
 
-**The control.** The fixture [`_patchwork`](../_patchwork/) staples the same sectors from published
+**The control (deleted at 0.6).** The fixture `_patchwork` (deleted at 0.6; `git log -- theories/_patchwork`) stapled the same sectors from published
 rows (the status quo, `mond`, `starobinsky-inflation`, `local-hidden-variables`, `fresnel-ether-drag`,
 `semiclassical-radiation`) and has no postulates. The two
 rows side by side, from one spot run of both (`./pe run -t fluid4d -t _patchwork --no-probes --no-board -q`,
@@ -288,9 +328,10 @@ partial differential equations fixed by initial data; every excitation travels o
 there is no wave function of several particles, no future boundary condition and no influence
 outside the cone. If the analyser settings of a Bell test are chosen freely, that is a local
 realistic model, and Bell's theorem bounds what it can give. The model has no atoms, photons or
-detectors with which to say where inside the bounds it lies, so it answers the most favourable local
-values, which are what the row [`local-hidden-variables`](../local-hidden-variables/) computes
-(its module is borrowed, and the cells are declared as that row's).
+detectors with which to say where inside the bounds it lies. Up to 0.5 it answered the most
+favourable local values by running the row [`local-hidden-variables`](../local-hidden-variables/)'s
+module; since 0.6 those cells are TODOs whose reason states the FAIL (no answer of a local model can
+reach the measured values). The table is the 0.5 run; only the delayed-choice row is still answered.
 
 | eval | the model's answer | verdict |
 |---|---|---|
@@ -301,61 +342,41 @@ values, which are what the row [`local-hidden-variables`](../local-hidden-variab
 | `quantum/delayed-choice-single-photon-2006` (shown) | a classical wave: detectors fire independently, α = 1 | FAIL, χ²/dof 26 |
 | `quantum/photon-antibunching-quantum-dot` (shown) | a classical wave behind one beam splitter: zero-delay coincidences at least as many as at other delays, ratio 1 | FAIL, χ²/dof 96 (measured 0.02) |
 
-This is the model's largest failure and it is the reason the atoms of 0.4 could not be derived: a
+This is the model's largest failure (since 0.6 declared in the TODO reasons rather than scored) and it is the reason the atoms of 0.4 could not be derived: a
 medium with definite local fields cannot be all there is to matter. The manifest's `claims:` block
 says `ftl: forbidden` and `entanglement: denied`; the second is by construction, not by conviction,
 and the evals above refute it. The two ways out are the ones the quantum pack's notes list: add a
 non-local element and declare it, or be a theory of the vacuum's long-wavelength mechanics only and
-decline the quantum pack. The cells are answered, and failed, because the first sentence of P4 claims
-matter for the medium.
+decline the quantum pack. The pack stays claimed (TODO, not out of scope) because the first sentence of
+P4 claims matter for the medium.
 
 ## Every observable, and where its answer comes from
 
-"= status quo" means the cell runs the status quo's code or is identical to its answer, and cannot
-favour either theory. "Own" means the number is computed in this directory from P1 to P7 and differs
-from every published row's. The status column is the manifest's.
+At 0.6 every answer is computed in this directory; nothing is borrowed and nothing is another row's
+calculation typed again. "Twin" means the number equals a published row's answer. The status column is
+the manifest's.
 
-| observable | evals | status | whose answer | from |
+| observable | evals | status | answer | from |
 |---|---|---|---|---|
-| `orbit.perihelion_advance`, `light.deflection`, `light.shapiro_delay`, `clock.gravitational_redshift`, `gyro.precession`, `bh.shadow_diameter` | `gravity/*` | derived | = status quo (general relativity), borrowed | P1–P4, Lovelock |
-| `gw.speed`, `gw.potential_delay`, `binary.orbital_decay`, `binary.post_keplerian`, `freefall.self_gravity`, `gravity.constant_drift`, `gravity.preferred_frame` | `dynamics/*` | derived | = status quo, borrowed | P1–P5 |
-| `orbit.anomalous_acceleration` | `dynamics/solar-system-extra-acceleration` | postulated | the status quo's Λ term plus P6's spherical excess around an isolated Sun, g_N e^(−√(g_N/a₀)), which at Saturn is zero to machine precision: = status quo. That is true only of an isolated Sun; in the Galaxy's field P6 also gives a quadrupole, which is the next row | P3, P6 |
-| `orbit.external_field_quadrupole`, `binary.internal_acceleration_ratio` | `dynamics/saturn-external-field-quadrupole` (counted); `galaxies/wide-binaries-chae2023`, `-banik2024` (shown) | postulated | the quadrupole: **own** calculation from P6's density (the result is MOND's integral in its quasi-linear form with a₀ from Λ), **FAIL** 7.6σ. The binaries: `mond`'s flux integral, borrowed, with this row's a₀: TENSION (Chae), **FAIL** (Banik et al.) | P6 |
-| `orbit.distance_from_period`, `gravity.surface_fall_from_orbit` | `mechanics/principia-third-law`, `mechanics/moon-test` | derived | = status quo (the Newtonian limit; Newton's calculation), borrowed | P1–P3 |
-| `lorentz.*`, `gw.polarization_content` | `lorentz/*` | derived | = status quo, borrowed | P2, P4 |
-| `freefall.eotvos_parameter` | `lorentz/free-fall-universality` | postulated | = status quo, borrowed | P4 |
-| `light.annual_aberration`, `em.propagation_delay` | `electromagnetism/stellar-aberration-1729`, `hertz-wave-speed-air` | derived | = status quo (special relativity), borrowed | P2, P4 |
-| `light.moving_medium_fringe_shift` | `electromagnetism/fizeau-drag-1886` | derived | = status quo; its calculation written again here and declared `same_physics_as` | P2, P4 |
-| `cosmo.distance_modulus`, `cosmo.distance_modulus_absolute`, `cosmo.bao`, `cosmo.bao_absolute`, `cosmo.hubble_rate`, `cosmo.cmb_acoustic_scale`, `cosmo.cmb_temperature` | `cosmology/*` | fitted (Ω_m, H₀) | = status quo (flat ΛCDM), borrowed | P1–P3, P5 |
-| `cosmo.primordial_spectrum` | `cosmology/planck2018-primordial` | derived given N | = `starobinsky-inflation`; this directory's code | P7 |
-| `galaxy.rotation_curve`, `galaxy.radial_acceleration`, `galaxy.tully_fisher`, `lensing.galaxy_acceleration` | `galaxies/*`, among them `galaxies/kmos3d-peak-speed` (through `galaxy.tully_fisher`, unchanged) | postulated; the law was fitted to SPARC by its authors | **own** (MOND's function with a₀ from Λ) | P5, P6 |
-| `lensing.mass_ratio` | `galaxies/slacs-light-vs-matter` | derived | = status quo and every metric theory (the ratio is 1) | P1–P4 |
-| `gravity.yukawa_strength` | `gravity/short-range-inverse-square` | derived given N | **own** calculation: P7's Yukawa term, strength 1/3, range 6.0 × 10⁻²⁹ m (1.3 × 10⁻²⁴ to 2.7 × 10⁻³³ m for N = 50 to 60). The answer at the ranges asked is 0, = status quo: a pass by distance | P7 |
-| `gw.dispersion_amplitude`, `binary.orbital_decay_from_masses` | `dynamics/gw-graviton-mass`, `dynamics/pulsar-white-dwarf-orbital-decay` | derived | = status quo, borrowed: imports, not results (P7's scalar leaves the tensor waves alone and is too heavy to be radiated by an orbit) | P1–P4 |
-| `cosmo.time_dilation` | `cosmology/supernova-time-dilation`, `cosmology/supernova-spectral-aging` | derived | = status quo, borrowed: an import (null rays of the Robertson–Walker metric) | P1–P5 |
-| `cosmo.surface_brightness_dimming` | `cosmology/tolman-surface-brightness` (shown) | derived | = status quo, borrowed. The (1 + z)⁴ law is the metric's; the fading of the stars is not computed by the lender or by this row: the midpoint the eval offers is taken unchanged and sets the verdict | P1–P5 |
-| `bell.correlations`, `bell.ch_ratio`, `bell.correlation_scan`, `ghz.fourth_correlation` | `quantum/*` | derived (Bell's theorem cited) | = `local-hidden-variables`, borrowed; **FAIL** | P1–P5, free settings |
-| `photon.delayed_choice_interferometer` | `quantum/delayed-choice-single-photon-2006` | derived | = `semiclassical-radiation`; this directory's code; **FAIL** | P4 |
-| `photon.pulsed_coincidence_ratio` | `quantum/photon-antibunching-quantum-dot` (shown); `quantum/hong-ou-mandel-quantum-dot` declined (P1–P7 have no emitter and fix no phase between successive pulses; with unrelated phases a classical wave gives 1/2, which would fail) | derived | = `semiclassical-radiation`, borrowed; **FAIL** | P4 |
-| `cosmo.dark_energy_density` | `cosmology/dark-energy-density` | — | out of scope: Λ is a constant of the medium and is fitted | — |
-| `gravity.body_mean_density` | `mechanics/cavendish-earth-density-1798` | — | out of scope: G is consumed | — |
-| `em.force_law_exponent`, `em.light_speed_from_units_ratio`, the black body, cathode rays, the photoelectric and Compton effects, magnetism by rotation, contact charging, gamma-ray spectra | the rest of `electromagnetism/*`, `radiation/*` | — | out of scope: no electric charge, no electromagnetic field of its own, no quantum of light | — |
-| `atom.*`, `constants.*`, `xray.k_alpha`, `atomic_beam.magnetic_splitting` | `atomic/*` and related | — | out of scope: no ħ, no charge, no spin (0.4 answered seven of these with imported postulates) | — |
-| `nucleus.*`, `nn.np_total_cross_section` | `nuclear/*`, alpha decay | — | out of scope: no nuclear scale can be made of G, Λ and ℓ (0.4 borrowed the liquid drop) | — |
-| everything in `particle/*` | | — | out of scope: no quantum field, weak interaction, colour or spectrum | — |
-| `phase.coexistence_slope`, `fluid.sound_speed`, `gas.sound_speed`, Brownian motion, a glass, a superfluid | `matter/*`, `mechanics/sound-speed-air` | — | out of scope: thermodynamics and molecules are not made of these postulates (0.4 borrowed two identities) | — |
-| `constants.alpha_drift`, `matter.net_charge`, `hall.plateau_resistance_difference`, `gas.refractivity`, `gas.refractivity_extrapolation`, `dielectric.*` | `lorentz/fine-structure-drift`, `particle/neutrality-of-matter-sf6`, `electromagnetism/quantum-hall-graphene-gaas-2011`, four optics evals of `matter/*` | — | out of scope: no electric charge, so no α whose drift could be stated, no statement that the charges of matter cancel, no carriers, no bound charges that refract. "No drift" and "neutral" would be the status quo's answers, not consequences of P1–P7 | — |
-| `collapse.spontaneous_radiation_counts` | `quantum/collapse-radiation-gran-sasso` | — | out of scope: no wave function, no collapse, no charged matter that could radiate. "No spontaneous radiation" would be quantum mechanics' answer | — |
-| `proton.decay_signal_events`, `muonic_atom.lamb_shift` | `particle/proton-decay-superkamiokande`, three muonic-atom evals of `atomic/*` | — | out of scope: no proton and no particle spectrum (the decay is neither forbidden nor predicted); no ħ, charge or spin | — |
-| `cosmo.primordial_helium`, `cmb.monopole_spectrum` | `cross/primordial-helium`, `cosmology/cmb-spectrum-firas` | — | out of scope: an expansion history and no nuclei, weak interaction or neutron; Planck's law needs a quantum of light (the cooling of the radiation is borrowed, its spectrum is not claimed) | — |
-| `matterwave.newton_constant` | `cross/big-g-matter-wave` | — | out of scope: the pull is gravity, which the model has, read as the phase of a matter wave, which it has not. A second cross-sector question it cannot answer | — |
-| `cosmo.surface_brightness_matched_pairs` | `cosmology/tolman-uv-surface-brightness` (shown) | — | out of scope: needs the size evolution of disc galaxies, which is galaxy formation (the status quo declines for the same reason) | — |
-| `star.white_dwarf_radius` | `cross/white-dwarf-mass-radius` (a slot without data) | — | out of scope: gravity and no quantum matter. The board's first cross-sector question, and the model cannot answer it. | — |
+| `galaxy.rotation_curve`, `galaxy.radial_acceleration`, `galaxy.tully_fisher`, `lensing.galaxy_acceleration` | `galaxies/*` (SPARC, KiDS, the lensing reductions, `kmos3d-peak-speed`) | postulated; the law was fitted to SPARC by its authors | own: McGaugh's function with a₀ from Λ | P5, P6 |
+| `lensing.mass_ratio` | `galaxies/slacs-light-vs-matter` | derived | own code; the ratio is 1, every metric theory's twin | P1–P4 |
+| `orbit.external_field_quadrupole` | `dynamics/saturn-external-field-quadrupole` (counted) | postulated | own integral of P6's density; **FAIL** 7.6σ | P6 |
+| `orbit.anomalous_acceleration` | `dynamics/solar-system-extra-acceleration` | postulated | own: the tension's push Λc²r/3 plus P6's spherical excess about an isolated Sun (zero at Saturn). Until 0.5 the tension term was read from the status quo's module | P3, P6 |
+| `cosmo.primordial_spectrum` | `cosmology/planck2018-primordial` | derived given N | own slow roll on the R² potential; twin of `starobinsky-inflation` | P7 |
+| `gravity.yukawa_strength` | `gravity/short-range-inverse-square` | derived given N | own: strength 1/3, range 6.0 × 10⁻²⁹ m; 0 at the ranges asked, twin of general relativity's zero | P7 |
+| `photon.delayed_choice_interferometer` | `quantum/delayed-choice-single-photon-2006` (shown) | derived | own: a classical wave (α = 1); twin of `semiclassical-radiation`; **FAIL** | P4 |
+| the field of one body, the Newtonian limit, waves and binaries, Ġ and the preferred frame (`orbit.*`, `light.deflection`, `light.shapiro_delay`, `clock.*`, `gyro.*`, `bh.*`, `gw.*`, `binary.orbital_decay*`, `binary.post_keplerian`, `freefall.*`, `gravity.constant_drift`, `gravity.preferred_frame`) | `gravity/*`, `dynamics/*`, `mechanics/moon-test`, `mechanics/principia-third-law` | — | **TODO**: the medium's equations of motion (Einstein's, by Lovelock) solved in this directory | P1–P4 |
+| `lorentz.*`, `gw.polarization_content`, `freefall.eotvos_parameter` | `lorentz/*` | — | **TODO**: the null tests from P2 and P4, written here for each apparatus | P2, P4 |
+| `light.annual_aberration`, `em.propagation_delay`, `light.moving_medium_fringe_shift` | `electromagnetism/stellar-aberration-1729`, `hertz-wave-speed-air`, `fizeau-drag-1886` | — | **TODO**: kinematics of light on the one cone, written here | P2, P4 |
+| `cosmo.distance_modulus*`, `cosmo.bao*`, `cosmo.hubble_rate`, `cosmo.cmb_acoustic_scale`, `cosmo.cmb_temperature`, `cosmo.time_dilation`, `cosmo.surface_brightness_dimming` | `cosmology/*` | — | **TODO**: the expansion of the medium integrated here; a sound horizon needs a photon–baryon plasma the postulates do not describe | P1–P5 |
+| `binary.internal_acceleration_ratio` | `galaxies/wide-binaries-*` (shown) | — | **TODO**: P6's flux integral about the pair, written here | P6 |
+| `bell.*`, `ghz.fourth_correlation`, `photon.pulsed_coincidence_ratio` | `quantum/*` | — | **TODO**, stating the FAIL: local fields cannot exceed the local bounds; a classical wave gives a coincidence ratio of at least 1 | P1–P5 |
+| everything in `atomic/*`, `nuclear/*`, `particle/*`, `radiation/*`, `matter/*`, the rest of `electromagnetism/*`, `cosmology/dark-energy-density`, `cosmology/cmb-spectrum-firas`, `cross/*`, `mechanics/cavendish-earth-density-1798`, `mechanics/sound-speed-air`, `lorentz/fine-structure-drift` | | — | out of scope, each with its reason (`modules/out_of_scope.py`; unchanged from 0.5) | — |
 
 Why static fields spread in three dimensions (the question `electromagnetism/inverse-square-*` puts
 to a "4D" medium): P1 makes one of the four directions time-like, so a static field fills three. The
 model's own static field, gravity, is then inverse-square at second-gradient order (tested by
-`gravity/*` and the two mechanics cells); P7 adds a Yukawa term of strength 1/3 and range √6 ℓ = 6.0 × 10⁻²⁹ m,
+`gravity/*` and the two mechanics cells, TODOs since 0.6); P7 adds a Yukawa term of strength 1/3 and range √6 ℓ = 6.0 × 10⁻²⁹ m,
 computed from the e-folds behind the tilt and answered on `gravity/short-range-inverse-square` (see
 "P7 in the laboratory" under the postulates; up to 2026-12-15 21:03 PST this paragraph gave only an
 estimate from memory and ℓ was not computed). For electric charges the
@@ -364,12 +385,15 @@ model has no answer because it has no charge.
 ## Honest accounting
 
 - **In its gravity sector this model is general relativity.** P1 to P3 are a continuum-mechanics
-  reading of diffeomorphism invariance and Lovelock's theorem. Every gravity eval is passed or failed
-  exactly as general relativity passes or fails it, with general relativity's code.
+  reading of diffeomorphism invariance and Lovelock's theorem. Up to 0.5 every gravity eval was passed
+  or failed exactly as general relativity passes or fails it, with general relativity's code. Since 0.6
+  those cells are TODOs: the row has not solved its own equations in its own terms, and running another
+  row's solutions is not a result of the medium.
 - **P4 assumes what a microscopic theory would have to prove**: that every excitation sees the same
   light cone. Condensed-matter analogues generically give each species its own speed.
-- **P5 is the statement that cold dark matter exists**, with the medium's name on it. It reproduces
-  ΛCDM's expansion and does not improve on it. The two numbers are fitted to the
+- **P5 is the statement that cold dark matter exists**, with the medium's name on it. Its expansion
+  would be ΛCDM's and would not improve on it; since 0.6 the row does not compute it (TODO) and keeps
+  Ω_m and H₀ only for Λ, and through Λ for a₀ and for P7's range. The two numbers are fitted to the
   same data, and the cells say in-sample. The radiation term of the expansion uses the black-body law
   at the measured temperature (the constants ħ and k_B, through the status quo's module) and the
   Standard Model's count of neutrino species (N_eff = 3.046): two imports inside the cosmology cells
@@ -402,6 +426,12 @@ model has no answer because it has no charge.
 
 Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone, without probes
 (a run with probes an hour earlier gave the same verdicts), read from `results/fluid4d/`; numbers for other rows are from their last results on this machine.
+
+**At 0.6** items 1 (Bell), 6 (most answers another row's), 7 (the Hubble tension, an expansion cell), the
+wide binaries of item 10 and item 11 (one emitter) are about cells that are TODOs now: the failures and
+the borrowing they describe are no longer scored, and the TODO reasons of the Bell, GHZ and antibunching
+cells state the FAIL. Items 2 to 5, 9 and the quadrupole of item 10 are about cells the row still
+answers, with the same numbers.
 
 1. **The model fails every Bell test on the board** (section above). Four counted FAILs. The fifth
    counted FAIL is item 10.
@@ -517,6 +547,19 @@ Numbers are from the last run of 2026-12-16 (UTC) at version 0.5, this row alone
     (`quantum/photon-antibunching-quantum-dot`, an uncounted eval). A shown FAIL; the counted tallies above do not change.
 
 ## Changelog
+
+**0.6, narrowed to what the medium computes itself (2026-12-20).** Tom's rule for turn 5: no row may be
+several theories used together, and a theory's scope widens only where its core concept earns it
+([docs/DECOMPOSITION.md](../../docs/DECOMPOSITION.md)). Removed: every `borrows:` (the status quo's gravity,
+dynamics, Lorentz, mechanics, cosmology, time-dilation, Tolman and history modules; `mond`'s external-field
+integral; `local-hidden-variables`' local-realism module; `semiclassical-radiation`'s coincidences) and the one
+retyped copy (Fizeau's drag, `same_physics_as: status-quo`). The 41 observables they answered are TODOs with
+what the row would need (`modules/todo.py`); no new physics code was written to replace them. The tension term
+of the Saturn cell is now computed from the medium's own Λ (the same number). The fixture `_patchwork` is
+deleted. No postulate, parameter or charge changed. On one run without probes, before and after: 61 → 15
+evals answered (counted: 43 → 8), firm passes 44 → 6 (counted: 34 → 4), FAILs 9 → 3 (counted: 5 → 1, the
+quadrupole), description length 144,858 → 69,474 bits, imported share of code 56% → 0%. Cell by cell:
+[docs/NARROWING.md](docs/NARROWING.md).
 
 **0.5, the board grew: every eval answered or declined in words (2026-12-15, 21:00 to 21:30 PST; no
 version change, no parameter).** About twenty evals had landed since the row's last maintainer left,

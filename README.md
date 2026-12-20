@@ -60,7 +60,7 @@ strict test is a χ² test with the answer taken as exact: by default a pass up 
 between. From top to bottom:
 
 - **What this run shows**: two sentences, then a short table (three blessed theories, each alone: general relativity,
-  ΛCDM and the Standard Model; string theory; `_patchwork`, the control; `fluid4d`, the continuum model built here;
+  ΛCDM and the Standard Model; string theory; `fluid4d`, the continuum model built here;
   `asymmetric-tensor-fork`; the model it forks, as extracted) with seven numbers each:
   answers, firm passes, of them its own, fails, neither, out of scope, and cost in thousands of bits (kbit). Under it,
   one line on the blessed column: how many counted evals the blessed theories pass firmly between them, and which of
@@ -177,8 +177,7 @@ What is on it:
   `fluid4d`, built here by invalidation, with its failed drafts kept on the board
   ([journal/0004](journal/0004-a-continuum-model-by-invalidation.md)).
 - **Fixtures**: `_noise` (the floor of every eval), `_oracle` (a lookup table of the answers, the
-  ceiling and the reference cheat), `_patchwork` (published rows stapled together with no idea behind them:
-  the control for `fluid4d`, and where a union lands), and the red team's cheats (`theories/_cheat_*`,
+  ceiling and the reference cheat), and the red team's cheats (`theories/_cheat_*`,
   [redteam/](redteam/)).
 
 ## What the board says about unification
@@ -204,14 +203,14 @@ interferometer. A union of sector theories can also borrow the finished calculat
 the cell as the status quo's. What the three add is a place where a row must connect its sectors before it may
 answer at all.
 
-`fluid4d`, the continuum model built here, has no firm pass of its own and 5 fails. Of its 36 firm passes, 32 are
-run from the status quo's code and the other four repeat a published answer. It fails three Bell tests and
-a GHZ test, as any local model does, and it is one. It fails `dynamics/saturn-external-field-quadrupole`: the one
-postulate that is the model's own gives the Sun a quadrupole 7.6σ above Cassini's bound, and nothing in that
-postulate is left to adjust (its scale is tied to the cosmological constant). The control `_patchwork`,
-published rows stapled together with no idea behind them, does slightly better on both axes: 37 firm passes for
-132 kbit against 36 for 145. The model has 7 postulates (11 on the last board) and 6 parameters (18); that made
-it shorter to state and did not earn it a pass. The Bell fails are not a gap to be filled later: a local field on
+`fluid4d`, the continuum model built here, was narrowed in turn 5 to what it computes itself (version 0.6,
+[NARROWING.md](theories/fluid4d/docs/NARROWING.md)). Up to 0.5 it had 36 firm passes, 32 of them run from the
+status quo's code, and its control `_patchwork` (now deleted) stapled the same sectors for less. At 0.6 it answers
+8 counted evals, all from its own code: four firm passes, every one a twin of a published answer, and one FAIL of
+its own, `dynamics/saturn-external-field-quadrupole`: the one postulate that is the model's own gives the Sun a
+quadrupole 7.6σ above Cassini's bound, and nothing in that postulate is left to adjust (its scale is tied to the
+cosmological constant). General relativity, the ΛCDM expansion and the Bell tests are TODOs: the postulates claim
+them and the row has not computed them itself. The Bell TODOs are not a gap to be filled later: a local field on
 spacetime cannot pass those evals. The continuum theory that does is the pilot wave of de Broglie and Bohm, which is
 non-local and lives in configuration space.
 
