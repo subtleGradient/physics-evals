@@ -393,8 +393,9 @@ def exact_matches(evaluation, answers):
     An honest prediction misses a measurement by about its error, since the measurement itself is off by that much;
     it lands within a thousandth of a sigma about once in a thousand numbers.  A copied number lands there every
     time.  The error is the measurement's combined with the theory's own stated uncertainty, if it states one:
-    a theory that claims one per cent and agrees to one part in a million is carrying the digits.  Zero targets
-    (nulls) and integer targets (counts, quantum numbers) are left out: a theory may well know those exactly."""
+    a theory that claims one per cent and agrees to one part in a million is carrying the digits.  Null results
+    (central values within their error of zero) and integer targets (counts, quantum numbers) are left out: a
+    theory may well know those exactly."""
     considered = exact = 0
     for case in evaluation.cases:
         answer = answers.get(case["id"], {})
@@ -414,7 +415,10 @@ def exact_matches(evaluation, answers):
                     sigma = np.sqrt(sigma ** 2 + stated ** 2)
                 except Exception:
                     pass
-            keep = (target != 0) & (target != np.round(target)) & np.isfinite(sigma) & (sigma > 0)
+            measured = np.sqrt(np.diag(np.asarray(scoring.case_covariance(case, name, target), dtype=float)))
+            # A null result (a central value within its own error of zero) is hit by answering zero; an integer by
+            # counting.  Neither is a measured digit to copy.
+            keep = (np.abs(target) > measured) & (target != np.round(target)) & np.isfinite(sigma) & (sigma > 0)
             considered += int(keep.sum())
             exact += int(np.sum(np.abs(prediction[keep] - target[keep]) <= EXACT_SIGMA * sigma[keep]))
     return {"considered": considered, "exact": exact}
