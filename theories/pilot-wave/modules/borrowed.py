@@ -3,4 +3,4 @@ particles' positions are distributed as |psi|^2 ('quantum equilibrium').  For th
 of evals/quantum that is all that is measured, so the answers are the quantum ones, borrowed and declared."""
 from pe_theory import borrow
 
-borrow("status-quo", "modules/quantum_foundations.py")
+borrow("quantum-theory", "modules/quantum_foundations.py")

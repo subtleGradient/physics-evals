@@ -5,8 +5,8 @@ experiments of evals/quantum superpose polarizations of photons, spin states of 
 paths of one photon.  In none of them do the branches differ in where mass is: a photon has no rest
 mass, and two spin states of an atom have the same mass density.  The collapse term vanishes and the
 model's equation is the Schroedinger equation.  The answers are quantum theory's, borrowed from
-theories/status-quo and declared; nothing the model adds is tested by those cells.
+theories/quantum-theory (the row this one extends) and declared; nothing the model adds is tested by those cells.
 """
 from pe_theory import borrow
 
-borrow("status-quo", "modules/quantum_foundations.py")
+borrow("quantum-theory", "modules/quantum_foundations.py")

@@ -1,6 +1,9 @@
 name: csl
 version: "0.1"
 kind: alternative
+scope: [quantum]
+tags: [research, domain:quantum, era:1975-today]
+extends: quantum-theory
 summary: >
   Continuous spontaneous localization (Ghirardi, Pearle and Rimini 1990) with white noise and its standard
   parameters, as set out in the review by Bassi et al. (arXiv:1204.4325, on this machine): a noise field
@@ -9,7 +12,7 @@ summary: >
   same noise shakes charged particles, which then radiate.  The row's own cell is that radiation on
   quantum/collapse-radiation-gran-sasso: about 0.01 counts in the germanium experiment, far below what it
   can see.  On the Bell, GHZ and delayed-choice evals the model is quantum theory (borrowed from
-  status-quo and shown as borrowed).  Everything else is out of scope.  See csl-adler for the same model
+  quantum-theory, the row it extends, and shown as borrowed).  Everything else is out of scope.  See csl-adler for the same model
   with the collapse rate raised by nine orders of magnitude.
 command: [python3, main.py]
 constants: [e, hbar, epsilon_0, m_p, c]
@@ -24,7 +27,7 @@ parameters:
     status: postulated
     note: "r_C, the correlation length of the noise: 'r_C ~ 10^-7 m' (arXiv:1204.4325, Eq. 19, p.31; 10^-5 cm on p.48 and p.53)"
 borrows:
-  status-quo: [modules/quantum_foundations.py]
+  quantum-theory: [modules/quantum_foundations.py]
 observables:
   collapse.spontaneous_radiation_counts:
     status: postulated
@@ -40,34 +43,34 @@ observables:
       it with X-ray data at keV energies; the use at 1 to 3.8 MeV with nuclei as single charges is ours
   bell.correlations:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): spin states of trapped atoms have the same mass density"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
   bell.ch_ratio:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): polarization states of photons carry no mass density"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
   bell.correlation_scan:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): polarization states of photons"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
   photon.delayed_choice_interferometer:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): two paths of one photon, which has no rest mass"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
   ghz.fourth_correlation:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): polarization states of photons"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
 claims:
   source: "A. Bassi et al., Models of wave-function collapse, underlying theories, and experimental tests, arXiv:1204.4325 (~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse/rev__1204.4325.pdf; pages of that PDF); 'ftl' and 'entanglement' are our reading"
   ftl: unspecified

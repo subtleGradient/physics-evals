@@ -1,12 +1,15 @@
 name: diosi-penrose
 version: "0.1"
 kind: alternative
+scope: [quantum]
+tags: [research, domain:quantum, era:1975-today]
+extends: quantum-theory
 summary: >
   Gravity-related collapse of the wave function (Diosi 1987-89, Penrose 1996): a superposition of two
   different mass distributions is unstable and decays in a time hbar / Delta_E, with Delta_E the
   gravitational self-energy of the difference, the mass density being smeared over a length R0.  For
   atoms and photons the effect vanishes, so on the quantum pack the model answers as quantum theory does
-  (borrowed from status-quo and shown as borrowed).  Its own consequence is a diffusion of all matter
+  (borrowed from quantum-theory, the row it extends, and shown as borrowed).  Its own consequence is a diffusion of all matter
   and, from charged matter, a faint radiation, with a rate proportional to 1/R0^3.  That was measured
   underground at Gran Sasso (Donadi et al. 2021, on this machine): the bound R0 > 0.54e-10 m excludes
   Penrose's parameter-free choice of R0 (the spread of the nuclear wave function, 0.05e-10 m in
@@ -16,7 +19,7 @@ command: [python3, main.py]
 constants: []
 parameters: []
 borrows:
-  status-quo: [modules/quantum_foundations.py]
+  quantum-theory: [modules/quantum_foundations.py]
 claims:
   source: "S. Donadi, K. Piscicchia, C. Curceanu, L. Diosi, M. Laubenstein and A. Bassi, Underground test of gravity-related wave function collapse, arXiv:2111.13490, and A. Bassi et al., Models of wave-function collapse, underlying theories, and experimental tests, arXiv:1204.4325 (both in ~/Uploads/01b_arxiv-outsider-toes/diosi-penrose-collapse); page numbers are of the first PDF"
   ftl: unspecified
@@ -32,34 +35,34 @@ claims:
 observables:
   bell.correlations:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["Delta_E = 0 when the branches do not differ in mass distribution (Eqs. 1-2 of arXiv:2111.13490): spin states of trapped atoms"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
   bell.ch_ratio:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["Delta_E = 0: polarization states of photons carry no mass density"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
   bell.correlation_scan:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["Delta_E = 0: polarization states of photons"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
   photon.delayed_choice_interferometer:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["Delta_E = 0: two paths of one photon"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
   ghz.fourth_correlation:
     status: derived
-    borrows: status-quo
+    borrows: quantum-theory
     module: modules/microscopic.py
     from: ["Delta_E = 0: polarization states of photons"]
-    note: identical to the status quo's answer
+    note: identical to quantum theory's answer
 references:
   - "S. Donadi et al., Nature Physics 17, 74 (2021), arXiv:2111.13490 (on this machine)"
   - "A. Bassi, K. Lochan, S. Satin, T. P. Singh and H. Ulbricht, Rev. Mod. Phys. 85, 471 (2013), arXiv:1204.4325 (on this machine)"
