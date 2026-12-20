@@ -58,8 +58,8 @@ share was typed into the manifest, and the manifest must be corrected.
 
 ## Tallies
 
-- 150 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
-- No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
+- 150 rows declare claims; 2 do not (asymmetric-tensor, asymmetric-tensor-tables).
+- No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
   frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
   here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
   asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.

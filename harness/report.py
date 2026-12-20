@@ -19,7 +19,7 @@ def _load():
 
 # The columns of the small picture: three blessed theories, the continuum models and their drafts, and the
 # two fixtures every eval is calibrated against.  Names that do not exist are skipped.
-HEADLINE = ["general-relativity", "lambda-cdm", "standard-model", "fluid4d", "fluid3d-river", "fluid3d-sink", "asymmetric-tensor", "asymmetric-tensor-isotropic",
+HEADLINE = ["general-relativity", "lambda-cdm", "standard-model", "fluid4d", "fluid3d-river", "fluid3d-sink", "asymmetric-tensor",
             "mond", "verlinde-emergent", "superfluid-dark-matter", "einstein-aether", "newton", "_noise", "_oracle"]
 
 

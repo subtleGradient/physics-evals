@@ -27,7 +27,7 @@ susy-mssm susy-mssm-tree teves tired-light tribimaximal-mixing verlinde-emergent
 
 # The extraction of the collaborator's theory (the frozen row and its two variants) carries no block: the table says
 # that this is deliberate.  Any other row without a block is printed as 'no claims block'.
-NO_BLOCK_BY_DESIGN = ["asymmetric-tensor", "asymmetric-tensor-isotropic", "asymmetric-tensor-tables"]
+NO_BLOCK_BY_DESIGN = ["asymmetric-tensor", "asymmetric-tensor-tables"]
 
 # Rows whose typed shares follow from declared parameters; the script recomputes them and says so in the file.
 FLAT_LCDM = ["lambda-cdm",           # turn 5: string-theory, loop-quantum-gravity, lqg-linear-dispersion and

@@ -1,7 +1,7 @@
 # Gravity pack (evals/gravity): the static field of one body.  Owner: pk-gravity.  No parameters.
 # The metric is the line element ds^2 = -alpha_s^2 c^2 dt^2 + alpha_s^-2 dr^2 + r^2 dOmega^2 that the Cheat Sheet,
 # Cavitation Mechanics, Nuclear Geometry and the CLE Preprint print; the Cartesian matrix of the Preprint's
-# Section 3.1 and of the Lean library is theories/asymmetric-tensor-isotropic.
+# Section 3.1 and of the Lean library was the row asymmetric-tensor-isotropic (deleted in turn 5, after #127).
 # 'stated: false' marks the observables for which the manuscripts print no number and no formula: those
 # answers are consequences drawn in this repository from the printed metric.
 # 2026-12-16: the author chose this line element as the canonical central-field metric, with r the areal radius,

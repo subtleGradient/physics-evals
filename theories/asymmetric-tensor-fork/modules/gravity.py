@@ -26,8 +26,8 @@ implements the line element above, in which r is the areal radius; with
 alpha_s^2 = 1 - 2GM/(r c^2) it is the Schwarzschild solution.  The other form,
 the Cartesian matrix diag(-alpha_s^2, 1/alpha_s^2, 1/alpha_s^2, 1/alpha_s^2)
 of the Preprint's Section 3.1 (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L181-L186, matrix at #L199-L204) and of
-the Lean library, is theories/asymmetric-tensor-isotropic, which borrows
-isotropic_metric from this file.
+the Lean library, was the row asymmetric-tensor-isotropic (deleted in turn 5
+after the author retired that reading in #127); isotropic_metric is kept here.
 
 The author draws no perihelion advance, no shadow size, no delay for a ray
 passing a mass and no gyroscope precession from either form.  The numbers
