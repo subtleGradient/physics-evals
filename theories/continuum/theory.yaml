@@ -1,0 +1,84 @@
+name: continuum
+version: "0.1"
+kind: continuum
+built_here: true
+tags: [fringe, built-here, domain:quantum, era:1975-today]
+scope: [quantum]
+summary: >
+  Entanglement as one continuous elastic medium.  The systems that a source or a herald prepares together are
+  the ends of one string (two systems) or of one junction of legs (more); an analyser is a boundary that lets
+  its end move along one of two perpendicular directions.  The preparation leaves a coupling energy that is
+  linear in the displacement of each end (for a string: its net deformation gradient; a singlet is a quarter
+  turn of the director, Psi+ a mirror, a|HH>+b|VV> a stretch), and the share of events through a set of
+  ports is the share of that energy they carry.  Discrete results come from a hidden phase read by its sign,
+  sampled by projected displacement and fixed by both ends of the medium at once (a two-time boundary value,
+  as in Hamilton's principle): the measurement-independence premise of Bell's theorem is the one given up.
+  Its numbers on these evals are quantum theory's, derived here from the medium; what it adds is a mechanism,
+  the families it excludes, and predictions that quantum theory does not make.  See README.md.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "our own postulates (README.md); built in this repository from the hypothesis in the owner's challenge (2026-12-20)"
+  ftl: forbidden
+  ftl_note: >
+    nothing travels outside the light cone.  The medium runs from each measurement back to the preparation
+    (the herald or the source) and forward to the other measurement; its configuration is fixed by all its
+    boundaries at once, the later ones included.  No signal can use this: the projected-displacement measure
+    is unchanged by turning the hidden phase half a turn, which flips one end's result, so each end's results
+    are even whatever the other end does (derivations/01)
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  entanglement_note: >
+    an entangled group is one continuous medium, not separate systems with instructions.  The correlations come
+    from configurations of that medium weighted by what happens at all of its ends, including ends that are
+    measured after the preparation (retrocausal in the sense of Costa de Beauregard, Price and Wharton)
+  unseen:
+    - {name: "the medium joining an entangled group, from its preparation to its measurements (one string or junction per group)", share_of_energy_budget: null}
+    - {name: "the hidden phase at each end, read by its sign", share_of_energy_budget: null}
+  untested_predictions:
+    - >
+      Analog margins are correlated across the two sites.  If a read-out's analog response (time to
+      ionisation, pulse height) grows with the projected displacement |cos(phi - 2a)| of the hidden phase, the
+      two sites' analog responses in one event are correlated in a way that depends on the settings: under the
+      projected-displacement measure the correlation of the two margins is about +0.19 at equal settings and
+      about -0.17 at perpendicular ones (derivations/04).  Quantum theory says the analog response depends on the
+      local result and local noise only.  Decided by an event-ready Bell test that keeps each read-out's raw
+      analog trace; the Munich files keep only the bits.
+    - >
+      Psi- and Psi+ events of one run share one intact fraction: a string is intact or not before any analyser
+      acts, so the four correlators of every setting pair carry one common contrast and the Psi+ sample's
+      contrast equals the Psi- sample's (Munich 2016: 0.78 and 0.78 within errors, derivations/05).  Quantum
+      theory allows the two heralded states different fidelities.  Decided by more events per state.
+observables:
+  bell.correlations:
+    status: derived
+    module: modules/bell.py
+    from: [C1, C2, C3, "A1: intact fraction V and a turn eta of the second laboratory's axes, fitted to the calibration sample"]
+    note: two numbers drawn from the calibration (V, eta); the same two that quantum theory draws
+  bell.ch_ratio:
+    status: derived
+    module: modules/bell.py
+    from: [C1, C2, C3, "A1 (the source's measured visibility as the intact fraction)", "A2: detectors click with their measured efficiency whatever the hidden phase"]
+    note: the state is a stretched string; nothing is fitted
+  bell.correlation_scan:
+    status: derived
+    module: modules/bell.py
+    from: [C1, C2, C3, "A1: one intact fraction for all four curves"]
+    note: five numbers drawn from the calibration rows (turn per volt, three orientations, one intact fraction); quantum theory draws eight
+  ghz.fourth_correlation:
+    status: derived
+    module: modules/bell.py
+    from: [C1, C2, C3, "A1: one intact fraction, from the three given products"]
+    note: a four-leg junction with a quartic coupling
+  photon.pulsed_coincidence_ratio: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  photon.delayed_choice_interferometer: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  interference.higher_order_term: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  interference.talbot_lau_relative_contrast: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  contextuality.square_product: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  collapse.spontaneous_radiation_counts: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+references:
+  - "J. Degorre, S. Laplante and J. Roland, Simulating quantum correlations as a distributed sampling problem, Phys. Rev. A 72, 062314 (2005): the same measure on the sphere (from memory)"
+  - "M. J. W. Hall, Local deterministic model of singlet state correlations based on relaxing measurement independence, Phys. Rev. Lett. 105, 250404 (2010) (from memory)"
+  - "K. B. Wharton and N. Argaman, Colloquium: Bell's theorem and locally mediated reformulations of quantum mechanics, Rev. Mod. Phys. 92, 021002 (2020) (from memory)"
+  - "N. Gisin and B. Gisin, A local hidden variable model of quantum correlation exploiting the detection loophole, Phys. Lett. A 260, 323 (1999) (from memory)"
