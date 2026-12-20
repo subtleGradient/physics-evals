@@ -35,7 +35,7 @@
   region: west
   sources: ["https://arxiv.org/abs/1011.1232"]
   blocker: "Vainshtein screening makes solar-system predictions a nonlinear calculation; an implementation needs a numerical solver."
-  invalidated_by: [dynamics/gw-graviton-mass, dynamics/gw170817-speed, cosmology/cmb-acoustic-peaks]
+  invalidated_by: [dynamics/gw-graviton-mass, dynamics/gw170817-speed, cosmology/cmb-acoustic-peak-heights]
 
 - name: hassan-rosen-bimetric
   standing: research
@@ -62,7 +62,7 @@
   region: west
   sources: ["https://doi.org/10.1007/BF01807638", "https://arxiv.org/abs/1710.05877", "https://arxiv.org/abs/1710.05901"]
   blocker: "Horndeski is a family; the row must pick one member. After GW170817 the surviving class has c_T = c; covariant galileons are disfavoured by the ISW effect."
-  invalidated_by: [dynamics/gw170817-speed, cosmology/cmb-acoustic-peaks]
+  invalidated_by: [dynamics/gw170817-speed, cosmology/cmb-acoustic-peak-heights]
 
 - name: dgp-braneworld
   standing: research
@@ -127,7 +127,7 @@
   region: west
   sources: ["https://arxiv.org/abs/1007.0587"]
   blocker: "Extends einstein-cartan (existing row) with a cosmology inside black holes; the cosmological predictions are not stated numerically."
-  invalidated_by: [cosmology/cmb-acoustic-peaks]
+  invalidated_by: [cosmology/cmb-acoustic-peak-heights]
 
 - name: f-t-teleparallel
   standing: research
@@ -181,7 +181,7 @@
   region: east
   sources: ["https://arxiv.org/abs/2105.09304", "https://arxiv.org/abs/2209.04055"]
   blocker: "Critics argue the field equations do not fix the solution (Clement and Nouicer 2024); the row would have to state its extra condition. Critique URL not located yet."
-  invalidated_by: [galaxies/sparc-rotation-curves, galaxies/bullet-cluster-offset]
+  invalidated_by: [galaxies/sparc-rotation-curves, galaxies/bullet-cluster-2006]
   notes: "Harada (Japan), 2021."
 
 - name: shape-dynamics
@@ -200,7 +200,7 @@
   region: west
   sources: ["https://arxiv.org/abs/0912.0790"]
   blocker: "A relativistic completion of mond (existing row); its cosmology is not worked out to the level of an eval."
-  invalidated_by: [galaxies/bullet-cluster-offset, cosmology/cmb-acoustic-peaks]
+  invalidated_by: [galaxies/bullet-cluster-2006, cosmology/cmb-acoustic-peak-heights]
 
 - name: dipolar-dark-matter
   standing: research
@@ -227,7 +227,7 @@
   region: west
   sources: ["https://arxiv.org/abs/astro-ph/9811018", "https://arxiv.org/abs/gr-qc/9211020"]
   blocker: "The early-universe models make no prediction for late-time evals unless c(t) is specified now; the row must state it."
-  invalidated_by: [lorentz/fine-structure-drift, cosmology/cmb-acoustic-peaks]
+  invalidated_by: [lorentz/fine-structure-drift, cosmology/cmb-acoustic-peak-heights]
 
 - name: dirac-large-numbers-1937
   standing: superseded
@@ -249,7 +249,7 @@
   region: west
   sources: ["https://doi.org/10.1093/mnras/108.3.252", "https://doi.org/10.1093/mnras/108.5.372"]
   blocker: "None for distances (de Sitter expansion, q = -1); the microwave background has no source in it, which the row states as an owned failure."
-  invalidated_by: [cosmology/radio-source-counts, cosmology/cmb-spectrum-firas, cosmology/cmb-acoustic-peaks, nuclear/primordial-deuterium]
+  invalidated_by: [cosmology/radio-source-counts, cosmology/cmb-spectrum-firas, cosmology/cmb-acoustic-peak-heights, nuclear/primordial-deuterium]
 
 - name: quasi-steady-state
   standing: fringe
@@ -258,7 +258,7 @@
   region: global
   sources: ["https://doi.org/10.1086/172761"]
   blocker: "The thermalising iron whiskers and the oscillation period need stated values; the papers give them, an author must type them."
-  invalidated_by: [cosmology/cmb-spectrum-firas, cosmology/cmb-acoustic-peaks]
+  invalidated_by: [cosmology/cmb-spectrum-firas, cosmology/cmb-acoustic-peak-heights]
   notes: "Hoyle, Burbidge and Narlikar (India)."
 
 - name: plasma-cosmology-alfven-klein
@@ -268,7 +268,7 @@
   region: west
   sources: ["https://doi.org/10.1109/TPS.1986.4316625"]
   blocker: "docs/THEORIES_FROM_UPLOADS_th-modgrav.md: no source here states a mechanism for the redshift and the microwave background; lerner-static-euclidean scores the kinematic part only. Peratt's galaxy model (source) is a separate, testable claim on rotation curves."
-  invalidated_by: [cosmology/cmb-acoustic-peaks, cosmology/supernova-time-dilation, galaxies/sparc-rotation-curves]
+  invalidated_by: [cosmology/cmb-acoustic-peak-heights, cosmology/supernova-time-dilation, galaxies/sparc-rotation-curves]
 
 - name: penrose-ccc
   standing: fringe
@@ -322,8 +322,8 @@
   era: 1975-today
   region: west
   sources: ["https://arxiv.org/abs/astro-ph/9909386"]
-  blocker: "Needs the Bullet Cluster maps (galaxies/bullet-cluster-offset) for its cross-section bound."
-  invalidated_by: [galaxies/bullet-cluster-offset]
+  blocker: "Needs the Bullet Cluster maps (galaxies/bullet-cluster-2006) for its cross-section bound."
+  invalidated_by: [galaxies/bullet-cluster-2006]
 
 - name: primordial-black-hole-dm
   standing: research
@@ -920,7 +920,7 @@
   region: west
   sources: ["https://doi.org/10.1103/RevModPhys.21.447"]
   blocker: "A rotating universe with closed timelike curves; the CMB bounds on global rotation are a missing eval."
-  invalidated_by: [scifi/chronology-protection, cosmology/cmb-acoustic-peaks]
+  invalidated_by: [scifi/chronology-protection, cosmology/cmb-acoustic-peak-heights]
 
 - name: heim-theory
   standing: fringe

@@ -152,7 +152,7 @@ Interpretation rows whose predictions are identical to `quantum-theory`: copenha
 | ekpyrotic-cyclic | 1975-today | west | cosmology | 1 | Predicts r near 0 and a spectral index depending on the potential; a row needs a stated potential. |
 | fuzzy-dark-matter | 1975-today | west | cosmology, galaxies | 1 | Galaxy-scale predictions need wave simulations (soliton cores); the row would answer the Lyman-alpha bound and core sizes only. |
 | sterile-neutrino-dm | 1975-today | west | cosmology, particle | 1 | X-ray line bounds (3.5 keV) are a missing eval. |
-| self-interacting-dm | 1975-today | west | galaxies, cosmology | 1 | Needs the Bullet Cluster maps (galaxies/bullet-cluster-offset) for its cross-section bound. |
+| self-interacting-dm | 1975-today | west | galaxies, cosmology | 1 | Needs the Bullet Cluster maps (galaxies/bullet-cluster-2006) for its cross-section bound. |
 | primordial-black-hole-dm | 1975-today | west | cosmology, gravity | 0 | The bounds are many (microlensing, CMB, GW); an eval per bound is missing. |
 | many-worlds-everett | 1930-1974 | west | quantum | 0 | As copenhagen: identical predictions. The Born rule's derivation is disputed, which is a claims entry, not an eval. |
 | qbism | 1975-today | west | quantum | 0 | As copenhagen: identical predictions. |
