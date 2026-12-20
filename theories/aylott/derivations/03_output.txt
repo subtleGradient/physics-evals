@@ -1,0 +1,11 @@
+relative optical angle   corr(m_A, m_B)   spearman   corr | equal results   corr | unequal results
+      0.0               +1.000           +1.000      +nan                 +1.000
+     15.0               +0.412           +0.319      -0.999                 +0.257
+     22.5               -0.020           -0.104      -0.996                 -0.264
+     30.0               -0.445           -0.497      -0.988                 -0.618
+     45.0               -0.917           -1.000      -0.917                 -0.917
+     60.0               -0.445           -0.496      -0.618                 -0.988
+     67.5               -0.022           -0.108      -0.265                 -0.996
+     75.0               +0.412           +0.315      +0.257                 -0.999
+     90.0               +1.000           +1.000      +1.000                 +nan
+Munich's settings are at relative spin-space angles 45 and 135 degrees: optical 22.5 and 67.5.

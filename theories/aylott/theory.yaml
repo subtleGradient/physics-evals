@@ -1,0 +1,96 @@
+name: aylott
+version: "0.1"
+kind: continuum
+built_here: true
+tags: [fringe, built-here, domain:quantum, era:1975-today]
+scope: [quantum]
+summary: >
+  Entanglement as one continuous elastic medium.  The systems that a source or a herald prepares together are
+  the ends of one string (two systems) or of one junction of legs (more); an analyser is a boundary that lets
+  its end move along one of two perpendicular directions.  The preparation leaves a coupling energy that is
+  linear in the displacement of each end (for a string: its net deformation gradient; a singlet is a quarter
+  turn of the director, Psi+ a mirror, a|HH>+b|VV> a stretch), and the share of events through a set of
+  ports is the share of that energy they carry.  Discrete results come from a hidden phase read by its sign,
+  sampled by projected displacement and fixed by both ends of the medium at once (a two-time boundary value,
+  as in Hamilton's principle): the measurement-independence premise of Bell's theorem is the one given up.
+  Its numbers on these evals are quantum theory's, derived here from the medium; what it adds is a mechanism,
+  the families it excludes, and predictions that quantum theory does not make.  See README.md.
+command: [python3, main.py]
+constants: []
+parameters: []
+claims:
+  source: "our own postulates (README.md); built in this repository from the hypothesis in the owner's challenge (2026-12-20)"
+  ftl: forbidden
+  ftl_note: >
+    nothing travels outside the light cone.  The medium runs from each measurement back to the preparation
+    (the herald or the source) and forward to the other measurement; its configuration is fixed by all its
+    boundaries at once, the later ones included.  No signal can use this: the projected-displacement measure
+    is unchanged by turning the hidden phase half a turn, which flips one end's result, so each end's results
+    are even whatever the other end does (derivations/01)
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  entanglement_note: >
+    an entangled group is one continuous medium, not separate systems with instructions.  The correlations come
+    from configurations of that medium weighted by what happens at all of its ends, including ends that are
+    measured after the preparation (retrocausal in the sense of Costa de Beauregard, Price and Wharton)
+  unseen:
+    - {name: "the medium joining an entangled group, from its preparation to its measurements (one string or junction per group)", share_of_energy_budget: null}
+    - {name: "the hidden phase at each end, read by its sign", share_of_energy_budget: null}
+  untested_predictions:
+    - >
+      Analog margins.  If a read-out's analog response (the time the state-selective ionisation takes, a
+      pulse height) grows with its end's projected displacement |cos(phi - 2a)|, the two sites' analog
+      responses in one event are functions of one hidden phase.  At Munich's settings (optical angles 22.5
+      and 67.5 degrees apart) the rank correlation of the two margins is about -1.0 within the events whose
+      results are equal (at 22.5) and -0.26 within the unequal ones, and these swap at 67.5; at equal
+      settings it is +1 (derivations/03).  Quantum theory: an analog response depends on the local result and
+      local noise only, so the two sites' responses are uncorrelated beyond a setting-independent common
+      jitter.  Decided by an event-ready Bell test that keeps each read-out's raw analog record (the Munich
+      files keep only the bits).
+    - >
+      One contrast per run.  A string is intact or broken before any analyser acts, so the Psi- and Psi+
+      samples of one run share one contrast, and in a scan every pair's contrast is the intact fraction times
+      one factor per analyser, V_00 V_11 = V_01 V_10.  So far consistent: Munich April 0.795 and 0.783 (0.5
+      sigma), June 0.767 and 0.732 (1.5 sigma) (derivations/04); Innsbruck's scan passes with the factorized
+      contrasts.  Quantum theory allows the two heralded states different fidelities and a scan four
+      unrelated contrasts.  Decided by larger samples.
+    - >
+      More than two systems need a coupling that no single shared phase provides: a four-leg junction under
+      the challenge's projected-displacement measure has GHZ contrast (2/pi)^2 = 0.41, under selection at the
+      detectors at most a cosine-preserving 0.52 (derivations/02, 04).  The quartic coupling of C2 gives 1.
+      Its own test is the GHZ contrast at more legs: C2 says the intact fraction, not the number of legs,
+      sets it.
+charges:
+  - {bits: 1, reason: "A1 for a scan: the contrast per analyser pair (one intact fraction times one factor per analyser) chosen after one common contrast FAILed on the scored Innsbruck rows (chi2/dof 3.42); two candidates"}
+observables:
+  bell.correlations:
+    status: derived
+    module: modules/bell.py
+    from: [C1, C2, C3, "A1: intact fraction V and a turn eta of the second laboratory's axes, fitted to the calibration sample"]
+    note: two numbers drawn from the calibration (V, eta); the same two that quantum theory draws
+  bell.ch_ratio:
+    status: derived
+    module: modules/bell.py
+    from: [C1, C2, C3, "A1 (the source's measured visibility as the intact fraction)", "A2: detectors click with their measured efficiency whatever the hidden phase"]
+    note: the state is a stretched string; nothing is fitted
+  bell.correlation_scan:
+    status: derived
+    module: modules/bell.py
+    from: [C1, C2, C3, "A1 for a scan: one intact fraction times one contrast per analyser (charged: chosen after a common contrast failed)"]
+    note: seven numbers drawn from the calibration rows (turn per volt, three orientations, three contrasts); quantum theory draws eight
+  ghz.fourth_correlation:
+    status: derived
+    module: modules/bell.py
+    from: [C1, C2, C3, "A1: one intact fraction, from the three given products"]
+    note: a four-leg junction with a quartic coupling
+  photon.pulsed_coincidence_ratio: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  photon.delayed_choice_interferometer: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  interference.higher_order_term: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  interference.talbot_lau_relative_contrast: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  contextuality.square_product: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+  collapse.spontaneous_radiation_counts: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+references:
+  - "J. Degorre, S. Laplante and J. Roland, Simulating quantum correlations as a distributed sampling problem, Phys. Rev. A 72, 062314 (2005), arXiv:quant-ph/0507120: the choice method, the sphere version of this measure"
+  - "M. J. W. Hall, Local deterministic model of singlet state correlations based on relaxing measurement independence, Phys. Rev. Lett. 105, 250404 (2010), arXiv:1007.5518"
+  - "K. B. Wharton and N. Argaman, Colloquium: Bell's theorem and locally mediated reformulations of quantum mechanics, Rev. Mod. Phys. 92, 021002 (2020) (from memory)"
+  - "N. Gisin and B. Gisin, A local hidden variable model of quantum correlation exploiting the detection loophole, Phys. Lett. A 260, 323 (1999) (from memory)"

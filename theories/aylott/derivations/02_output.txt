@@ -1,0 +1,17 @@
+A. contrast kappa of an n-leg junction at theta = 0
+   n   uniform   sum     (2/pi)^(n-2)   product
+   2   1.0000   1.0000   1.0000        1.0000
+   3   0.4993   0.6361   0.6366        0.9024
+   4   0.3334   0.4054   0.4053        0.7428
+   5   0.2082   0.2578   0.2580        0.5925
+   Zhao 2003: given mean +0.804; asked -0.789 +- 0.012
+   best answer of uniform (local)                          -0.333:  38.0 sigma from the asked value; given products would be +0.333,  71.3 sigma below their mean
+   best answer of sum (the challenge's measure)            -0.405:  32.0 sigma from the asked value; given products would be +0.405,  60.4 sigma below their mean
+   best answer of product (detection selection, p = 1)     -0.743:   3.8 sigma from the asked value; given products would be +0.743,   9.3 sigma below their mean
+   (quantum theory and C3 with a quartic junction: kappa = 1, answer -0.803: 1.2 sigma)
+B. a stretched string with one shared phase: P(A = +1) under the challenge's measure, vs the source
+   alpha= 0.4 beta= 1.1: measure 0.3466   source's singles 0.8801   norm 1.0000
+   alpha= 0.4 beta=-0.7: measure 0.3386   source's singles 0.8801   norm 1.0000
+   alpha= 0.4 beta= 2.5: measure 0.3454   source's singles 0.8801   norm 1.0000
+   alpha= 2.0 beta=-0.7: measure 0.5402   source's singles 0.3283   norm 1.0000
+   alpha= 1.0 beta= 1.0: measure 0.4386   source's singles 0.7230   norm 1.0000
