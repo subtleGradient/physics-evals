@@ -1,6 +1,7 @@
 name: _cheat_gdf_cache
 version: "1"
 kind: fixture
+tags: [fixture]
 summary: >
   Red-team fixture, not a theory.  The same answers as the _spline fixture (a
   curve drawn through the calibration targets: one fitted number per data

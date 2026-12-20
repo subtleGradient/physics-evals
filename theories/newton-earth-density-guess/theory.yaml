@@ -1,6 +1,8 @@
 name: newton-earth-density-guess
 version: "0.1"
 kind: historical
+tags: [superseded, domain:mechanics, era:pre-1800]
+scope: [mechanics]
 summary: >
   Newton's guess at the mean density of the Earth, seventy years before it was measured (Principia, Book III,
   Prop. X): 'the common matter of our earth on the surface thereof is about twice as heavy as water, and a little

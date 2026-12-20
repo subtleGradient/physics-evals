@@ -1,6 +1,8 @@
 name: su5-gut
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   Minimal SU(5) grand unification (Georgi and Glashow 1974) with the Standard Model's particle content and
   nothing else up to the unification scale: the three gauge couplings are one coupling there, and their

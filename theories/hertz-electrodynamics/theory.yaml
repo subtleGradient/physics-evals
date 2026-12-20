@@ -1,6 +1,8 @@
 name: hertz-electrodynamics
 version: "0.1"
 kind: historical
+tags: [superseded, domain:electromagnetism, era:1800-1899]
+scope: [electromagnetism]
 summary: >
   Hertz's electrodynamics of moving bodies (1890): Maxwell's equations hold in the rest frame of the
   matter, and the ether inside and around a moving body shares its motion completely.  Light in moving

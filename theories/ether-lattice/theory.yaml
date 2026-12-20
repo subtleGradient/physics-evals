@@ -1,6 +1,8 @@
 name: ether-lattice
 version: "0.1"
 kind: alternative
+tags: [fringe, domain:lorentz, era:1975-today]
+scope: [lorentz]
 summary: >
   An ether with microscopic structure: a medium of elements a distance a apart carries light as its
   long-wavelength elastic waves (the molecular ether of Cauchy's theory of dispersion; also any

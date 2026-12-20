@@ -1,6 +1,8 @@
 name: rayleigh-jeans
 version: "0.1"
 kind: historical
+tags: [superseded, domain:cosmology, domain:electromagnetism, era:1900-1929]
+scope: [cosmology, electromagnetism]
 summary: >
   Classical statistical mechanics applied to the electromagnetic field (Rayleigh 1900, Jeans 1905; cited from
   memory): every mode of the field in a cavity is an oscillator with mean energy kT, as the equipartition theorem

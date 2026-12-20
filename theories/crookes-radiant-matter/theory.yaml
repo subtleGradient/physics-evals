@@ -1,6 +1,8 @@
 name: crookes-radiant-matter
 version: "0.1"
 kind: historical
+tags: [superseded, domain:electromagnetism, era:1800-1899]
+scope: [electromagnetism]
 summary: >
   Cathode rays as "radiant matter" (Crookes 1879): molecules of the residual gas that touch the cathode
   take up a negative charge and are thrown off at high speed.  With one elementary charge per molecule, as

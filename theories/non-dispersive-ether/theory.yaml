@@ -1,6 +1,8 @@
 name: non-dispersive-ether
 version: "0.1"
 kind: historical
+tags: [superseded, domain:matter, era:1800-1899]
+scope: [matter]
 summary: >
   Light as a transverse wave in a continuous, structureless elastic medium (Fresnel's ether as Navier,
   Green and Stokes made it an elastic solid, before Cauchy gave it a grain and Sellmeier gave matter

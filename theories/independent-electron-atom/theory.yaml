@@ -1,6 +1,8 @@
 name: independent-electron-atom
 version: "0.1"
 kind: historical
+tags: [superseded, built-here, domain:matter, era:1900-1929]
+scope: [matter]
 summary: >
   The atom as electrons that each move in the field of the bare nucleus and do not repel one another: the
   zeroth order of perturbation theory, the starting point of the first quantum-mechanical treatments of

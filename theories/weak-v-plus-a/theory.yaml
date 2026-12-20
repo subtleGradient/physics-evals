@@ -1,6 +1,8 @@
 name: weak-v-plus-a
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   The weak interaction with the opposite handedness: a universal four-fermion coupling of right-handed
   vector currents (V+A) for all leptons.  In 1957, once parity violation was established, the measured

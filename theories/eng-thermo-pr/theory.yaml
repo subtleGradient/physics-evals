@@ -1,6 +1,8 @@
 name: eng-thermo-pr
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:matter]
+scope: [matter]
 summary: >
   The Peng-Robinson cubic equation of state as implemented in the library thermo 0.6.1 (MIT; C. Bell and
   contributors), answering the two water evals through an adapter.  Not a theory: an installed library.

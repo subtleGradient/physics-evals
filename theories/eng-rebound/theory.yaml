@@ -1,6 +1,8 @@
 name: eng-rebound
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:dynamics, domain:gravity, domain:mechanics]
+scope: [dynamics, gravity, mechanics]
 summary: >
   REBOUND 5.2.2 (GPL-3; Rein and Liu 2012, Rein and Spiegel 2015), the N-body integrator used in planetary
   dynamics research (stability of planetary systems, rings, planet formation), answering through an

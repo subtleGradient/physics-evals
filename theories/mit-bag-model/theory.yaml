@@ -1,6 +1,8 @@
 name: mit-bag-model
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   The MIT bag model of hadrons (1974): quarks and gluons move freely inside a cavity held shut by a constant
   pressure B.  With the two constants fitted to the light hadrons in 1975, Jaffe and Johnson (1976) predicted

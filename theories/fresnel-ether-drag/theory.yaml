@@ -1,6 +1,8 @@
 name: fresnel-ether-drag
 version: "0.1"
 kind: historical
+tags: [superseded, domain:electromagnetism, era:1800-1899]
+scope: [electromagnetism]
 summary: >
   Fresnel's partial dragging of the ether (1818): the ether is at rest, and a transparent body of
   refractive index n moving through it carries along only the excess of ether it contains over empty

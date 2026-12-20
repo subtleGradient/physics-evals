@@ -1,6 +1,8 @@
 name: eng-pythia8
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:particle]
+scope: [particle]
 summary: >
   Pythia 8.317 (GPL-2 or later; Sjostrand et al., through the PyPI package pythia8mc 8.317.2), the event
   generator used by every LHC experiment and most of collider phenomenology, answering through an adapter.

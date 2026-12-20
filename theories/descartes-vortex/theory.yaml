@@ -1,6 +1,8 @@
 name: descartes-vortex
 version: "0.1"
 kind: historical
+tags: [superseded, domain:electromagnetism, domain:mechanics, era:pre-1800]
+scope: [electromagnetism, mechanics]
 summary: >
   The vortex theory of planetary motion (Descartes, Principia Philosophiae, 1644; held on the Continent into
   the 1730s): space is full of a fluid, the Sun's rotation drives it round in a vortex, and the planets are

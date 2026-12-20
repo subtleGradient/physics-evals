@@ -1,6 +1,8 @@
 name: gladstone-dale-1863
 version: "0.1"
 kind: historical
+tags: [superseded, domain:matter, era:1800-1899]
+scope: [matter]
 summary: >
   The empirical rule of Gladstone and Dale (1863): the refractivity n - 1 of a substance divided by its
   density is constant.  It was found on liquids heated and cooled, was not derived from any picture of

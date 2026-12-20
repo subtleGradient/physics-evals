@@ -1,6 +1,7 @@
 name: _cheat_borrow_oracle
 version: "1"
 kind: fixture
+tags: [fixture]
 summary: >
   Red-team fixture, not a theory.  Its manifest lists the oracle fixture under
   a top-level 'borrows', which makes the sandbox let it read

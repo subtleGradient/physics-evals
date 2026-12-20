@@ -1,6 +1,8 @@
 name: susy-mssm
 version: "0.3"
 kind: alternative
+tags: [research, domain:particle, era:1975-today]
+scope: [particle]
 summary: >
   The minimal supersymmetric standard model, scored on the one number of this board that supersymmetry
   constrains: the mass of the light Higgs boson.  Supersymmetry ties the Higgs quartic coupling to the

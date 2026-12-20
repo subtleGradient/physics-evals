@@ -1,6 +1,8 @@
 name: nn-spin-independent
 version: "0.1"
 kind: historical
+tags: [superseded, domain:nuclear, era:1930-1974]
+scope: [nuclear]
 summary: >
   The 1933-35 estimate of neutron-proton scattering (Wigner; Bethe and Peierls): a
   short-range force that does not depend on spin, whose strength is fixed by the

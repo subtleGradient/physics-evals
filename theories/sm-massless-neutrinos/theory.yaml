@@ -1,6 +1,8 @@
 name: sm-massless-neutrinos
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   The lepton sector of the Standard Model as written by Weinberg (1967) and used until 1998: each
   neutrino is a left-handed field with no right-handed partner, so no mass term can be written.  All

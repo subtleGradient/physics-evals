@@ -1,6 +1,8 @@
 name: fixed-coupling-gluons
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   Quarks radiate gluons with a strength that is the same at every energy.  This is the hypothesis the
   jet experiments at PETRA and LEP named and excluded ("the hypothesis of an energy independent coupling

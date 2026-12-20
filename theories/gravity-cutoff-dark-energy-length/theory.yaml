@@ -1,6 +1,8 @@
 name: gravity-cutoff-dark-energy-length
 version: "0.1"
 kind: historical
+tags: [superseded, domain:gravity, era:1975-today]
+scope: [gravity]
 summary: >
   The conjecture that the length formed from the density of dark energy, (hbar c / rho_d)^(1/4) = 85
   micrometres, is where gravity changes: below it the attraction weakens, so that the graviton does not

@@ -1,6 +1,8 @@
 name: newtonian-light-quanta
 version: "0.1"
 kind: historical
+tags: [superseded, built-here, domain:electromagnetism, domain:radiation, era:1900-1929]
+scope: [electromagnetism, radiation]
 built_here: true
 summary: >
   A calibration row constructed in this repository, not a theory anyone published as such: Einstein's

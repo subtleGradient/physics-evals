@@ -1,6 +1,8 @@
 name: eng-pyscf
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:atomic]
+scope: [atomic]
 summary: >
   PySCF 2.15.1 (Apache-2.0; Sun et al. 2018, 2020), the open-source quantum chemistry package used for
   electronic-structure calculations on molecules and solids, answering through an adapter.  Not a theory: an

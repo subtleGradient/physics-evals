@@ -1,6 +1,8 @@
 name: eng-camb
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:cosmology]
+scope: [cosmology]
 summary: >
   CAMB 2.0.5 (Code for Anisotropies in the Microwave Background; Lewis, Challinor and Lasenby), the
   Boltzmann code behind the Planck analysis and most CMB and large-scale-structure work, answering through

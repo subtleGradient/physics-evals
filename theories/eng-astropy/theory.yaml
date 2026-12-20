@@ -1,6 +1,8 @@
 name: eng-astropy
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:cosmology, domain:electromagnetism, domain:gravity]
+scope: [cosmology, electromagnetism, gravity]
 summary: >
   astropy 8.0.3 (BSD 3-clause), the core Python library of observational astronomy, answering through an
   adapter.  Not a theory: an installed library.  The cosmology cells are astropy.cosmology.Planck18, the

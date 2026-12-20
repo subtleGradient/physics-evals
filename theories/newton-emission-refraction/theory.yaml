@@ -1,6 +1,8 @@
 name: newton-emission-refraction
 version: "0.1"
 kind: historical
+tags: [superseded, domain:matter, era:pre-1800]
+scope: [matter]
 summary: >
   Newton's rule for refraction and density, from the emission theory of light: a body bends a ray by a
   force at its surface, and the "refractive power" n^2 - 1 (the square of the speed the ray gains

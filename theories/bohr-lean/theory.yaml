@@ -1,6 +1,8 @@
 name: bohr-lean
 version: "0.1"
 kind: historical
+tags: [superseded, domain:atomic, era:1900-1929]
+scope: [atomic]
 summary: >
   The same physics as theories/bohr, implemented a second time in Lean 4.  It is
   here to show that the interface does not care about the language: the two must

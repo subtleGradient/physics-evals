@@ -1,6 +1,8 @@
 name: bohr
 version: "0.1"
 kind: historical
+tags: [superseded, domain:atomic, era:1900-1929]
+scope: [atomic]
 summary: >
   Bohr's atom of 1913: an electron on a circular orbit around a point nucleus, angular momentum
   quantized in units of h/2pi, light emitted in jumps between orbits, nucleus and electron moving

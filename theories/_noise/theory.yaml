@@ -1,6 +1,7 @@
 name: _noise
 version: "1"
 kind: fixture
+tags: [fixture]
 summary: >
   Calibration fixture, not a theory.  Answers every question with values of the
   right shape and unit drawn at random from the eval's own ignorance prior.  Its

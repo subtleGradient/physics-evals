@@ -1,6 +1,8 @@
 name: weak-isospin-neutral-current
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   The weak interactions as an SU(2) gauge theory of the left-handed doublets with no mixing with
   electromagnetism: three vector bosons, the neutral one coupled to the third component of weak isospin

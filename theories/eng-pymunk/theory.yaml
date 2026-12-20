@@ -1,6 +1,8 @@
 name: eng-pymunk
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:gravity, domain:mechanics]
+scope: [gravity, mechanics]
 summary: >
   Pymunk 7.4.0 (MIT), the Python binding of the Chipmunk2D rigid-body engine used in 2D games and teaching,
   answering through an adapter.  Not a theory: an installed library, and not a model of gravitation.  A game

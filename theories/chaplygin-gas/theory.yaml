@@ -1,6 +1,8 @@
 name: chaplygin-gas
 version: "0.1"
 kind: continuum
+tags: [research, domain:cosmology, era:1975-today]
+scope: [cosmology]
 summary: >
   The generalized Chaplygin gas as a single dark fluid: besides baryons and radiation the universe holds one
   perfect fluid with p = -A / rho^alpha, which dilutes like pressureless matter early and tends to a

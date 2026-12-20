@@ -1,6 +1,8 @@
 name: susy-gut
 version: "0.1"
 kind: alternative
+tags: [research, domain:particle, era:1975-today]
+scope: [particle]
 summary: >
   Supersymmetric grand unification: the particle content of the minimal supersymmetric standard model
   (theories/susy-mssm) plus the postulate that the three gauge couplings are one coupling at high energy.

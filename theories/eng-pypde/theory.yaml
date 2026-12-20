@@ -1,6 +1,8 @@
 name: eng-pypde
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:matter, domain:mechanics]
+scope: [matter, mechanics]
 summary: >
   py-pde 0.60.0 (MIT; Zwicker 2020), a general finite-difference solver for partial differential equations
   on regular grids, used in soft-matter and pattern-formation research and in teaching, answering the

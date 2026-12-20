@@ -1,6 +1,8 @@
 name: sommerfeld-1916
 version: "0.1"
 kind: historical
+tags: [superseded, domain:radiation, era:1900-1929]
+scope: [radiation]
 summary: >
   Sommerfeld's relativistic Bohr atom of 1916: Kepler ellipses with two quantum numbers and
   relativistic mechanics.  Its fine-structure formula is, level for level, the one Dirac's equation

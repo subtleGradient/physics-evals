@@ -1,6 +1,8 @@
 name: lorentz-normal-zeeman
 version: "0.1"
 kind: historical
+tags: [superseded, domain:atomic, era:1800-1899]
+scope: [atomic]
 summary: >
   Lorentz's electron theory of the Zeeman effect (1897): a spectral line is emitted by an elastically bound
   electron, and a magnetic field splits it into a triplet with the shift e B / 4 pi m, the same for every line

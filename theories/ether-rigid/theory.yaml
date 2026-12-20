@@ -1,6 +1,8 @@
 name: ether-rigid
 version: "0.1"
 kind: historical
+tags: [superseded, domain:lorentz, era:1800-1899]
+scope: [lorentz]
 summary: >
   A stationary luminiferous ether: light is a wave with speed c in one frame, rods keep their
   length and clocks their rate when they move through it (Fresnel, Maxwell; the expectation that

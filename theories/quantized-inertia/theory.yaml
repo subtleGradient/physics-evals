@@ -1,6 +1,8 @@
 name: quantized-inertia
 version: "0.2"
 kind: alternative
+tags: [fringe, domain:cosmology, domain:dynamics, domain:galaxies, domain:lorentz, era:1975-today]
+scope: [cosmology, dynamics, galaxies, lorentz]
 summary: >
   McCulloch's quantised inertia (MiHsC, 2007-2017): inertia is a drag from Unruh radiation, and the
   cosmic horizon removes the longest Unruh waves, so that the inertial mass of a body of acceleration a

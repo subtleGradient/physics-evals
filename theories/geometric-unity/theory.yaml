@@ -1,6 +1,8 @@
 name: geometric-unity
 version: "0.1"
 kind: alternative
+tags: [fringe, era:1975-today]
+scope: []
 summary: >
   Eric Weinstein's Geometric Unity, as reconstructed from his 2020 video presentation by Nguyen and Polya
   (2021), the only material on this machine.  The fields live on the 14-dimensional space of all metrics

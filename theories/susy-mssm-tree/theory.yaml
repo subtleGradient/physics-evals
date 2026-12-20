@@ -1,6 +1,8 @@
 name: susy-mssm-tree
 version: "0.1"
 kind: historical
+tags: [research, domain:particle, era:1975-today]
+scope: [particle]
 summary: >
   The minimal supersymmetric standard model at tree level: the light Higgs boson is lighter than the Z,
   m_h <= m_Z |cos 2 beta|.  The prediction of the 1980s, excluded by LEP (which found no Higgs boson below

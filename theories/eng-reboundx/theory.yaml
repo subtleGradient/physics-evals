@@ -1,6 +1,8 @@
 name: eng-reboundx
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:dynamics, domain:gravity]
+scope: [dynamics, gravity]
 summary: >
   REBOUND 5.2.2 with its add-on REBOUNDx 5.1.0 (both GPL-3; Tamayo, Rein, Shi and Hernandez 2020), which
   adds forces beyond point-mass Newtonian gravity to N-body simulations: here the post-Newtonian force 'gr'.

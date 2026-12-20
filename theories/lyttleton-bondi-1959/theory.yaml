@@ -1,6 +1,8 @@
 name: lyttleton-bondi-1959
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   The proposal of Lyttleton and Bondi (1959) that the universe expands because matter is not quite
   neutral: the proton's charge exceeds the electron's by about two parts in 1e18, so that smoothed-out

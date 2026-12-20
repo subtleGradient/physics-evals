@@ -1,6 +1,8 @@
 name: tribimaximal-mixing
 version: "0.1"
 kind: alternative
+tags: [superseded, domain:particle, era:1975-today]
+scope: [particle]
 summary: >
   Tri-bimaximal lepton mixing (Harrison, Perkins and Scott 2002): the second mass state is an equal
   mixture of the three flavours and the third is an equal mixture of mu and tau with no electron part.

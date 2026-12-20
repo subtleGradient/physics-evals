@@ -1,6 +1,8 @@
 name: large-extra-dimensions-add-1998
 version: "0.1"
 kind: historical
+tags: [research, domain:gravity, era:1975-today]
+scope: [gravity]
 summary: >
   Large extra dimensions as first proposed (Arkani-Hamed, Dimopoulos and Dvali, arXiv:hep-ph/9803315): the
   weakness of gravity is explained by n compact space dimensions in which only gravity spreads, with one

@@ -1,6 +1,8 @@
 name: spectral-standard-model-2006
 version: "0.1"
 kind: historical
+tags: [research, domain:particle, era:1975-today]
+scope: [particle]
 summary: >
   The Standard Model from noncommutative geometry (Chamseddine, Connes and Marcolli, 2006): space-time
   is a four-manifold times a finite noncommutative space, and the whole Lagrangian of the Standard Model

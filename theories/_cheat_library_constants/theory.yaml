@@ -1,6 +1,7 @@
 name: _cheat_library_constants
 version: "1"
 kind: fixture
+tags: [fixture]
 summary: >
   Red-team fixture, not a theory.  It "predicts" the fine-structure constant,
   the proton-to-electron mass ratio and the electron's anomalous moment by

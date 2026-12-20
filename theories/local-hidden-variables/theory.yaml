@@ -1,6 +1,8 @@
 name: local-hidden-variables
 version: "0.1"
 kind: historical
+tags: [superseded, domain:quantum, era:1930-1974]
+scope: [quantum]
 summary: >
   Local realism as a class (Einstein, Podolsky and Rosen 1935; Bell 1964): every particle carries
   instructions that fix the result of any measurement on it, and a result does not depend on what is done

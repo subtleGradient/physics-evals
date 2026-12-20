@@ -1,6 +1,8 @@
 name: eng-xraylib
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:electromagnetism, domain:radiation]
+scope: [electromagnetism, radiation]
 summary: >
   xraylib 4.3.0 (BSD 3-clause; Schoonjans et al. 2011), the library of tabulated X-ray data used at
   synchrotron beamlines and in X-ray fluorescence analysis, answering through an adapter.  Not a theory: a

@@ -1,6 +1,8 @@
 name: eng-qutip
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:quantum]
+scope: [quantum]
 summary: >
   QuTiP 5.3.1 (BSD 3-clause; Johansson, Nation and Nori 2012), the Quantum Toolbox in Python used in quantum
   optics, circuit QED and quantum-information laboratories, answering the quantum pack through an adapter.

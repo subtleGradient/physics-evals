@@ -1,6 +1,8 @@
 name: muonic-leading-order
 version: "0.1"
 kind: historical
+tags: [superseded, built-here, domain:atomic]
+scope: [atomic]
 summary: >
   The Lamb shift of a muonic atom at leading order, with every number computed in this repository: the one-loop
   polarization of the electron field around the nucleus (Uehling's potential of 1935) in first order, plus the

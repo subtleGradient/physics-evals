@@ -1,6 +1,8 @@
 name: inverse-distance-attraction
 version: "0.1"
 kind: historical
+tags: [superseded, domain:mechanics, era:pre-1800]
+scope: [mechanics]
 summary: >
   Newton's laws of motion with an attraction that falls as the first power of the distance instead of the
   square.  It is the alternative Newton lists beside the true one (Principia, Book I, Prop. IV, Cor. 5: periodic

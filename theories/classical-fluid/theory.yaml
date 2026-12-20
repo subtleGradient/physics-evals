@@ -1,6 +1,8 @@
 name: classical-fluid
 version: "0.1"
 kind: historical
+tags: [superseded, domain:matter, era:pre-1800]
+scope: [matter]
 summary: >
   Euler's ideal fluid (1757) with Helmholtz's and Kelvin's theorems on vortices: a continuum with a
   density, a pressure and a velocity, no viscosity, and no constant of nature in it.  There is no hbar,

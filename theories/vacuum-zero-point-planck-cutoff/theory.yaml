@@ -1,6 +1,8 @@
 name: vacuum-zero-point-planck-cutoff
 version: "0.1"
 kind: historical
+tags: [superseded, domain:cosmology, era:1975-today]
+scope: [cosmology]
 summary: >
   The naive estimate of the energy density of empty space: the zero-point energies of quantum fields,
   summed up to the scale where gravity should cut them off, give a density of the order of the fourth

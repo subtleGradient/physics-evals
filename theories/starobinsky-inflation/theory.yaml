@@ -1,6 +1,8 @@
 name: starobinsky-inflation
 version: "0.1"
 kind: alternative
+tags: [research, domain:cosmology, era:1975-today]
+scope: [cosmology]
 summary: >
   Starobinsky's R + R^2 gravity (1980), the simplest f(R) extension of general relativity and the
   best-known model of inflation with a definite prediction: the R^2 term acts as a scalar field with a

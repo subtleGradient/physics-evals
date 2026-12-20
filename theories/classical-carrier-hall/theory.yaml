@@ -1,6 +1,8 @@
 name: classical-carrier-hall
 version: "0.1"
 kind: historical
+tags: [superseded, domain:electromagnetism, era:1900-1929]
+scope: [electromagnetism]
 summary: >
   The Hall effect as the nineteenth century left it and as J. J. Thomson wrote it down for ions in 1906:
   carriers of charge e drifting with the current are pushed sideways by the magnetic force until the field of
