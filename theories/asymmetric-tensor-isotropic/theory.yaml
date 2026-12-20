@@ -9,8 +9,15 @@ summary: >
   Preprint's Section 3.1 and of the Lean library.  Everything else is borrowed from the main theory.  The
   author draws no perihelion advance and no shadow from either form; what this variant answers there are
   consequences worked out in this repository (stated: false).
+  Superseded by the author on 2026-12-16 (#127): the areal line element is canonical for central
+  fields and the isotropic matrix is "scoped strictly to homogeneous / locally uniform bulk strain".
+  This row records the reading of the pinned text that he has now retired (ledger tom-fixes.tex L253,
+  AMT-01: this matrix gives 57.31''/century).
 command: [python3, main.py]
+extends: asymmetric-tensor
 borrows: [asymmetric-tensor]
+scope: [gravity]
+tags: [fringe, "domain:gravity", "era:1975-today"]
 constants: [c]
 parameters: []
 observables:
@@ -95,3 +102,4 @@ references:
   - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L181-L186
   - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L199-L204
   - https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010
+  - https://github.com/lilalittle/asymmetric-tensor/issues/127#issuecomment-7762833305

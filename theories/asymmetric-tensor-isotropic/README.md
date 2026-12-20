@@ -1,5 +1,12 @@
 # asymmetric-tensor-isotropic
 
+**Superseded (2026-12-16).** The author has since chosen the areal line element as the canonical metric of a
+central field, with Levi-Civita geodesics and γ = β = 1, and scoped the isotropic matrix of Preprint §3.1 to
+"homogeneous / locally uniform bulk strain" ([#127](https://github.com/lilalittle/asymmetric-tensor/issues/127#issuecomment-7762833305);
+ledger [`../asymmetric-tensor/upstream/tom-fixes.tex`](../asymmetric-tensor/upstream/tom-fixes.tex) L125-L130, L253).
+This row keeps the reading of the text pinned at `1e07bee` for the record; it is not his theory any more. It is a
+variant (`extends: asymmetric-tensor`), not a hybrid.
+
 A variant of [asymmetric-tensor](../asymmetric-tensor/README.md) for the one place in the gravity pack
 where the author's manuscripts (commit `1e07bee`) make two inequivalent statements of one thing: the
 static metric around a body.
