@@ -38,7 +38,7 @@ PACK_REASONS = {
     "mechanics": "{who} has nothing of its own to say here: below 100 AU its law becomes Newton's (Moffat 2005, Eq. (84), p.14), with no values of M0 and r0 for the Sun in the sources here; Newton's answers are the row newton's"
 }
 OBSERVABLE_REASONS = {
-    # turn 5: until then general relativity's answers, borrowed from status-quo on the source's assertions of agreement
+    # turn 5: until then general relativity's answers, borrowed (from the old reference row, now retired) on the source's assertions of agreement
     "orbit.perihelion_advance": "Moffat 2005 (arXiv:gr-qc/0506021), Eqs. (70)-(71), p.11: with G = G0 and the vector coupling below the bound (71) the advance of Mercury is 'in agreement with GR', a statement of consistency under a bound on a free coupling, not a calculation; general relativity's answer is the row general-relativity's",
     "light.deflection": "Moffat 2005, Eq. (74), p.12: with G = G0 the solar deflection is general relativity's 'within the experimental errors', a statement of consistency, not a calculation with solar values of M0 and r0, which the sources here do not give",
     "binary.orbital_decay": "Moffat 2005, p.12, asserts that 'the STVG gravitational wave radiation formula ... will approximate closely the GR formula' without deriving it",
