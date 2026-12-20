@@ -1,6 +1,8 @@
 name: mog-stvg
 version: "0.1"
 kind: alternative
+scope: [galaxies]
+tags: [research, domain:galaxies, era:1975-today]
 summary: >
   Moffat's scalar-tensor-vector gravity (2005), also called MOG: general relativity's metric plus a massive
   vector field that repels, and a gravitational constant that is larger far from a mass than near it.  No dark
@@ -8,8 +10,8 @@ summary: >
   1 + sqrt(M0/M) and a repulsive Yukawa term of range r0 that cancels the enhancement at small distances, with
   the author's own printed galaxy values of M0 and r0 (not refitted here), and the printed rule for the bending
   of light.  It answers the rotation-curve, Tully-Fisher and galaxy-lensing questions.  The source asserts
-  agreement with general relativity in the solar system and for the binary pulsar; those four answers are
-  borrowed from it and drawn as borrowed.  Unlike MOND's, its rotation curves fall again beyond a few r0,
+  agreement with general relativity in the solar system and for the binary pulsar without computing it; those
+  four cells (borrowed from status-quo until turn 5) are out of scope with that reason.  Unlike MOND's, its rotation curves fall again beyond a few r0,
   which the weak-lensing evals test.  M0 and r0 are, by the authors' own later statement, not universal but
   different for dwarf galaxies, galaxies, clusters and the Sun; only the galaxy values are used.
 command: [python3, main.py]
