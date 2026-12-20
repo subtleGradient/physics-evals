@@ -1,38 +1,19 @@
-# Read by derivations/sync.py.
-take:
-- lender: status-quo
-  module: modules/gravity.py
-  fragments: [gravity]
-  status: postulated
-  basis: Postulated - the programme takes general relativity as its classical limit; its simulations show a de Sitter
-    universe at large scales (1203.3591 pp.86-92), not the field of a body.
-- lender: status-quo
-  module: modules/dynamics.py
-  fragments: [dynamics]
-  exclude: [orbit.anomalous_acceleration, gravity.preferred_frame]
-  constants: [c, day, julian_year]
-  status: postulated
-  basis: Postulated - the programme takes general relativity as its classical limit; nothing about waves or binaries is
-    computed from the triangulations.
+# Why causal-dynamical-triangulations declines what it does not answer, by observable and by pack.  Read by derivations/sync.py.
+# Nothing is borrowed: the row answers only with its own modules (turn 5, docs/DECOMPOSITION.md).
 observable_reasons:
-  gravity.preferred_frame: >
-    out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be shown
-    that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)
-  orbit.anomalous_acceleration: "out of scope: the cosmological constant is an input of the path integral (hep-th/0404156 abstract)"
+  gravity.preferred_frame: 'out of scope: the triangulations carry a preferred foliation in time, and the review says it
+    has still to be shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591
+    p.13)'
+  orbit.anomalous_acceleration: 'out of scope: the cosmological constant is an input of the path integral (hep-th/0404156
+    abstract)'
 reasons:
-  lorentz: >
-    out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be shown
-    that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)
-  cosmology: >
-    out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and no
-    matter (1203.3591 pp.86-92); no expansion history with matter is computed
-  galaxies: "out of scope: pure gravity; no matter content"
-default_reason: "out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings"
-# Added by fixer-2 (session 3): the cells general-relativity has in modules the status quo gained after this file was
-# written (short-range law, Saturn's quadrupole, pulsar-white-dwarf decay, graviton mass), on the same footing as the
-# two takes above.  The lorentz pack stays refused with this row's own reason (the preferred foliation), so the drift
-# of alpha and the vacuum dispersion are not taken.  Generated from general-relativity's list; see the header of sync.py.
-general_relativity_cells:
-  status: postulated
-  basis: 'Postulated - the programme takes general relativity as its classical limit; nothing about this question is
-    computed from the triangulations.'
+  lorentz: 'out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be
+    shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)'
+  cosmology: 'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input
+    and no matter (1203.3591 pp.86-92); no expansion history with matter is computed'
+  galaxies: 'out of scope: pure gravity; no matter content'
+  gravity: 'out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter
+    universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity''s answers are the row general-relativity''s'
+  dynamics: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+    relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
+default_reason: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
