@@ -67,14 +67,16 @@ def eotvos_parameter(inputs, ctx):
 
 @observable("gw.polarization_content")
 def polarization_content(inputs, ctx):
-    """"The Symmetric Wave (Longitudinal Propagation) ... the linearized gravitational wave
-    equation ... This operator drives the longitudinal geometric strain (metric compression and
-    expansion) through the continuum":
+    """Tensor modes present: the author's statement of 2026-12-16, which replaces the one printed at the pinned commit.
+
+    Printed at 1e07bee: gravitational radiation is the longitudinal compression ("P-wave") of the medium,
     https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
-    "Longitudinal: Operates as propagating P-waves ... Dynamic fluctuations in this compressive
-    field propagate as Gravitational Radiation.  Transverse: ... S-waves (Electromagnetic Radiation)":
     https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
-    Gravitational waves are compressional: scalar, no tensor part, for any source."""
-    answer = {name: 0.0 for name in ctx.outputs}
-    answer["no_tensor_scalar_only"] = 1.0
-    return answer
+    Withdrawn by the author in issue #132 ("Conceded directly: Calling gravitational radiation a longitudinal
+    compression P-wave ... gives only scalar breathing/longitudinal modes, which are ruled out"), who moves the
+    radiation to "transverse-traceless Weyl shear h_ij^TT" of a general symmetric perturbation
+    S_mu_nu = eta_mu_nu + h_mu_nu, and says the dynamical spin-2 wave equation is still open (#129):
+    https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464
+    (ledger: upstream/tom-fixes.tex L140, L259 AMT-04).  Tensor modes are present, so every tensor-less class is 0.
+    The statement was made after the author was shown the LIGO-Virgo result; it is a concession, not a prediction."""
+    return {name: 0.0 for name in ctx.outputs}

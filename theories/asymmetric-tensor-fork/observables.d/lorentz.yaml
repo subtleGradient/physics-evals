@@ -56,10 +56,10 @@ observables:
     status: postulated
     module: modules/lorentz.py
     from:
-      - "kept: gravitational radiation is the longitudinal (compressional) wave"
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
-      - "derivations/FIELD_EQUATION.md: the printed symmetric part has no transverse-traceless components (Result 2); the scalar wave (Result 4)"
+      - "#132, item 2 (2026-12-16): the longitudinal P-wave claim is withdrawn; radiation is transverse-traceless Weyl shear h_ij^TT"
+      - https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464
+      - "upstream/tom-fixes.tex L140, L259 (AMT-04)"
     note: >
-      Scalar only.  FAILS the null-stream test, as the original row does.  0.1 answered with Einstein's two tensor
-      modes by postulate F2; that answer is now in asymmetric-tensor-fork-plus-gr.
+      Tensor modes present.  0.1 answered tensor by postulate F2 (Einstein's equations, an import); 0.2 answered scalar
+      as printed and failed; 0.3 answers tensor because the author now says so.  A concession made after the data,
+      and the wave equation behind it is open.

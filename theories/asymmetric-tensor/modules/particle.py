@@ -14,21 +14,40 @@ They are the Cheat Sheet's, and are marked 'postulated' in the manifest.
   electroweak scale G_F = 1/(sqrt(2) v^2), lambda_EW = 1/8,
                     mu_EW = v/(2 sqrt(2))                            [L3817-L3821]
 
+Updates from the author (2026-12-16, after this extraction was made):
+  strong coupling   withdrawn.  "Neither the Preprint, the Lean formalization, nor Trefoil
+                    Nucleons V3.4 ever identifies alpha_s with the measured MS-bar QCD running
+                    coupling"; the Cheat Sheet's identification is a notation collision, and
+                    "that observable should be treated as out of scope" (#128,
+                    https://github.com/lilalittle/asymmetric-tensor/issues/128#issuecomment-7762945709).
+  electron anomaly  kept as a leading-order approximation: the author splits "alpha ~ 2 pi a_e
+                    (1-loop Schwinger, -0.15% vs. CODATA)" out of his identity chain as an
+                    approximation (#131 item 7, https://github.com/lilalittle/asymmetric-tensor/issues/131#issuecomment-7763223490).
+  Higgs mass        now printed by the author: lambda = 1/8 with v = 246.22 GeV "gives tree-level
+                    m_H = v/2 = 123.11 GeV", "an un-renormalized tree-level geometric ansatz ...
+                    rather than a precision pole-mass prediction" (#132 item 6,
+                    https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464).
+  The author also asks that the Cheat Sheet be read as legacy wherever it conflicts with the
+  Preprint, the Lean library and Trefoil Nucleons (#133); none of the two statements kept here
+  conflicts with those.
+
 The manuscripts give no cross section for electron-positron annihilation, no
 total hadronic cross section, no W mass and no decay rate; those observables are
 not implemented and the theory abstains.
 """
 import math
 
-import numpy as np
 from pe_theory import Abstain, observable
 
 
 @observable("qcd.alpha_s_running")
 def alpha_s_running(inputs, ctx):
-    """alpha_s(E) = m_e c^2 / E.   https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867"""
-    electron_rest_energy_gev = ctx.constants["m_e"] * ctx.constants["c"] ** 2 / ctx.constants["eV"] / 1e9
-    return {"alpha_s": electron_rest_energy_gev / np.asarray(inputs["scale_gev"], dtype=float)}
+    """Withdrawn by the author on 2026-12-16 (#128): alpha_s is the metric's scalar admittance, not the QCD
+    coupling, and the QCD running coupling is out of scope.  Printed at the pinned commit as alpha_s = m_e c^2 / E,
+    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867
+    (it missed alpha_QCD(M_Z) by a factor of about 2.1e4)."""
+    raise Abstain("out of scope: the author withdrew the identification of the scalar admittance alpha_s = m_e c^2/E with the QCD "
+                  "coupling and declared the perturbative running of alpha_QCD out of scope (issue #128, 2026-12-16)")
 
 
 @observable("lepton.anomalous_magnetic_moment")
@@ -46,8 +65,13 @@ def mass(inputs, ctx):
     https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821
     The Cheat Sheet prints lambda_EW and mu_EW and stops there.  The mass of the
     scalar excitation of a potential -mu^2 phi^2 + lambda phi^4 is sqrt(2) mu =
-    sqrt(2 lambda) v, which with the printed values is v/2.  That last step is the
-    textbook relation, supplied here; the manuscript does not print m_H.
+    sqrt(2 lambda) v, which with the printed values is v/2.  At the pinned commit that
+    last step was the textbook relation, supplied here.  Since 2026-12-16 the author
+    prints it himself, "tree-level m_H = v/2 = 123.11 GeV (-1.67% vs. PDG)", as an
+    un-renormalized tree-level ansatz with no scheme or radiative corrections derived
+    (#132 item 6).  He also calls the Cheat Sheet's derivation of v from G_F circular
+    and withdraws it; v enters here as G_F = 1/(sqrt 2 v^2), the definition, not that
+    derivation.
     """
     if inputs["particle"] != "H":
         raise Abstain("the manuscripts state no mass for this particle")

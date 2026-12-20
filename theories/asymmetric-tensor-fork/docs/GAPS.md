@@ -4,10 +4,36 @@ Owner's question: what would it take for this row to get closer to 100% on all p
 author's core concepts and without importing solutions from other theories? This file answers it eval by eval.
 It is kept current; the state column is the last run named at the bottom.
 
-**Rule of the row since 0.2 (lead's ruling, 2026-12-15):** this row carries the model's own answers only, pass
-or fail: what follows from the author's statements and from the fork's declared departures (F1, F3, F4, F6 and F7 of
-the README). What general relativity would add if it were stapled in is a second row,
-[asymmetric-tensor-fork-plus-gr](../../asymmetric-tensor-fork-plus-gr/), kept for comparison.
+**Rule of the row since 0.3 (2026-12-20, docs/DECOMPOSITION.md):** this row carries the model's own answers only,
+and only where its own concepts reach. A cell whose number would be another theory's calculation abstains as
+`todo: <what the model needs>`. The companion row `asymmetric-tensor-fork-plus-gr` is deleted. Since 0.2 the rule
+was "own answers, pass or fail", with two imports from the MOND literature (the smooth F1 and F7); those are gone.
+
+## Changes in 0.3 (read these before the tables below, which were written for 0.2)
+
+Run without probes, 2026-12-20. "todo" is an abstention; the class column of the tables below still applies.
+
+| eval | 0.2 | 0.3 | why |
+|---|---|---|---|
+| lorentz/gw-polarization | FAIL 36.8% (scalar wave) | **PASS** 100% | the author moved radiation to transverse-traceless shear, #132. A concession, not a prediction. |
+| dynamics/binary-pulsar-orbital-decay | FAIL 7% (scalar wave, 1/6 of Einstein) | todo | the scalar wave is withdrawn; the spin-2 equation is open (#129, #132). Class **D → needs the author**. |
+| dynamics/pulsar-white-dwarf-orbital-decay | FAIL 7.5σ | todo | the same |
+| dynamics/saturn-external-field-quadrupole | FAIL 8.4σ (F7, quasi-linear MOND) | todo | F7 was an import; the author defers multi-body entrainment (P L1759-L1762). Item 16. |
+| galaxies/wide-binaries-banik2024, -chae2023 (not counted) | FAIL, TENSION (F7) | todo | the same |
+| galaxies/sparc-rotation-curves | PASS 93.7% (χ²/dof 4.4) | TENSION 88.7% (8.0) | F1 is now the printed regimes point by point, not McGaugh's function. |
+| galaxies/sparc-rar-binned (not counted) | PASS 99.9% | FAIL 84.1% (10.5) | the same: the binned relation excludes the abrupt change. |
+| galaxies/sparc-outer-from-inner, lensing-btfr (not counted) | TENSION | FAIL | the same |
+| galaxies/kids-lensing-rar | PASS 90.0% | PASS 87.0% | the same law; still passes |
+| galaxies/kmos3d-peak-speed | TENSION 84.4% (2.38) | TENSION 77.7% (3.68) | the same law at a named radius |
+| dynamics/solar-system-extra-acceleration | PASS (exponentially small) | PASS (exactly zero) | Zone 1 is Newtonian |
+| quantum/bell-* (4), ghz-four-photons-2003 | FAIL ×4, PASS ×1 (delft, not counted) | todo | the local-model numbers were `local-hidden-variables`' and contradict the author's claim; item 11. |
+| electromagnetism/units-ratio-light-speed | PASS 93.8% | todo | Maxwell's textbook argument, not printed: needs the sourced antisymmetric equation (item 3). |
+| electromagnetism/fizeau-drag-1886 | PASS 100% | todo | special relativity's addition of velocities: needs light in moving matter from the medium. |
+| radiation/pair-escape-peaks-hpge | PASS 100% | PARTIAL 23% | annihilation line kept; pair creation in matter is not printed. |
+| cosmology/dark-energy-density (not counted) | TENSION 3.3σ | out of scope | Λ = 2/R_h² withdrawn by the author, #130. |
+
+Counted totals: 34 → 31 firm passes, 12 → 4 FAILs, 1 → 2 TENSIONs, 2 → 3 PARTIAL. The author's answers to the
+eighteen questions are in [QUESTIONS_FOR_THE_AUTHOR.md](QUESTIONS_FOR_THE_AUTHOR.md#what-the-author-answered-on-2026-12-16).
 
 ## The answer in short
 
@@ -60,7 +86,7 @@ Worked out in [derivations/FIELD_EQUATION.md](../derivations/FIELD_EQUATION.md),
 
 | eval | state | class | what it would take |
 |---|---|---|---|
-| dynamics/binary-pulsar-orbital-decay | 0.1: borrowed PASS. 0.2: **own FAIL** (7%, 1.3 × 10⁴σ): the scalar wave radiates 1/6 of the observed decay (J0737); B1913+16 unanswered (its masses need the two-body periastron advance) | **D** | Two transverse-traceless modes. The printed symmetric part has no such components; with a general symmetric strain eq. 29 is linearised general relativity (2 modes, quadrupole formula). That is an import and is the plus-gr row. |
+| dynamics/binary-pulsar-orbital-decay | 0.1: borrowed PASS. 0.2: **own FAIL** (7%, 1.3 × 10⁴σ): the scalar wave radiates 1/6 of the observed decay (J0737); B1913+16 unanswered (its masses need the two-body periastron advance) | **D** | Two transverse-traceless modes. The printed symmetric part has no such components; with a general symmetric strain eq. 29 is linearised general relativity (2 modes, quadrupole formula). That is an import, and the row that carried it (plus-gr) is deleted. **0.3: todo**: the author now says radiation is transverse-traceless shear and that its wave equation is open (#132, #129). |
 | dynamics/pulsar-white-dwarf-orbital-decay (new on 15 December) | **own FAIL** 7.5σ: the same scalar wave, one sixth of Einstein's rate, for three circular orbits of given masses; no dipole assumed | **D** | The same. A scalar wave could in addition carry dipole radiation from a neutron star and a white dwarf if the two sourced it unequally per unit mass; the manuscripts define every body's source strength as its mass (P L642) and say nothing about binding energy, so none is included. It would only add to the loss, and the quadrupole alone is already too small by a factor of six. |
 | dynamics/gw-graviton-mass (new on 15 December) | PASS, twin: no dispersion | A | Nothing: every wave of the medium travels at c (P L839-L844). The printed fourth-order action also has a mode with ω² = c²k² + c²/r_c², which the manuscripts do not discuss; with r_c the size of the source it would not propagate below about c/(2π r_c). |
 | dynamics/double-pulsar-post-keplerian | 0.1: borrowed PASS. 0.2: PARTIAL 70%: Einstein delay and Shapiro range own (K2, K3 on a Newtonian orbit; χ²/dof 0.24); periastron advance unanswered | A for two outputs, **D** for the advance | The advance of two comparable masses needs the field of two bodies at second order. Eq. 29 is linear; its consistent non-linear completion is Einstein's equations (Deser 1970, from memory). Result 8 (15 December) makes this precise: with four functions the full equation has no solution near two bodies at order 1/c⁴, while its first post-Newtonian part, which is what the advance needs, can be satisfied and is Einstein's. Answering the advance from that part alone would be a reading made after the fact; not done. |

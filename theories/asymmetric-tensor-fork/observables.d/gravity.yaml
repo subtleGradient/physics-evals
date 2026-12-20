@@ -6,13 +6,16 @@
 # answers are consequences drawn in this repository from the printed metric.
 # Fork: unchanged except gyro.precession, whose frame-dragging case is worked out from the 0i component of the
 # author's eq. 29 (0.2; until 0.1 it was borrowed from status-quo).  Nothing is borrowed.
+# 2026-12-16: the author names this areal line element, with Levi-Civita geodesics, as canonical for central fields
+# and prints gamma = beta = 1 and 42.98''/century (#127, https://github.com/lilalittle/asymmetric-tensor/issues/127#issuecomment-7762833305;
+# upstream/tom-fixes.tex L125-L130), so the perihelion advance is now stated.
 constants: [c]
 observables:
   orbit.perihelion_advance:
     status: derived
-    stated: false
     module: modules/gravity.py
     from:
+      - "#127, item 4: 42.98''/century under the canonical areal metric; https://github.com/lilalittle/asymmetric-tensor/issues/127#issuecomment-7762833305"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L761
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L4092-L4100
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Nuclear%20Geometry/Nuclear%20Geometry.tex#L1047-L1049
@@ -20,8 +23,8 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L584
     note: >
       Exact bound geodesic of the printed metric with alpha_s^2 = 1 - 2GM/(r c^2).  The manuscripts state the
-      metric and geodesic motion and print no perihelion advance: the number is a consequence drawn in this
-      repository.  With the areal line element the metric is the Schwarzschild solution and the advance is the Einstein value.
+      metric and geodesic motion and print no perihelion advance; the author prints it in #127 (until then it was
+      a consequence drawn in this repository).  With the areal line element the metric is the Schwarzschild solution and the advance is the Einstein value.
   light.deflection:
     status: derived
     module: modules/gravity.py

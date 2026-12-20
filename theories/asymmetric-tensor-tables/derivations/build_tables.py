@@ -16,6 +16,7 @@ This script does not trust it: for every value it requires
 A value that fails either test is dropped and reported.  Two energies are
 dropped on purpose: the deuteron's (the calibration input of the model, not a
 result) and that of 56Fe (two inequivalent statements in the manuscript).
+Since 2026-12-20 a third is dropped because the author withdrew it: 40Ca (WITHDRAWN below).
 """
 import csv
 import json
@@ -30,6 +31,11 @@ AMBIGUOUS_ENERGY = {
     "56Fe": "two inequivalent statements: -449.03 MeV is the fixed-width tournament value that the text itself says carries a "
             "clamping penalty (tex line 1559); the final statement is a mass per nucleon from a two-step ladder (tex line 1588), "
             "which this table does not convert",
+}
+WITHDRAWN_ENERGY = {
+    "40Ca": "withdrawn by the author on 2026-12-16: '-342.10 MeV ... sits on the sc_grid lower edge' and falls to about -359 MeV "
+            "at the variational minimum (https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7763405670; "
+            "theories/asymmetric-tensor/upstream/tom-fixes.tex L484)",
 }
 EXCITATIONS = (
     # Z, N, J, parity, order, value as printed (keV), committed output, text that must be on the cited TeX line
@@ -70,8 +76,9 @@ def main():
         if entry.get("set") == "calib":
             dropped.append((entry["nuc"], "energy", token, "calibration input, not a result"))
             continue
-        if entry["nuc"] in AMBIGUOUS_ENERGY:
-            dropped.append((entry["nuc"], "energy", token, AMBIGUOUS_ENERGY[entry["nuc"]]))
+        if entry["nuc"] in AMBIGUOUS_ENERGY or entry["nuc"] in WITHDRAWN_ENERGY:
+            reason = AMBIGUOUS_ENERGY.get(entry["nuc"]) or WITHDRAWN_ENERGY[entry["nuc"]]
+            dropped.append((entry["nuc"], "energy", token, reason))
             continue
         line = tex_line(tex, a, symbol, token.lstrip("-"))
         if not output_has(entry["src"], token) or line is None:

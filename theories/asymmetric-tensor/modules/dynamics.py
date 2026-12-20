@@ -57,9 +57,13 @@ def orbital_decay(inputs, ctx):
     radiation.  The one sourced equation, box S = (8 pi G / Lambda c^4) box T (P#L825-L830), is the
     d'Alembertian of an algebraic relation between strain and stress and gives no field outside
     matter; the 1/r potential comes from a separately assumed Laplace equation (P#L815).  No energy
-    flux, no coupling of the wave to a moving source and no two-body equation of motion is stated."""
-    raise Abstain("the manuscripts state that fluctuations of the compressive field propagate as gravitational radiation, "
-                  "but give no sourced wave equation, no energy flux and no two-body dynamics from which a rate could follow")
+    flux, no coupling of the wave to a moving source and no two-body equation of motion is stated.
+    2026-12-16: the author withdrew the longitudinal wave and moved radiation to the transverse-traceless
+    shear h_ij^TT, adding that "deriving the full spin-2 quadrupole wave equation dynamically from one closed
+    continuum PDE ... is still an open problem tied directly to #129":
+    https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464"""
+    raise Abstain("todo: a sourced wave equation for the transverse-traceless shear h_ij^TT, to which the author moved gravitational "
+                  "radiation on 2026-12-16 (#132), with its energy flux; he states that this spin-2 wave equation is still open (#129)")
 
 
 @observable("binary.post_keplerian")

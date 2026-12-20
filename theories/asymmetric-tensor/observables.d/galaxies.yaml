@@ -1,5 +1,10 @@
 # Galactic sector of the asymmetric-tensor theory.  Owner: pk-galaxy.
 # R_h0_mpc (the manuscripts' Hubble radius, fitted by the author to supernovae) is declared in _shared.yaml.
+# 2026-12-16: the author's ledger flags two things here without settling them (upstream/tom-fixes.tex L265 AMT-07,
+# L267 AMT-08): the 1/(2 pi) of a0 comes in Sec. 14 Step 5 from the unreduced h, "contradicting Step 3's hbar/(rc)",
+# and Step 7 equates a strain rate growing as (1 + z) with one falling as (1 + z)^-1, which bears on a0(z) = a0/(1+z).
+# He also keeps the inclination-dependent lensing (zero anomalous lensing for face-on discs) as "an active empirical
+# discriminator".  No formula is changed by these; they are open questions (theories/asymmetric-tensor/docs/UPDATE-2026-12-20.md).
 constants: [c, pc, GM_sun]
 observables:
   galaxy.rotation_curve:

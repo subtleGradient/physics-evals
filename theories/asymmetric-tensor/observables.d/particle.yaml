@@ -1,31 +1,42 @@
 # Particle-physics statements of the Cheat Sheet (evals/particle/).  Owner: pk-particle.
-# None of these is in the main Preprint or the Lean library; all three are 'postulated'.
-constants: [m_e, c, eV, alpha, G_F]
+# None of these is in the main Preprint or the Lean library; all are 'postulated'.
+# 2026-12-16: the author withdrew the strong coupling (#128), kept a_e = alpha/2pi as a leading-order approximation
+# (#131) and printed the Higgs mass as a tree-level ansatz (#132).  See upstream/tom-fixes.tex L140, L213, L221.
+constants: [alpha, G_F]
 observables:
   qcd.alpha_s_running:
     status: postulated
     module: modules/particle.py
     from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1855
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867
+      - "#128 (2026-12-16): 'The continuum framework does not currently predict the perturbative MS-bar running coupling alpha_QCD(mu) ... that observable should be treated as out of scope rather than mapped to m_e c^2/E'"
+      - https://github.com/lilalittle/asymmetric-tensor/issues/128#issuecomment-7762945709
+      - "upstream/tom-fixes.tex L140 and L213 (CRS-02)"
+      - "withdrawn: https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867 (alpha_s = m_e c^2/E)"
     note: >
-      alpha_s = m_e c^2 / E, the Cheat Sheet's identification of the scalar admittance with the strong
-      coupling g^2/4pi.  The Preprint (Sec. 9.9) has alpha_s = 1/gamma for a moving boundary and does not
-      call it the strong coupling.  No free parameter.
+      abstains: out of scope by the author's ruling.  Until 2026-12-16 this answered alpha_s = m_e c^2/E, as the
+      Cheat Sheet prints, and failed the two strong-coupling evals by four orders of magnitude.
   lepton.anomalous_magnetic_moment:
     status: postulated
     module: modules/particle.py
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L727
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1803
-    note: a_e = alpha/(2 pi), stated for the electron; asserted, not derived from the tensor; abstains for the muon
+      - "#131, item 7: 'alpha ~ 2 pi a_e (1-loop Schwinger, -0.15% vs. CODATA)' is an approximation, not an identity; https://github.com/lilalittle/asymmetric-tensor/issues/131#issuecomment-7763223490"
+    note: >
+      a_e = alpha/(2 pi), stated for the electron; asserted, not derived from the tensor; abstains for the muon.  The
+      author now calls it the leading-order (one-loop) value and quotes its residual himself; no higher order is
+      stated, so it still fails the measurement.
   particle.mass:
     status: postulated
-    stated: false
     module: modules/particle.py
     from:
+      - "#132, item 6 (2026-12-16): 'lambda = 1/4 cos^4 45 deg = 1/8 with v = 246.22 GeV gives tree-level m_H = v/2 = 123.11 GeV', marked 'an un-renormalized tree-level geometric ansatz'"
+      - https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464
+      - "upstream/tom-fixes.tex L140 and L221 (CRS-06)"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821
     note: >
       Higgs only.  The Cheat Sheet prints lambda_EW = 1/8 and mu_EW = v/(2 sqrt 2) = 87.05 GeV with
-      G_F = 1/(sqrt 2 v^2); the scalar mass sqrt(2) mu_EW = v/2 is the textbook consequence and is not printed
-      in the manuscript.  Abstains for every other particle.
+      G_F = 1/(sqrt 2 v^2); the scalar mass sqrt(2) mu_EW = v/2 was the textbook consequence, drawn here ('stated:
+      false' until 2026-12-20).  The author now prints m_H = v/2 = 123.11 GeV himself and calls it a tree-level
+      ansatz without radiative corrections, so the answer is his and still fails the measured 125.2 GeV.
+      Abstains for every other particle.
