@@ -63,10 +63,11 @@ couplings the theory's 2008 status report considered viable.
   the couplings were chosen small. (In the linear regime, c₁₃ ≪ c₁, c₂ and
   c₁₄ → 0, the theory gives α₂ = c₁₃ = 1 − 1/r², the same size as the kinematic
   argument in the eval's README and the opposite sign.)
-- `borrows:status-quo` on the two binary-pulsar evals: the first-order timing
+- The two binary-pulsar evals are out of scope.  The first-order timing
   formulas and the quadrupole formula are general relativity's, as the sources
-  say they are up to corrections of the order of the couplings, which the
-  module returns as its uncertainty.
+  say they are up to corrections of the order of the couplings that the sources
+  do not print; until turn 5 they were borrowed from status-quo and returned
+  with that size as uncertainty, which made them general relativity's cells.
 
 ## Not implemented
 
