@@ -24,26 +24,27 @@ Science*, arXiv:quant-ph/0206089, which criticizes the 2002 precursor. Page numb
 
 | pack | answer | whose |
 |---|---|---|
-| gravity, dynamics, Lorentz (20 observables) | general relativity's | **borrowed** whole from `theories/status-quo`; the continuum limit is taken as a postulate on Gorard's statement |
+| gravity, dynamics, Lorentz | declined | the claimed continuum limit is for classes of rules, not a known rule; nothing is computed from a hypergraph (until turn 5 these were general relativity's answers, borrowed from status-quo) |
 | cosmology | declined | neither matter content nor cosmological constant is fixed |
 | galaxies | declined | dark matter is "(possibly) relic oligons" (p. 357); nothing is computed |
 | particles, constants | declined | depend on the unknown rule |
 | Bell, GHZ, delayed choice | declined | no correlation function is derived in the papers here |
 
-Nothing in this row is computed from a hypergraph. `derivations/sync_borrowed.py` regenerates the borrowed list.
+Nothing in this row is computed from a hypergraph. `derivations/sync.py` regenerates the list of refusals from `derivations/cut.yaml`.
 
-## Results (run of 2026-12-15, no probes)
+## Results
 
-All 20 borrowed cells of the gravity, dynamics and Lorentz packs are PASS, identical to the status quo's and drawn
-as borrowed. Every other eval is out of scope. The row has no answer of its own.
+Every eval is out of scope. Until turn 5 the row showed 20 passes in the gravity, dynamics and Lorentz packs,
+all general relativity's, borrowed from `status-quo`; they are no longer this row's. The row has no answer of
+its own.
 
 ## What is honest to claim, and what is not
 
-- **The passes are general relativity's.** They show that the model's authors claim the right limit. They do not
-  test the claim: Gorard's result is for classes of rules under assumptions (causal invariance, dimension
+- **The limit is claimed, not computed.** The authors claim the right limit, and taking general relativity's
+  answers on that claim would not test it: Gorard's result is for classes of rules under assumptions (causal invariance, dimension
   preservation, and in his derivation a further ergodicity-type averaging), not a derivation for a rule known to
   describe the world.
-- On Lorentz invariance the row answers "exact" (borrowed), on the authors' statement. A discrete structure that
+- On Lorentz invariance the authors' statement is "exact"; the row does not answer, since nothing is computed. A discrete structure that
   singled out a frame would show up in `lorentz/vacuum-dispersion-grb` and the isotropy evals; the authors claim
   it does not, and give no size for any residual effect.
 - On entanglement the 2020 papers reinterpret it (branches of the multiway system) and compute no Bell correlation.

@@ -1,19 +1,21 @@
 name: wolfram-model
 version: "0.1"
 kind: alternative
+scope: []
+tags: [fringe, era:1975-today]
 summary: >
   The Wolfram model (Wolfram 2020; Gorard 2020): space is a hypergraph rewritten by one fixed rule, time
   is the sequence of rewritings, and space-time is their causal graph.  The rule of our universe is not
   known.  What the authors claim for whole classes of rules is that the continuum limit obeys special
-  and general relativity, so the gravity, dynamics and Lorentz packs are answered by general relativity's
-  modules, borrowed from status-quo and flagged as borrowed; nothing in those cells is computed from a
-  hypergraph, and nothing there distinguishes the model from general relativity.  Particle masses and
+  and general relativity.  Nothing is computed from a hypergraph, so the gravity, dynamics and Lorentz
+  packs, which would only repeat general relativity's answers, are out of scope (until turn 5 they were
+  borrowed from status-quo).  Particle masses and
   couplings depend on the unknown rule, the cosmological inputs are not fixed, and no quantum correlation
   function is derived in the papers on this machine: all declined, with that reason.  The model's own
   quantitative statements are order-of-magnitude estimates (an elementary length of 1e-93 m, particles
   of about 1e-30 eV, a maximum entanglement speed) that no eval on this board reaches.
 command: [python3, main.py]
-constants: [c]
+constants: []
 parameters: []
 claims:
   source: "S. Wolfram, A Class of Models with the Potential to Represent Fundamental Physics, arXiv:2004.08210, and J. Gorard, Some Relativistic and Gravitational Properties of the Wolfram Model, arXiv:2004.14810 (both in ~/Uploads/01a_arxiv-outsider-toes/wolfram-physics); page numbers are of those PDFs"
