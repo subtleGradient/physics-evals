@@ -252,16 +252,30 @@ def _path_pairs(evaluation, answers, limit):
     """Pairs of answered cases that differ only in continuous inputs and ask for outputs of the same shape: cases are
     grouped by everything that cannot be moved continuously, and neighbours within a group are paired."""
     import json
-    # The inputs the eval itself says any theory must respond to smoothly (its jitter list), where it has one;
-    # otherwise every input written as a real number.  (A half-integer quantum number written as 0.5 is not a line.)
-    declared = ((evaluation.spec.get("probes") or {}).get("jitter") or {}).get("inputs")
+    # Only the inputs the eval itself says may be moved continuously: probes.continuity.inputs, or else the jitter list
+    # (inputs any reasonable theory must respond to smoothly) less quantum numbers.  Being written as a real number is
+    # not enough: on the first full scan the only cell flagged was a Lande g-factor walked from J = 1.0 to J = 2.0.
+    probes = evaluation.spec.get("probes") or {}
+    declared = (probes.get("continuity") or {}).get("inputs")
+    if declared is None:
+        declared = []
+        for name in (probes.get("jitter") or {}).get("inputs") or []:
+            # A jitter input whose values over the eval are a handful of multiples of one half is a quantum number
+            # (J of a level): the jitter probe may nudge it, but there is no line to walk from J = 1 to J = 2.
+            values = set()
+            for case in evaluation.cases:
+                vector = _numeric_input(case["inputs"].get(name))
+                values.update(vector.tolist() if vector is not None else [])
+            if values and len(values) <= 8 and all(float(2 * value).is_integer() for value in values):
+                continue
+            declared.append(name)
     groups = {}
     for case in evaluation.cases:
         if "outputs" not in answers.get(case["id"], {}):
             continue
         fixed, moving = [], []
         for name, value in sorted(case["inputs"].items()):
-            vector = _numeric_input(value) if declared is None or name in declared else None
+            vector = _numeric_input(value) if name in declared else None
             if vector is None:
                 fixed.append([name, evalspec.canonical(value)])
             else:
@@ -291,7 +305,8 @@ def probe_continuity(process, evaluation, answers, settings=None):
     depart most from the trend of their neighbours are then halved 'halvings' times each, keeping the half that departs
     more.  A departure that is still at least half its first size after the last halvings (a smooth answer's halves
     with the step), and larger than a tenth of the eval's relative error, is a discontinuity.
-    Integer inputs (counts, charge numbers) are not moved.  A theory that abstains on the way is not judged there."""
+    Only inputs the eval lists (probes.continuity.inputs, else probes.jitter.inputs) are moved, and never one written as
+    an integer.  A theory that abstains on the way is not judged there."""
     settings = settings or {}
     steps, halvings = int(settings.get("steps", 8)), int(settings.get("halvings", 6))
     report = {"pairs": 0, "discontinuous": 0, "jumps": []}

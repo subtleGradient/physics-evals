@@ -14,7 +14,7 @@ from harness.run import run_cell  # noqa: E402
 
 # Measurements of y = 2 x with noise of about one error bar: an honest formula misses each by about its sigma.
 NOISE = [0.07, -0.12, 0.03, 0.11, -0.05, -0.09, 0.02, 0.13]
-CASES = [{"id": f"c{index}", "inputs": {"x": 1.0 + 0.5 * index}, "targets": {"y": [2.0 * (1.0 + 0.5 * index) + NOISE[index]]},
+CASES = [{"id": f"c{index}", "inputs": {"x": 1.0 + 0.37 * index}, "targets": {"y": [2.0 * (1.0 + 0.37 * index) + NOISE[index]]},
           "sigma": {"y": [0.1]}} for index in range(8)]
 JITTER = {"probes": {"jitter": {"inputs": ["x"], "rel": 1e-3}}}
 
@@ -61,6 +61,18 @@ class Continuity(unittest.TestCase):
                          for n in range(1, 6)]
         result = run(make_eval(integer_cases), lambda inputs, outputs, calibration: {"y": [1.0 / inputs["n"] ** 2]})
         self.assertNotIn("continuity", result["probes"])
+
+
+    def test_a_quantum_number_on_the_jitter_list_is_not_walked(self):
+        # J = 0, 1, 2, 3 written as reals: the jitter probe may nudge J, but a formula need not be continuous from J = 1 to 2.
+        levels = [{"id": f"J{j}-{k}", "inputs": {"j": float(j), "k": k}, "targets": {"y": [1.0 + 0.5 * j + 0.013 * k]},
+                   "sigma": {"y": [0.01]}} for j in range(4) for k in range(2)]
+        step = run(make_eval(levels, {"probes": {"jitter": {"inputs": ["j"], "rel": 1e-3}}}),
+                   lambda inputs, outputs, calibration: {"y": [1.0 + 0.5 * round(inputs["j"]) + 0.01 * inputs["j"] + 0.013 * inputs["k"]]})
+        self.assertNotIn("continuity", step["probes"])
+        walked = run(make_eval(levels, {"probes": {"jitter": {"inputs": ["j"], "rel": 1e-3}, "continuity": {"inputs": ["j"]}}}),
+                     lambda inputs, outputs, calibration: {"y": [1.0 + 0.5 * round(inputs["j"]) + 0.01 * inputs["j"] + 0.013 * inputs["k"]]})
+        self.assertIn("discontinuous", walked["flags"])         # an eval that names J for the walk gets it walked
 
 
 class Order(unittest.TestCase):
