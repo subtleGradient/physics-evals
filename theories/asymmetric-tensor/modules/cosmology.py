@@ -23,6 +23,20 @@ metric is a different function).  Distances are returned in units of K: the
 supernova and BAO evals profile the overall scale, so K = R_h0 matters only for
 the expansion rate.
 
+What the author said about these laws on 2026-12-16 (#130, https://github.com/lilalittle/asymmetric-tensor/issues/130#issuecomment-7763177414):
+the redshift 1 + z = (1 - v0/c)^-1 = exp(r/K) of free-falling emitters is exact for his
+areal metric and stays; the luminosity distance of that metric is (1 + z)^2 K ln(1 + z),
+which fails Pantheon+ by Delta chi^2 ~ +3250, so "d_L^CLE(z) is currently a
+phenomenological Fermat optical-path ansatz, not a geodesic consequence of the static
+r^2 dOmega^2 metric"; H0 = c/K = 71.4 "is a SH0ES calibration, not an independent
+prediction"; the BAO comparison of the CLE paper used Planck's K/r_d instead of its own
+and "applied longitudinal refractive path lengthening r_opt to transverse D_M while
+leaving longitudinal D_H un-lensed", to be redone (no replacement is printed yet).
+None of this changes a formula implemented here: the laws are kept, as the author keeps
+them, with their status as an ansatz (upstream/tom-fixes.tex L138, L171-L177).
+The static redshift 1 + z = 1/alpha_s that the CLE paper's Sec. 1.2 also prints is
+removed by the author (#131 item 3); it is not used here.
+
 The manuscript has a single redshift.  z_cmb is used wherever it writes z,
 including the (1 + z) factor of d_L (its scripts read the zHD column).
 """

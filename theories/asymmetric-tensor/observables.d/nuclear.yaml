@@ -1,4 +1,11 @@
 # Nuclear sector: declared so that the scoreboard shows a reasoned abstention rather than "not implemented".
+# 2026-12-16: the author names Trefoil Nucleons V3.4 (Nuclear Geometry.tex) with Modules 00-06 as the canonical nuclear
+# source (#133) and answers how a nuclide's geometry is chosen: scales and alpha-centres are variational, "a
+# judgment-free free minimization ... is the only honest rule beyond tabulated shapes" (#105,
+# https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7763405670).  That is a rule, but it is a
+# numerical minimization run by his modules over minutes to hours per nuclide, not a formula in Z and N; it is not
+# ported here, so the abstentions stand (todo: port the variational modules).  His committed numbers are the row
+# theories/asymmetric-tensor-tables, minus the 40Ca energy he withdrew.
 observables:
   nucleus.binding_energy:
     status: postulated

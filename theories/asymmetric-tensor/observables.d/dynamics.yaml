@@ -7,6 +7,7 @@ observables:
     module: modules/dynamics.py
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L839-L844
+      - "#132, item 2: 'the propagation speed c matches GW170817' (kept when the polarization was withdrawn); https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464"
     note: >
       Zero.  The manuscripts state one d'Alembert operator with the speed c for the gravitational (symmetric,
       longitudinal) and the electromagnetic (antisymmetric, transverse) sector.
@@ -39,8 +40,12 @@ observables:
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
+      - "#132, item 2 and upstream/tom-fixes.tex L259 (AMT-04): radiation moved to transverse-traceless shear h_ij^TT; the spin-2 wave equation is open (#129)"
+      - https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464
     note: >
-      abstains: radiation is named, no rate is given.  What would decide it: if the manuscripts stated that
+      todo (since 2026-12-16): the author moved gravitational radiation to transverse-traceless shear and says its
+      wave equation is open, so the scalar-wave route below no longer describes his theory.  What follows is the
+      state before that comment.  Abstains: radiation is named, no rate is given.  What would decide it: if the manuscripts stated that
       the longitudinal potential obeys the retarded form of their Poisson equation (Preprint L815), box Phi =
       4 pi G rho with the d'Alembertian of L839-L844, and that the wave carries the energy of a field whose
       static limit gives the Newtonian attraction, then the derivation in theories/nordstrom/modules/dynamics.py

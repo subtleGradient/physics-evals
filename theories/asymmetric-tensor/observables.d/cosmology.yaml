@@ -1,4 +1,7 @@
 # Cosmological Lensing Effect (CLE Preprint).  R_h0_mpc is declared in _shared.yaml.
+# 2026-12-16 (#130, https://github.com/lilalittle/asymmetric-tensor/issues/130#issuecomment-7763177414): the author keeps these laws
+# and declares the supernova law a phenomenological optical-path ansatz; H0 = c/K is a SH0ES calibration; the BAO
+# comparison is to be redone.  No formula below changes.  Ledger: upstream/tom-fixes.tex L138, L171-L177, L189.
 constants: [c]
 observables:
   cosmo.distance_modulus:
@@ -8,7 +11,9 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L474
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L266-L269
     note: >
-      d_L = (1 + z) K [z/2 + ln(2z + 1)/4].  Postulated: the manuscript assigns the optical path length to the
+      d_L = (1 + z) K [z/2 + ln(2z + 1)/4].  The author's word since #130: "a phenomenological Fermat optical-path
+      ansatz", not a consequence of his metric (whose own d_L, (1 + z)^2 K ln(1 + z), he concedes fails).
+      Postulated: the manuscript assigns the optical path length to the
       luminosity distance; it is not the luminosity distance of the model's own metric.  No shape parameter;
       K is degenerate with the supernova absolute magnitude and drops out.
   cosmo.distance_modulus_absolute:
@@ -20,6 +25,8 @@ observables:
     note: >
       the same law in megaparsecs with K = R_h0_mpc.  K was fitted by the author to the Pantheon+ magnitudes
       with the SH0ES calibration (column MU_SH0ES), that is, to the data behind cosmology/shoes-distance-ladder.
+      The author concedes this in #130 ("H0 = c/K = 71.4 is a SH0ES calibration") and quotes a second fit,
+      K_fwd = 4182.7 Mpc on diagonal errors; the parameter keeps the value printed in the CLE paper (4200.4).
   cosmo.bao:
     status: postulated
     module: modules/cosmology.py
@@ -27,11 +34,16 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L263-L272
     note: >
       D_M = r_opt, D_H = K/(1 + z), D_V from r_true, as listed in the manuscript.  The manuscript fixes
-      K/r_d = 30.24 from Planck; the eval profiles that ratio instead, which can only help.
+      K/r_d = 30.24 from Planck; the eval profiles that ratio instead, which can only help.  In #130 the author
+      concedes that Planck's ratio was the wrong one (his own fit gives 28.56) and that applying r_opt to D_M while
+      leaving D_H un-lensed is a flaw to be justified or fixed; no replacement is printed, so the listed distances stay.
   cosmo.hubble_rate:
     status: fitted
     module: modules/cosmology.py
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L530-L533
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Cosmological%20Lensing%20Effect/CLE%20Preprint.tex#L697
-    note: H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc)
+    note: >
+      H = (c/K)(1 + z) with the author's fitted K (R_h0_mpc).  #130: H0 = c/K is a SH0ES calibration, not a
+      prediction; the chronometer law tau(z) = (K/c)/(1 + z) is to be presented "directly from the R_h = ct
+      kinematic baseline" (upstream/tom-fixes.tex L187, CLE-09).  The formula is unchanged.
