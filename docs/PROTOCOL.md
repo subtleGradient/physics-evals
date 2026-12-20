@@ -3,7 +3,7 @@
 A theory is any executable. The harness starts it, writes one JSON object per line
 to its standard input and reads one JSON object per line from its standard output.
 Standard error is free for logging. Nothing else is shared: the process runs in a
-Landlock sandbox that can read the language runtime, `sdk/` and the theory's own
+sandbox (Landlock on Linux, Seatbelt on macOS) that can read the language runtime, `sdk/` and the theory's own
 run-time files (its directory without `derivations/`, `tests/`, `docs/`, hidden
 entries and the manifest), and cannot read `data/`, `evals/`, other theories or
 the network. Whatever it can read is charged to it as knob bits.

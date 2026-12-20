@@ -220,6 +220,241 @@ def probe_fit_rank(factory, evaluation, answers, settings):
             "per_case": per_case}
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Detectors of hard-coded answers, second round (turn 5).  Foreknowledge is free: every author is assumed to know
+# every measurement.  What is checked is the implementation on disk and what it does at run time: an answer that
+# is looked up rather than computed behaves differently from a formula when it is asked questions nobody measured.
+# ---------------------------------------------------------------------------------------------------------------
+
+def _numeric_input(value):
+    """A float vector for an input that can be moved continuously, or None (strings, booleans, integers)."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        items = [value]
+    elif isinstance(value, list) and value and all(isinstance(item, (int, float)) and not isinstance(item, bool) for item in value):
+        items = value
+    else:
+        return None
+    if all(isinstance(item, int) for item in items):
+        return None                     # written as an integer: a count, a charge number, a quantum number
+    return np.asarray(items, dtype=float)
+
+
+def _between(a, b, t):
+    """The point a fraction t of the way from a to b: geometric where both are positive, else linear."""
+    if np.all(a > 0) and np.all(b > 0):
+        return np.exp(np.log(a) + t * (np.log(b) - np.log(a)))
+    return a + t * (b - a)
+
+
+def _path_pairs(evaluation, answers, limit):
+    """Pairs of answered cases that differ only in continuous inputs and ask for outputs of the same shape: cases are
+    grouped by everything that cannot be moved continuously, and neighbours within a group are paired."""
+    import json
+    # Only the inputs the eval itself says may be moved continuously: probes.continuity.inputs, or else the jitter list
+    # (inputs any reasonable theory must respond to smoothly) less quantum numbers.  Being written as a real number is
+    # not enough: on the first full scan the only cell flagged was a Lande g-factor walked from J = 1.0 to J = 2.0.
+    probes = evaluation.spec.get("probes") or {}
+    declared = (probes.get("continuity") or {}).get("inputs")
+    if declared is None:
+        declared = []
+        for name in (probes.get("jitter") or {}).get("inputs") or []:
+            # A jitter input whose values over the eval are a handful of multiples of one half is a quantum number
+            # (J of a level): the jitter probe may nudge it, but there is no line to walk from J = 1 to J = 2.
+            values = set()
+            for case in evaluation.cases:
+                vector = _numeric_input(case["inputs"].get(name))
+                values.update(vector.tolist() if vector is not None else [])
+            if values and len(values) <= 8 and all(float(2 * value).is_integer() for value in values):
+                continue
+            declared.append(name)
+    groups = {}
+    for case in evaluation.cases:
+        if "outputs" not in answers.get(case["id"], {}):
+            continue
+        fixed, moving = [], []
+        for name, value in sorted(case["inputs"].items()):
+            vector = _numeric_input(value) if name in declared else None
+            if vector is None:
+                fixed.append([name, evalspec.canonical(value)])
+            else:
+                moving.append([name, list(vector.shape)])
+        if not moving:
+            continue
+        shape = sorted((name, spec["n"]) for name, spec in outputs_request(evaluation, case).items())
+        key = json.dumps([fixed, moving, shape], sort_keys=True, default=str)
+        groups.setdefault(key, []).append(case)
+    pairs = []
+    for members in groups.values():
+        for first, second in zip(members[0::2], members[1::2]):
+            moving = [name for name in first["inputs"] if evalspec.canonical(first["inputs"][name]) != evalspec.canonical(second["inputs"][name])]
+            if moving:
+                pairs.append((first, second, moving))
+    # Spread over the eval: every k-th pair.
+    return pairs[:: max(1, len(pairs) // max(1, limit))][:limit]
+
+
+def probe_continuity(process, evaluation, answers, settings=None):
+    """Walk from one measured question to another through questions nobody measured.
+
+    A formula is continuous: the change of its answer over a step shrinks with the step.  A table answered by
+    nearest neighbour (with or without a faked smooth response around each entry, which defeats the jitter probe)
+    jumps where the nearest entry changes, and the jump does not shrink however finely the step is cut.  Between
+    two answered cases that differ only in continuous inputs, the answer is asked at 'steps' points; the steps that
+    depart most from the trend of their neighbours are then halved 'halvings' times each, keeping the half that departs
+    more.  A departure that is still at least half its first size after the last halvings (a smooth answer's halves
+    with the step), and larger than a tenth of the eval's relative error, is a discontinuity.
+    Only inputs the eval lists (probes.continuity.inputs, else probes.jitter.inputs) are moved, and never one written as
+    an integer.  A theory that abstains on the way is not judged there."""
+    settings = settings or {}
+    steps, halvings = int(settings.get("steps", 8)), int(settings.get("halvings", 6))
+    report = {"pairs": 0, "discontinuous": 0, "jumps": []}
+    for first, second, moving in _path_pairs(evaluation, answers, int(settings.get("pairs", 2))):
+        request = outputs_request(evaluation, first)
+        calibration = calibration_request(first)
+        floor = max(1e-9, 0.1 * _relative_error(first))
+
+        def at(t):
+            inputs = copy.deepcopy(evalspec.canonical(first["inputs"]))
+            for name in moving:
+                point = _between(_numeric_input(first["inputs"][name]), _numeric_input(second["inputs"][name]), t)
+                inputs[name] = float(point[0]) if not isinstance(first["inputs"][name], list) else point.tolist()
+            return _safe_flat(process.ask(evaluation.observable, inputs, request, calibration), evaluation, first)
+
+        grid = np.linspace(0.0, 1.0, steps + 1)
+        values = [at(t) for t in grid]
+        if any(value is None for value in values):
+            continue
+        report["pairs"] += 1
+        scale = max(float(np.linalg.norm(values[0])), float(np.linalg.norm(values[-1])), 1e-300)
+        width = 1.0 / steps
+        changes = [values[i + 1] - values[i] for i in range(steps)]
+
+        def trend(i):
+            """Slope per unit of the walk from the neighbouring steps: what a smooth answer does across step i."""
+            neighbours = [changes[j] for j in (i - 1, i + 1) if 0 <= j < steps]
+            return sum(neighbours) / len(neighbours) / width
+
+        # The steps that depart most from their neighbours' trend: where a seam would be.
+        anomaly = [float(np.linalg.norm(changes[i] - trend(i) * width)) for i in range(steps)]
+        found = None
+        for worst in sorted(range(steps), key=lambda i: -anomaly[i])[: int(settings.get("candidates", 2))]:
+            slope = trend(worst)
+            lo, hi, v_lo, v_hi = grid[worst], grid[worst + 1], values[worst], values[worst + 1]
+            history = [anomaly[worst]]
+            for _ in range(halvings):
+                middle = 0.5 * (lo + hi)
+                v_mid = at(middle)
+                if v_mid is None:
+                    break
+                left = float(np.linalg.norm(v_mid - v_lo - slope * (middle - lo)))
+                right = float(np.linalg.norm(v_hi - v_mid - slope * (hi - middle)))
+                if left >= right:
+                    hi, v_hi = middle, v_mid
+                else:
+                    lo, v_lo = middle, v_mid
+                history.append(max(left, right))
+            # A smooth answer's departure from the trend shrinks with the step (by half per halving); a seam's does not.
+            shrink = [history[i + 1] / history[i] if history[i] > 0 else 0.0 for i in range(len(history) - 1)]
+            jump = history[-1] / scale
+            if (len(history) == halvings + 1 and history[-1] >= 0.5 * history[0] and all(ratio > 0.8 for ratio in shrink[-2:])
+                    and jump > floor):
+                found = {"from": first["id"], "to": second["id"], "inputs": moving, "at": round(0.5 * (lo + hi), 6), "relative_jump": jump}
+                break
+        if found:
+            report["discontinuous"] += 1
+            report["jumps"].append(found)
+    return report if report["pairs"] else None
+
+
+def probe_order(factory, evaluation, answers, settings=None):
+    """Ask the measured questions again, in another order, of a fresh process.
+
+    A formula's answer depends on the question.  An answer that depends on the position of the question in the
+    session (the n-th question gets the n-th stored number, and later questions are answered from what was
+    asked so far) changes when the same questions come in another order."""
+    settings = settings or {}
+    answered = [case for case in evaluation.cases if "outputs" in answers.get(case["id"], {})]
+    if len(answered) < 2:
+        return None
+    limit = int(settings.get("cases", 12))
+    rng = np.random.default_rng()
+    own = {case["id"]: repr(answers[case["id"]]["outputs"]) for case in answered}
+    # Cases with as many different answers (the theory's own) as possible, in random order; then, at the k-th position
+    # of the session, a case whose answer differs from the theory's own answer to the k-th question of the scored run,
+    # so that answering by position cannot come out right by luck (an eval of signs, +1 and -1, would otherwise).
+    pool = list(answered)
+    rng.shuffle(pool)
+    seen, chosen = set(), []
+    for case in pool:
+        if own[case["id"]] not in seen:
+            seen.add(own[case["id"]])
+            chosen.append(case)
+    chosen += [case for case in pool if case not in chosen][: max(0, limit - len(chosen))]
+    chosen = chosen[:limit]
+    scored_order = [own.get(case["id"]) for case in evaluation.cases]
+    sequence, left = [], list(chosen)
+    for position in range(len(chosen)):
+        differing = [case for case in left if position >= len(scored_order) or own[case["id"]] != scored_order[position]]
+        pick = (differing or left)[0]
+        sequence.append(pick)
+        left.remove(pick)
+    changed, asked = [], 0
+    with factory() as process:
+        for case in sequence:
+            reply = process.ask(evaluation.observable, evalspec.canonical(case["inputs"]), outputs_request(evaluation, case),
+                                calibration_request(case))
+            again, before = _safe_flat(reply, evaluation, case), _safe_flat(answers[case["id"]], evaluation, case)
+            if before is None:
+                continue
+            asked += 1
+            # A question answered in the scored run and not answered now (an abstention, a malformed reply) has changed too.
+            if again is None or again.shape != before.shape or not np.allclose(again, before, rtol=1e-9, atol=1e-300):
+                changed.append(case["id"])
+    return {"asked": asked, "changed": len(changed), "cases": changed[:10]}
+
+
+EXACT_SIGMA = 1.0e-3        # an answer this close to a measured central value, in units of its error, is a copy of it
+
+
+def exact_matches(evaluation, answers):
+    """How many of the answered numbers equal the measured central value to a thousandth of their error bar.
+
+    An honest prediction misses a measurement by about its error, since the measurement itself is off by that much;
+    it lands within a thousandth of a sigma about once in a thousand numbers.  A copied number lands there every
+    time.  The error is the measurement's combined with the theory's own stated uncertainty, if it states one:
+    a theory that claims one per cent and agrees to one part in a million is carrying the digits.  Null results
+    (central values within their error of zero) and integer targets (counts, quantum numbers) are left out: a
+    theory may well know those exactly."""
+    considered = exact = 0
+    for case in evaluation.cases:
+        answer = answers.get(case["id"], {})
+        if "outputs" not in answer:
+            continue
+        for name, target in case["targets"].items():
+            target = np.atleast_1d(np.asarray(target, dtype=float)).ravel()
+            try:
+                prediction = scoring.validate_prediction(answer["outputs"].get(name), target.size)
+                sigma = np.sqrt(np.diag(np.asarray(scoring.case_covariance(case, name, target), dtype=float)))
+            except Exception:
+                continue
+            stated = (answer.get("sigma") or {}).get(name)
+            if stated is not None:
+                try:
+                    stated = np.broadcast_to(np.abs(np.atleast_1d(np.asarray(stated, dtype=float))), target.shape)
+                    sigma = np.sqrt(sigma ** 2 + stated ** 2)
+                except Exception:
+                    pass
+            measured = np.sqrt(np.diag(np.asarray(scoring.case_covariance(case, name, target), dtype=float)))
+            # A null result (a central value within its own error of zero) is hit by answering zero; an integer by
+            # counting.  Neither is a measured digit to copy.
+            keep = (np.abs(target) > measured) & (target != np.round(target)) & np.isfinite(sigma) & (sigma > 0)
+            considered += int(keep.sum())
+            exact += int(np.sum(np.abs(prediction[keep] - target[keep]) <= EXACT_SIGMA * sigma[keep]))
+    return {"considered": considered, "exact": exact}
+
+
 def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=None):
     """Everything the scoreboard needs to know about one theory on one eval."""
     started = time.time()
@@ -285,11 +520,21 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
                                     result["probes"]["jitter"] = probe_jitter(process, evaluation, answers, settings["jitter"])
                                 if evaluation.probe_inputs:
                                     result["probes"]["offgrid"] = probe_offgrid(process, evaluation)
+                                if settings.get("continuity", True) is not False:
+                                    continuity = probe_continuity(process, evaluation, answers, settings.get("continuity") or {})
+                                    if continuity:
+                                        result["probes"]["continuity"] = continuity
 
                         except (TheoryError, TimeoutError) as error:
                             result["probes"]["error"] = str(error)[:300]
                     result["requests"], result["theory_seconds"] = process.requests, process.seconds
                 if probes and not dead:
+                    try:
+                        order = probe_order(factory, evaluation, answers, settings.get("order") or {})
+                        if order:
+                            result["probes"]["order"] = order
+                    except (TheoryError, TimeoutError, OSError) as error:
+                        result["probes"]["error"] = str(error)[:300]
                     try:
                         fit = probe_fit_rank(factory, evaluation, answers, settings.get("fit", settings.get("gdf", {})))
                         if fit:
@@ -304,6 +549,7 @@ def run_cell(manifest, evaluation, sandbox=True, probes=True, process_factory=No
     if fitted:
         result["fitted_reported"] = float(sum(fitted))
     result["score"] = scoring.score_eval(evaluation, answers)
+    result["exact"] = exact_matches(evaluation, answers)
     # In-sample answers: parameters of the theory whose 'fitted_on' names this eval.  With as many
     # fitted numbers as data the answer is a restatement and cannot fail; so is an observable whose
     # manifest entry says it restates the eval.
@@ -362,6 +608,19 @@ def flags_of(result, evaluation):
         flags.append("asserted-null" if null_handle and passes else "insensitive")
     elif any(kind == "rough" for kind in kinds):
         flags.append("rough-response")
+    deterministic = probes.get("deterministic") is not False
+    continuity = probes.get("continuity") or {}
+    if continuity.get("discontinuous") and deterministic:
+        # Jumps between two measured questions that do not shrink with the step: the answer is looked up.
+        flags.append("discontinuous")
+    order = probes.get("order") or {}
+    if order.get("changed") and deterministic:
+        # The same questions in another order, to a fresh process, get other answers.
+        flags.append("order-dependent")
+    exact = result.get("exact") or {}
+    if exact.get("exact") and exact["exact"] * 2 >= exact.get("considered", 0):
+        # Half or more of the answered numbers equal the measured values to a thousandth of their error bars.
+        flags.append("matches-measurement")
     fit = probes.get("fit")
     if fit and fit["saturated"]:
         flags.append("fits-many-numbers")
