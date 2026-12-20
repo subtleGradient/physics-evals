@@ -1,0 +1,24 @@
+# The Bullet Cluster 1E0657-558 (Clowe et al. 2006; meta only in the eval): weak-lensing convergence and baryonic masses in four 100 kpc apertures.
+# Typed from the text layer of arXiv:astro-ph/0608407v1 (Clowe, Bradac, Gonzalez, Markevitch, Randall, Jones and
+# Zaritsky, ApJ 648, L109 (2006)), PDF sha256 59f2fb580797de5e5007fcea490a0f6c36036364546dbbb6a319a6e2fb5d0209,
+# fetched from https://arxiv.org/pdf/astro-ph/0608407 on 2026-12-20.  Page numbers are those of the PDF.
+redshift: {value: 0.296, where: "p.2: 'at the redshift of the cluster, z = 0.296'"}
+plate_scale_kpc_per_arcsec: {value: 4.413, where: "p.2: Omega_m = 0.3, lambda = 0.7, H0 = 70 'which results in 4.413 kpc/'' plate-scale'"}
+aperture_radius_kpc: {value: 100, where: "p.4, Table 2 note: 'averaging over an aperture of 100 kpc radius'"}
+relative_velocity_kms: {value: 4700, where: "p.4: 'a relative transverse velocity of 4700 km/s'"}
+table2:
+  where: "p.4, Table 2 'Component Masses'.  Columns: RA, Dec (J2000), M_X (plasma mass, 1e12 Msun), M_* (stellar mass, 1e12 Msun), mean kappa"
+  rows:
+    - {component: main cluster BCG,    ra: "06:58:35.3", dec: "-55:56:56.3", m_x: [5.5, 0.6], m_star: [0.54, 0.08], kappa: [0.36, 0.06]}
+    - {component: main cluster plasma, ra: "06:58:30.2", dec: "-55:56:35.9", m_x: [6.6, 0.7], m_star: [0.23, 0.02], kappa: [0.05, 0.06]}
+    - {component: subcluster BCG,      ra: "06:58:16.0", dec: "-55:56:35.1", m_x: [2.7, 0.3], m_star: [0.58, 0.09], kappa: [0.20, 0.05]}
+    - {component: subcluster plasma,   ra: "06:58:21.2", dec: "-55:56:30.0", m_x: [5.8, 0.6], m_star: [0.12, 0.01], kappa: [0.02, 0.06]}
+  kappa_definition: "p.3: 'The mean kappa at each BCG was calculated by fitting a two peak model, each peak circularly symmetric, to the reconstruction and subtracting the contribution of the other peak at that distance. The mean kappa for each plasma cloud is the excess kappa after subtracting off the values for both peaks.'"
+  stellar_mass_note: "p.3: M/L_I = 2 assumed, 'highly uncertain (can vary between 0.5 and 3)'; errors are luminosity errors only; 'an upper limit on the stellar mass'"
+  plasma_mass_note: "p.3: from a 3-d model fit to the Chandra image, 'robust (to a 10% accuracy)'"
+plasma_share_of_kappa:
+  where: "p.3: 'the X-ray plasma contributing 14%+16%-14% of the observed kappa in the main cluster and 10%+30%-10% in the subcluster'; not scored"
+  main: [0.14, 0.16, 0.14]
+  sub: [0.10, 0.30, 0.10]
+peak_significance:
+  where: "p.3: the kappa peaks are 'offset at ~8 sigma from the center of mass of their respective plasma clouds'; not scored (the centroid errors are not printed)"

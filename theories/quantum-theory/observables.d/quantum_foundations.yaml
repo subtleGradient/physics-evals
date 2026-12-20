@@ -75,3 +75,16 @@ observables:
       times the visibility; the stated sigma is the uncertainty of that visibility
 
       '
+  interference.higher_order_term:
+    status: derived
+    module: modules/quantum_foundations.py
+    from:
+    - 'Q2: Born rule: a rate is the squared modulus of a sum of amplitudes, which holds products of pairs only'
+    note: zero to rounding (about 1e-16) for every order k >= 3, computed as the alternating sum over subsets of paths
+  contextuality.square_product:
+    status: derived
+    module: modules/quantum_foundations.py
+    from:
+    - 'Q2: Born rule; the average product of commuting observables measured in sequence is the expectation of their operator product'
+    approximation: the imperfection of the gates is one common contrast, estimated from the given averages (as for the GHZ eval)
+    note: the operator product of the third column is -I, of every other row and column +I, for any state

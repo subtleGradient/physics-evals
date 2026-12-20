@@ -12,6 +12,7 @@ Same columns as [../OBSERVABLES.md](../OBSERVABLES.md). Field names carry their 
 | `atomic_beam.magnetic_splitting` | `atom` (label); for the moment case also `undeflected_beam_distance_from_edge_mm` (array, tells exposures apart) | `beam_components`: number of separate beams in an inhomogeneous field, an undeflected one counting; `moment_along_field_bohr_magnetons` (array): moment along the field for the outermost beam | electromagnetism/stern-gerlach-1922 |
 | `contact.charge_density` | `material` (label), `counter_material` (label), `temperature_c` | `charge_density_uc_m2`: saturated charge per area left on the material after contact and separation; negative if it gained electrons | electromagnetism/triboelectric-series-polymers |
 | `contact.charge_sign` | `material`, `counter_material` (labels), `work_function_low_ev`, `work_function_high_ev` (literature range for the material), `counter_work_function_ev` | `charge_sign`: +1 if the material is left positive, −1 if negative; any number between is a statement of doubt | electromagnetism/triboelectric-sign-inorganic |
+| `casimir.force_coefficient` | `geometry`, `material` (labels), `gap_min_m`, `gap_max_m`, `temperature_k` | `force_coefficient_n_m2`: K in P = K/d⁴ between neutral plates, positive for attraction | electromagnetism/casimir-parallel-plates-2002 |
 
 Conventions:
 

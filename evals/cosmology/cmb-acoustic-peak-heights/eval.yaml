@@ -1,0 +1,68 @@
+id: cosmology/cmb-acoustic-peak-heights
+title: Heights of the second and third acoustic peaks of the microwave background relative to the first (Planck 2018)
+question: >
+  The angular power spectrum of the temperature of the cosmic microwave background shows a series of acoustic
+  peaks.  Given the density of ordinary (baryonic) matter: what are the heights of the second and third peaks of
+  D_l = l(l+1)C_l/2pi, each divided by the height of the first?
+observable: cmb.acoustic_peak_height_ratios
+inputs:
+  omega_b_h2: physical baryon density Omega_b h^2 (Planck 2018, TT,TE,EE+lowE+lensing; theory-laden, see below)
+  t_cmb_k: temperature of the background today, kelvin
+  peaks: "the peaks asked for, numbered from the first at l of about 220: [2, 3]"
+outputs:
+  peak_height_ratios:
+    unit: "1"
+    meaning: "[H2, H3] = [D(l2)/D(l1), D(l3)/D(l1)], heights at the maxima of the temperature spectrum"
+    prior: {kind: uniform, lo: 0.0, hi: 1.5}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    Covariance of (H2, H3) from Monte Carlo redraws of the binned spectrum (the two ratios share the first peak and
+    are correlated, r = 0.6 with the systematic), plus a systematic for the estimator: half the spread of each ratio
+    over four fitting windows.  H2 = 0.4503 +- 0.0060, H3 = 0.4405 +- 0.0049.
+holdout_fraction: 0.0
+split_note: one spectrum
+probes:
+  jitter: {inputs: [omega_b_h2], rel: 0.01, cases: 1}
+probes_note: >
+  H2 falls and H3 rises with the baryon density in any model of a photon-baryon fluid; the jitter probe moves
+  omega_b h^2 by 1 %.  Two other baryon densities are asked and not scored.
+data:
+  - path: data/planck-2018-tt-binned/COM_PowerSpect_CMB-TT-binned_R3.01.txt
+    sha256: ed2b8b51b033e668e661f6cf4eb7705f15bcaf358189dfc4a4481cc7020130cd
+    source: Planck Legacy Archive release 3, via IRSA; see data/planck-2018-tt-binned/PROVENANCE.md
+    cite: "Planck Collaboration, Planck 2018 results. V. CMB power spectra and likelihoods, A&A 641, A5 (2020)"
+  - path: data/planck-2018/cmb_summary.yaml
+    sha256: 1caa1e9d55997e97a56b7aed5c48043aa2f55ac17818d2e1df6ea60663cf7a87
+    source: typed from arXiv:1807.06209, Table 2 (omega_b h^2 only)
+    cite: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, A&A 641, A6 (2020)"
+theory_laden:
+  - "The spectrum is the collaboration's: foregrounds (dust, point sources, the Sunyaev-Zeldovich effects) were
+    modelled and removed, and the high-l likelihood's nuisance parameters were fitted within Lambda-CDM.  The
+    peak heights are robust to these at the per-cent level, not much better."
+  - "The peak heights are this eval's: a parabola fitted to the six bins of width 30 within 90 of each nominal
+    peak.  The parabola describes the first two peaks well (chi2 1.7 and 1.9 for 6 bins, 3 parameters) and the
+    third less well (10.6): the third peak is not a parabola over 180 in l.  The systematic error (half the spread
+    over windows from 75 to 120) is meant to cover this."
+  - "omega_b h^2 is an input taken from Planck's fit of Lambda-CDM to the same spectrum, in which the peak heights
+    weigh heavily: that is circular for Lambda-CDM, and a theory without dark matter may want another baryon
+    density.  The deuterium abundance gives an independent value 2 to 3 % lower (Cooke et al. 2018; in
+    data/primordial-abundances as D/H): a theory may state its answer for that value in its README.  The input
+    error (0.00015) is in the case's meta."
+  - "Lambda-CDM's matter density and spectral index are its own fitted parameters, fitted on other evals of this
+    board (Omega_m, H0) and on Planck itself (n_s).  The height of the third peak is set mostly by the matter
+    density at recombination: that is what the eval is for."
+  - "Who is favoured by this eval existing: theories with cold dark matter, in which the potential wells that
+    drive the acoustic oscillations are deepened by matter that does not oscillate; with baryons alone the
+    third peak is far lower than the second (McGaugh 1999 made the opposite prediction for the second peak
+    from a no-dark-matter universe; from memory).  Added on 2026-12-20 knowing the Planck spectrum; no
+    selected_for."
+status_quo_note: >
+  Lambda-CDM, through the fitting formulas of Hu et al. (2001) and Page et al. (2003) to CMBFAST spectra (2 % and
+  1 % accurate) with its own omega_m = 0.1398 and n_s = 0.965: H2 = 0.456, H3 = 0.447.  A Boltzmann code (CAMB,
+  CLASS) would do better; none is installed on this machine.
+year: 2018
+discovered: 2000
+discovered_note: "the first peak was located by BOOMERanG and MAXIMA (2000), the third by WMAP and ACBAR (2003); the predictions are Peebles and Yu (1970), Sunyaev and Zeldovich (1970) (all from memory)"
+sectors: [cosmology]

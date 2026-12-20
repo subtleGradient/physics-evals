@@ -1,0 +1,65 @@
+id: electromagnetism/casimir-parallel-plates-2002
+title: Attraction of two parallel uncharged metal plates in vacuum (Casimir force, Bressi et al. 2002)
+question: >
+  Two flat, parallel, electrically neutral metal plates face each other across a vacuum gap d of half a micrometre
+  to a micrometre, at room temperature, with the residual electrostatic force cancelled.  The pressure between them
+  is written P = K / d^4.  Given the geometry, the metal, the range of gaps and the temperature: what is K?
+  Positive means attraction.
+observable: casimir.force_coefficient
+inputs:
+  geometry: label; "parallel plates"
+  material: label; the metal of both surfaces
+  gap_min_m: smallest gap of the fit, metres
+  gap_max_m: largest gap of the fit, metres
+  temperature_k: temperature of the plates and of the enclosure, kelvin (room temperature; not printed in the paper)
+outputs:
+  force_coefficient_n_m2:
+    unit: N m^2
+    meaning: K in P = K/d^4 over the stated gap range; positive for attraction, zero if neutral plates do not interact
+    prior: {kind: uniform, lo: -5.0e-27, hi: 5.0e-27}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The paper's own one-sigma error, 15 %, which comes from the calibration of the electrostatic coefficient, the
+    gap offset and the residual voltage.  The prior is uniform from -5e-27 to +5e-27 N m^2 so that zero (no force
+    between neutral conductors) and repulsion are inside it.
+holdout_fraction: 0.0
+split_note: one published number
+probes:
+  jitter: {inputs: [gap_min_m, gap_max_m, temperature_k], rel: 0.01, cases: 1}
+probes_note: >
+  An ideal-conductor answer does not depend on the gap or (below a few micrometres) on the temperature, so the
+  jitter probe sees a constant and the scoreboard flags it insensitive; that is the physics, not a table.  Two
+  questions with no measured answer (gold plates at 4 K; a wider gap range) are asked and not scored.
+data:
+  - path: data/casimir-bressi-2002/bressi2002.yaml
+    sha256: 3a1022314fae7cf11e2dc544efbc645f8758888ee6c7a6e4a9298933ce89b51e
+    source: typed from arXiv:quant-ph/0203002v1 with page and sentence for each number; see data/casimir-bressi-2002/PROVENANCE.md
+    cite: "G. Bressi, G. Carugno, R. Onofrio and G. Ruoso, Phys. Rev. Lett. 88, 041804 (2002)"
+theory_laden:
+  - "The force is not measured directly.  The shift of the resonance frequency of a cantilever is fitted with an
+    electrostatic term (calibrated at three bias voltages) plus a term in 1/d^5; K follows from the ratio of the two
+    fitted coefficients, so the area and the effective mass cancel.  The electrostatic calibration also fixes the
+    offset of the gap (d0 = -0.33 +- 0.03 micrometres).  A theory that predicted a different law of the electrostatic
+    force between plates would have to redo the calibration."
+  - "The functional form is the experimenters' choice: they fitted the nine smallest gaps (0.5 to 1.1 micrometres)
+    with K/d^4 and say the fit misses the points between 1 and 2 micrometres.  Left free, the exponent of d in the
+    frequency shift is 5.0 +- 0.1, i.e. a pressure in 1/d^4.  A theory whose force has another law is scored on the
+    coefficient it gives at the centre of the stated range; its README should say so."
+  - "The paper compares with Casimir's value for ideal conductors at zero temperature, pi h c/480 = 1.30e-27 N m^2.
+    Chromium is not an ideal conductor: the finite plasma frequency lowers the force at 0.5 to 1 micrometre by a
+    correction of order 10 % (not computed here), within the 15 % error.  The thermal correction at 300 K is a few
+    per cent at 1 micrometre."
+  - "Who is favoured by this eval existing: quantum electrodynamics, in which the vacuum has zero-point modes and the
+    plates change their energy.  It was added on 2026-12-20 knowing that the measured K agrees with Casimir's value
+    and that a classical field with no radiation in the gap (classical electrodynamics at zero temperature) gives no
+    force.  No non-blessed row was known to pass, so selected_for is empty."
+status_quo_note: >
+  Quantum electrodynamics (Casimir 1948): the zero-point energy of the field modes between ideal conductors depends
+  on the gap, giving P = pi^2 hbar c / (240 d^4), K = 1.300e-27 N m^2, 0.4 sigma from the measurement.  Classical
+  electrodynamics without thermal radiation gives zero, 6.8 sigma away.
+year: 2002
+discovered: 1948
+discovered_note: "predicted by H. B. G. Casimir (1948, cited on p.2 of the paper); first measured between plates by Sparnaay (1958, cited, inconclusive) and in the sphere-plate geometry by Lamoreaux (1997, cited)"
+sectors: [electromagnetism, quantum]
