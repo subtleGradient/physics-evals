@@ -16,49 +16,39 @@ String theory, scored on what it predicts for the evals of this repository and o
    the Standard Model and the value of the cosmological constant depend on the choice of vacuum
    (compactification and fluxes). The theory as understood today does not select one.
 
-**Cosmology is answered with fitted inputs, on the same terms as the status quo.** General relativity
-does not predict the cosmological constant, the matter density or the Hubble constant either: the
-status quo fits them and collects the cosmology pack. It would be lopsided to let one theory fit those
-numbers and make another predict them. So this row answers the cosmology pack with its classical limit
-and the same fitted inputs as Lambda-CDM (copied from `status-quo` with their status words, and charged
-to this row). **Nothing in those cells is a prediction of string theory.** They are drawn as identical
-to the status quo's.
+## What is answered here
 
-## What is computed here
+Nothing.  Statement 1 is a textbook result that this row would only take on trust: no string action is
+solved here.  Answering the gravity, dynamics and Lorentz packs would repeat general relativity's
+modules, and answering the cosmology pack would repeat flat Lambda-CDM with fitted inputs; neither is a
+prediction of string theory.  Until turn 5 the row did exactly that, borrowing status-quo's modules (every
+cell drawn as identical to the status quo's).  Under the turn-5 rule (no bolt-ons; docs/DECOMPOSITION.md)
+those cells are out of scope with that reason; general relativity's and Lambda-CDM's answers are the rows
+`general-relativity` and `lambda-cdm`.
 
-Nothing is computed from a string action. Statement 1 is taken as a postulate of this implementation
-(it is a textbook result, not re-derived here), and the answers are produced by general relativity's
-modules:
-
-| pack | answer | how |
+| pack | answer | why |
 |---|---|---|
-| gravity (perihelion, deflection, Shapiro delay, redshift, gyroscopes, shadows) | general relativity's | borrowed from `status-quo` (`modules/gravity.py`) |
-| dynamics (wave speed, binary pulsars, Nordtvedt effect, G-dot, preferred frames) | general relativity's | borrowed from `status-quo` (`modules/dynamics.py`) |
-| lorentz (isotropy, time dilation, vacuum dispersion, free fall, polarizations) | general relativity's | borrowed from `status-quo` (`modules/lorentz.py`) |
-| cosmology (supernovae, BAO, acoustic scale, distance ladder, chronometers, primordial tilt) | flat Lambda-CDM's, with its fitted Omega_m, H0, n_s | borrowed from `status-quo` (`modules/cosmology.py`); inputs, not predictions |
+| gravity, dynamics, lorentz | out of scope | would be general relativity's answers, taken on trust; nothing computed from a string action |
+| cosmology, galaxies | out of scope | the cosmological constant and the matter content depend on the vacuum |
 | particle (Higgs and W mass, running of the strong coupling) | declined | gauge group, couplings and masses depend on the vacuum |
-| galaxies | not implemented | needs a recipe for dark-matter halos (abundance matching, concentration relations), which is phenomenology of the status quo and no part of this theory's limit |
-| atoms, nuclei, other particle evals, matter | not implemented | the Standard Model's answers would be borrowed whole and say nothing about strings |
+| atoms, nuclei, other particle evals, matter | out of scope | the Standard Model's answers would be borrowed whole and say nothing about strings |
 
-Every answered cell is flagged `borrows status-quo` and is drawn on the board as an answer identical to
-the status quo's: it shows that string theory is consistent with these measurements in the way general
-relativity is, and it cannot favour either. **No eval on this board distinguishes string theory from
-general relativity with a cosmological constant.** The row is here so that this is visible rather than assumed.
+**No eval on this board distinguishes string theory from general relativity with a cosmological
+constant**, and the row no longer pretends to answer the ones it cannot tell apart.
 
 ## One assumption that deserves its own sentence
 
-The borrowed answer to `lorentz/free-fall-universality` and `dynamics/g-dot` (no violation, no drift)
+The answer general relativity gives to `lorentz/free-fall-universality` and `dynamics/g-dot` (no violation, no drift)
 assumes that all moduli, the dilaton included, have masses large enough that they mediate no
 long-range force. A massless dilaton couples to matter with gravitational strength and in a
 composition-dependent way; it would violate the universality of free fall far above the MICROSCOPE
 bound unless it decouples (Damour and Polyakov 1994). Moduli stabilization is a property of the chosen
 vacuum, not a prediction. Read this way, the free-fall and G-dot evals are constraints that string
-vacua must satisfy, and the answer "zero" is the status quo's, borrowed.
+vacua must satisfy, and the answer "zero" is general relativity's, not string theory's.
 
 ## What fails, and what is not tested
 
-Nothing fails here that the status quo does not also fail (`cosmology/shoes-distance-ladder` is in
-tension for both: the Hubble tension). What is not tested is everything that
+Nothing is answered, so nothing fails. What is not tested is everything that
 is specific to strings. Data that would let the theory shine or fail on its own ground
 (see also [docs/WISHLIST_alternatives.md](../../docs/WISHLIST_alternatives.md)):
 
