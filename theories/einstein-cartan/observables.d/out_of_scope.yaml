@@ -71,6 +71,21 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes
       no dark sector'
+  binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
+  binary.post_keplerian:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
   blackbody.radiation:
     status: derived
     module: modules/out_of_scope.py
@@ -137,6 +152,18 @@ observables:
       gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
       them; spin enters only as a classical source of torsion'
   constants.alpha:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
+      gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
+      them; spin enters only as a classical source of torsion'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: outside matter at nuclear density the theory is general relativity (1007.0587 p.1), so these
+      answers are special and general relativity''s; this row does not compute them (row general-relativity, which this
+      row extends)'
+  constants.proton_electron_mass_ratio:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
@@ -279,6 +306,17 @@ observables:
     note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
       gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
       them; spin enters only as a classical source of torsion'
+  freefall.eotvos_parameter:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: outside matter at nuclear density the theory is general relativity (1007.0587 p.1), so these
+      answers are special and general relativity''s; this row does not compute them (row general-relativity, which this
+      row extends)'
+  freefall.self_gravity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
   galaxy.radial_acceleration:
     status: derived
     module: modules/out_of_scope.py
@@ -310,8 +348,8 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory
-      reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
-      here (the general-relativity row does not borrow it either)'
+      reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not
+      computed here'
   ghz.fourth_correlation:
     status: derived
     module: modules/out_of_scope.py
@@ -322,14 +360,50 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory
-      reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
-      here (the general-relativity row does not borrow it either)'
+      reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not
+      computed here'
+  gravity.constant_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
+  gravity.preferred_frame:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
   gravity.surface_fall_from_orbit:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory
-      reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
-      here (the general-relativity row does not borrow it either)'
+      reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not
+      computed here'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: between two unpolarized test masses the field is general relativity''s, whose Newtonian limit
+      has no Yukawa term; this row does not compute the short-range law (row general-relativity, which this row extends)'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
+  gw.polarization_content:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: outside matter at nuclear density the theory is general relativity (1007.0587 p.1), so these
+      answers are special and general relativity''s; this row does not compute them (row general-relativity, which this
+      row extends)'
+  gw.potential_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
+  gw.speed:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
   hadron.glueball_mass:
     status: derived
     module: modules/out_of_scope.py
@@ -382,6 +456,30 @@ observables:
     note: 'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of
       gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of
       them; spin enters only as a classical source of torsion'
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: outside matter at nuclear density the theory is general relativity (1007.0587 p.1), so these
+      answers are special and general relativity''s; this row does not compute them (row general-relativity, which this
+      row extends)'
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: outside matter at nuclear density the theory is general relativity (1007.0587 p.1), so these
+      answers are special and general relativity''s; this row does not compute them (row general-relativity, which this
+      row extends)'
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: outside matter at nuclear density the theory is general relativity (1007.0587 p.1), so these
+      answers are special and general relativity''s; this row does not compute them (row general-relativity, which this
+      row extends)'
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: outside matter at nuclear density the theory is general relativity (1007.0587 p.1), so these
+      answers are special and general relativity''s; this row does not compute them (row general-relativity, which this
+      row extends)'
   magnetism.rotation_field:
     status: derived
     module: modules/out_of_scope.py
@@ -475,8 +573,13 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory
-      reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
-      here (the general-relativity row does not borrow it either)'
+      reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not
+      computed here'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity''s;
+      this row does not compute them (row general-relativity, which this row extends)'
   particle.mass:
     status: derived
     module: modules/out_of_scope.py
