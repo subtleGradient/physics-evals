@@ -1,14 +1,19 @@
 name: aest
 version: "0.1"
 kind: alternative
+scope: [galaxies, dynamics]
+tags: [research, domain:galaxies, domain:dynamics, era:1975-today]
+extends: mond
 summary: >
   The relativistic MOND theory of Skordis and Zlosnik (2021), often called AeST: the metric of general
   relativity, a scalar field and a unit timelike vector field, with one free function.  It was constructed
   to meet five requirements, and this row scores it on exactly those: general relativity where fields are
   strong, the MOND law in galaxies, a Lambda-CDM-like expansion in which the scalar field behaves as dust,
   lensing by the same potential that holds the stars, and gravitational waves at the speed of light.
-  Almost every answer is therefore another theory's, borrowed and drawn as borrowed: general relativity's
-  and flat Lambda-CDM's from status-quo, MOND's from mond.  Its own cells are the two on GW170817, which
+  It is a relativistic completion of MOND and declares that it extends the row mond, whose galaxy answers it
+  borrows (its quasistatic limit is the MOND template).  Where it is built to resemble general relativity and
+  Lambda-CDM it is not solved here, so those packs are out of scope (until turn 5 they were borrowed from
+  status-quo, and the Newtonian cells from newton).  Its own cells are the two on GW170817, which
   its predecessor TeVeS (theories/teves) fails and which it was built to pass.  Nothing here could have
   failed in a way the authors did not arrange; what would test it (the CMB and matter power spectra it
   computes, the oscillatory force beyond r_C, its preferred-frame effects) has no eval on the board or is
