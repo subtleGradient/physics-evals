@@ -49,32 +49,39 @@ everything, with both switches on.
 
 The page and this file use the same five words for an answer. A **firm pass**: the measurement does not exclude
 the answer under a strict test. A **fail**: it does. **Neither**: a marginal pass, a tension or a partial answer.
-**Out of scope**: the theory gives no answer, and the cell scores zero. A firm pass is a row's **own** when the answer is the row's (not
-borrowed, not identical to the status quo's and, for a row built here, not a published row's), when it could have
-failed (not fitted to the same data, not on an eval added because the answer was known), and when the status quo
-(today's working theories, used together) does not also pass that eval. The strict test is a χ² test with the
-answer taken as exact: by default a pass up to 3σ, a fail beyond 5σ, a tension between. From top to bottom:
+**Out of scope**: the theory gives no answer, and the cell scores zero. There is no single reference row: the reference
+is the **blessed theories**, the rows tagged `blessed` in their `theory.yaml` ([docs/TAGS.md](docs/TAGS.md)): today's
+consensus, each within its own domain (general relativity, ΛCDM, the Standard Model, ...). Each is a row of its own and is
+scored like any other row; no combination of them is a row. A firm pass is a row's **own** when the answer is the row's
+(not borrowed, not identical to the answer of any blessed row, for a blessed row any *other* blessed row, and, for a row
+built here, not a published row's), when it could have failed (not fitted to the same data, not on an eval added
+because the answer was known), and when no blessed row other than the row itself also passes that eval firmly. The
+strict test is a χ² test with the answer taken as exact: by default a pass up to 3σ, a fail beyond 5σ, a tension
+between. From top to bottom:
 
-- **What this run shows**: two sentences, then a short table (the status quo; one of its parts; string theory,
-  whose every answer here is the status quo's; `_patchwork`, the control; `fluid4d`, the continuum model built here;
+- **What this run shows**: two sentences, then a short table (three blessed theories, each alone: general relativity,
+  ΛCDM and the Standard Model; string theory; `_patchwork`, the control; `fluid4d`, the continuum model built here;
   `asymmetric-tensor-fork`; the model it forks, as extracted) with seven numbers each:
-  answers, firm passes, of them its own, fails, neither, out of scope, and cost in thousands of bits (kbit). Then a
-  few sentences written by hand after the run.
+  answers, firm passes, of them its own, fails, neither, out of scope, and cost in thousands of bits (kbit). Under it,
+  one line on the blessed column: how many counted evals the blessed theories pass firmly between them, and which of
+  them gives those passes. Then a few sentences written by hand after the run.
 - **The words used on this page.**
 - **The chart**: firm passes against the length of the description in kbit. Up and to the left is better. A solid
-  marker counts the firm passes that are a row's own. The ring above it (grey; in colour for the parts of the status quo and the rows built here) counts all its firm passes, including
+  marker counts the firm passes that are a row's own. The ring above it (grey; in colour for the rows built here) counts all its firm passes, including
   answers borrowed from or identical to another theory's, which show consistency and are not a result of the row. A
   row that incorporates another theory, by borrowing its code or by retyping it, pays what that theory costs: it
   moves right, and its solid marker does not move up. The rows built here are named at their solid markers with both
-  numbers ("fluid4d: 0 own, 36 in all"); of the parts of the status quo only the three main ones are named.
-- **Badges**: superlatives ("most boring", "biggest IOU") computed by fixed rules from the numbers on the page.
-- **One row per main theory**: the status quo and its parts, the best-known programmes, every row with a firm pass
+  numbers ("fluid4d: 0 own, 36 in all"); of the blessed theories only the main ones are named. The blessed column
+  of the board is not a row and is not drawn.
+- **Badges**: superlatives ("most boring", "biggest IOU") computed by fixed rules from the numbers on the page. A
+  blessed theory can win one as the row it is; the blessed column never competes.
+- **One row per main theory**: the blessed theories, the best-known programmes, every row with a firm pass
   of its own, the rows built in this repository and a few calibration rows. A switch shows all 160 rows. The columns,
   in order:
   - **firm passes**, **of them its own**, **fails**, **neither**, **answers**, out of the counted evals;
   - **one cell per pack** (a group of evals: atoms, cosmology, ...): the firm passes out of the counted evals of the
     pack, coloured by that share, with the fails, the answers that are neither and the evals out of scope in small
-    print. An "=" chip means that every answer of the row in that pack is the status quo's or borrowed;
+    print. An "=" chip means that every answer of the row in that pack is a blessed theory's or borrowed;
   - **five eras** (before 1800; 1800–1899; 1900–1929; 1930–1974; 1975 to today): firm passes out of the counted
     evals of each. An eval is filed under the year its effect was first established by measurement (its field
     `discovered`), not under the year of today's best number: a 2010 table of the hydrogen lines belongs to 1885.
@@ -82,13 +89,14 @@ answer taken as exact: by default a pass up to 3σ, a fail beyond 5σ, a tension
   - **needs two sectors** (cross-sector evals): firm passes on the evals that need two sectors of physics in one calculation. Each eval lists
     the sectors its answer needs; it is cross-sector when they span two of three domains: spacetime (gravity,
     cosmology), fields (electromagnetism, quantum, nuclear, particle) and heat;
-  - **= status quo** and **differs: better · same · worse**: how many of the row's answers are identical to the
-    status quo's, and whether the strict verdict of the others is better than, the same as or worse than the status
-    quo's. A better verdict that is marginal or fitted to the same data is not a pass of the row's own, which is why
-    a row can show "3 better" and "0 its own";
+  - **= blessed** and **differs: better · same · worse**: how many of the row's answers are identical to a blessed
+    theory's (for a blessed row: another blessed theory's), and whether the strict verdict of the others is better
+    than, the same as or worse than the best verdict among the (other) blessed theories that answer the eval. A better
+    verdict that is marginal or fitted to the same data is not a pass of the row's own, which is why a row can show
+    "3 better" and "0 its own";
   - **cost, kbit**: the description length, the horizontal axis of the chart;
-  - **imported (answers · code)**: the share of the row's answers that are someone else's (identical to the status
-    quo's or to a published row's, or run from borrowed code), then the share of its description that is borrowed;
+  - **imported (answers · code)**: the share of the row's answers that are someone else's (identical to a blessed
+    theory's or to a published row's, or run from borrowed code), then the share of its description that is borrowed;
   - **closeness**, last, in two columns. Closeness is generous to wrong answers and counts answers in tension, so
     "closeness it adds" can be above zero where "its own" is 0: read the firm passes first.
 - **What each theory claims about the untested**: whether anything travels faster than light, how many dimensions
@@ -97,12 +105,14 @@ answer taken as exact: by default a pass up to 3σ, a fail beyond 5σ, a tension
   are not scored.
 - **The board**, every eval against the main theories (a switch shows all), coloured by the strict verdict: green is
   a firm pass and red a fail; yellow-green with "?" (a marginal pass) and amber (a tension) are neither. The number
-  is the closeness in percent. A paler cell marked "=" is not the theory's own answer (identical to the status
-  quo's, or borrowed from another theory): it shows consistency and cannot favour the theory. A magenta corner marks
+  is the closeness in percent. The first column, **blessed**, is a reference and not a row: for each eval, the best
+  strict verdict among the blessed theories, with the theory that gave it in the cell's tooltip. A paler cell marked
+  "=" is not the theory's own answer (identical to a blessed theory's, or borrowed from another theory): it shows
+  consistency and cannot favour the theory. A magenta corner marks
   a cell where a measured value of the eval was found in the theory's files.
 
 A dark hatched cell is out of scope. A theory that covers one corner of physics is shown as covering one corner. On
-the live page the header row, the eval names and the status quo's column stay in place while scrolling, and each cell
+the live page the header row, the eval names and the blessed column stay in place while scrolling, and each cell
 has a tooltip with χ²/dof, σ and the flags on how the answer was produced.
 [scoreboard/SCOREBOARD.md](scoreboard/SCOREBOARD.md) has the same numbers as text.
 
