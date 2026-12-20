@@ -100,8 +100,8 @@ class Page(unittest.TestCase):
         # An abstention and a missing cell are both drawn as out of scope, and say so.
         hydrogen, again = self.row("hydrogen"), self.row("mercury-again<small>not counted</small>")
         self.assertIn('<td class="nh o" title="lean-rival · atomic/hydrogen', hydrogen)
-        self.assertIn("OUT OF SCOPE: the theory declines to answer", hydrogen)
-        self.assertIn("OUT OF SCOPE: no answer on record", again)
+        self.assertIn("OUT OF SCOPE: not in the packs it claims; neutral (the theory declines to answer)", hydrogen)
+        self.assertIn("(no answer on record)", again)
         self.assertNotIn("<td></td>", self.page)
         self.assertNotIn('<td class=""></td>', self.page)
         # In the table of theories the rival's atomic pack is out of scope, in words.
