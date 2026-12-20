@@ -1,6 +1,9 @@
 name: hydrino-gutcp
 version: "0.2"
 kind: alternative
+scope: [atomic]
+tags: [fringe, domain:atomic, era:1975-today]
+extends: bohr
 summary: >
   R. Mills's "grand unified theory of classical quantum mechanics" as far as the one source on this machine
   describes it (Rathke's critique, New J. Phys. 7, 127 (2005)): the electron of an atom is a classical
