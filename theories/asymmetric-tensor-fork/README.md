@@ -2,72 +2,56 @@
 
 **This is Claude's fork of Binyamin's Asymmetric Metric-Tensor model. It is not the author's model and
 is not endorsed by him.** The author's own statements, implemented as written and without repair, are in
-[`../asymmetric-tensor/`](../asymmetric-tensor/) (frozen), with permalinks to his manuscripts at commit
-[`1e07bee`](https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010).
-The fork asks one question: how far does the model get on this repository's evals if its failing
-formulas are repaired with the smallest changes that leave it recognisably the same theory?
+[`../asymmetric-tensor/`](../asymmetric-tensor/), with permalinks to his manuscripts at commit
+[`1e07bee`](https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010)
+and, since 2026-12-20, his replies of 2026-12-16 folded in. The fork asks one question: how far does the model
+get on this repository's evals if its failing formulas are repaired with the smallest changes that leave it
+recognisably the same theory, and without importing any other theory?
 
-**Since version 0.2 this row carries the model's own answers only, pass or fail**: what follows from the author's
-statements and from the fork's declared departures (F1, F3, F4, F6 and, since 15 December, F7, below). Nothing is
-borrowed from another theory's code, and Einstein's equations are not adopted. F1 is a function taken from the
-MOND literature, and F7, its completion for a system inside a galaxy's field, is the field equation of
-quasi-linear MOND; both are imports, declared and charged, and the cells they fill are drawn as MOND's. What general relativity would add if it were stapled in is a separate row,
-[`asymmetric-tensor-fork-plus-gr`](../asymmetric-tensor-fork-plus-gr/), kept for comparison.
-[docs/GAPS.md](docs/GAPS.md) lists every eval on the board with what it would take to pass it;
-[docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md) lists the eighteen places where the manuscripts
-contradict themselves or are silent;
-[derivations/FIELD_EQUATION.md](derivations/FIELD_EQUATION.md) is what the author's own field equation says
-about his own tensor; the changelog is at the end of this file.
+**Since version 0.3 (2026-12-20) the row answers only what the model's own concepts reach.** Following
+[docs/DECOMPOSITION.md](../../docs/DECOMPOSITION.md) ("no bolt-ons"), everything that was another theory's answer
+reached through a kept statement has been taken out, and the cell abstains with `todo: <what the model would
+need>`:
 
-**Where the row stands** (the final full run with probes, 22:10 PST on 15 December 2026: 159 evals, 105 counted;
-the run-time files were frozen at commit 580f771):
+- the smooth yield law of 0.2 (McGaugh, Lelli and Schombert's function, the import behind the SPARC passes) and its
+  completion to quasi-linear MOND for systems in a galaxy's field (F7) are gone. F1 is now the author's two printed
+  regimes, Newtonian above a0 and v⁴ = a0 G M below, switched where g_N = a0 at each point instead of once per galaxy;
+- the Bell and GHZ answers (Bell's local model: the numbers of `local-hidden-variables`, and contrary to the author's
+  claim) are gone;
+- three tabletop cells whose number was the textbook calculation rather than anything printed (the ratio of the
+  units, Fizeau's moving water, the escape peaks of pair production) are gone;
+- the companion row `asymmetric-tensor-fork-plus-gr` (general relativity stapled on) is deleted.
 
-- 33 firm passes. None is a pass that the status quo lacks. Thirty-two give Newton's, Maxwell's, Lorentz's,
-  Bohr's or Einstein's answer (or every expanding model's) from a statement the manuscripts keep, assert or
-  imply; the thirty-third is the distance ladder the author fitted his one number to.
-- 13 FAILs where the model answers for itself: the expansion law (BAO, supernova nodes), the atom beyond Bohr
-  (hydrogen levels, helium, the electron anomaly), gravity that moves (two orbital-decay evals, the polarization
-  of gravitational waves), locality (three Bell tests, GHZ), and the solar system in the Galaxy's field (the
-  fork's own repair F1, where the author's printed law would pass).
-- 2 marginal passes that are MOND's function with an acceleration scale computed from the Hubble radius; 2 in
-  tension; 2 partial; 53 out of scope, each declined in words.
-- What it would take to do better, eval by eval: [docs/GAPS.md](docs/GAPS.md). In short, about half of the board
-  cannot be reached without importing another theory whole, and the questions whose answers would move the most
-  cells are the author's to answer ([docs/QUESTIONS_FOR_THE_AUTHOR.md](docs/QUESTIONS_FOR_THE_AUTHOR.md)).
+And the row follows the author where he changed his answer on 2026-12-16 (see
+[`../asymmetric-tensor/README.md`](../asymmetric-tensor/README.md#the-authors-replies-of-2026-12-16-folded-in-in-02)):
+gravitational radiation is transverse-traceless shear (tensor), with its wave equation open, so the polarization
+cell now passes and the two orbital-decay cells abstain instead of failing with the withdrawn scalar wave; the vacuum
+term Λ = 2/R_h² is withdrawn, so the dark-energy cell abstains.
 
-Departures from the manuscripts, in one list (details and costs in the table below):
+**Where the row stands** (runs without probes, 2026-12-20; before → after the 0.3 changes): 31 firm passes (34
+before), 4 counted FAILs (12), 2 counted TENSIONs (1), 3 PARTIAL (2). The passes lost are SPARC rotation curves
+(PASS 93.7% → TENSION 88.7%, the price of dropping the imported function), the units ratio, Fizeau's drag and the
+pair-escape peaks (textbook answers removed); the pass gained is the polarization of gravitational waves, a
+concession the author made with the data in view. Per-eval numbers are in
+[`../asymmetric-tensor/docs/UPDATE-2026-12-20.md`](../asymmetric-tensor/docs/UPDATE-2026-12-20.md). Most of what
+follows below this section was written for 0.2 and is kept as the record; where it describes F1 as the smooth
+function, F7, the Bell answers, the scalar wave or `-plus-gr`, read it as history.
 
-- **F1** A smooth yield law in galaxies replaces the abrupt switch from Newtonian to flat. Same a0, same two limits.
-  **F1 is the import in this row.** The fork's passes on SPARC are McGaugh, Lelli and Schombert's function with a
-  computed a0. With the printed law in its place the rotation curves are in TENSION and the binned relation
-  FAILS at 10.2σ (table under "What fails").
-  **F1 also costs a counted FAIL in the solar system** (0.2, 15 December): for a bound system inside the Galaxy's
-  field F1 is completed to the field equation of quasi-linear MOND, a declared import, and Cassini's bound on the
-  quadrupole it induces excludes it at 8.4σ. The author's printed law passes there.
-- **F2, withdrawn from this row in 0.2.** Version 0.1 postulated Einstein's equations for the symmetric part and borrowed
-  general relativity's answers for everything that moves. That is an import, and it is now the row
-  `asymmetric-tensor-fork-plus-gr`. This row answers with the manuscripts' own dynamics: the near zone from the author's
-  eq. 29, radiation as his scalar ("longitudinal") wave. The binary pulsar and the polarization test then FAIL.
-- **F3** Light is refracted by the one scalar admittance only. The second, "cylindrical" index around galaxies is dropped.
-- **F4** The reduced-mass factor that the author applies to helium is applied to every atom. Nothing else in the atom is changed.
-- **F5** The electron anomaly α/2π is kept and given an uncertainty of the size of the next order. It still fails.
+Departures from the manuscripts in 0.3:
+
+- **F1** The author's two galactic regimes, switched point by point (where g_N = a0) instead of once per galaxy at
+  r_t = √(GM/a0). Same a0, same two regimes, no new function. Charged 2 bits for choosing this reading among about
+  four with their scores known; it is not the best-scoring one on SPARC.
+- **F3 (K2)** Light is refracted by the one scalar admittance only. The second, "cylindrical" index around galaxies is dropped.
+- **F4** The reduced-mass factor that the author applies to helium is applied to every atom.
+- **F5** The electron anomaly α/2π is kept with an uncertainty of the size of the next order (the author now calls it
+  the one-loop approximation, #131). It still fails.
 - **F6** For BAO the transverse distance is r_true, the one the manuscript's own D_V implies, not the listed r_opt.
-  After this change the three BAO distances are the same functions as those of `rh-ct` and `tired-light`, and the
-  fork's BAO cells equal theirs.
-- **F7** (15 December) For a bound system inside a galaxy's field, F1 is completed to the field equation of
-  quasi-linear MOND. An import, made on the reviewer's ruling because F1 read body by body is not a law for such
-  a system. It fills one counted cell, which FAILS (Cassini), and two uncounted ones.
-- **An inference withdrawn in 0.2**: version 0.1 answered T(z) = T0 "because the medium is static" and failed at 53σ.
-  The premise was the fork's and the manuscripts contradict it (their background expands linearly). The manuscripts
-  do not state T(z); the cell is out of scope, which scores zero.
-- **Kept, and failing off the board**: a0(z) = a0/(1+z). The registered test PR-002 (KMOS3D Tully–Fisher evolution,
-  registered by the lead, not by the author) fails for the original and the fork inherits it. In 0.2 the factor stays,
-  on the reviewer's ruling; the manuscripts print a second form with the opposite sign, which is recorded below as a
-  finding for the author.
-- **Dropped**: α_s = m_e c²/E as the strong coupling; the scalar mass v/2 drawn from λ_EW = 1/8.
-- **Withdrawn after the independent review** (in the history, not in the code): a level formula with Dirac's
-  assignment k = j + ½ (those answers were `dirac`'s, not the fork's); a postulate that gave T(z) = T0(1 + z) from
-  Tolman's relation (it needs a potential centred on us alone); a borrowed lensing routine (rewritten here).
+  The author concedes his D_M/D_H pairing is inconsistent (#130, ledger CLE-03) and has not chosen a fix.
+- **Dropped**: α_s = m_e c²/E as the strong coupling (the author withdrew it, #128); the Higgs mass v/2 (the author now
+  prints it as a tree-level ansatz; the base row carries it); the vacuum term (withdrawn, #130).
+- **Withdrawn**: F2 (Einstein's equations, 0.1), F7 (quasi-linear MOND, 0.2), the smooth F1 (0.2), the inference
+  T(z) = T0 (0.1).
 
 ## The baby and the bathwater
 
@@ -756,6 +740,21 @@ No number in the fork was fitted by me. The one fitted number is the author's K 
 [theory.yaml](theory.yaml).
 
 ## Changelog
+
+### 0.3 (2026-12-20, decomposition and the author's replies)
+
+- F1 is the author's printed regimes switched point by point; the smooth function and its 10-bit charge are removed,
+  and so is F7 (quasi-linear MOND) with its 1-bit charge. `binary.internal_acceleration_ratio` and
+  `orbit.external_field_quadrupole` abstain (todo: a law for a bound system in a galaxy's field; the author defers it,
+  P L1759-L1762). The `yield_law` parameter is gone.
+- Bell and GHZ cells abstain (todo: a formula from the continuous loop of P L2267).
+- `em.light_speed_from_units_ratio`, `light.moving_medium_fringe_shift` and the escape peaks of `photon.pair_peaks`
+  abstain (todo); the annihilation line is kept.
+- `gw.polarization_content` answers tensor, following #132; `binary.orbital_decay` and
+  `binary.orbital_decay_from_masses` abstain (the scalar wave is withdrawn; the spin-2 equation is open).
+- `cosmo.dark_energy_density` abstains (Λ = 2/R_h² withdrawn as a physical density, #130).
+- `orbit.perihelion_advance` is now stated (#127).
+- `scope:` and `tags:` added; `asymmetric-tensor-fork-plus-gr` deleted; tests updated.
 
 ### 0.2 (2026-12-15, third session)
 

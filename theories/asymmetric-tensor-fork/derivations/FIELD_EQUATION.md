@@ -104,7 +104,7 @@ small for the printed equation.)
 Result 3 is the only way (c) yields the observed waves, and it is general relativity's result, reached by
 adopting general relativity's linear operator. The consistent non-linear completion of that linear theory
 coupled to its own energy is Einstein's equations (Deser 1970, from memory). This is why the fork's former
-departure F2 is an import and is now a separate row, asymmetric-tensor-fork-plus-gr.
+departure F2 is an import; it was a separate row, asymmetric-tensor-fork-plus-gr, deleted on 2026-12-20.
 
 ## 4. The other printed dynamics: the scalar wave of (e) and (f)
 
@@ -340,7 +340,7 @@ What this does and does not license.
 | Orbital decay of a binary | Under (c): none. Under (e)-(f): 1/6 of Einstein's. | dynamics/binary-pulsar-orbital-decay: FAIL |
 | Frame dragging | The 0i component of (c) on the printed S_0i is Einstein's linear equation: the Lense-Thirring rate. | gravity/gyroscope-precession, marked same_physics_as |
 | Speed of the waves | c in both readings | dynamics/gw170817-speed: PASS |
-| What would give the observed waves? | Ten components of strain under (c): linearised general relativity (Result 3). | the row asymmetric-tensor-fork-plus-gr |
+| What would give the observed waves? | Ten components of strain under (c): linearised general relativity (Result 3). | an import (the deleted row asymmetric-tensor-fork-plus-gr); the author now names the TT shear as the carrier and calls its equation open (#132) |
 | Which static geometry around one body? | Schwarzschild's: the printed tensor with the medium flowing radially solves the full equation exactly (Result 7); the printed static matrix does not. | the gravity pack: PASS, twins of general relativity |
 | Does that survive a second body? | No. At order 1/c⁴ the spatial equations cannot be satisfied in the tidal field of another mass (Result 8). The equations of first post-Newtonian order can, and give Einstein's potentials. | no cell: dynamics/llr-nordtvedt and the periastron advance stay out of scope; a question for the author |
 | Is there a horizon and a shadow? | Two printed answers: yes, at r_c, with Schwarzschild's shadow (the line element); no (the fourth-order equation, Result 6). | gravity/black-hole-shadows carries the first: PASS, a twin of general relativity; the second would fail |
