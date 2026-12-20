@@ -90,7 +90,7 @@ observables:
   contextuality.square_product: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
   collapse.spontaneous_radiation_counts: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
 references:
-  - "J. Degorre, S. Laplante and J. Roland, Simulating quantum correlations as a distributed sampling problem, Phys. Rev. A 72, 062314 (2005): the same measure on the sphere (from memory)"
-  - "M. J. W. Hall, Local deterministic model of singlet state correlations based on relaxing measurement independence, Phys. Rev. Lett. 105, 250404 (2010) (from memory)"
+  - "J. Degorre, S. Laplante and J. Roland, Simulating quantum correlations as a distributed sampling problem, Phys. Rev. A 72, 062314 (2005), arXiv:quant-ph/0507120: the choice method, the sphere version of this measure"
+  - "M. J. W. Hall, Local deterministic model of singlet state correlations based on relaxing measurement independence, Phys. Rev. Lett. 105, 250404 (2010), arXiv:1007.5518"
   - "K. B. Wharton and N. Argaman, Colloquium: Bell's theorem and locally mediated reformulations of quantum mechanics, Rev. Mod. Phys. 92, 021002 (2020) (from memory)"
   - "N. Gisin and B. Gisin, A local hidden variable model of quantum correlation exploiting the detection loophole, Phys. Lett. A 260, 323 (1999) (from memory)"
