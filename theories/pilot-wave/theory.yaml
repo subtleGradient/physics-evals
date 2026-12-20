@@ -42,6 +42,12 @@ observables:
     module: modules/borrowed.py
     from: ["quantum equilibrium: positions distributed as |psi|^2 reproduce the Born rule"]
     note: identical to quantum theory's answer (turn 5, invalidation evals)
+  contextuality.square_product:
+    status: derived
+    borrows: quantum-theory
+    module: modules/borrowed.py
+    from: ["quantum equilibrium; the theory is contextual (the result of a measurement depends on the whole arrangement, Bell 1966), so the Kochen-Specker argument does not touch it"]
+    note: identical to quantum theory's answer (turn 5, invalidation evals)
   bell.ch_ratio:
     status: derived
     module: modules/borrowed.py

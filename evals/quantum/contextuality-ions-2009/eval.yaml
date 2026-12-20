@@ -1,0 +1,62 @@
+id: quantum/contextuality-ions-2009
+title: The sixth product of the Mermin-Peres square, given the other five (Kochen-Specker test with two ions, Innsbruck 2009)
+question: >
+  Two trapped ions (two spin-1/2 systems) are prepared in a stated state.  Nine two-valued observables (+1 or -1)
+  are arranged in a 3 x 3 square whose rows and columns each hold three mutually compatible observables; each
+  row or column is measured on fresh copies, the three results in sequence, and their product is averaged.  The
+  averages for the three rows and the first two columns are given.  What is the average product for the third
+  column?
+observable: contextuality.square_product
+inputs:
+  square: "the nine observables, rows separated by ';': z1,z2,z1z2;x2,x1,x1x2;z1x2,x1z2,y1y2 (x1 is the Pauli x of ion 1, z1x2 the product of Pauli z of ion 1 and Pauli x of ion 2, measured as one observable)"
+  state: "label of the prepared state (singlet = (|up,down> - |down,up>)/sqrt(2))"
+  given_sets: the rows (R1..R3) and columns (C1..C3) whose average products are given
+  given_correlations: their measured averages
+  given_errors: their printed 1-sigma errors
+  asked_set: the row or column asked for
+outputs:
+  correlation:
+    unit: "1"
+    meaning: average of the product of the three results in the asked row or column
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The printed error of the measured average, 0.01 (1,100 preparations).  A theory that uses the given averages
+    (to estimate the imperfection of the gates, for instance) may state the propagated uncertainty as its own
+    sigma.
+holdout_fraction: 0.0
+split_note: one state, one number
+probes:
+  jitter: {inputs: [given_correlations], rel: 0.01, cases: 1}
+probes_note: >
+  A theory that scales its answer by the imperfection of the given products moves with them; one that answers a
+  bound computed from them moves too.  Two questions with no measured answer are asked: another state (quantum
+  theory says the answer does not depend on it) and another asked set.
+data:
+  - path: data/contextuality-innsbruck-2009/kirchmair2009.yaml
+    sha256: ea36a128d078b80c79e2c4e8019e012a8fadd8e86fb0ce03d213cc954cebbf8d
+    source: typed from arXiv:0904.1655v1, Eq. (1), Eq. (2) and Fig. 2; see data/contextuality-innsbruck-2009/PROVENANCE.md
+    cite: "G. Kirchmair et al., State-independent experimental test of quantum contextuality, Nature 460, 494 (2009)"
+theory_laden:
+  - "The joint observables (z1z2, x1x2, y1y2, z1x2, x1z2) are measured as single observables, by mapping them onto
+    the fluorescence of one ion with entangling gates; the experiment relies on quantum descriptions of its gates
+    to say which observable was measured.  A hidden-variable model need not agree that z1z2 measured this way has
+    the value of z1 times the value of z2: that is exactly the non-contextuality assumption under test."
+  - "Compatibility is not perfect: imperfect gates disturb the later measurements of a sequence.  The paper bounds
+    this with a second inequality (p.3-4, <X_DHV> = 2.23(5) > 2, for another state); that test is not scored here."
+  - "The averages are printed to two decimals in Fig. 2; the text gives <C3> = -0.913."
+  - "Who is favoured by this eval existing: quantum theory, which gives +1 for every row and the first two columns
+    and -1 for the third, for any state.  Added on 2026-12-20 knowing the result; selected_for lists the rows
+    whose pass was known in advance."
+selected_for: [quantum-theory, pilot-wave]
+status_quo_note: >
+  Quantum theory: the product of the three observables of the third column is -1 times the identity, of every other
+  row and column +1; so <C3> = -1 for any state.  With the gate imperfection estimated from the five given averages
+  (a common contrast of 0.908), -0.908, against -0.91(1).  Any non-contextual model has
+  <R1>+<R2>+<R3>+<C1>+<C2>-<C3> <= 4, so <C3> >= 0.54 for the given averages.
+year: 2009
+discovered: 2009
+discovered_note: "the theorem is Kochen and Specker (1967), the square Mermin (1990) and Peres (1990) (from memory, cited p.1); the state-independent inequality is Cabello (2008), cited [19]; this was its first test, with photons (Amselem et al.) the same year"
+sectors: [quantum]

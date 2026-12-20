@@ -1,0 +1,25 @@
+# State-independent test of quantum contextuality with two trapped 40Ca+ ions (the Mermin-Peres square).
+# Typed from the text layer of arXiv:0904.1655v1 (Kirchmair, Zaehringer, Gerritsma, Kleinmann, Guehne, Cabello,
+# Blatt and Roos, Nature 460, 494 (2009)), PDF sha256 159b370d1ae494fa13019eea9f7a04602dd3eca2dcc840b5c777b8b62bba8d99,
+# fetched from https://arxiv.org/pdf/0904.1655v1 on 2026-12-20.  Page numbers are those of the PDF.
+square:
+  where: "p.1, Eq. (1)"
+  rows:
+    - [z1, z2, z1z2]       # A11 = sigma_z(1), A12 = sigma_z(2), A13 = sigma_z(1) sigma_z(2)
+    - [x2, x1, x1x2]       # A21 = sigma_x(2), A22 = sigma_x(1), A23 = sigma_x(1) sigma_x(2)
+    - [z1x2, x1z2, y1y2]   # A31 = sigma_z(1) sigma_x(2), A32 = sigma_x(1) sigma_z(2), A33 = sigma_y(1) sigma_y(2)
+  products: "R_k = product of row k, C_k = product of column k (p.1)"
+inequality: {where: "p.1, Eq. (2): <X_KS> = <R1>+<R2>+<R3>+<C1>+<C2>-<C3> <= 4 for all non-contextual theories; quantum mechanics predicts 6 for any state"}
+singlet:
+  where: "p.3, Fig. 2: 'Measurement correlations for the singlet state'; 1,100 preparations per row or column (caption), 6,600 in all (p.2); errors 1 sigma"
+  state: "(|up,down> - |down,up>)/sqrt(2)"
+  R1: [0.92, 0.01]
+  R2: [0.93, 0.01]
+  R3: [0.90, 0.01]
+  C1: [0.90, 0.01]
+  C2: [0.89, 0.01]
+  C3: [-0.91, 0.01]
+  C3_text: {value: -0.913, where: "p.2: 'whereas <C3> = -0.913'"}
+  X_KS: {value: 5.46, sigma: 0.04, where: "p.2 and Fig. 2 caption: '<X_KS> = 5.46(4)'"}
+other_states: {where: "p.2: 'for nine other quantum states ... <X_KS> ranging from 5.23(5) to 5.46(4)' (Fig. 3; individual correlators only in the figure, not used)"}
+permutations: {where: "p.4, Fig. 4 caption: 36 orderings, X_KS from 5.22 to 5.49, average 5.38 (not used)"}

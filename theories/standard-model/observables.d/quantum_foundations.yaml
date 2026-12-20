@@ -81,3 +81,10 @@ observables:
     from:
     - 'the Born rule of quantum electrodynamics: a detection rate is the squared modulus of a sum of amplitudes, products of pairs only'
     note: zero to rounding for every order k >= 3; the same code as quantum-theory's (each row holds its own copy)
+  contextuality.square_product:
+    status: derived
+    module: modules/quantum_foundations.py
+    from:
+    - the Born rule; Pauli operators of two spin-1/2 ions; their operator products
+    approximation: the imperfection of the gates is one common contrast, estimated from the given averages
+    note: the same code as quantum-theory's (each row holds its own copy)

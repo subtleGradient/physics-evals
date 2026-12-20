@@ -304,3 +304,49 @@ def higher_order_term(inputs, ctx):
     if any(k < 3 or k > paths for k in orders):
         raise Abstain("the k-path term is defined for 3 <= k <= number of paths")
     return {"kappa": [_higher_order_term(k, paths) for k in orders]}
+
+
+# Turn 5 (invalidation evals): the Mermin-Peres square (Kochen-Specker contextuality).
+# Each of the nine observables is a Pauli operator on two spin-1/2 systems; a row or column is three commuting
+# observables, measured in sequence, and the average of the product of the three results is <psi| A B C |psi>.
+# The operator product is +I for every row and the first two columns and -I for the third column: the answer does
+# not depend on the state.  Imperfect gates shrink every product by about the same factor; that contrast is
+# estimated from the given averages (weighted by their errors) and multiplies the ideal value, as for the GHZ eval.
+_PAULI1 = {"x": np.array([[0, 1], [1, 0]], dtype=complex), "y": np.array([[0, -1j], [1j, 0]]),
+           "z": np.array([[1, 0], [0, -1]], dtype=complex)}
+_SQUARE_STATES = {"singlet": np.array([0, 1, -1, 0], dtype=complex) / math.sqrt(2.0),
+                  "up-up": np.array([1, 0, 0, 0], dtype=complex)}
+
+
+def _square_operator(label):
+    """'z1x2' -> sigma_z(1) (x) sigma_x(2); 'x2' -> I (x) sigma_x."""
+    factors = [np.eye(2, dtype=complex), np.eye(2, dtype=complex)]
+    for letter, ion in zip(label[0::2], label[1::2]):
+        factors[int(ion) - 1] = factors[int(ion) - 1] @ _PAULI1[letter]
+    return np.kron(factors[0], factors[1])
+
+
+def _square_set(rows, name):
+    k = int(name[1]) - 1
+    labels = rows[k] if name[0] == "R" else [row[k] for row in rows]
+    operator = np.eye(4, dtype=complex)
+    for label in labels:
+        operator = operator @ _square_operator(label)
+    return operator
+
+
+@observable("contextuality.square_product")
+def square_product(inputs, ctx):
+    if inputs.get("state") not in _SQUARE_STATES:
+        raise Abstain("no calculation for this state")
+    rows = [row.split(",") for row in inputs["square"].split(";")]
+    state = _SQUARE_STATES[inputs["state"]]
+    ideal = {name: float(np.real(np.conj(state) @ _square_set(rows, name) @ state))
+             for name in list(inputs["given_sets"]) + [inputs["asked_set"]]}
+    measured = np.asarray(inputs["given_correlations"], dtype=float)
+    errors = np.asarray(inputs["given_errors"], dtype=float)
+    ideal_given = np.array([ideal[name] for name in inputs["given_sets"]])
+    weights = 1.0 / errors ** 2
+    contrast = float(np.sum(weights * measured / ideal_given) / np.sum(weights))
+    sigma = abs(ideal[inputs["asked_set"]]) / math.sqrt(float(np.sum(weights)))
+    return ({"correlation": contrast * ideal[inputs["asked_set"]]}, {"sigma": {"correlation": sigma}})
