@@ -19,7 +19,6 @@ binding_energy_mev,12,12,181.65,trefoil_05_Output.txt,1453
 binding_energy_mev,14,14,211.59,trefoil_05_Output.txt,1453
 binding_energy_mev,16,16,260.02,trefoil_05_Output.txt,1475
 binding_energy_mev,18,18,286.21,trefoil_05_Output.txt,1476
-binding_energy_mev,20,20,342.10,trefoil_05_Output.txt,1453
 binding_energy_mev,26,26,449.38,trefoil_05_Output.txt,1454
 binding_energy_mev,28,28,475.14,trefoil_05_Output.txt,1454
 charge_radius_fm,1,1,2.208,trefoil_00_Output.txt,892

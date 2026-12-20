@@ -59,6 +59,12 @@ Left out on purpose:
 - Excitation energies, γ-ray energies, half-lives, moments and NN phase shifts (no nuclear
   eval asks for the first four as printed; see `nuclear/excitation-energies` for the three
   level energies that are asked).
+- **⁴⁰Ca binding energy** (removed 2026-12-20): the author withdrew the printed −342.10 MeV on
+  2026-12-16 because it "sits on the `sc_grid` lower edge"; on a converged grid the same functional
+  falls to about −359 MeV ([#105](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7763405670);
+  ledger [`../asymmetric-tensor/upstream/tom-fixes.tex`](../asymmetric-tensor/upstream/tom-fixes.tex) L484, NUC-01 at L405).
+  The ⁴⁰Ca charge radius (3.427 fm) and separation energies come from the same grid point and are
+  kept only because he did not withdraw them by name; see the note below.
 - Where the repository history holds several values for one quantity (⁴⁰Ca has six), only
   the value in the manuscript at the pinned commit is stored.
 
@@ -82,7 +88,24 @@ nuclides (rms residuals, from [`derivations/compare_on_covered.py`](derivations/
 
 So the committed numbers are closer than a five-term drop formula for the light nuclei
 and for radii, and much further (14 MeV against 2 MeV) for the α-conjugate nuclei from
-²⁰Ne to ⁵⁶Ni, with ⁴⁰Ca (+0.05 MeV) the exception. A table cannot say why.
+²⁰Ne to ⁵⁶Ni, with ⁴⁰Ca (+0.05 MeV) the exception. A table cannot say why. (The author's
+answer of 2026-12-16: the exception was a grid-edge artefact, and he withdrew it; the table above
+predates its removal.)
+
+## What the author's replies of 2026-12-16 mean for this table
+
+- ⁴⁰Ca's energy is withdrawn and removed (above).
+- The ⁵⁶Fe mass-per-nucleon minimum is withdrawn too (#105); it was never stored.
+- The Euler-angle grid is converged only for ¹⁶O; the cores from ²⁰Ne to ⁵⁶Ni move by 4 to 25.5 MeV
+  on a finer grid (ledger NUC-01, L405). Those energies stay, because they are what the manuscript
+  prints, but they are not converged results of the author's own functional.
+- The committed Module 04 drifts from the manuscript for the Hoyle state (−87.530 against the printed
+  −83.917 MeV) and ¹³C (S_n −1.474 against +3.362 MeV) (ledger NUC-10, L415). The table keeps the
+  printed values.
+- ⁶He: the author restores ⁶He → ⁴He + 2n at −0.564 MeV (unbound; measured +0.975) to his table of
+  signs (#107; ledger NUC-02 L407, L485); the table's difference 27.680 − 28.243 = −0.563 MeV agrees.
+- The author asks to be judged on Trefoil Nucleons V3.4 with Modules 00-06 (#133); this table is that
+  monograph's printed output at `1e07bee`. When his promised V3.4 fixes land, it should be rebuilt.
 
 ## Knobs
 
