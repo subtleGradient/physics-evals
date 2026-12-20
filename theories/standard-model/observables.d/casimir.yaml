@@ -1,0 +1,13 @@
+# Turn 5 (invalidation evals): the Casimir force, quantum electrodynamics' own zero-point modes.
+constants:
+- hbar
+- c
+observables:
+  casimir.force_coefficient:
+    status: derived
+    module: modules/casimir.py
+    from:
+    - the zero-point energy hbar omega / 2 of each mode of the quantized field
+    - ideal-conductor boundary conditions on the plates (Casimir 1948)
+    approximation: ideal conductors at zero temperature; the finite conductivity of the metal (order 10 % at 0.5 um) and the thermal correction are not computed
+    note: K = pi^2 hbar c / 240 = 1.300e-27 N m^2, whatever the metal

@@ -1,0 +1,9 @@
+# Turn 5 (invalidation evals): neutral plates in classical electrodynamics.
+observables:
+  casimir.force_coefficient:
+    status: derived
+    module: modules/casimir.py
+    from:
+    - Maxwell's equations: with no charges and currents, and no incoming radiation, the field in the gap is zero
+    - the Maxwell stress tensor of a zero field vanishes
+    note: zero; thermal radiation (Lifshitz's classical limit, about a tenth of the measured K at 1 um and 300 K) is outside this row, which has no statistical mechanics
