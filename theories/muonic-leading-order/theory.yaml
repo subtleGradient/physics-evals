@@ -26,7 +26,7 @@ claims:
 observables:
   muonic_atom.lamb_shift:
     status: derived
-    same_physics_as: status-quo
+    same_physics_as: standard-model
     module: modules/lamb_shift.py
     from: ["the Schroedinger equation for the muon in the Coulomb field of the nucleus (reduced mass)", "the Uehling potential (one-loop vacuum polarization of QED; the potential is taken as known, its expectation values are computed in the module)", "first-order perturbation theory for a nucleus with an rms charge radius", "lepton universality: the muon sees the radius that electrons measure"]
     approximation: "first order in the polarization potential and in the nuclear size; non-relativistic wave functions; no two-loop polarization, no muon self-energy, no recoil beyond the reduced mass, no nuclear polarizability"

@@ -25,7 +25,7 @@ claims:
 observables:
   gas.refractivity:
     status: derived
-    same_physics_as: status-quo
+    same_physics_as: standard-model
     module: modules/atom.py
     from: ["the Schroedinger equation for each electron in the Coulomb field of the nucleus alone (the repulsion of the electrons deleted)", "the Kramers-Heisenberg sum over p states, computed in the module", "the Lorentz-Lorenz relation"]
     approximation: the repulsion between the electrons is left out entirely; non-relativistic; infinite nuclear mass

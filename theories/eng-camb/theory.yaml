@@ -11,7 +11,7 @@ summary: >
   code, with one exception that matters for one cell: the status quo's neutrinos are massless, CAMB's
   default adds one of 0.06 eV.  On cosmology/planck2018-acoustic-scale that neutrino is 2.8 of the 3.8 sigma
   by which this row misses; like for like (massless) the two codes differ by 0.02 % = 0.7 sigma, and the
-  last 0.2 sigma is the status quo's own residual.  So 'same_physics_as: status-quo' is not exact for that
+  last 0.2 sigma is the status quo's own residual.  So 'same_physics_as: lambda-cdm' is not exact for that
   cell.  Elsewhere agreement checks theories/status-quo's implementation, and the size of any disagreement
   is a finding.  Licence: LGPL-3 with an added clause asking that published results cite it.
 library:
@@ -61,38 +61,38 @@ observables:
     status: fitted
     module: modules/cosmology.py
     from: ["camb.get_background(...).angular_diameter_distance; d_L = (1 + z_hel) D_M(z_cmb)"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.distance_modulus_absolute:
     status: fitted
     module: modules/cosmology.py
     from: ["as above, in megaparsecs"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.hubble_rate:
     status: fitted
     module: modules/cosmology.py
     from: ["CAMBdata.hubble_parameter"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.cmb_temperature:
     status: lookup
     module: modules/cosmology.py
     from: ["CAMBparams.TCMB (the library's default, 2.7255 K) times (1 + z)"]
     note: "'lookup', not 'fitted': the only number is the library's stored T0 = 2.7255 K, a lookup of the FIRAS temperature; neither fitted number enters"
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.bao:
     status: fitted
     module: modules/cosmology.py
     from: ["CAMB distances in megaparsecs; the evals profile the ruler"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.bao_absolute:
     status: fitted
     module: modules/cosmology.py
     from: ["CAMB distances over CAMB's own sound horizon at the drag epoch (derived parameter rdrag); the drag redshift in the request is ignored, CAMB computes its own"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.cmb_acoustic_scale:
     status: fitted
     module: modules/cosmology.py
     from: ["CAMB derived parameter thetastar = r_s(z_star) / D_M(z_star) with z_star from CAMB's own recombination; the z_star in the request is ignored"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
     note: "not exactly the same physics on this cell: CAMB's default adds one neutrino of 0.06 eV, the status quo's are massless.  That neutrino is 2.8 of the 3.8 sigma; like for like the two codes differ by 0.02 % = 0.7 sigma (README, finding 2).  The harness flags the cell 'restated' by its counting rule (two fitted numbers named on an eval of one datum); the numbers were fitted to this angle through the status quo's calculation, not CAMB's, which is why the cell can miss and does"
   cosmo.primordial_spectrum:
     status: postulated

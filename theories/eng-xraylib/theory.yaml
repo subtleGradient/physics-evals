@@ -35,12 +35,12 @@ observables:
     status: postulated
     module: modules/xrays.py
     from: ["xraylib.ComptonEnergy(E, pi): energy and momentum conservation for a photon and a free electron at rest (Compton 1923), with the electron rest energy the library carries (510.998928 keV)"]
-    same_physics_as: status-quo
+    same_physics_as: standard-model
   scattering.scattered_wavelength:
     status: postulated
     module: modules/xrays.py
     from: ["xraylib.ComptonEnergy(E, theta) and the library's conversion constant KEV2ANGST"]
-    same_physics_as: status-quo
+    same_physics_as: standard-model
   photon.incoherent_cross_section:
     status: lookup
     module: modules/xrays.py

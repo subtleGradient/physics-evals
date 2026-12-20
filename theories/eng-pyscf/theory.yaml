@@ -34,7 +34,7 @@ observables:
     status: postulated
     module: modules/atoms.py
     from: ["PySCF: Hartree-Fock with the spin-free X2C Hamiltonian, then CISD (exact for two electrons in the basis); even-tempered basis built by pyscf.gto.etbs with the adapter's recipe (14s8p5d3f, exponents scaled by Z^2), not fitted to data; hartree to eV with pyscf.data.nist"]
-    same_physics_as: status-quo
+    same_physics_as: standard-model
     note: >
       Ground levels of one- and two-electron systems only.  Left out because the code does not contain them:
       nuclear motion, the Breit interaction, QED shifts, nuclear size.  No uncertainty is stated.

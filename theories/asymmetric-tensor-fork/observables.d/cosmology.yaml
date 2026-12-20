@@ -40,7 +40,7 @@ observables:
   cosmo.time_dilation:
     status: derived
     stated: false
-    same_physics_as: status-quo
+    same_physics_as: general-relativity
     module: modules/cosmology.py
     from:
       - "kept: the redshift is the product of two clock-rate factors and a Doppler factor of a receding source, 1 + z = 1/(1 - v0/c)"

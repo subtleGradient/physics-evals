@@ -24,7 +24,7 @@ observables:
   decay.lepton_flavour_ratio:
     status: derived
     module: modules/michel.py
-    same_physics_as: status-quo
+    same_physics_as: standard-model
     note: >
       not implemented: raises no answer.  The ratios are those of V-A (helicity suppression does not depend on
       which helicity is suppressed); answering would copy the status quo's calculation.

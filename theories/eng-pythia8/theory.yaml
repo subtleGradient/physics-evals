@@ -43,12 +43,12 @@ observables:
     status: postulated
     module: modules/collisions.py
     from: ["40000 generated e+ e- -> gamma*/Z -> mu+ mu- events per energy with Pythia's initial-state radiation and the s' cut applied to the gamma*/Z mass; lowest-order electroweak matrix element with Pythia's default couplings; binomial error stated"]
-    same_physics_as: status-quo
+    same_physics_as: standard-model
   collider.r_ratio:
     status: postulated
     module: modules/collisions.py
     from: ["Pythia's cross section for e+ e- -> gamma*/Z -> five flavours of quarks (lowest-order electroweak matrix element with its first-order QCD factor and quark-mass thresholds) over its cross section for muon pairs through the photon alone; no events are counted, the two cross sections are the generator's own numbers"]
-    same_physics_as: status-quo
+    same_physics_as: standard-model
     note: "Declined below 10 GeV, where Pythia does not initialize: two of the four windows."
   collider.total_cross_section:
     status: fitted

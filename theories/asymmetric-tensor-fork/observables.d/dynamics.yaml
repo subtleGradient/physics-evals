@@ -36,7 +36,7 @@ observables:
       rate, FAIL), which the author has withdrawn.
   gw.dispersion_amplitude:
     status: derived
-    same_physics_as: status-quo
+    same_physics_as: general-relativity
     module: modules/dynamics.py
     from:
       - "kept: every wave of the medium travels at c, whatever its frequency"
@@ -81,7 +81,7 @@ observables:
     note: Zero.  The manuscripts let Lambda and a0 depend on epoch, not G.  The original row abstains; its extraction did not use P#L294.
   gravity.preferred_frame:
     status: postulated
-    same_physics_as: status-quo
+    same_physics_as: general-relativity
     stated: false
     module: modules/dynamics.py
     from:

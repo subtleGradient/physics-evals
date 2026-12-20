@@ -9,4 +9,4 @@ observables:
       N = 2 pi^2 e^5 / (h^3 (e/m)), Bohr's formula of 1913 (Part I) for a nucleus at rest, as Millikan evaluates it; the
       correction for the motion of the nucleus (0.05 %) needs the mass of the proton, which is not among the inputs, and is
       left out.  The formula is the status quo's at lowest order.
-    same_physics_as: status-quo
+    same_physics_as: standard-model

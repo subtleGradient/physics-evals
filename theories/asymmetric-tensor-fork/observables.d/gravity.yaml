@@ -61,7 +61,7 @@ observables:
   gyro.precession:
     status: postulated
     stated: false
-    same_physics_as: status-quo
+    same_physics_as: general-relativity
     module: modules/gravity.py
     from:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L761

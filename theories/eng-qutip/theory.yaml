@@ -34,12 +34,12 @@ observables:
     module: modules/foundations.py
     fitted_on: ["the calibration sample each question offers (the other Bell state of the same run): one contrast and one misalignment angle, at run time"]
     from: ["QuTiP: expect(tensor(sigma_k, sigma_l), state) for the Bell state; correlations along any directions are bilinear in that tensor"]
-    same_physics_as: status-quo
+    same_physics_as: quantum-theory
   bell.ch_ratio:
     status: postulated
     module: modules/foundations.py
     from: ["QuTiP: joint and single passage probabilities of the stated two-photon state behind projectors; the click model (efficiency, background, first order) is the adapter's, copied from the status quo's row"]
-    same_physics_as: status-quo
+    same_physics_as: quantum-theory
   bell.correlation_scan:
     status: postulated
     module: modules/foundations.py
@@ -48,11 +48,11 @@ observables:
     status: postulated
     module: modules/foundations.py
     from: ["QuTiP: expect(tensor of four Pauli operators, GHZ state); the visibility is the weighted mean of the three given correlations (inputs of the question)"]
-    same_physics_as: status-quo
+    same_physics_as: quantum-theory
   photon.delayed_choice_interferometer:
     status: postulated
     module: modules/foundations.py
     from: ["QuTiP: one photon in two Fock modes through beam-splitter unitaries; mean photon numbers and the coincidence <n1 n2>"]
-    same_physics_as: status-quo
+    same_physics_as: quantum-theory
 references:
   - "J. R. Johansson, P. D. Nation, F. Nori, Comput. Phys. Commun. 183 (2012) 1760; 184 (2013) 1234"

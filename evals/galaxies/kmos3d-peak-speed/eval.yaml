@@ -17,7 +17,7 @@ counts_note: >
   No other eval uses KMOS3D.  The same 135 galaxies decided the preregistered statement PR-002 of the
   asymmetric-tensor model (evals/galaxies/prereg), through the paper's own fitted zero-points; that is a
   registry entry, not a scored cell, so nothing is summed twice.  The rows it decided are named under selected_for.
-selected_for: [fluid4d, mond, teves, newton, asymmetric-tensor, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr]
+selected_for: [fluid4d, mond, teves, newton, asymmetric-tensor, asymmetric-tensor-fork]
 selected_for_note: >
   The eval was asked for by the helper who owns theories/fluid4d after his own check of these galaxies
   (theories/fluid4d/derivations/11_output.txt: mean residuals of a thin-disc calculation for Newton, for a constant

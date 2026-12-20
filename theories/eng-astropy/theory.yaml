@@ -38,31 +38,31 @@ observables:
     module: modules/cosmology.py
     fitted_on: ["Planck 2018 TT,TE,EE+lowE+lensing+BAO (by the Planck collaboration; the library's Planck18 object), not this repository's data"]
     from: ["astropy.cosmology.Planck18.comoving_transverse_distance; d_L = (1 + z_hel) D_M(z_cmb)"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.distance_modulus_absolute:
     status: fitted
     module: modules/cosmology.py
     fitted_on: ["Planck 2018 (as above); H0 = 67.66 km/s/Mpc is Planck18's"]
     from: ["astropy.cosmology.Planck18"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.hubble_rate:
     status: fitted
     module: modules/cosmology.py
     fitted_on: ["Planck 2018 (as above)"]
     from: ["astropy.cosmology.Planck18.H"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.cmb_temperature:
     status: lookup
     module: modules/cosmology.py
     note: "'lookup', not 'fitted': the only number is Tcmb0 = 2.7255 K, carried by Planck18 (a lookup of the FIRAS temperature)"
     from: ["astropy.cosmology.Planck18.Tcmb: T0 (1 + z)"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.bao:
     status: fitted
     module: modules/cosmology.py
     fitted_on: ["Planck 2018 (as above)"]
     from: ["astropy.cosmology.Planck18 distances in megaparsecs; the evals profile the ruler"]
-    same_physics_as: status-quo
+    same_physics_as: lambda-cdm
   cosmo.bao_absolute:
     status: postulated
     module: modules/cosmology.py
@@ -85,7 +85,7 @@ observables:
     status: postulated
     module: modules/astrometry.py
     from: ["ERFA routine ab (special-relativistic aberration); the observer's speed over c is the circumference of the orbit in light-seconds over the period, computed by the adapter from the request"]
-    same_physics_as: status-quo
+    same_physics_as: general-relativity
 references:
   - "IAU SOFA Board, SOFA Astrometry Tools; ERFA (liberfa) and pyerfa 2.0.1.5, BSD-3-Clause, installed with astropy"
   - "Astropy Collaboration, Astrophys. J. 935 (2022) 167"
