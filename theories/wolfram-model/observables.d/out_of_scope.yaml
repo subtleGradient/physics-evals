@@ -78,6 +78,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific
       to the rule (2004.08210 p. 419), which is not known'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific
+      to the rule (2004.08210 p. 419), which is not known'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
@@ -89,6 +94,15 @@ observables:
     note: 'out of scope: the authors claim that for classes of rules the continuum limit obeys Einstein''s equations (Gorard
       2004.14810, Sects. 2.3-3.3), but the rule of our universe is not known and nothing is computed from a hypergraph;
       general relativity''s answers are the row general-relativity''s'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: dark matter is ''(possibly) relic oligons'' (2004.08210 p. 357); nothing is computed'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the model fixes neither the matter content nor the cosmological constant; Gorard''s Sect. 3.4 offers
+      a formalism, not numbers'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -140,6 +154,11 @@ observables:
     note: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific
       to the rule (2004.08210 p. 419), which is not known'
   contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific
+      to the rule (2004.08210 p. 419), which is not known'
+  contextuality.square_product:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific
@@ -293,6 +312,12 @@ observables:
     note: 'out of scope: the authors claim that for classes of rules the continuum limit obeys Einstein''s equations (Gorard
       2004.14810, Sects. 2.3-3.3), but the rule of our universe is not known and nothing is computed from a hypergraph;
       general relativity''s answers are the row general-relativity''s'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the authors claim that for classes of rules the continuum limit obeys Einstein''s equations (Gorard
+      2004.14810, Sects. 2.3-3.3), but the rule of our universe is not known and nothing is computed from a hypergraph;
+      general relativity''s answers are the row general-relativity''s'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -321,6 +346,16 @@ observables:
     note: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific
       to the rule (2004.08210 p. 419), which is not known'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific
+      to the rule (2004.08210 p. 419), which is not known'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific
+      to the rule (2004.08210 p. 419), which is not known'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific

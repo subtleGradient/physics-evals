@@ -91,6 +91,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
+      no calculation of atoms, nuclei or particle properties'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
@@ -100,6 +105,14 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no theory of gravity or of a dark sector is stated'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -166,6 +179,12 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
+  contextuality.square_product:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments
+      (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory''s; those answers are quantum
+      theory''s (row quantum-theory), not this theory''s'
   cosmo.bao:
     status: derived
     module: modules/out_of_scope.py
@@ -350,6 +369,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it
       states nothing about gravitational waves'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it
+      states nothing about gravitational waves'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -379,6 +403,18 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives
       no calculation of atoms, nuclei or particle properties'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments
+      (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory''s; those answers are quantum
+      theory''s (row quantum-theory), not this theory''s'
+  interference.talbot_lau_relative_contrast:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments
+      (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory''s; those answers are quantum
+      theory''s (row quantum-theory), not this theory''s'
   lensing.galaxy_acceleration:
     status: derived
     module: modules/out_of_scope.py

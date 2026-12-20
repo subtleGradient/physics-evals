@@ -95,6 +95,11 @@ observables:
     note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
       2021, the only source on this machine)'
     status: derived
+  casimir.force_coefficient:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
   cathode_rays.mass_to_charge:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
@@ -105,6 +110,16 @@ observables:
     note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
       8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
       source on this machine)'
+    status: derived
+  cluster.lensing_peak_offset:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
+  cmb.acoustic_peak_height_ratios:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
     status: derived
   cmb.monopole_spectrum:
     module: modules/out_of_scope.py
@@ -176,6 +191,11 @@ observables:
       2021, the only source on this machine)'
     status: derived
   contact.charge_sign:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
+  contextuality.square_product:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
       2021, the only source on this machine)'
@@ -413,6 +433,12 @@ observables:
       8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
       source on this machine)'
     status: derived
+  gw.ringdown_fundamental_mode:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
+      8) and it is unclear how its 14-dimensional fields reduce to four dimensions (p. 8) (Nguyen and Polya 2021, the only
+      source on this machine)'
+    status: derived
   gw.speed:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the theory claims to contain Einstein''s equations, but the derivation is not given (p.
@@ -444,6 +470,16 @@ observables:
       2021, the only source on this machine)'
     status: derived
   hall.plateau_resistance_difference:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
+  interference.higher_order_term:
+    module: modules/out_of_scope.py
+    note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
+      2021, the only source on this machine)'
+    status: derived
+  interference.talbot_lau_relative_contrast:
     module: modules/out_of_scope.py
     note: 'abstains: out of scope: the presentation reconstructed in the critique says nothing about this (Nguyen and Polya
       2021, the only source on this machine)'

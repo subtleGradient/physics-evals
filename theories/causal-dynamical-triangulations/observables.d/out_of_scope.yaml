@@ -77,6 +77,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
@@ -87,6 +91,15 @@ observables:
     note: 'out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter
       universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity''s answers are the row
       general-relativity''s'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: pure gravity; no matter content'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and
+      no matter (1203.3591 pp.86-92); no expansion history with matter is computed'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -138,6 +151,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
   contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  contextuality.square_product:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
@@ -323,6 +340,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
       relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -347,6 +369,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'

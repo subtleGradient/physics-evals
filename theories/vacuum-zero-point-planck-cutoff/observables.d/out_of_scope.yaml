@@ -72,11 +72,23 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   clock.gravitational_redshift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  cmb.acoustic_peak_height_ratios:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
@@ -129,6 +141,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  contextuality.square_product:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
@@ -288,6 +304,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -309,6 +329,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else'

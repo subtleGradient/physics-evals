@@ -89,6 +89,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the
       Higgs mass'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the
+      Higgs mass'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
@@ -99,6 +104,15 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: far below the Planck scale the flow has left the fixed point and the theory is general relativity;
       nothing of the fixed point is computed for these questions, and general relativity''s answers are the row general-relativity''s'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no new fields; the matter content is an input and no dark sector is computed'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the cosmological constant and the matter content are inputs here as in general relativity; flat
+      Lambda-CDM with fitted inputs is the row lambda-cdm'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -155,6 +169,11 @@ observables:
     note: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the
       Higgs mass'
   contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the
+      Higgs mass'
+  contextuality.square_product:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the
@@ -351,6 +370,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: far below the Planck scale the flow has left the fixed point and the theory is general relativity;
       nothing of the fixed point is computed for these questions, and general relativity''s answers are the row general-relativity''s'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: far below the Planck scale the flow has left the fixed point and the theory is general relativity;
+      nothing of the fixed point is computed for these questions, and general relativity''s answers are the row general-relativity''s'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -377,6 +401,16 @@ observables:
     note: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the
       Higgs mass'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the
+      Higgs mass'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the
+      Higgs mass'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the

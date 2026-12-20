@@ -95,6 +95,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/scope.py
@@ -106,6 +111,16 @@ observables:
     note: 'out of scope: for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: ''purely
       in general relativity''): it changes how the universe is averaged, not the field equations; those answers are the row
       general-relativity''s, which this row extends, and are not repeated here'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape keeps non-baryonic dark matter in galaxies (Wiltshire 2007, abstract, p.1) and states no
+      law for how it is distributed'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early
+      universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine'
   cmb.monopole_spectrum:
     status: derived
     module: modules/scope.py
@@ -168,6 +183,11 @@ observables:
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   contact.charge_sign:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  contextuality.square_product:
     status: derived
     module: modules/scope.py
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
@@ -340,6 +360,12 @@ observables:
     note: 'out of scope: for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: ''purely
       in general relativity''): it changes how the universe is averaged, not the field equations; those answers are the row
       general-relativity''s, which this row extends, and are not repeated here'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: ''purely
+      in general relativity''): it changes how the universe is averaged, not the field equations; those answers are the row
+      general-relativity''s, which this row extends, and are not repeated here'
   gw.speed:
     status: derived
     module: modules/scope.py
@@ -368,6 +394,16 @@ observables:
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  interference.higher_order_term:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/scope.py
     note: 'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta

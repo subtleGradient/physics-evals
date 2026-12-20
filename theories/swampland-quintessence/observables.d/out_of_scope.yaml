@@ -93,6 +93,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
       dark energy; the programme''s other answers are the row string-theory'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
@@ -104,6 +109,15 @@ observables:
     note: 'out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between
       bodies; the paper (1806.08362) does not discuss the field''s coupling to matter, and general relativity''s answers
       are the row general-relativity''s'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content is an input; the conjecture says nothing about galaxies'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -165,6 +179,11 @@ observables:
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
       dark energy; the programme''s other answers are the row string-theory'
   contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  contextuality.square_product:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
@@ -324,6 +343,12 @@ observables:
     note: 'out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between
       bodies; the paper (1806.08362) does not discuss the field''s coupling to matter, and general relativity''s answers
       are the row general-relativity''s'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between
+      bodies; the paper (1806.08362) does not discuss the field''s coupling to matter, and general relativity''s answers
+      are the row general-relativity''s'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -352,6 +377,16 @@ observables:
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
       dark energy; the programme''s other answers are the row string-theory'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to
+      dark energy; the programme''s other answers are the row string-theory'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to

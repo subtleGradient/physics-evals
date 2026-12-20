@@ -93,6 +93,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing to the
       Standard Model at these scales'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing to the
+      Standard Model at these scales'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
@@ -104,6 +109,15 @@ observables:
     note: 'out of scope: the classical limit of loop quantum gravity is intended to be general relativity, but recovering
       it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general
       relativity''s answers are the row general-relativity''s'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content is an input of the theory; no dark sector or galaxy dynamics is computed'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: loop quantum cosmology replaces the big bang by a bounce, but no eval here asks for it; the cosmological
+      constant and the matter content are inputs, and flat Lambda-CDM with fitted inputs is the row lambda-cdm'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -166,6 +180,11 @@ observables:
     note: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing to the
       Standard Model at these scales'
   contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing to the
+      Standard Model at these scales'
+  contextuality.square_product:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing to the
@@ -375,6 +394,12 @@ observables:
     note: 'out of scope: the classical limit of loop quantum gravity is intended to be general relativity, but recovering
       it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general
       relativity''s answers are the row general-relativity''s'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the classical limit of loop quantum gravity is intended to be general relativity, but recovering
+      it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general
+      relativity''s answers are the row general-relativity''s'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -403,6 +428,16 @@ observables:
     note: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing to the
       Standard Model at these scales'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing to the
+      Standard Model at these scales'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing to the
+      Standard Model at these scales'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing to the

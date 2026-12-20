@@ -38,10 +38,16 @@ REASONS = {
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'brownian.avogadro_times_charge':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'casimir.force_coefficient':
+        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'cathode_rays.mass_to_charge':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'clock.gravitational_redshift':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity',
+    'cluster.lensing_peak_offset':
+        'out of scope: no theory of gravity or of a dark sector is stated',
+    'cmb.acoustic_peak_height_ratios':
+        'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
     'cmb.monopole_spectrum':
         'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
     'collapse.spontaneous_radiation_counts':
@@ -68,6 +74,8 @@ REASONS = {
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'contact.charge_sign':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'contextuality.square_product':
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
     'cosmo.bao':
         'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
     'cosmo.bao_absolute':
@@ -148,6 +156,8 @@ REASONS = {
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not a theory of gravity; it states nothing about gravitational waves',
     'gw.potential_delay':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
+    'gw.ringdown_fundamental_mode':
+        'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
     'gw.speed':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity; it states nothing about gravitational waves',
     'gyro.precession':
@@ -160,6 +170,10 @@ REASONS = {
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'hall.plateau_resistance_difference':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'interference.higher_order_term':
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
+    'interference.talbot_lau_relative_contrast':
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
     'lensing.galaxy_acceleration':
         'out of scope: no theory of gravity or of a dark sector is stated',
     'lensing.mass_ratio':

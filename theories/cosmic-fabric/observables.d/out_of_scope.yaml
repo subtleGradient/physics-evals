@@ -75,6 +75,10 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
@@ -84,6 +88,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the lapse rate of proper time is postulated proportional to the shear-wave speed (p.8), but no
       redshift between two heights is worked out from the plate; the number would be general relativity''s (row general-relativity)'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: no galaxy dynamics is stated in this paper'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -135,6 +147,10 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
   contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  contextuality.square_product:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
@@ -308,6 +324,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and
       derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and
+      derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -331,6 +352,14 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'

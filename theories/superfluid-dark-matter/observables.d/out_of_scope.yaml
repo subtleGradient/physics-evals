@@ -91,6 +91,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter
       are not its subject'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter
+      are not its subject'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
@@ -101,6 +106,16 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope here: gravity is general relativity throughout and the superfluid adds nothing to the field of one
       body (rows general-relativity and lambda-cdm)'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter
+      are not its subject'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: on cosmological scales the particles behave as cold dark matter, so the expansion history
+      and the early universe are Lambda-CDM''s unchanged (row lambda-cdm, which this row extends)'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -162,6 +177,11 @@ observables:
     note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter
       are not its subject'
   contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter
+      are not its subject'
+  contextuality.square_product:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter
@@ -344,6 +364,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope here: gravity is general relativity throughout and the superfluid adds nothing to waves or binary
       pulsars (rows general-relativity and lambda-cdm)'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope here: gravity is general relativity throughout and the superfluid adds nothing to waves or binary
+      pulsars (rows general-relativity and lambda-cdm)'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -370,6 +395,16 @@ observables:
     note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter
       are not its subject'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter
+      are not its subject'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter
+      are not its subject'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter

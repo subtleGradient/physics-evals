@@ -32,10 +32,14 @@ REASONS = {
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'brownian.avogadro_times_charge':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'casimir.force_coefficient':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cathode_rays.mass_to_charge':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'clock.gravitational_redshift':
         "out of scope: AeST is built to return to general relativity where gradients are large (requirement (i), p.1), by tracking or screening of the scalar (p.2), a requirement the action meets, not a computed post-Newtonian limit; general relativity's answers are the row general-relativity's",
+    'cmb.acoustic_peak_height_ratios':
+        "out of scope: AeST is built to give a FLRW universe resembling Lambda-CDM (p.3), with the dust-like density and the cosmological constant as free parameters (pp.2-3); that background is not computed from the action here, and flat Lambda-CDM's answers are the row lambda-cdm's",
     'cmb.monopole_spectrum':
         "out of scope: AeST is built to give a FLRW universe resembling Lambda-CDM (p.3), with the dust-like density and the cosmological constant as free parameters (pp.2-3); that background is not computed from the action here, and flat Lambda-CDM's answers are the row lambda-cdm's",
     'collapse.spontaneous_radiation_counts':
@@ -61,6 +65,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'contact.charge_sign':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'contextuality.square_product':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cosmo.bao':
         "out of scope: AeST is built to give a FLRW universe resembling Lambda-CDM (p.3), with the dust-like density and the cosmological constant as free parameters (pp.2-3); that background is not computed from the action here, and flat Lambda-CDM's answers are the row lambda-cdm's",
@@ -124,6 +130,8 @@ REASONS = {
         "out of scope: AeST is built to return to general relativity where gradients are large (requirement (i), p.1), by tracking or screening of the scalar (p.2), a requirement the action meets, not a computed post-Newtonian limit; general relativity's answers are the row general-relativity's",
     'gw.dispersion_amplitude':
         'out of scope: not computed in Skordis & Zlosnik (arXiv:2007.00082)',
+    'gw.ringdown_fundamental_mode':
+        'out of scope: not computed in Skordis & Zlosnik (arXiv:2007.00082)',
     'hadron.glueball_mass':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'hadron.multiplet_mass':
@@ -131,6 +139,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'hall.plateau_resistance_difference':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'interference.higher_order_term':
+        'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'lepton.anomalous_magnetic_moment':
         'out of scope: AeST is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',

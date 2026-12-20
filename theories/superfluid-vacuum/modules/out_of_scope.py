@@ -38,10 +38,16 @@ REASONS = {
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'brownian.avogadro_times_charge':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'casimir.force_coefficient':
+        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'cathode_rays.mass_to_charge':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'clock.gravitational_redshift':
         "out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein's: the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12, 107). No field equations for the real vacuum are stated",
+    'cluster.lensing_peak_offset':
+        'out of scope: no dark sector or galaxy dynamics is stated',
+    'cmb.acoustic_peak_height_ratios':
+        'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
     'cmb.monopole_spectrum':
         'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
     'collapse.spontaneous_radiation_counts':
@@ -68,6 +74,8 @@ REASONS = {
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'contact.charge_sign':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'contextuality.square_product':
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
     'cosmo.bao':
         'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
     'cosmo.bao_absolute':
@@ -144,6 +152,8 @@ REASONS = {
         "out of scope: the dynamics of the effective metric in a superfluid is not Einstein's (gr-qc/0005091 pp.12, 107); no wave content for the real vacuum is stated",
     'gw.potential_delay':
         "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
+    'gw.ringdown_fundamental_mode':
+        "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
     'gw.speed':
         "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
     'gyro.precession':
@@ -156,6 +166,10 @@ REASONS = {
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'hall.plateau_resistance_difference':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'interference.higher_order_term':
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
+    'interference.talbot_lau_relative_contrast':
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
     'lensing.galaxy_acceleration':
         'out of scope: no dark sector or galaxy dynamics is stated',
     'lensing.mass_ratio':

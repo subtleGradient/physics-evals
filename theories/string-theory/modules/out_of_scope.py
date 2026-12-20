@@ -38,10 +38,16 @@ REASONS = {
         'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
     'brownian.avogadro_times_charge':
         'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
+    'casimir.force_coefficient':
+        'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
     'cathode_rays.mass_to_charge':
         'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
     'clock.gravitational_redshift':
         "out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to matter, a textbook result taken on trust here; nothing is computed from a string action, and general relativity's answers are the row general-relativity's",
+    'cluster.lensing_peak_offset':
+        'out of scope: what dark matter there is, if any, depends on the choice of vacuum, which the theory does not make; no galaxy dynamics is computed',
+    'cmb.acoustic_peak_height_ratios':
+        'out of scope: without a choice of vacuum string theory fixes neither the cosmological constant nor the matter content; flat Lambda-CDM with fitted inputs is the row lambda-cdm, and the swampland claim about dark energy is the row swampland-quintessence',
     'cmb.monopole_spectrum':
         'out of scope: without a choice of vacuum string theory fixes neither the cosmological constant nor the matter content; flat Lambda-CDM with fitted inputs is the row lambda-cdm, and the swampland claim about dark energy is the row swampland-quintessence',
     'collapse.spontaneous_radiation_counts':
@@ -67,6 +73,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
     'contact.charge_sign':
+        'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
+    'contextuality.square_product':
         'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
     'cosmo.bao':
         'out of scope: without a choice of vacuum string theory fixes neither the cosmological constant nor the matter content; flat Lambda-CDM with fitted inputs is the row lambda-cdm, and the swampland claim about dark energy is the row swampland-quintessence',
@@ -148,6 +156,8 @@ REASONS = {
         "out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to gauge fields, a textbook result taken on trust here; nothing is computed from a string action, and those answers are special and general relativity's",
     'gw.potential_delay':
         "out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to matter, a textbook result taken on trust here; nothing is computed from a string action, and general relativity's answers are the row general-relativity's",
+    'gw.ringdown_fundamental_mode':
+        "out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to matter, a textbook result taken on trust here; nothing is computed from a string action, and general relativity's answers are the row general-relativity's",
     'gw.speed':
         "out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to matter, a textbook result taken on trust here; nothing is computed from a string action, and general relativity's answers are the row general-relativity's",
     'gyro.precession':
@@ -159,6 +169,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
     'hall.plateau_resistance_difference':
+        'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
+    'interference.higher_order_term':
+        'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification and fluxes), which the theory does not make',
     'lensing.galaxy_acceleration':
         'out of scope: what dark matter there is, if any, depends on the choice of vacuum, which the theory does not make; no galaxy dynamics is computed',

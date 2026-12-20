@@ -38,10 +38,16 @@ REASONS = {
         'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
     'brownian.avogadro_times_charge':
         'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
+    'casimir.force_coefficient':
+        'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
     'cathode_rays.mass_to_charge':
         'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
     'clock.gravitational_redshift':
         'out of scope here: gravity is general relativity throughout and the superfluid adds nothing to the field of one body (rows general-relativity and lambda-cdm)',
+    'cluster.lensing_peak_offset':
+        'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
+    'cmb.acoustic_peak_height_ratios':
+        "out of scope here: on cosmological scales the particles behave as cold dark matter, so the expansion history and the early universe are Lambda-CDM's unchanged (row lambda-cdm, which this row extends)",
     'cmb.monopole_spectrum':
         "out of scope here: on cosmological scales the particles behave as cold dark matter, so the expansion history and the early universe are Lambda-CDM's unchanged (row lambda-cdm, which this row extends)",
     'collapse.spontaneous_radiation_counts':
@@ -67,6 +73,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
     'contact.charge_sign':
+        'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
+    'contextuality.square_product':
         'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
     'cosmo.bao':
         "out of scope here: on cosmological scales the particles behave as cold dark matter, so the expansion history and the early universe are Lambda-CDM's unchanged (row lambda-cdm, which this row extends)",
@@ -140,6 +148,8 @@ REASONS = {
         'out of scope here: the dark matter is one more matter field in a Lorentz-invariant vacuum; the superfluid adds nothing to these tests',
     'gw.potential_delay':
         'out of scope here: gravity is general relativity throughout and the superfluid adds nothing to waves or binary pulsars (rows general-relativity and lambda-cdm)',
+    'gw.ringdown_fundamental_mode':
+        'out of scope here: gravity is general relativity throughout and the superfluid adds nothing to waves or binary pulsars (rows general-relativity and lambda-cdm)',
     'gw.speed':
         'out of scope here: gravity is general relativity throughout and the superfluid adds nothing to waves or binary pulsars (rows general-relativity and lambda-cdm)',
     'gyro.precession':
@@ -151,6 +161,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
     'hall.plateau_resistance_difference':
+        'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
+    'interference.higher_order_term':
+        'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',
     'lepton.anomalous_magnetic_moment':
         'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk matter are not its subject',

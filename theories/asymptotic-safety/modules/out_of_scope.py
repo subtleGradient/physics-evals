@@ -38,10 +38,16 @@ REASONS = {
         'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
     'brownian.avogadro_times_charge':
         'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
+    'casimir.force_coefficient':
+        'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
     'cathode_rays.mass_to_charge':
         'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
     'clock.gravitational_redshift':
         "out of scope: far below the Planck scale the flow has left the fixed point and the theory is general relativity; nothing of the fixed point is computed for these questions, and general relativity's answers are the row general-relativity's",
+    'cluster.lensing_peak_offset':
+        'out of scope: no new fields; the matter content is an input and no dark sector is computed',
+    'cmb.acoustic_peak_height_ratios':
+        'out of scope: the cosmological constant and the matter content are inputs here as in general relativity; flat Lambda-CDM with fitted inputs is the row lambda-cdm',
     'cmb.monopole_spectrum':
         'out of scope: the cosmological constant and the matter content are inputs here as in general relativity; flat Lambda-CDM with fitted inputs is the row lambda-cdm',
     'collapse.spontaneous_radiation_counts':
@@ -65,6 +71,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
     'contact.charge_sign':
+        'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
+    'contextuality.square_product':
         'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
     'cosmo.bao':
         'out of scope: the cosmological constant and the matter content are inputs here as in general relativity; flat Lambda-CDM with fitted inputs is the row lambda-cdm',
@@ -144,6 +152,8 @@ REASONS = {
         'out of scope: far below the Planck scale the theory is general relativity, Lorentz invariant; nothing of the fixed point is computed for these questions',
     'gw.potential_delay':
         "out of scope: far below the Planck scale the flow has left the fixed point and the theory is general relativity; nothing of the fixed point is computed for these questions, and general relativity's answers are the row general-relativity's",
+    'gw.ringdown_fundamental_mode':
+        "out of scope: far below the Planck scale the flow has left the fixed point and the theory is general relativity; nothing of the fixed point is computed for these questions, and general relativity's answers are the row general-relativity's",
     'gw.speed':
         "out of scope: far below the Planck scale the flow has left the fixed point and the theory is general relativity; nothing of the fixed point is computed for these questions, and general relativity's answers are the row general-relativity's",
     'gyro.precession':
@@ -155,6 +165,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
     'hall.plateau_resistance_difference':
+        'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
+    'interference.higher_order_term':
+        'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here is the Higgs mass',
     'lensing.galaxy_acceleration':
         'out of scope: no new fields; the matter content is an input and no dark sector is computed',

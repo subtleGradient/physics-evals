@@ -32,10 +32,16 @@ REASONS = {
         'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
     'brownian.avogadro_times_charge':
         'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
+    'casimir.force_coefficient':
+        'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
     'cathode_rays.mass_to_charge':
         'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
     'clock.gravitational_redshift':
         "out of scope: the authors claim that for classes of rules the continuum limit obeys Einstein's equations (Gorard 2004.14810, Sects. 2.3-3.3), but the rule of our universe is not known and nothing is computed from a hypergraph; general relativity's answers are the row general-relativity's",
+    'cluster.lensing_peak_offset':
+        "out of scope: dark matter is '(possibly) relic oligons' (2004.08210 p. 357); nothing is computed",
+    'cmb.acoustic_peak_height_ratios':
+        "out of scope: the model fixes neither the matter content nor the cosmological constant; Gorard's Sect. 3.4 offers a formalism, not numbers",
     'cmb.monopole_spectrum':
         "out of scope: the model fixes neither the matter content nor the cosmological constant; Gorard's Sect. 3.4 offers a formalism, not numbers",
     'collapse.spontaneous_radiation_counts':
@@ -57,6 +63,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
     'contact.charge_sign':
+        'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
+    'contextuality.square_product':
         'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
     'cosmo.primordial_helium':
         'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
@@ -116,6 +124,8 @@ REASONS = {
         "out of scope: the authors claim that causal invariance gives a discrete Lorentz covariance (Gorard, abstract), with no size for any residual effect; nothing is computed from a hypergraph, and the exact answers are special relativity's",
     'gw.potential_delay':
         "out of scope: the authors claim that for classes of rules the continuum limit obeys Einstein's equations (Gorard 2004.14810, Sects. 2.3-3.3), but the rule of our universe is not known and nothing is computed from a hypergraph; general relativity's answers are the row general-relativity's",
+    'gw.ringdown_fundamental_mode':
+        "out of scope: the authors claim that for classes of rules the continuum limit obeys Einstein's equations (Gorard 2004.14810, Sects. 2.3-3.3), but the rule of our universe is not known and nothing is computed from a hypergraph; general relativity's answers are the row general-relativity's",
     'gw.speed':
         "out of scope: the authors claim that for classes of rules the continuum limit obeys Einstein's equations (Gorard 2004.14810, Sects. 2.3-3.3), but the rule of our universe is not known and nothing is computed from a hypergraph; general relativity's answers are the row general-relativity's",
     'gyro.precession':
@@ -127,6 +137,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
     'hall.plateau_resistance_difference':
+        'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
+    'interference.higher_order_term':
+        'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific to the rule (2004.08210 p. 419), which is not known',
     'lensing.galaxy_acceleration':
         "out of scope: dark matter is '(possibly) relic oligons' (2004.08210 p. 357); nothing is computed",

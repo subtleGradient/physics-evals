@@ -36,8 +36,14 @@ REASONS = {
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'brownian.avogadro_times_charge':
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
+    'casimir.force_coefficient':
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'cathode_rays.mass_to_charge':
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
+    'cluster.lensing_peak_offset':
+        'out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes no dark sector',
+    'cmb.acoustic_peak_height_ratios':
+        "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
     'cmb.monopole_spectrum':
         "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
     'collapse.spontaneous_radiation_counts':
@@ -63,6 +69,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'contact.charge_sign':
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
+    'contextuality.square_product':
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'cosmo.bao':
         "out of scope: after the bounce the torsion term is about 1e-69 of the critical density (arXiv:1007.0587, Eq. 23), so the expansion history is general relativity's, whose matter content and Lambda are inputs, not predictions",
@@ -144,6 +152,8 @@ REASONS = {
         "out of scope here: outside matter at nuclear density the theory is general relativity (1007.0587 p.1), so these answers are special and general relativity's; this row does not compute them (row general-relativity, which this row extends)",
     'gw.potential_delay':
         "out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity's; this row does not compute them (row general-relativity, which this row extends)",
+    'gw.ringdown_fundamental_mode':
+        "out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity's; this row does not compute them (row general-relativity, which this row extends)",
     'gw.speed':
         "out of scope here: torsion vanishes in vacuum (gr-qc/0608121 p.2), so waves and binaries are general relativity's; this row does not compute them (row general-relativity, which this row extends)",
     'hadron.glueball_mass':
@@ -153,6 +163,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'hall.plateau_resistance_difference':
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
+    'interference.higher_order_term':
+        'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: Einstein-Cartan theory as taken here (Mao et al. 2007, Poplawski 2010) is a classical theory of gravity and spacetime; matter, light and heat are inputs as in general relativity, and it has no quantum theory of them; spin enters only as a classical source of torsion',
     'lensing.galaxy_acceleration':
         'out of scope: outside matter the theory is general relativity, whose matter content is an input; it proposes no dark sector',

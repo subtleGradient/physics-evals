@@ -90,6 +90,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/scope.py
@@ -100,6 +105,11 @@ observables:
     module: modules/scope.py
     note: 'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007), which give bounds
       on a free coupling for Mercury and for light deflection only'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the cosmology of Moffat 2005, Sect. 8 (pp.15-18) is a Friedmann equation with functions G(t), omega(t),
+      mu(t) left to be determined; no distance law or expansion history is printed'
   cmb.monopole_spectrum:
     status: derived
     module: modules/scope.py
@@ -160,6 +170,11 @@ observables:
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   contact.charge_sign:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  contextuality.square_product:
     status: derived
     module: modules/scope.py
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
@@ -339,6 +354,10 @@ observables:
     status: derived
     module: modules/scope.py
     note: 'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)'
   gyro.precession:
     status: derived
     module: modules/scope.py
@@ -360,6 +379,16 @@ observables:
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
       or of quantum measurement, and neither denies nor reinterprets entanglement'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  interference.higher_order_term:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta
+      or of quantum measurement, and neither denies nor reinterprets entanglement'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/scope.py
     note: 'out of scope: STVG is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta

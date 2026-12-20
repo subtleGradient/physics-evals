@@ -94,6 +94,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification
       and fluxes), which the theory does not make'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification
+      and fluxes), which the theory does not make'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/out_of_scope.py
@@ -105,6 +110,17 @@ observables:
     note: 'out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to matter,
       a textbook result taken on trust here; nothing is computed from a string action, and general relativity''s answers
       are the row general-relativity''s'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: what dark matter there is, if any, depends on the choice of vacuum, which the theory does not make;
+      no galaxy dynamics is computed'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: without a choice of vacuum string theory fixes neither the cosmological constant nor the matter
+      content; flat Lambda-CDM with fitted inputs is the row lambda-cdm, and the swampland claim about dark energy is the
+      row swampland-quintessence'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -168,6 +184,11 @@ observables:
     note: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification
       and fluxes), which the theory does not make'
   contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification
+      and fluxes), which the theory does not make'
+  contextuality.square_product:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification
@@ -393,6 +414,12 @@ observables:
     note: 'out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to matter,
       a textbook result taken on trust here; nothing is computed from a string action, and general relativity''s answers
       are the row general-relativity''s'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to matter,
+      a textbook result taken on trust here; nothing is computed from a string action, and general relativity''s answers
+      are the row general-relativity''s'
   gw.speed:
     status: derived
     module: modules/out_of_scope.py
@@ -421,6 +448,16 @@ observables:
     note: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification
       and fluxes), which the theory does not make'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification
+      and fluxes), which the theory does not make'
+  interference.higher_order_term:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification
+      and fluxes), which the theory does not make'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum (compactification

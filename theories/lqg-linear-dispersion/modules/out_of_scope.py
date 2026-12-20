@@ -38,10 +38,16 @@ REASONS = {
         'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
     'brownian.avogadro_times_charge':
         'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
+    'casimir.force_coefficient':
+        'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
     'cathode_rays.mass_to_charge':
         'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
     'clock.gravitational_redshift':
         "out of scope: the classical limit of the loop programme is intended to be general relativity, but recovering it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general relativity's answers are the row general-relativity's",
+    'cluster.lensing_peak_offset':
+        'out of scope: the matter content is an input of the theory; no dark sector or galaxy dynamics is computed',
+    'cmb.acoustic_peak_height_ratios':
+        'out of scope: loop quantum cosmology replaces the big bang by a bounce, but no eval here asks for it; the cosmological constant and the matter content are inputs, and flat Lambda-CDM with fitted inputs is the row lambda-cdm',
     'cmb.monopole_spectrum':
         'out of scope: loop quantum cosmology replaces the big bang by a bounce, but no eval here asks for it; the cosmological constant and the matter content are inputs, and flat Lambda-CDM with fitted inputs is the row lambda-cdm',
     'collapse.spontaneous_radiation_counts':
@@ -67,6 +73,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
     'contact.charge_sign':
+        'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
+    'contextuality.square_product':
         'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
     'cosmo.bao':
         'out of scope: loop quantum cosmology replaces the big bang by a bounce, but no eval here asks for it; the cosmological constant and the matter content are inputs, and flat Lambda-CDM with fitted inputs is the row lambda-cdm',
@@ -146,6 +154,8 @@ REASONS = {
         "out of scope: the claim is about the propagation of photons through the granular state; nothing is computed for clocks, rods, free fall or gravitational waves, and the programme's classical limit is not derived",
     'gw.potential_delay':
         "out of scope: the classical limit of loop quantum gravity is intended to be general relativity, but recovering it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general relativity's answers are the row general-relativity's",
+    'gw.ringdown_fundamental_mode':
+        "out of scope: the classical limit of loop quantum gravity is intended to be general relativity, but recovering it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general relativity's answers are the row general-relativity's",
     'gw.speed':
         "out of scope: the classical limit of loop quantum gravity is intended to be general relativity, but recovering it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general relativity's answers are the row general-relativity's",
     'gyro.precession':
@@ -157,6 +167,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
     'hall.plateau_resistance_difference':
+        'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
+    'interference.higher_order_term':
+        'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings are inputs of the loop programme',
     'lensing.galaxy_acceleration':
         'out of scope: the matter content is an input of the theory; no dark sector or galaxy dynamics is computed',

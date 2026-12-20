@@ -38,10 +38,16 @@ REASONS = {
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'brownian.avogadro_times_charge':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'casimir.force_coefficient':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'cathode_rays.mass_to_charge':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'clock.gravitational_redshift':
         "out of scope: the lapse rate of proper time is postulated proportional to the shear-wave speed (p.8), but no redshift between two heights is worked out from the plate; the number would be general relativity's (row general-relativity)",
+    'cluster.lensing_peak_offset':
+        'out of scope: no galaxy dynamics is stated in this paper',
+    'cmb.acoustic_peak_height_ratios':
+        'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
     'cmb.monopole_spectrum':
         'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
     'collapse.spontaneous_radiation_counts':
@@ -67,6 +73,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'contact.charge_sign':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'contextuality.square_product':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'cosmo.bao':
         'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
@@ -146,6 +154,8 @@ REASONS = {
         "out of scope: two transverse polarizations follow once Poisson's ratio is set to 1 to remove the longitudinal wave that is not seen (Eq. 3.4, p.17), a choice made to agree with observation; the wave Lagrangian rests on an assumption left unproved (p.17)",
     'gw.potential_delay':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
+    'gw.ringdown_fundamental_mode':
+        'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
     'gw.speed':
         'out of scope: the shear-wave speed sqrt(mu/rho) is set equal to c by choosing the density (Eq. 3.14), so it is an input, not a prediction; and the wave Lagrangian rests on an assumption left unproved (p.17)',
     'gyro.precession':
@@ -157,6 +167,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'hall.plateau_resistance_difference':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'interference.higher_order_term':
+        'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'lensing.galaxy_acceleration':
         'out of scope: no galaxy dynamics is stated in this paper',

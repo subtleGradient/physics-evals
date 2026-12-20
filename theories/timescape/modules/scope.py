@@ -38,10 +38,16 @@ REASONS = {
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'brownian.avogadro_times_charge':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'casimir.force_coefficient':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cathode_rays.mass_to_charge':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'clock.gravitational_redshift':
         "out of scope: for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'): it changes how the universe is averaged, not the field equations; those answers are the row general-relativity's, which this row extends, and are not repeated here",
+    'cluster.lensing_peak_offset':
+        'out of scope: timescape keeps non-baryonic dark matter in galaxies (Wiltshire 2007, abstract, p.1) and states no law for how it is distributed',
+    'cmb.acoustic_peak_height_ratios':
+        'out of scope: the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine',
     'cmb.monopole_spectrum':
         'out of scope: the printed tracker solution (Dam, Heinesen & Wiltshire 2017, App. A) has no radiation era; the early universe of the theory needs Duley, Nazer & Wiltshire 2013, not on this machine',
     'collapse.spontaneous_radiation_counts':
@@ -67,6 +73,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'contact.charge_sign':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'contextuality.square_product':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'cosmo.dark_energy_density':
         "out of scope: the theory has no dark energy: what Lambda-CDM fits as a vacuum density is for it 'a misidentification' of gravitational energy (Wiltshire 2007, abstract, p.1); it predicts no number for this question",
@@ -132,6 +140,8 @@ REASONS = {
         "out of scope: for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'): it changes how the universe is averaged, not the field equations; those answers are the row general-relativity's, which this row extends, and are not repeated here",
     'gw.potential_delay':
         "out of scope: for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'): it changes how the universe is averaged, not the field equations; those answers are the row general-relativity's, which this row extends, and are not repeated here",
+    'gw.ringdown_fundamental_mode':
+        "out of scope: for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'): it changes how the universe is averaged, not the field equations; those answers are the row general-relativity's, which this row extends, and are not repeated here",
     'gw.speed':
         "out of scope: for an isolated system the theory is general relativity (Wiltshire 2007, abstract, p.1: 'purely in general relativity'): it changes how the universe is averaged, not the field equations; those answers are the row general-relativity's, which this row extends, and are not repeated here",
     'gyro.precession':
@@ -143,6 +153,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'hall.plateau_resistance_difference':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'interference.higher_order_term':
+        'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: timescape is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement',
     'lensing.galaxy_acceleration':
         'out of scope: timescape keeps non-baryonic dark matter in galaxies (Wiltshire 2007, abstract, p.1) and states no law for how it is distributed',
