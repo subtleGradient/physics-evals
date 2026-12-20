@@ -1,16 +1,9 @@
 # Galactic sector of the fork.  R_h0_mpc (the manuscripts' Hubble radius) is declared in _shared.yaml.
-# Kept: a0 = c^2/(2 pi R_h0), the two asymptotes, nothing per galaxy.  Changed (F1): a smooth local law.
+# Kept: a0 = c^2/(2 pi R_h0), the two printed regimes, nothing per galaxy.  Changed (F1 since 0.3): the switch between
+# the regimes is made point by point, where g_N = a0, instead of once per galaxy at r_t.  Until 0.2 F1 was McGaugh,
+# Lelli and Schombert's smooth function (an import, fitted to SPARC), with quasi-linear MOND for bound systems in a
+# galaxy's field (an import); both are removed (docs/DECOMPOSITION.md).
 constants: [c, pc, GM_sun]
-parameters:
-  - name: yield_law
-    value: exp
-    status: fitted
-    fitted_on: [galaxies/sparc-rar-binned, galaxies/sparc-rotation-curves, galaxies/sparc-outer-from-inner, galaxies/sparc-btfr]
-    note: >
-      The form of the smooth law, nu(y) = 1/(1 - exp(-sqrt(y))).  It is the function McGaugh, Lelli and Schombert
-      (2016) fitted to the SPARC galaxies, holdout included, so no split of the SPARC evals is clean for it: those
-      cells are in-sample.  I did not fit it again (derivations/compare_yield_laws.py only compares), but I chose it
-      knowing that.  The shape is charged 10 bits in theory.yaml.  a0 is not fitted to galaxies.
 observables:
   galaxy.rotation_curve:
     status: postulated
@@ -18,53 +11,47 @@ observables:
     from:
       - "kept: a0 = c^2/(2 pi R_h0), Newtonian above, v^4 = a0 G M below"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1716
-      - "changed (F1): g = g_N/(1 - exp(-sqrt(g_N/a0))) pointwise, in place of the abrupt switch at r_t"
-    note: No number beyond R_h0; the form of the law is charged (theory.yaml).  Calibration data are ignored.
+      - "changed (F1, 0.3): the two printed regimes, g = g_N for g_N >= a0 and sqrt(a0 g_N) below, switched at every point instead of once at r_t"
+    note: >
+      No number beyond R_h0; the choice of the pointwise reading is charged (theory.yaml).  Calibration data are
+      ignored.  The same law as the extraction's galaxy.radial_acceleration.
   galaxy.radial_acceleration:
     status: postulated
     module: modules/galaxies.py
     from:
-      - "the same law (F1)"
+      - "the same law (F1): the printed regimes, point by point"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1670-L1716
   galaxy.tully_fisher:
     status: postulated
     module: modules/galaxies.py
     from:
-      - "kept as printed: v_rot^4 = a0(z) G M_bar with a0(z) = a0/(1+z), the far limit of F1"
-      - "when the case names a radius and the Newtonian speed of the baryons there: the speed at that radius by F1 with a0(z), as for galaxy.rotation_curve (written before galaxies/kmos3d-peak-speed was in the tree; committed after its number had been seen by accident; three older uncounted evals carry the same inputs and moved: README)"
+      - "kept as printed: v_rot^4 = a0(z) G M_bar with a0(z) = a0/(1+z)"
+      - "when the case names a radius and the Newtonian speed of the baryons there: the speed at that radius by F1 with a0(z), as for galaxy.rotation_curve (the branch dates from 15 December, README)"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1711-L1716
   binary.internal_acceleration_ratio:
     status: postulated
-    stated: false
-    same_physics_as: mond
     module: modules/galaxies.py
     from:
-      - "IMPORT on top of F1 (declared, charged): the field equation of quasi-linear MOND, div g = div[nu(|g_N|/a0) g_N] (Milgrom 2010), which reduces to F1 in spherical symmetry"
-      - "the manuscripts print no law for a small system inside a galaxy's field; the paragraph on satellites defers it"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1759-L1762
     note: >
-      The flux integral of that equation, the same as the row mond's, with the computed a0.  Three other readings are
-      in the README with their numbers: the author's zones as printed (Newtonian at the Sun, ratio 1), F1 star by
-      star (depends on the mass ratio; not a law for a bound system), and F1 with the pair's own field only.
+      todo: a law for a small bound system inside a galaxy's field, which the author defers.  0.2 answered with the
+      field equation of quasi-linear MOND (an import, mond's cell); removed in 0.3.
   orbit.external_field_quadrupole:
     status: postulated
-    stated: false
-    same_physics_as: mond
     module: modules/galaxies.py
     from:
-      - "the same import: div g = div[nu(|g_N|/a0) g_N]; the quadrupole of the phantom source near the Sun"
+      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1759-L1762
     note: >
-      Q2 = (9/4)(a0^(3/2)/sqrt(GM)) x an integral written out in the module, plus the ordinary tide.  The author's zones
-      as printed make the solar system Newtonian and would pass; the fork's repair F1, completed to a field equation,
-      fails.  The literal pointwise reading of F1 has no quadrupole and a uniform acceleration of the planets
-      relative to the Sun instead (README).
+      todo: the same.  The author's zones read as printed make the solar system Newtonian; a pointwise yield law with
+      no field equation says nothing about the quadrupole the Galaxy induces.  0.2 answered with quasi-linear MOND and
+      failed; removed in 0.3.
   lensing.galaxy_acceleration:
     status: postulated
     module: modules/galaxies.py
     from:
-      - "changed: light is refracted by the one scalar admittance (K2), so lensing sees the mass of F1; the cylindrical index and its terminal ring are dropped"
+      - "changed: light is refracted by the one scalar admittance (K2), so lensing sees the apparent mass of F1 (M inside r_t, M r/r_t beyond); the cylindrical index and its terminal ring are dropped"
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1736-L1755
-    note: thin-lens projection of the apparent mass of F1 (modules/medium.py); a0 at the lens redshift
+    note: thin-lens projection of the apparent mass of F1 (modules/medium.py); a0 at the lens redshift (P#L1677)
   lensing.mass_ratio:
     status: derived
     module: modules/galaxies.py

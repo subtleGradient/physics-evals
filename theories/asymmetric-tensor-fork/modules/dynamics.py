@@ -1,29 +1,29 @@
-"""Gravity that moves: the model's own answers (version 0.2).
+"""Gravity that moves: the model's own answers (version 0.3).
 
 P = https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex
 
 Until 0.1 this module postulated Einstein's equations for the symmetric part (departure F2) and borrowed the
-status quo's calculation for everything here.  That import is now a separate row, asymmetric-tensor-fork-plus-gr.
+status quo's calculation for everything here; that hybrid was later a row of its own and is deleted (2026-12-20).
 This row answers with what the manuscripts themselves give (derivations/FIELD_EQUATION.md):
 
   near zone    the 00 and 0i components of the author's eq. 29 (P#L377) on his own tensor: Newton's potential
                and a gravitomagnetic potential, both constraints (Result 2)
-  radiation    the scalar, "longitudinal" wave of P#L773-L830: box Phi = 4 pi G rho, speed c, quadrupole power
-               (G/60c^5) <2 I'''_ij I'''_ij + (tr I''')^2>, one sixth of Einstein's for a circular orbit (Result 4).
-               (Under eq. 29 with the printed tensor there is no wave at all, Result 2; the manuscripts' explicit
-               statement is the longitudinal wave, so that is the one the cells carry.  Both readings fail.)
+  radiation    not answered since 0.3.  0.2 used the scalar, "longitudinal" wave of P#L773-L830 (one sixth of
+               Einstein's power; it failed).  On 2026-12-16 the author withdrew the longitudinal wave and moved
+               radiation to the transverse-traceless shear h_ij^TT, adding that its spin-2 wave equation is still
+               open (#132, https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464).
   clocks       d tau = alpha_s dt with alpha_s^2 = 1 - 2 G M/(r c^2) - v^2/c^2: gravity and motion deplete the
-               same budget additively (P#L155)
+               same budget additively (P#L155); the first power is confirmed by the author (#131 item 1)
   light        refraction in the index 1/alpha_s^2 (K2)
 
-What the manuscripts do not give, and this module therefore does not answer: the field of two bodies at second
-order (the periastron advance of comparable masses; the preferred-frame coefficients alpha_2 and xi).
+What the manuscripts do not give, and this module therefore does not answer: radiation (above), and the field of
+two bodies at second order (the periastron advance of comparable masses; the preferred-frame coefficients alpha_2
+and xi).
 
 Units for the binary: G = c = 1 and the second as the only unit, so a mass is the time G m/c^3.
 """
 import math
 
-import numpy as np
 from pe_theory import Abstain, observable
 
 import medium
@@ -54,8 +54,8 @@ def potential_delay(inputs, ctx):
 
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
-    """F1 in the solar system: g - g_N = g_N / (exp(sqrt(g_N / a0)) - 1), which is below 1e-300 m/s^2 for
-    every planet.  (The original answered zero because its switch is abrupt.)"""
+    """The yield law in the solar system: every planet is in Zone 1 (g_N far above a0), where the law is Newton's
+    exactly, so the extra acceleration is zero.  The original row answers zero for the same reason."""
     newtonian = inputs["gm_m3_s2"] / inputs["orbit_radius_m"] ** 2
     return {"extra_acceleration_m_s2": float(medium.excess(newtonian, medium.yield_acceleration(ctx)))}
 
@@ -77,64 +77,21 @@ def kepler_masses(inputs, ctx):
     return total * ratio / (1.0 + ratio), total / (1.0 + ratio)
 
 
-def third_derivative_averages(e, samples=4096):
-    """<I'''_ij I'''_ij> and <(tr I''')^2> over a Kepler orbit, for I_ij = x_i x_j in units a = 1 and mean motion 1.
-    Sampled uniformly in the eccentric anomaly E; d/dt = (1 - e cos E)^-1 d/dE with d/dE by Fourier series;
-    the time average weights each sample by (1 - e cos E)."""
-    E = 2.0 * math.pi * np.arange(samples) / samples
-    harmonics = np.fft.fftfreq(samples, 1.0 / samples)
-    rate = 1.0 / (1.0 - e * np.cos(E))
-    x, y = np.cos(E) - e, math.sqrt(1.0 - e * e) * np.sin(E)
-
-    def third(values):
-        for _ in range(3):
-            values = rate * np.fft.ifft(1j * harmonics * np.fft.fft(values)).real
-        return values
-
-    xx, xy, yy = third(x * x), third(x * y), third(y * y)
-    average = lambda values: float(np.mean(values / rate))
-    return average(xx ** 2 + 2.0 * xy ** 2 + yy ** 2), average((xx + yy) ** 2)
-
-
-def scalar_wave_decay(n, e, m1, m2):
-    """dP_b/dt from the scalar wave, and its change if the source were the kinetic-energy density as well.
-
-    Power (G = c = 1):  P = (1/60) <2 I'''_ij I'''_ij + (tr I''')^2>,  I_ij = mu x_i x_j  (derivations/FIELD_EQUATION.md, section 4)
-    Orbit:              E = -m1 m2/(2a),  P_b ~ a^(3/2)  =>  (dP_b/dt)/P_b = -(3/2) P/|E|
-    The manuscripts do not say whether the wave is sourced by rest mass or by energy.  With the kinetic energy
-    in the source the monopole varies as (tr I''')/2 and the power becomes (1/30) I''':I''' + (13/30) (tr I''')^2;
-    the difference is returned as the uncertainty of the answer.  It vanishes for a circular orbit."""
-    total = m1 + m2
-    mu = m1 * m2 / total
-    a = (total / n ** 2) ** (1.0 / 3.0)
-    full, trace = third_derivative_averages(e)
-    scale = (mu * a * a * n ** 3) ** 2
-    rate = lambda power: -1.5 * (2.0 * math.pi / n) * power * 2.0 * a / (m1 * m2)
-    rest_mass = scale * (2.0 * full + trace) / 60.0
-    with_kinetic = scale * (full / 30.0 + 13.0 * trace / 30.0)
-    return rate(rest_mass), abs(rate(with_kinetic) - rate(rest_mass))
+RADIATION = ("todo: a sourced wave equation for the transverse-traceless shear h_ij^TT, to which the author moved gravitational "
+             "radiation on 2026-12-16 (#132), and its energy flux; he states that the spin-2 wave equation is still open (#129).  "
+             "0.2 answered with the scalar wave he has withdrawn")
 
 
 @observable("binary.orbital_decay")
 def orbital_decay(inputs, ctx):
-    """The medium's own radiation is the scalar wave: the orbit decays about six times more slowly than observed."""
-    m1, m2 = kepler_masses(inputs, ctx)
-    value, sigma = scalar_wave_decay(mean_motion(inputs, ctx), inputs["eccentricity"], m1, m2)
-    return {"orbital_period_derivative": value}, {"sigma": {"orbital_period_derivative": sigma}}
+    """Not answered since 0.3 (0.2: the scalar wave, one sixth of the observed decay; withdrawn with the wave)."""
+    raise Abstain(RADIATION)
 
 
 @observable("binary.orbital_decay_from_masses")
 def orbital_decay_from_masses(inputs, ctx):
-    """The same scalar wave for a circular orbit of two given masses: one sixth of Einstein's quadrupole rate.
-
-    A neutron star and a white dwarf differ greatly in self-gravity, and a scalar wave would also carry dipole
-    radiation if the two bodies sourced it with different strengths per unit mass.  The manuscripts define the
-    source strength of every body as its mass (M = k/(rho_tau G), P#L642) and say nothing about gravitational
-    binding energy, so the answer takes equal strengths: no dipole, the quadrupole alone.  Any dipole would be an
-    additional loss on top of this."""
-    to_seconds = ctx.constants["GM_sun"] / ctx.constants["c"] ** 3
-    value, _ = scalar_wave_decay(mean_motion(inputs, ctx), 0.0, inputs["pulsar_mass_msun"] * to_seconds, inputs["companion_mass_msun"] * to_seconds)
-    return {"orbital_period_derivative": value}
+    """Not answered since 0.3, for the same reason as binary.orbital_decay."""
+    raise Abstain(RADIATION)
 
 
 @observable("gw.dispersion_amplitude")

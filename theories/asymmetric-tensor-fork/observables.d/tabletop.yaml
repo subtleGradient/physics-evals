@@ -20,12 +20,10 @@ observables:
       the response to the number of dimensions is ours: Gauss's law redone in D dimensions, which is the status quo's
       calculation applied to the asserted field.
   em.light_speed_from_units_ratio:
-    status: derived
-    stated: false
-    same_physics_as: status-quo
+    status: postulated
     module: modules/tabletop.py
-    from: ["T2 (Coulomb's law as printed) with T3 (bodies obey the Lorentz transformation of light)", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240"]
-    note: the ratio of the units is the wave speed; the textbook argument from Coulomb's law and the Lorentz transformation, since the sourced Maxwell equations are not printed
+    from: ["https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1855-L1863"]
+    note: "todo: the sourced field equation of the antisymmetric part; 0.2 answered with the textbook argument (Maxwell's), removed in 0.3"
   light.annual_aberration:
     status: derived
     stated: false
@@ -34,12 +32,10 @@ observables:
     from: ["T3: null result of interferometry by contraction of bodies, so the medium is not carried along", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240"]
     note: v/c of the Earth's orbit; an inference from the manuscripts' account of the Michelson-Morley result
   light.moving_medium_fringe_shift:
-    status: derived
-    stated: false
-    same_physics_as: status-quo
+    status: postulated
     module: modules/tabletop.py
-    from: ["T3: matter obeys the Lorentz transformation of light", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240"]
-    note: Fresnel's coefficient with Lorentz's dispersion term, by the addition of velocities; the manuscripts say nothing about light in moving matter
+    from: ["https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240"]
+    note: "todo: the index of moving matter from the medium; 0.2 answered with special relativity's addition of velocities, removed in 0.3"
   orbit.distance_from_period:
     status: derived
     same_physics_as: status-quo
@@ -54,15 +50,14 @@ observables:
     note: the Moon test; Newton's answer
   photon.pair_peaks:
     status: postulated
-    stated: false
     same_physics_as: status-quo
     module: modules/tabletop.py
     from: ["T5: an electron and a positron cancel into two transverse waves carrying 2 m c^2", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3408-L3410",
            "E = m c^2 taken by the author as a boundary input", "https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L1179"]
     note: >
       The annihilation line, m_e c^2 per wave, is stated (pair cancellation into two waves).  The escape peaks are
-      not: the creation of a pair by a gamma ray in matter is not printed, and 'stated: false' is for them.  The
-      electron mass is an input.
+      not answered since 0.3 (todo: pair creation by a gamma ray in matter, not printed); 0.2 answered them with the
+      status quo's pair production.  The electron mass is an input.
   photoelectric.stopping_potential_difference: {status: postulated, module: modules/tabletop.py, note: "abstains: the manuscripts print the energy of the wave an atom takes up in a transition and nothing about photoemission from a metal (needs the author; see docs/GAPS.md)"}
   scattering.scattered_wavelength: {status: postulated, module: modules/tabletop.py, note: "abstains: nothing is printed about the scattering of a wave by a free electron (needs the author)"}
   photon.compton_edge: {status: postulated, module: modules/tabletop.py, note: "abstains: same reason as scattering.scattered_wavelength"}

@@ -11,9 +11,9 @@ observables:
   qcd.alpha_s_running:
     status: postulated
     module: modules/particle.py
-    note: "abstains: DROPPED in the fork (alpha_s = m_e c^2/E, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L1863-L1867)"
+    note: "abstains: dropped in the fork since 0.1 (alpha_s = m_e c^2/E, Cheat Sheet L1863-L1867); the author withdrew it and declared the QCD coupling out of scope on 2026-12-16 (#128, https://github.com/lilalittle/asymmetric-tensor/issues/128#issuecomment-7762945709)"
   particle.mass:
     status: postulated
     module: modules/particle.py
-    note: "abstains: DROPPED in the fork (Higgs mass v/2 from lambda_EW = 1/8, https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3817-L3821)"
+    note: "abstains: dropped in the fork (Higgs mass v/2 from lambda_EW = 1/8, Cheat Sheet L3817-L3821).  The author now prints m_H = v/2 = 123.11 GeV himself, as 'an un-renormalized tree-level geometric ansatz' (#132); the fork keeps it out because lambda = 1/8 is asserted, not derived from the tensor, and the base row carries it"
   proton.decay_signal_events: {status: postulated, module: modules/particle.py, note: "abstains: charge conservation under reconnection is printed (C#L3470); a rule for which reconnections happen, rates, and the conservation of baryon number are not"}
