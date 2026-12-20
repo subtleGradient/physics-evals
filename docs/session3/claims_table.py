@@ -53,7 +53,7 @@ def agrees(typed, fresh):
     return len(typed) == len(fresh) and all(abs(a - b) < 0.00051 for a, b in zip(typed, fresh))
 
 
-KIND_ORDER = ["status-quo", "status-quo-part", "alternative", "continuum", "historical", "engineering"]
+KIND_ORDER = ["established", "alternative", "continuum", "historical", "engineering"]
 
 
 def one_line(text):
@@ -148,6 +148,8 @@ def render():
     by_name = {name: normal for name, manifest, claims, normal in rows}
     stale = []
     for name in FLAT_LCDM + ONE_DARK_COMPONENT:
+        if name not in by_name:
+            continue                                               # a row that is gone (status-quo, removed in turn 5)
         typed = [item["share_of_energy_budget"] for item in by_name[name]["unseen"] if isinstance(item.get("share_of_energy_budget"), (int, float))]
         fresh = recomputed_shares(name)
         good = agrees(typed, fresh)
