@@ -1186,7 +1186,7 @@
   year: 2018
   data: {status: found, sources: ["https://arxiv.org/abs/1710.11129"]}
   blocker: "Rate tables for the reactions (PRIMAT, NACRE II) are needed, as for cross/primordial-helium (DATA_WISHLIST item 5)."
-  invalidates: [dirac-milne, steady-state, rh-ct]
+  invalidates: [dirac-milne, steady-state-1948, rh-ct]
 
 - id: nuclear/lithium-7-problem
   question: "Primordial Li-7/H from metal-poor halo stars (Spite plateau, factor 3 below the standard prediction)."
@@ -1587,7 +1587,7 @@
   year: 2018
   data: {status: found, sources: ["https://pla.esac.esa.int/", "https://arxiv.org/abs/1807.06209"]}
   blocker: "Files COM_PowerSpect_CMB-*-binned_R3.0x.txt on the Planck Legacy Archive (small); the covariance needs the plik likelihood. DATA_WISHLIST item 4."
-  invalidates: [steady-state, quasi-steady-state, plasma-cosmology, tired-light, mond, lerner-static-euclidean, rh-ct]
+  invalidates: [steady-state-1948, quasi-steady-state, plasma-cosmology-alfven-klein, tired-light, mond, lerner-static-euclidean, rh-ct]
 
 - id: cosmology/bicep-keck-tensor-ratio
   question: "Upper limit on the tensor-to-scalar ratio r (r < 0.036, BICEP/Keck 2018)."
@@ -1627,7 +1627,7 @@
   year: 2010
   data: {status: found, sources: ["https://arxiv.org/abs/0908.1896"]}
   blocker: "De Zotti et al. 2010 compile modern counts; the historic Ryle-Scheuer argument needs the 1955-1961 Cambridge counts (paywalled)."
-  invalidates: [steady-state, quasi-steady-state]
+  invalidates: [steady-state-1948, quasi-steady-state]
 
 - id: cosmology/extragalactic-background-light
   question: "Integrated extragalactic background light from 0.1 to 1000 micrometres (Driver et al. 2016): the night sky is dark (Olbers)."
@@ -1637,7 +1637,7 @@
   year: 2016
   data: {status: found, sources: ["https://arxiv.org/abs/1605.01523"]}
   blocker: "Needs an eval author."
-  invalidates: [lerner-static-euclidean, tired-light, steady-state]
+  invalidates: [lerner-static-euclidean, tired-light, steady-state-1948]
 
 - id: cosmology/oldest-stars-age
   question: "Ages of the oldest stars and globular clusters (HD 140283: 14.46 +- 0.8 Gyr; globular clusters 13.5 Gyr), against the age of the universe."
