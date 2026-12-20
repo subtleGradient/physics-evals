@@ -1,69 +1,36 @@
-# Read by derivations/sync.py.
-take:
-- lender: status-quo
-  module: modules/gravity.py
-  fragments:
-  - gravity
-  only:
-  - light.deflection
-  - light.shapiro_delay
-  - clock.gravitational_redshift
-  status: postulated
-  basis: Postulated on the authors' statement that the fabric is an analogy of weak, nearly static gravity, extended to
-    waves by an assumption they leave unproved (1603.07655 abstract, p.17).
-- lender: status-quo
-  module: modules/dynamics.py
-  fragments:
-  - dynamics
-  constants:
-  - c
-  only:
-  - gw.speed
-  status: postulated
-  basis: Postulated on the authors' statement that the fabric is an analogy of weak, nearly static gravity, extended to
-    waves by an assumption they leave unproved (1603.07655 abstract, p.17).
-- lender: status-quo
-  module: modules/lorentz.py
-  fragments:
-  - lorentz
-  constants:
-  - c
-  only:
-  - gw.polarization_content
-  status: postulated
-  basis: Postulated on the authors' statement that the fabric is an analogy of weak, nearly static gravity, extended to
-    waves by an assumption they leave unproved (1603.07655 abstract, p.17).
+# Why cosmic-fabric declines what it does not answer, by observable and by pack.  Read by derivations/sync.py.
+# Nothing is borrowed: the row answers only with its own modules (turn 5, docs/DECOMPOSITION.md).
 observable_reasons:
   orbit.perihelion_advance: 'out of scope: the perihelion advance needs the metric to second order in the potential; the
-    paper is restricted to small strains, the analogue of linearized gravity (abstract, Sec. 3.5)
-
-    '
+    paper is restricted to small strains, the analogue of linearized gravity (abstract, Sec. 3.5)'
   gyro.precession: 'out of scope: nearly static fields of one body only; the field of a rotating body and the transport
     of a spin are not worked out'
   bh.shadow_diameter: 'out of scope: strong fields are outside the small-strain limit of the paper (Sec. 3.5)'
-  cosmo.dark_energy_density: 'out of scope: the paper omits the cosmological constant (p.2).  It identifies the fabric''s
+  cosmo.dark_energy_density: 'out of scope: the paper omits the cosmological constant (p.2). It identifies the fabric''s
     own density, 1.3e96 kg/m^3, with the zero-point energy density of free space (p.19) but does not say that this density
-    gravitates or drives the expansion
-
-    '
+    gravitates or drives the expansion'
+  light.deflection: 'out of scope: the authors state that the fabric is an analogy of weak, nearly static gravity (1603.07655
+    abstract), but they compute no bending of light from the plate; the number would be general relativity''s (row general-relativity)'
+  light.shapiro_delay: 'out of scope: the authors state that the fabric is an analogy of weak, nearly static gravity (1603.07655
+    abstract), but they compute no radar delay from the plate; the number would be general relativity''s (row general-relativity)'
+  clock.gravitational_redshift: 'out of scope: the lapse rate of proper time is postulated proportional to the shear-wave
+    speed (p.8), but no redshift between two heights is worked out from the plate; the number would be general relativity''s
+    (row general-relativity)'
+  gw.speed: 'out of scope: the shear-wave speed sqrt(mu/rho) is set equal to c by choosing the density (Eq. 3.14), so it
+    is an input, not a prediction; and the wave Lagrangian rests on an assumption left unproved (p.17)'
+  gw.polarization_content: 'out of scope: two transverse polarizations follow once Poisson''s ratio is set to 1 to remove
+    the longitudinal wave that is not seen (Eq. 3.4, p.17), a choice made to agree with observation; the wave Lagrangian
+    rests on an assumption left unproved (p.17)'
 reasons:
-  mechanics: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air.  The theory has
-    the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here
-
-    '
+  mechanics: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has
+    the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here'
   dynamics: 'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and
-    derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated
-
-    '
+    derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated'
   lorentz: 'out of scope: the mechanical nature of matter is left out ("beyond the scope of this paper", p.9), so nothing
     is derived about moving rods, clocks or composition-dependence; the paper only asserts that a Lorentz ether is experimentally
-    indistinguishable from special relativity (p.2)
-
-    '
+    indistinguishable from special relativity (p.2)'
   cosmology: 'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history'
   galaxies: 'out of scope: no galaxy dynamics is stated in this paper'
 default_reason: 'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)'
-# Added by fixer-2 (session 3): left as a plain abstention.  The default reason ("no theory of matter") would be false
-# for the law of gravity at short range, and the paper's authors are not on record about it.
 no_reason:
 - gravity.yukawa_strength

@@ -40,6 +40,8 @@ REASONS = {
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'cathode_rays.mass_to_charge':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'clock.gravitational_redshift':
+        "out of scope: the lapse rate of proper time is postulated proportional to the shear-wave speed (p.8), but no redshift between two heights is worked out from the plate; the number would be general relativity's (row general-relativity)",
     'cmb.monopole_spectrum':
         'out of scope: the paper omits the cosmological constant (p.2) and states no expansion history',
     'collapse.spontaneous_radiation_counts':
@@ -140,8 +142,12 @@ REASONS = {
         'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'gw.dispersion_amplitude':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
+    'gw.polarization_content':
+        "out of scope: two transverse polarizations follow once Poisson's ratio is set to 1 to remove the longitudinal wave that is not seen (Eq. 3.4, p.17), a choice made to agree with observation; the wave Lagrangian rests on an assumption left unproved (p.17)",
     'gw.potential_delay':
         'out of scope: the paper assumes, without proof, that its Lagrangian holds for fast-changing fields (p.17) and derives only the speed and polarization of free waves; emission, binaries and preferred-frame effects are not treated',
+    'gw.speed':
+        'out of scope: the shear-wave speed sqrt(mu/rho) is set equal to c by choosing the density (Eq. 3.14), so it is an input, not a prediction; and the wave Lagrangian rests on an assumption left unproved (p.17)',
     'gyro.precession':
         'out of scope: nearly static fields of one body only; the field of a rotating body and the transport of a spin are not worked out',
     'hadron.glueball_mass':
@@ -160,8 +166,12 @@ REASONS = {
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
     'light.annual_aberration':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'light.deflection':
+        "out of scope: the authors state that the fabric is an analogy of weak, nearly static gravity (1603.07655 abstract), but they compute no bending of light from the plate; the number would be general relativity's (row general-relativity)",
     'light.moving_medium_fringe_shift':
         'out of scope: a solid-mechanics analogy of weak, nearly static gravity; it has no theory of matter (p.9)',
+    'light.shapiro_delay':
+        "out of scope: the authors state that the fabric is an analogy of weak, nearly static gravity (1603.07655 abstract), but they compute no radar delay from the plate; the number would be general relativity's (row general-relativity)",
     'lorentz.doppler_two_laser_resonance':
         'out of scope: the mechanical nature of matter is left out ("beyond the scope of this paper", p.9), so nothing is derived about moving rods, clocks or composition-dependence; the paper only asserts that a Lorentz ether is experimentally indistinguishable from special relativity (p.2)',
     'lorentz.electron_kinetic_anisotropy':
