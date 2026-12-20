@@ -18,6 +18,12 @@ REASONS = {
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'atomic_beam.magnetic_splitting':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'bell.ch_ratio':
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
+    'bell.correlation_scan':
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
+    'bell.correlations':
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
     'bh.shadow_diameter':
         "out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein's: the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12, 107). No field equations for the real vacuum are stated",
     'binary.internal_acceleration_ratio':
@@ -39,7 +45,7 @@ REASONS = {
     'cmb.monopole_spectrum':
         'out of scope: the review draws analogies (vacuum energy, inflation-like textures) and states no expansion history; only the size of the vacuum energy is answered',
     'collapse.spontaneous_radiation_counts':
-        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
     'collider.muon_pair_asymmetry':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'collider.r_ratio':
@@ -55,7 +61,7 @@ REASONS = {
     'constants.alpha':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'constants.alpha_drift':
-        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+        "out of scope: the review's thesis is that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract, p.107), so these laboratory answers would be special relativity's; the liquid is not solved for them",
     'constants.proton_electron_mass_ratio':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'contact.charge_density':
@@ -122,6 +128,8 @@ REASONS = {
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'gas.sound_speed':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'ghz.fourth_correlation':
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
     'gravity.constant_drift':
         "out of scope: the dynamics of the effective metric in the superfluids reviewed is not Einstein's (gr-qc/0005091 pp.12, 107); no statement on gravitational waves or binaries in the real vacuum",
     'gravity.preferred_frame':
@@ -162,6 +170,12 @@ REASONS = {
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'light.shapiro_delay':
         "out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein's: the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12, 107). No field equations for the real vacuum are stated",
+    'lorentz.doppler_two_laser_resonance':
+        "out of scope: the review's thesis is that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract, p.107), so these laboratory answers would be special relativity's; the liquid is not solved for them",
+    'lorentz.electron_kinetic_anisotropy':
+        "out of scope: the review's thesis is that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract, p.107), so these laboratory answers would be special relativity's; the liquid is not solved for them",
+    'lorentz.light_speed_anisotropy':
+        "out of scope: the review's thesis is that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract, p.107), so these laboratory answers would be special relativity's; the liquid is not solved for them",
     'magnetism.rotation_field':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'matter.net_charge':
@@ -206,12 +220,14 @@ REASONS = {
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'photon.compton_edge':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+    'photon.delayed_choice_interferometer':
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
     'photon.incoherent_cross_section':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'photon.pair_peaks':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'photon.pulsed_coincidence_ratio':
-        'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
+        "out of scope: the review's thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091 abstract); the answers here would be quantum theory's (row quantum-theory), not computed from the liquid",
     'proton.decay_signal_events':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'proton.parton_sums':
@@ -225,7 +241,7 @@ REASONS = {
     'star.white_dwarf_radius':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'superfluid.vortex_dipole':
-        'out of scope: a laboratory condensate is what the review argues from, not what the vacuum theory predicts; its hydrodynamics is standard (status-quo answers it)',
+        'out of scope: a laboratory condensate is what the review argues from, not what the vacuum theory predicts; its hydrodynamics is standard (row quantum-hydrodynamics)',
     'unification.alpha_s':
         'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with superfluid 3He-A; it derives no mass, coupling or spectrum of the real world',
     'viscoelastic.shear_loss_peak':

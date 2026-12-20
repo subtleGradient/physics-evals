@@ -1,20 +1,22 @@
 name: cosmic-fabric
 version: "0.1"
 kind: continuum
+scope: []
+tags: [fringe, era:1975-today]
 summary: >
   Tenev and Horstemeyer's "cosmic fabric" (arXiv:1603.07655v9, Int. J. Mod. Phys. D): physical space is the
   mid-hypersurface of an elastic hyperplate with a small thickness along a fourth spatial dimension;
   matter acts as inclusions that stretch and bend it; proper time runs at a rate proportional to the
   shear-wave speed.  For small strains and nearly static fields the plate's Lagrangian outside inclusions
   has the form of the Einstein-Hilbert Lagrangian, so the model is by its authors' statement an analogy of
-  linearized general relativity, and the three first-order static tests are general relativity's:
-  borrowed.  Its statements about waves are the ones a medium model of space has to make: Poisson's ratio
+  linearized general relativity; the plate itself is not solved for the first-order static tests, so
+  they are out of scope here (general relativity's answers are the row general-relativity's).  Its statements about waves are the ones a medium model of space has to make: Poisson's ratio
   must be exactly 1, which leaves shear waves and no longitudinal wave (p.17); shear waves have two
   polarizations and travel at c (pp.17-19); with a thickness of one Planck length the fabric has Young's
   modulus 4.4e113 N/m^2 and density 1.3e96 kg/m^3 (p.19).  The wave results rest on an assumption the
-  authors leave "for a future article" (p.17) and coincide with general relativity's, so those two cells
-  are borrowed as well.  The row has no cell of its own: nothing it says differs from general relativity
-  where a measurement exists.
+  authors leave "for a future article" (p.17), and both the speed and the two polarizations are fixed by
+  choices made to agree with observation, so those two cells are out of scope as well.  The row answers no
+  eval: nothing it says differs from general relativity where a measurement exists.
 command: [python3, main.py]
 constants: []
 parameters: []

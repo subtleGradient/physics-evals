@@ -1,6 +1,8 @@
 name: abelian-gluon-model
 version: "0.1"
 kind: historical
+scope: [particle]
+tags: [superseded, domain:particle, era:1975-today]
 summary: >
   Quarks in three copies bound by a neutral spin-1 quantum: an abelian gauge theory built like
   electrodynamics, with no coupling of the force quantum to itself.  It was never anybody's theory of
@@ -8,7 +10,6 @@ summary: >
   to show that the gluon carries colour, and it is kept here as a known-wrong row that calibrates the
   jet evals: it predicts no triple-quantum vertex (C_A = 0) and a coupling that grows with energy.
 command: [python3, main.py]
-borrows: [status-quo]
 constants: []
 parameters: []
 observables:
@@ -16,8 +17,7 @@ observables:
     status: derived
     module: modules/three_jet.py
     same_physics_as: status-quo
-    borrows: status-quo
-    from: ["P2: the quantum has spin 1", "the lowest-order vector-emission distribution, borrowed from theories/status-quo/modules/qcd_three_jet.py"]
+    from: ["P2: the quantum has spin 1", "the lowest-order vector-emission matrix element (x_q^2 + x_qbar^2)/((1 - x_q)(1 - x_qbar)), the one modules/qcd.py integrates, ordered by jet energy"]
     approximation: lowest order; massless quarks; partons, not hadrons
     note: identical to the status quo's answer at this order (the gauge group does not enter a normalised three-jet distribution); no sigma stated
   qcd.colour_factors:

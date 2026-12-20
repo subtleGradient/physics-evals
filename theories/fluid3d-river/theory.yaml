@@ -1,6 +1,9 @@
 name: fluid3d-river
 version: "2"
 kind: continuum
+scope: [gravity, dynamics, lorentz]
+tags: [fringe, built-here, domain:gravity, domain:dynamics, domain:lorentz, era:1975-today]
+extends: ether-lorentz
 built_here: true         # constructed in this repository (see docs/SCORING.md, "answers that differ")
 supersedes: fluid3d-sink
 superseded_by: fluid4d

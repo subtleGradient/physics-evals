@@ -18,6 +18,12 @@ REASONS = {
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'atomic_beam.magnetic_splitting':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'bell.ch_ratio':
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
+    'bell.correlation_scan':
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
+    'bell.correlations':
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
     'bh.shadow_diameter':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity',
     'binary.internal_acceleration_ratio':
@@ -39,7 +45,7 @@ REASONS = {
     'cmb.monopole_spectrum':
         'out of scope: no cosmology is stated (the paper sets cosmological corrections aside, p.5)',
     'collapse.spontaneous_radiation_counts':
-        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
     'collider.muon_pair_asymmetry':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'collider.r_ratio':
@@ -55,7 +61,7 @@ REASONS = {
     'constants.alpha':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'constants.alpha_drift':
-        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+        "out of scope: the author states that departures are of relative order E/E_QG (0906.4282 p.4), about 1e-28 for optical photons, so these laboratory answers would be special relativity's; the logarithmic wave equation is not solved for them here",
     'constants.proton_electron_mass_ratio':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'contact.charge_density':
@@ -124,6 +130,8 @@ REASONS = {
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'gas.sound_speed':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'ghz.fourth_correlation':
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
     'gravity.body_mean_density':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'gravity.constant_drift':
@@ -166,6 +174,12 @@ REASONS = {
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'light.shapiro_delay':
         'out of scope: the paper proposes a wave equation for matter in the vacuum, not field equations for gravity',
+    'lorentz.doppler_two_laser_resonance':
+        "out of scope: the author states that departures are of relative order E/E_QG (0906.4282 p.4), about 1e-28 for optical photons, so these laboratory answers would be special relativity's; the logarithmic wave equation is not solved for them here",
+    'lorentz.electron_kinetic_anisotropy':
+        "out of scope: the author states that departures are of relative order E/E_QG (0906.4282 p.4), about 1e-28 for optical photons, so these laboratory answers would be special relativity's; the logarithmic wave equation is not solved for them here",
+    'lorentz.light_speed_anisotropy':
+        "out of scope: the author states that departures are of relative order E/E_QG (0906.4282 p.4), about 1e-28 for optical photons, so these laboratory answers would be special relativity's; the logarithmic wave equation is not solved for them here",
     'magnetism.rotation_field':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'matter.net_charge':
@@ -210,12 +224,14 @@ REASONS = {
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'photon.compton_edge':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+    'photon.delayed_choice_interferometer':
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
     'photon.incoherent_cross_section':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'photon.pair_peaks':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'photon.pulsed_coincidence_ratio':
-        'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
+        "out of scope: the author states that the logarithmic terms are not observable in present quantum-mechanical experiments (0906.4282 p.4) and gives no formula for correlations that differs from quantum theory's; those answers are quantum theory's (row quantum-theory), not this theory's",
     'proton.decay_signal_events':
         'out of scope: the logarithmic term is stated to be unobservable at energies far below E_QG (p.4); the paper gives no calculation of atoms, nuclei or particle properties',
     'proton.parton_sums':

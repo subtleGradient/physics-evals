@@ -44,10 +44,31 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  bh.shadow_diameter:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter
+      universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity''s answers are the row
+      general-relativity''s'
   binary.internal_acceleration_ratio:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: pure gravity; no matter content'
+  binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
+  binary.post_keplerian:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
   blackbody.radiation:
     status: derived
     module: modules/out_of_scope.py
@@ -60,6 +81,12 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter
+      universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity''s answers are the row
+      general-relativity''s'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -224,6 +251,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be
       shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)'
+  freefall.self_gravity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
   galaxy.radial_acceleration:
     status: derived
     module: modules/out_of_scope.py
@@ -256,6 +288,11 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  gravity.constant_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
   gravity.preferred_frame:
     status: derived
     module: modules/out_of_scope.py
@@ -265,11 +302,38 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter
+      universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity''s answers are the row
+      general-relativity''s'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
   gw.polarization_content:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be
       shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)'
+  gw.potential_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
+  gw.speed:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
+  gyro.precession:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter
+      universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity''s answers are the row
+      general-relativity''s'
   hadron.glueball_mass:
     status: derived
     module: modules/out_of_scope.py
@@ -302,10 +366,22 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  light.deflection:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter
+      universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity''s answers are the row
+      general-relativity''s'
   light.moving_medium_fringe_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  light.shapiro_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter
+      universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity''s answers are the row
+      general-relativity''s'
   lorentz.doppler_two_laser_resonance:
     status: derived
     module: modules/out_of_scope.py
@@ -390,6 +466,17 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general
+      relativity as its classical limit, and general relativity''s answers are the row general-relativity''s'
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter
+      universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity''s answers are the row
+      general-relativity''s'
   particle.mass:
     status: derived
     module: modules/out_of_scope.py

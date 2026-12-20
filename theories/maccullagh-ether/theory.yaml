@@ -1,6 +1,9 @@
 name: maccullagh-ether
 version: "0.1"
 kind: continuum
+scope: [lorentz]
+tags: [superseded, domain:lorentz, era:1800-1899]
+extends: ether-lorentz
 summary: >
   MacCullagh's rotationally elastic ether (1839): a continuum whose stored energy depends only on the rotation
   of its elements.  Its equations of motion are Maxwell's vacuum equations (FitzGerald 1880), checked

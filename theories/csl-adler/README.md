@@ -28,7 +28,7 @@ model to rank. The row `csl` is the same code with a different collapse rate.
 
 - **Own cell**, `quantum/collapse-radiation-gran-sasso`: counts = [e²λħ/(2π²ε₀m₀²c³r_C²)] × the eval's sensitivity
   = **9.2 × 10⁶ counts**, against 70 ± 33 beyond the simulated background. **FAIL** (run of 2026-12-16, no probes).
-- The five Bell, GHZ and delayed-choice cells are quantum theory's, borrowed from `status-quo` and drawn as
+- The five Bell, GHZ and delayed-choice cells are quantum theory's, borrowed from `quantum-theory` (the row it extends) and drawn as
   borrowed: in those experiments the branches do not differ in where mass is, so the noise does nothing.
 - Everything else is out of scope.
 

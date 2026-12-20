@@ -1,6 +1,9 @@
 name: sm-lowest-order
 version: "0.1"
 kind: historical
+scope: [particle]
+tags: [superseded, domain:particle, era:1930-1974]
+extends: standard-model
 summary: >
   The Standard Model with every radiative correction switched off: tree-level
   electroweak relations with the low-energy fine-structure constant, the Schwinger
@@ -8,7 +11,7 @@ summary: >
   without photonic corrections, the quark-parton model with three colours but
   without gluons or the Z for e+e- annihilation, one-loop running of the
   strong coupling, and exact flavour symmetry for hadron multiplets.  It is what the theory looked like at first order, and the
-  anchor of the graded scale: each place where it fails and status-quo does not
+  anchor of the graded scale: each place where it fails and standard-model does not
   is a measured radiative correction.
 command: [python3, main.py]
 constants: [alpha, G_F, m_Z, hbar, eV]

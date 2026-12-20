@@ -1,0 +1,21 @@
+# Why string-theory declines what it does not answer, by observable and by pack.  Read by derivations/sync.py.
+# Nothing is borrowed: the row answers only with its own modules (turn 5, docs/DECOMPOSITION.md).
+reasons:
+  gravity: 'out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to matter,
+    a textbook result taken on trust here; nothing is computed from a string action, and general relativity''s answers are
+    the row general-relativity''s'
+  dynamics: 'out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to
+    matter, a textbook result taken on trust here; nothing is computed from a string action, and general relativity''s answers
+    are the row general-relativity''s'
+  lorentz: 'out of scope: the low-energy limit of a string vacuum with massive moduli is general relativity coupled to gauge
+    fields, a textbook result taken on trust here; nothing is computed from a string action, and those answers are special
+    and general relativity''s'
+  mechanics: 'out of scope: Newtonian gravity and sound in air are limits far below anything string theory computes; nothing
+    here is computed from a string action'
+  cosmology: 'out of scope: without a choice of vacuum string theory fixes neither the cosmological constant nor the matter
+    content; flat Lambda-CDM with fitted inputs is the row lambda-cdm, and the swampland claim about dark energy is the
+    row swampland-quintessence'
+  galaxies: 'out of scope: what dark matter there is, if any, depends on the choice of vacuum, which the theory does not
+    make; no galaxy dynamics is computed'
+default_reason: 'out of scope: the particles, couplings and masses of the low-energy world depend on the choice of vacuum
+  (compactification and fluxes), which the theory does not make'

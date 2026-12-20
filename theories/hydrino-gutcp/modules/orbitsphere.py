@@ -14,7 +14,8 @@ What the source says the theory claims (p. 2 of the PDF):
 
 What is computed.  For the states the evals ask about (n = 1, 2, 3, ...) the theory takes over
 Bohr's radii, and with them Bohr's energies: the module borrows theories/bohr/modules/atomic.py and calls
-its formulas for the levels of different shells and for the ionization of one electron.  Intervals
+its formulas for the levels of different shells and for the ionization of one electron (the row declares
+extends: bohr, which is how the source describes the theory on the known states).  Intervals
 within one shell (fine structure, Lamb shift) are declined: Bohr's answer there is zero, and the
 source does not say what Mills's is.  hydrino_binding_joule
 below is the distinguishing claim; no eval on the board asks for it (derivations/hydrino_table.py

@@ -1,0 +1,16 @@
+# Why asymptotic-safety declines what it does not answer, by observable and by pack.  Read by derivations/sync.py.
+# Nothing is borrowed: the row answers only with its own modules (turn 5, docs/DECOMPOSITION.md).
+reasons:
+  gravity: 'out of scope: far below the Planck scale the flow has left the fixed point and the theory is general relativity;
+    nothing of the fixed point is computed for these questions, and general relativity''s answers are the row general-relativity''s'
+  dynamics: 'out of scope: far below the Planck scale the flow has left the fixed point and the theory is general relativity;
+    nothing of the fixed point is computed for these questions, and general relativity''s answers are the row general-relativity''s'
+  lorentz: 'out of scope: far below the Planck scale the theory is general relativity, Lorentz invariant; nothing of the
+    fixed point is computed for these questions'
+  mechanics: 'out of scope: Newtonian gravity and sound in air are limits far below the fixed point; nothing of the fixed
+    point is computed for them'
+  cosmology: 'out of scope: the cosmological constant and the matter content are inputs here as in general relativity; flat
+    Lambda-CDM with fitted inputs is the row lambda-cdm'
+  galaxies: 'out of scope: no new fields; the matter content is an input and no dark sector is computed'
+default_reason: 'out of scope: the scenario adds nothing to the Standard Model at these scales; its one prediction here
+  is the Higgs mass'

@@ -1,6 +1,8 @@
 name: einstein-aether
 version: "0.1"
 kind: alternative
+scope: [dynamics]
+tags: [research, domain:dynamics, era:1975-today]
 summary: >
   Einstein-aether theory (Jacobson & Mattingly 2001): general relativity plus a dynamical unit timelike
   vector field, the most general action with two derivatives, four dimensionless couplings c1..c4.  It is
@@ -10,7 +12,6 @@ summary: >
   this board; the README says which eval fixes which combination and by how much.  At that point the
   theory differs from general relativity by parts in a hundred million.
 command: [python3, main.py]
-borrows: [status-quo]
 constants: [c, day, julian_year]
 parameters:
   - name: c1
@@ -48,17 +49,13 @@ observables:
     from: ["Newtonian limit with G_N = G/(1 - c14/2) (Jacobson 2008, Eq. 2.1)"]
     note: zero
   binary.orbital_decay:
-    status: postulated
+    status: derived
     module: modules/dynamics.py
-    borrows: status-quo
-    from: ["quadrupole power (G_N A[c_i]/5)(d^3Q/dt^3)^2 with A -> 1 as c_i -> 0 (Jacobson 2008, Sec. 6.1); A and the neutron-star sensitivities are not printed in a source on this machine"]
-    note: the general-relativistic value with a stated uncertainty of relative size max|c_i|
+    note: "abstains: out of scope, A[c_i] and the neutron-star sensitivities are not printed in a source on this machine (Jacobson 2008, Sec. 6)"
   binary.post_keplerian:
     status: derived
     module: modules/dynamics.py
-    borrows: status-quo
-    from: ["beta = gamma = 1 for any c_i (Jacobson 2008, Sec. 2)"]
-    note: the general-relativistic first-order values; corrections of the order of the couplings stated as sigma
+    note: "abstains: out of scope, the first-order formulas are general relativity's (beta = gamma = 1, Jacobson 2008, Sec. 2) and the aether's corrections are not printed"
   freefall.self_gravity:
     status: derived
     module: modules/dynamics.py

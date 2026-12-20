@@ -1,17 +1,17 @@
 name: multiple-point-principle
 version: "0.1"
 kind: alternative
+scope: [particle]
+tags: [research, domain:particle, era:1975-today]
 summary: >
   Froggatt and Nielsen's multiple-point principle (1996): the Higgs potential of the Standard Model has a
   second, degenerate minimum at the Planck scale, so that the Higgs quartic coupling and its slope both
   vanish there.  Two conditions fix two couplings: the top and the Higgs masses are both predicted, from
   the gauge couplings alone.  The asymptotic-safety scenario of Shaposhnikov and Wetterich arrives at the
-  same two conditions.  Computed with the running and matching routines of theories/asymptotic-safety
-  (borrowed): two-loop running, tree-level matching, own uncertainty stated.  Nothing else on the board.
+  same two conditions.  Computed with Standard-Model running and matching written in the row (copied from
+  theories/asymptotic-safety in turn 5): two-loop running, tree-level matching, own uncertainty stated.  Nothing else on the board.
 command: [python3, main.py]
 constants: [c, hbar, G, eV, alpha, G_F, m_Z]
-borrows:
-  asymptotic-safety: [modules/higgs.py]
 parameters:
   - name: alpha_s_mz
     value: 0.1180
@@ -32,10 +32,9 @@ parameters:
 observables:
   particle.mass:
     status: derived
-    borrows: asymptotic-safety
     module: modules/criticality.py
     from: ["lambda(M_Planck) = 0 and beta_lambda(M_Planck) = 0 (degenerate second minimum at the Planck scale; postulate)",
-           "two-loop Standard-Model renormalization-group equations (routine borrowed from theories/asymptotic-safety)",
+           "two-loop Standard-Model renormalization-group equations (modules/standard_model_running.py, copied from theories/asymptotic-safety in turn 5)",
            "tree-level matching of g', g2, lambda; three-loop QCD relation between the running and the pole mass of the top"]
     approximation: >
       two-loop running with tree-level matching of the quartic coupling and no electroweak correction to the

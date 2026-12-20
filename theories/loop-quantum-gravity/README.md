@@ -12,34 +12,26 @@ singularity is replaced by a bounce. Its classical limit is intended to be gener
 
 ## What is computed here
 
-Nothing is computed from spin networks. The one statement used is the assumed classical limit, and it
-is an assumption: recovering general relativity from the quantum theory is an open problem of the
-programme. With that postulate, the gravity, dynamics and Lorentz packs are answered by general
-relativity's modules, borrowed from `status-quo` (`modules/gravity.py`, `modules/dynamics.py`,
-`modules/lorentz.py`) and flagged as borrowed on every cell. Those cells are identical to the status
-quo's and can favour neither theory.
+Nothing. No eval is answered from spin networks, and the one statement that would connect the programme
+to the board, its classical limit, is an assumption: recovering general relativity from the quantum
+theory is an open problem of the programme. Until turn 5 this row answered the gravity, dynamics and
+Lorentz packs with general relativity's modules and the cosmology pack with flat Lambda-CDM and fitted
+inputs, all borrowed from `status-quo` and identical to its cells. Under the turn-5 rule (no bolt-ons;
+docs/DECOMPOSITION.md) they are out of scope, with that reason; those answers are the rows
+`general-relativity` and `lambda-cdm`.
 
-On `lorentz/vacuum-dispersion-grb` this row gives zero lag (borrowed). That is the programme's
-present-day position: a discrete area spectrum does not by itself break Lorentz invariance (Rovelli and
-Speziale 2003), and no Lorentz violation is derived from the full theory. The earlier claim of a
-first-order energy dependence of the speed of light is on the board as its own row,
-[lqg-linear-dispersion](../lqg-linear-dispersion/), kind `historical`.
+On `lorentz/vacuum-dispersion-grb` the programme's present-day position is no lag: a discrete area
+spectrum does not by itself break Lorentz invariance (Rovelli and Speziale 2003), and no Lorentz
+violation is derived from the full theory. The row does not compute that zero, so the cell is out of
+scope. The earlier claim of a first-order energy dependence of the speed of light is on the board as
+its own row, [lqg-linear-dispersion](../lqg-linear-dispersion/), kind `historical`.
 
-**Cosmology is answered with fitted inputs, on the same terms as the status quo.** General relativity
-does not predict the cosmological constant, the matter density or the Hubble constant: the status quo
-fits them and collects the cosmology pack. This row answers the cosmology pack with its classical
-limit and the same fitted inputs as Lambda-CDM (copied from `status-quo` with their status words, and
-charged to this row), borrowed from `status-quo` (`modules/cosmology.py`). **Nothing in those cells is a
-prediction of loop quantum gravity.** They are drawn as identical to the status quo's. Loop quantum cosmology predicts a
-bounce and, with an inflaton added, a suppression of power at the largest angular scales of the CMB;
-no eval here asks for that, and the spectral index that `cosmology/planck2018-primordial` asks for
-depends on the inflaton potential and not on the quantum geometry (the borrowed cell is a restated
-fit, as the status quo's is).
+Loop quantum cosmology predicts a bounce and, with an inflaton added, a suppression of power at the
+largest angular scales of the CMB; no eval here asks for that.
 
 ## Out of scope, and why
 
-- Galaxies: not implemented. They need a recipe for dark-matter halos, which is phenomenology of the
-  status quo and no part of this theory's limit.
+- Galaxies: the matter content is an input; no dark sector is computed.
 - Atoms, nuclei, particles, matter: not implemented. The matter content and its couplings are inputs of
   the theory; it adds nothing to the Standard Model at these scales.
 

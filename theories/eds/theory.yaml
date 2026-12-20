@@ -1,6 +1,8 @@
 name: eds
 version: "0.1"
 kind: historical
+scope: [cosmology]
+tags: [superseded, domain:cosmology, era:1930-1974]
 summary: >
   Einstein-de Sitter: general relativity on a spatially flat universe that contains only pressureless
   matter at the critical density, with no cosmological constant.  The standard cosmological model from the

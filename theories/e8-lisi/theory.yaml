@@ -1,22 +1,23 @@
 name: e8-lisi
 version: "0.1"
 kind: alternative
+scope: [cosmology]
+tags: [fringe, domain:cosmology, era:1975-today]
 summary: >
   A. G. Lisi's "exceptionally simple theory of everything" (2007): all fields of the Standard Model and
   gravity as parts of one connection valued in a non-compact real form of the Lie algebra E8, with
   three generations tentatively related by triality, a handful of new particles and, the author says, no
   free parameters.  The paper fits known quantum numbers into E8 and chooses the action by hand to
-  reproduce the Standard Model and general relativity; it computes no mass and no rate.  Two statements
-  of its summary give numbers and are scored, both as our inference from the printed formulas: the gauge
-  couplings unify with SU(5) normalization (answered with minimal SU(5)'s running, borrowed), and the
-  cosmological constant is (3/4) phi^2 with phi the Higgs value (answered classically).  Distler and
+  reproduce the Standard Model and general relativity; it computes no mass and no rate.  One statement
+  of its summary gives a number and is scored, as our inference from the printed formula: the
+  cosmological constant is (3/4) phi^2 with phi the Higgs value (answered classically).  The other, that the
+  gauge couplings unify with SU(5) normalization, is out of scope: the paper does no running, and the
+  answer would be minimal SU(5)'s.  Distler and
   Garibaldi (2009) prove that no real form of E8 can hold gravity together with a chiral gauge theory, so
   the fermion content the proposal needs cannot be there; Lisi's later paper embeds one generation.
   Everything else is out of scope with the reason.
 command: [python3, main.py]
 constants: [c, hbar, G, eV, G_F]
-borrows:
-  su5-gut: [modules/unification.py]
 parameters: []
 claims:
   source: "A. G. Lisi, An Exceptionally Simple Theory of Everything, arXiv:0711.0770; A. G. Lisi, An Explicit Embedding of Gravity and the Standard Model in E8, arXiv:1006.4908; J. Distler and S. Garibaldi, There is no 'Theory of Everything' inside E8, arXiv:0905.2658 (all in ~/Uploads/01c_arxiv-outsider-toes/e8-lisi); page numbers are of those PDFs"
@@ -36,10 +37,9 @@ observables:
   unification.alpha_s:
     status: postulated
     stated: false
-    borrows: su5-gut
     module: modules/e8.py
-    from: ["g1 = sqrt(3/5), g2 = g3 at high energy (arXiv:0711.0770, p. 29; sin^2 theta_W = 3/8, p. 12)", "running with the Standard Model's content in between (our assumption: the new particles 'presumably have large masses', p. 23); theories/su5-gut's calculation, borrowed whole"]
-    note: minimal SU(5)'s answer; the paper does no running
+    from: ["g1 = sqrt(3/5), g2 = g3 at high energy (arXiv:0711.0770, p. 29; sin^2 theta_W = 3/8, p. 12)"]
+    note: "abstains: out of scope, the paper does no running and the answer would be minimal SU(5)'s (row su5-gut)"
   cosmo.dark_energy_density:
     status: derived
     stated: false

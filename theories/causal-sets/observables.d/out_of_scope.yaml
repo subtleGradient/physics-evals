@@ -55,11 +55,35 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation
       of the matter content or couplings of the Standard Model'
+  bh.shadow_diameter:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity''s answers are the
+      row general-relativity''s'
   binary.internal_acceleration_ratio:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: the matter content is an input; causal set theory as reviewed by Surya (2019) predicts no dark
       sector for galaxies'
+  binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
+  binary.post_keplerian:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
   blackbody.radiation:
     status: derived
     module: modules/out_of_scope.py
@@ -75,6 +99,12 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation
       of the matter content or couplings of the Standard Model'
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity''s answers are the
+      row general-relativity''s'
   cmb.monopole_spectrum:
     status: derived
     module: modules/out_of_scope.py
@@ -117,6 +147,16 @@ observables:
     note: 'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation
       of the matter content or couplings of the Standard Model'
   constants.alpha:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation
+      of the matter content or couplings of the Standard Model'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be
+      special relativity''s; the causal set computes none of these numbers itself'
+  constants.proton_electron_mass_ratio:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation
@@ -251,6 +291,17 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation
       of the matter content or couplings of the Standard Model'
+  freefall.eotvos_parameter:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be
+      special relativity''s; the causal set computes none of these numbers itself'
+  freefall.self_gravity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
   galaxy.radial_acceleration:
     status: derived
     module: modules/out_of_scope.py
@@ -280,19 +331,66 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory
-      reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
-      here (the general-relativity row does not borrow it either)'
+      reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not
+      computed here'
   ghz.fourth_correlation:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation
       of the matter content or couplings of the Standard Model'
+  gravity.constant_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
+  gravity.preferred_frame:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
   gravity.surface_fall_from_orbit:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory
-      reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
-      here (the general-relativity row does not borrow it either)'
+      reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not
+      computed here'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity''s answers are the
+      row general-relativity''s'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
+  gw.polarization_content:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be
+      special relativity''s; the causal set computes none of these numbers itself'
+  gw.potential_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
+  gw.speed:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
+  gyro.precession:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity''s answers are the
+      row general-relativity''s'
   hadron.glueball_mass:
     status: derived
     module: modules/out_of_scope.py
@@ -333,11 +431,43 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation
       of the matter content or couplings of the Standard Model'
+  light.deflection:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity''s answers are the
+      row general-relativity''s'
   light.moving_medium_fringe_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation
       of the matter content or couplings of the Standard Model'
+  light.shapiro_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity''s answers are the
+      row general-relativity''s'
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be
+      special relativity''s; the causal set computes none of these numbers itself'
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be
+      special relativity''s; the causal set computes none of these numbers itself'
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be
+      special relativity''s; the causal set computes none of these numbers itself'
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be
+      special relativity''s; the causal set computes none of these numbers itself'
   magnetism.rotation_field:
     status: derived
     module: modules/out_of_scope.py
@@ -417,8 +547,20 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory
-      reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed
-      here (the general-relativity row does not borrow it either)'
+      reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not
+      computed here'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity''s answers
+      are the row general-relativity''s'
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: that a manifold-like causal set obeys general relativity is the programme''s conjecture, with no
+      complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity''s answers are the
+      row general-relativity''s'
   particle.mass:
     status: derived
     module: modules/out_of_scope.py

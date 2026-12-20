@@ -95,6 +95,12 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the authors assert that with the fitted bulk modulus the theory ''is indistinguishable from GR
+      at the Solar system'' (0903.4096 p.21), but the static field of a body is not derived here from the elastic term;
+      the numbers would be general relativity''s (row general-relativity)'
   collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
@@ -135,6 +141,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
+  constants.proton_electron_mass_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
+      it has no quantum theory of them'
   contact.charge_density:
     status: derived
     module: modules/out_of_scope.py
@@ -150,6 +161,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the late-time elastic energy density is set by the bulk modulus B and a0, which are fitted to the
       cosmology pack; it is an input here, not a prediction'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the authors compute no nucleosynthesis; the early elastic energy is one more radiation-like density,
+      but the weak rates, the deuteron and the nuclear network are not this theory''s (that radiation is scored on cosmology/planck2018-radiation-density)'
   decay.lepton_flavour_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -195,6 +211,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
+  freefall.eotvos_parameter:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall
+      would be special and general relativity''s; the elastic term adds nothing to them and they are not computed here'
   freefall.self_gravity:
     status: derived
     module: modules/out_of_scope.py
@@ -315,11 +336,43 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
+  light.deflection:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the authors assert that with the fitted bulk modulus the theory ''is indistinguishable from GR
+      at the Solar system'' (0903.4096 p.21), but the static field of a body is not derived here from the elastic term;
+      the numbers would be general relativity''s (row general-relativity)'
   light.moving_medium_fringe_shift:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and
       it has no quantum theory of them'
+  light.shapiro_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the authors assert that with the fitted bulk modulus the theory ''is indistinguishable from GR
+      at the Solar system'' (0903.4096 p.21), but the static field of a body is not derived here from the elastic term;
+      the numbers would be general relativity''s (row general-relativity)'
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall
+      would be special and general relativity''s; the elastic term adds nothing to them and they are not computed here'
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall
+      would be special and general relativity''s; the elastic term adds nothing to them and they are not computed here'
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall
+      would be special and general relativity''s; the elastic term adds nothing to them and they are not computed here'
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall
+      would be special and general relativity''s; the elastic term adds nothing to them and they are not computed here'
   magnetism.rotation_field:
     status: derived
     module: modules/out_of_scope.py
@@ -405,6 +458,12 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave
       like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries'
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the authors assert that with the fitted bulk modulus the theory ''is indistinguishable from GR
+      at the Solar system'' (0903.4096 p.21), but the static field of a body is not derived here from the elastic term;
+      the numbers would be general relativity''s (row general-relativity)'
   particle.mass:
     status: derived
     module: modules/out_of_scope.py

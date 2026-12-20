@@ -1,4 +1,4 @@
-"""Motion through the fluid is undetectable (borrowed from ether-lorentz); waves are longitudinal."""
+"""Motion through the fluid is undetectable (borrowed from ether-lorentz, the row this draft extends: all matter is waves of the fluid, R2); waves are longitudinal."""
 from pe_theory import borrow, observable
 
 borrow("ether-lorentz", "modules/lorentz.py")

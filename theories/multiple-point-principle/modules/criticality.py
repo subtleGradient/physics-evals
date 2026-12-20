@@ -11,8 +11,8 @@ conditions from a gravitational fixed point; theories/asymptotic-safety uses the
 measured top mass to predict the Higgs mass.  Here both are imposed and NEITHER mass is an input:
 two conditions fix the two unknown couplings, the top Yukawa and the Higgs quartic.
 
-Everything is computed with the routines of theories/asymptotic-safety/modules/higgs.py, borrowed
-and declared: two-loop Standard-Model running of g', g2, g3, y_t, lambda; couplings at the low
+Everything is computed with the routines of modules/standard_model_running.py (copied in turn 5 from
+theories/asymptotic-safety/modules/higgs.py, which this row borrowed until then): two-loop Standard-Model running of g', g2, g3, y_t, lambda; couplings at the low
 scale from alpha, G_F, m_Z and alpha_s(M_Z); the top pole mass from the running mass by the
 three-loop QCD relation; tree-level matching of lambda.  That module's solve(top pole mass) imposes
 lambda(M_Planck) = 0 and returns the slope there; this module varies the top mass until the slope
@@ -26,10 +26,14 @@ taken as alpha/(4 pi sin^2 theta_W) of the mass.  Higgs mass: the same, plus the
 """
 import math
 
-from pe_theory import Abstain, borrow, observable
+import pathlib
+import sys
+
+from pe_theory import Abstain, observable
 from scipy.optimize import brentq
 
-lender = borrow("asymptotic-safety", "modules/higgs.py", only=[])
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import standard_model_running as lender      # noqa: E402  (same directory; registers nothing)
 
 LIGHTEST_GEV, HEAVIEST_GEV = 160.0, 185.0          # bracket of the top pole mass for the root search (the lender's routine
 #                                                    brackets lambda for Higgs masses of 78 to 156 GeV, which limits it)

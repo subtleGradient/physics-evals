@@ -28,7 +28,7 @@ neglected.
 
 Baryons enter only through the sound speed of the photon-baryon plasma (the eval supplies
 Omega_b h^2); photons are a black body at T_cmb, neutrinos massless with N_eff species.  The sound
-horizon has the truncation theories/status-quo states (z_* and z_drag are inputs), about 1e-3.
+horizon has the truncation theories/lambda-cdm states (z_* and z_drag are inputs), about 1e-3.
 Background only: the field's perturbations are not computed.
 """
 import functools

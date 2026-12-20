@@ -30,7 +30,7 @@ and one generation in spin(11,3) inside E8 (abstract); it does not contradict th
 
 | eval | answer | status |
 |---|---|---|
-| particle/gauge-coupling-unification | alpha_s(M_Z) = 0.074 from unification with the Standard Model's running | **borrowed** from `theories/su5-gut`; our inference (the paper does no running), flagged `implied` |
+| particle/gauge-coupling-unification | out of scope (turn 5) | the paper does no running; the answer would be minimal SU(5)'s (row `su5-gut`), which this row borrowed until turn 5 |
 | cosmology/dark-energy-density | 1.2e-35 of the Planck density, from Lambda = (3/4) phi^2 with phi = 246 GeV | own arithmetic on the printed formula; our reading of phi, flagged `implied` |
 | particle masses, alpha, mixing | declined | "arise from vacuum expectation values" that are not computed |
 | weak decays, Z asymmetries, QCD | declined | action chosen by hand to be the Standard Model's; and the chirality theorem |
@@ -41,12 +41,13 @@ and one generation in spin(11,3) inside E8 (abstract); it does not contradict th
 
 | eval | verdict |
 |---|---|
-| particle/gauge-coupling-unification | FAIL: 0.074 against the measured strong coupling; 61 sigma, 23 of the lender's stated sigma. Minimal SU(5)'s known failure, shared by every desert unification |
+| particle/gauge-coupling-unification | out of scope since turn 5 (with su5-gut's running borrowed it was FAIL: 0.074, 61 sigma, minimal SU(5)'s known failure) |
 | cosmology/dark-energy-density | FAIL: 88 decades too large (the eval is shown, not counted) |
 
 ## What is honest to claim, and what is not
 
-- Both scored cells are our inferences from two lines of the paper's summary, and both fail. The author did not
+- The scored cell is our inference from one line of the paper's summary, and it fails (the unification line, the other
+  number the summary gives, is out of scope since turn 5). The author did not
   print either number. On the cosmological constant he wrote that it might "run from large values at an
   ultraviolet fixed point to the tiny values we encounter at low energies" (p. 30); no calculation of that is in the
   papers here, so the classical value is what the printed formula gives.

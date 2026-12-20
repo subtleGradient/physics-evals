@@ -8,8 +8,8 @@ Causal set theory as stated in the three papers of
 | claim | where | how it is scored |
 |---|---|---|
 | Spacetime is a locally finite partial order; order gives causal structure, number gives volume | Surya 1903.11544 p.1 | not scored (kinematics) |
-| Discreteness does not violate local Lorentz invariance | Surya p.1, p.3 (theorem of Bombelli, Henson and Sorkin) | lorentz pack, borrowed from status-quo: the answers are special relativity's |
-| The continuum approximation of a manifold-like causal set is a spacetime obeying general relativity | a conjecture: the Hauptvermutung has "no complete proof" (Surya p.25) | gravity and dynamics packs, **borrowed** under that assumption; status `postulated` in this row |
+| Discreteness does not violate local Lorentz invariance | Surya p.1, p.3 (theorem of Bombelli, Henson and Sorkin) | not scored: the lorentz pack would repeat special relativity's answers, which the causal set does not compute (out of scope) |
+| The continuum approximation of a manifold-like causal set is a spacetime obeying general relativity | a conjecture: the Hauptvermutung has "no complete proof" (Surya p.25) | not scored: the gravity and dynamics packs would be general relativity's answers taken on a conjecture (out of scope; row `general-relativity`) |
 | Lambda fluctuates about zero with size 1/sqrt(V), of order H^2 today and at every epoch | Ahmed et al. astro-ph/0209274 Eqs. 1-2, p.3; Zwane et al. 1703.06265 Eq. 2.4 (printed p.3, PDF p.4) | `cosmology/dark-energy-density`, the row's one own cell |
 
 ## The one own cell
@@ -55,7 +55,7 @@ distribution the authors postulate.
 
 - Lorentz invariance: exact in the continuum approximation, by a theorem; this is the point on which
   the programme differs from lattice-like discreteness.  No vacuum dispersion.
-- Gravitational waves: those of general relativity, if the continuum approximation holds (borrowed).
+- Gravitational waves: those of general relativity, if the continuum approximation holds (not computed; out of scope).
 - Entanglement: real.  Entanglement entropy of a scalar field on a causal set has been computed; it
   follows a volume law unless truncated (Surya pp.50-51).  No statement about Bell tests differs from
   quantum theory's; the quantum pack is out of scope because the matter sector is not derived.

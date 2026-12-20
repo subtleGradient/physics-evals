@@ -1,17 +1,7 @@
 # Coincidences of pulsed light (evals/quantum: photon-antibunching-quantum-dot, hong-ou-mandel-quantum-dot).
-# Added by pk-hom; additive to the row.
-borrows:
-  semiclassical-radiation: [modules/pulsed_coincidences.py]
+# Out of scope since turn 5: the calculation was semiclassical-radiation's (borrowed until then).
 observables:
   photon.pulsed_coincidence_ratio:
     status: derived
     module: modules/pulsed_coincidences.py
-    borrows: semiclassical-radiation
-    from: ["Maxwell's equations (the wave divides at a beam splitter)",
-           "a classical electron takes energy from the wave continuously, in proportion to the intensity; read as a detector that fires with probability proportional to the intensity (our reading)",
-           "for the interferometer only: successive pulses of the emitter have unrelated phases (our reading; S3 of the lender)"]
-    note: >
-      the lender's calculation unchanged: at least 1 behind one beam splitter for any wave (answered at 1),
-      1/2 at zero delay in the one-period interferometer.  Not a printed prediction: no classical author
-      discussed coincidence counting.
-    stated: false
+    note: "abstains: out of scope, a classical electron is not a detector that fires (semiclassical-radiation's postulate S2, not this theory's)"

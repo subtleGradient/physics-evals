@@ -21,9 +21,9 @@ observable consequence of the theory.
 
 where kappa_1 and H0 are the eval's inputs, E_Planck = sqrt(hbar c^5 / G) is computed from the
 measured constants hbar, c, G, and xi = 1 is a declared postulate. The quadratic coefficient is
-answered as zero. Everything else is the assumed classical limit, general relativity (and, for the
-cosmology pack, flat Lambda-CDM with the status quo's fitted inputs), borrowed from `status-quo` exactly
-as in `loop-quantum-gravity`.
+answered as zero. Nothing else is answered: the assumed classical limit, general relativity, is not
+derived, so the other cells are out of scope as in `loop-quantum-gravity` (until turn 5 they were borrowed
+from `status-quo`).
 
 ## Caveats, stated plainly
 
@@ -64,9 +64,7 @@ data are not in the repository (see the wish list).
 
 ## Cosmology
 
-As in `loop-quantum-gravity`: the cosmology pack is answered by flat Lambda-CDM with the same fitted
-inputs the status quo uses, borrowed from `status-quo`. Nothing in those cells is a prediction of
-this row.
+Out of scope, as in `loop-quantum-gravity`: the cosmological constant and the matter content are inputs.
 
 ## References
 

@@ -1,6 +1,8 @@
 name: logarithmic-nonlinear-vacuum
 version: "0.1"
 kind: continuum
+scope: [lorentz]
+tags: [fringe, domain:lorentz, era:1975-today]
 summary: >
   Zloshchastiev's 2009 proposal (arXiv:0906.4282v5, Grav. Cosmol. 16, 288): quantum gravity adds to the
   quantum wave equation a term proportional to ln|Psi|^2, the physical vacuum is a medium with a
@@ -10,8 +12,8 @@ summary: >
   burst arrive late in proportion to their energy, Delta t = (L/c) Delta E/E_QG.  That is what this row
   answers on lorentz/vacuum-dispersion-grb, with the paper's E_QG (1e19 GeV, p.4).  The paper says the
   vacuum "creates a preferred frame" but that at low energies the effect is of relative size E/E_QG (p.4):
-  for laboratory tests (1e-28) and for the Bell tests the answers are special relativity's and linear
-  quantum theory's, borrowed from status-quo and drawn as imported.  The formula of the one own cell is the
+  for laboratory tests (1e-28) and for the Bell tests the answers would be special relativity's and linear
+  quantum theory's, which the row does not compute: out of scope.  The formula of the one own cell is the
   same as that of the row lqg-linear-dispersion, with 1e19 GeV in place of the Planck energy.  The later
   "superfluid vacuum theory" of the same author (gravity from a logarithmic Bose liquid) is not in the
   uploads and is not scored.

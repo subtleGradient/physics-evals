@@ -58,7 +58,8 @@ in trouble too, for a different reason than the published one.
 ## Lorentz invariance, gravitational waves, entanglement
 
 - Lorentz invariance: matter sees only the metric (minimal coupling, p.15), so special-relativistic
-  kinematics and universality of free fall hold: borrowed from status-quo.  The flat reference
+  kinematics and universality of free fall hold; those are special and general relativity's answers, not
+  computed from the elastic term, so the lorentz pack is out of scope.  The flat reference
   manifold is a second, fixed structure; it enters gravity only.
 - Gravitational waves: not in the paper.  The elastic energy is quadratic in the strain of the
   metric, which for a wave is a mass-like term and, generically, extra polarisations.  Not worked
@@ -66,11 +67,13 @@ in trouble too, for a different reason than the published one.
   a continuum model of space has to say and this one does not say it.
 - Entanglement: nothing.  Classical.
 
-## Borrowed
+## Not borrowed
 
 Perihelion, light deflection, Shapiro delay, redshift: "indistinguishable from GR at the Solar
-system" with the fitted B (p.21).  Gyroscopes and black-hole shadows are not borrowed: the paper
-treats only the static weak field.
+system" with the fitted B (p.21), but not derived from the elastic term.  Until turn 5 these four, the
+laboratory Lorentz tests and primordial helium (the status quo's nucleosynthesis driven by this row's
+expansion rate) were borrowed from status-quo; they are now out of scope.  General relativity's answers
+are the row `general-relativity`'s.
 
 Fit: `python3 theories/strained-spacetime/derivations/fit_cosmology.py`.  Generated files:
 `python3 theories/strained-spacetime/derivations/sync.py`.

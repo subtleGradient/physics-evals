@@ -48,7 +48,7 @@ g₀₀ = −e^{2φ}(1 + 2V) and g_ij = e^{−2φ}(1 − 2V) δ_ij (three lines,
 | `gravity.preferred_frame` | derived for ξ (= 0, T4); abstains for α₁, α₂ | free couplings |
 | `binary.*`, `freefall.self_gravity`, `gravity.constant_drift` | abstains | free couplings. Kramer et al. (Sect. VII B) compute the binary case: no dipole radiation, but a modified Einstein delay and quadrupole damping that "clearly falsify that theory" for a natural scalar coupling, leaving \|α₀\| < 9 × 10⁻³ |
 | `gw.polarization_content` | derived (T1) | tensor modes are present (plus vector and scalar ones, which the eval does not score in a mixture) |
-| `lorentz.*` null tests | derived (T2), calculation borrowed from `ether-lorentz` | one physical metric for all matter and light; the frame of the vector field is invisible to them |
+| `lorentz.*` laboratory null tests | out of scope | one physical metric for all matter and light makes them special relativity's answers, which TeVeS does not compute (until turn 5 the calculation was borrowed from `ether-lorentz`) |
 | `freefall.eotvos_parameter` | postulated (T2) | 0, asserted |
 | cosmology | not implemented | needs F |
 
@@ -103,7 +103,8 @@ mass of 2.5 × 10¹¹ M☉ outside 100 kpc) and needs none of this theory's thre
 | dynamics/solar-system-extra-acceleration | PASS | 100% | 0 |
 | dynamics/preferred-frame-gravity | PARTIAL (ξ only, 1 of 5) | 27% | 0 |
 | dynamics/binary pulsars, llr-nordtvedt, g-dot | abstain | | |
-| lorentz/* (6) | PASS (4 with the calculation of ether-lorentz, free fall asserted) | 99.5–100% | |
+| lorentz/free-fall-universality, gw-polarization | PASS (free fall asserted) | | |
+| lorentz/ laboratory null tests (4) | out of scope since turn 5 (PASS when the calculation was borrowed from ether-lorentz) | | |
 
 Every galaxy score is `mond`'s, by construction.
 

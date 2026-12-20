@@ -9,13 +9,13 @@ Matter couples to the metric only.  Four dimensionless couplings c1..c4; general
 limit in which all four vanish.  Everything below is a formula from one of the two papers or from
 Will's review (arXiv:1403.7377), evaluated at the couplings declared in theory.yaml; where the papers
 say that a function of the couplings exists and do not print it, the general-relativistic value is
-returned with an uncertainty of the relative size of the largest coupling.
+returned with an uncertainty of the relative size of the largest coupling.  The binary pulsars are declined:
+their answer would be general relativity's timing and radiation formulas, which the theory does not supply
+(turn 5: nothing is borrowed from another row).
 """
 import math
 
-from pe_theory import Abstain, borrow, observable
-
-relativity = borrow("status-quo", "modules/dynamics.py", only=[])        # two-body timing formulas; nothing is registered
+from pe_theory import Abstain, observable
 
 
 def couplings(ctx, tensor_speed_ratio=1.0):
@@ -74,32 +74,24 @@ def anomalous_acceleration(inputs, ctx):
     return {"extra_acceleration_m_s2": 0.0}
 
 
-def with_coupling_uncertainty(result, ctx):
-    """General-relativistic outputs with an added relative uncertainty equal to the largest coupling."""
-    outputs, extras = result
-    scale = couplings(ctx)["largest"]
-    sigma = {name: extras["sigma"][name] + scale * abs(value) for name, value in outputs.items()}
-    return outputs, {"sigma": sigma}
-
-
 @observable("binary.orbital_decay")
 def orbital_decay(inputs, ctx):
     """For weak-field sources with alpha_1 = alpha_2 = 0 'all radiation is sourced by the quadrupole, as
     in GR', with power (G_N A / 5)(d^3 Q_ij/dt^3)^2, where A[c_i] 'reduces to unity in the case of GR'
     (Jacobson, Sec. 6.1); neutron stars add monopole and dipole terms through sensitivities that scale
-    as c_i (Sec. 6.2).  Neither A nor the sensitivities are printed in a source on this machine.  The
-    answer is the general-relativistic one; the correction, of relative order of the couplings, is
-    returned as sigma."""
-    return with_coupling_uncertainty(relativity.orbital_decay(inputs, ctx), ctx)
+    as c_i (Sec. 6.2)."""
+    raise Abstain("out of scope: the factor A[c_i] of the quadrupole power and the neutron-star sensitivities are not printed "
+                  "in a source on this machine (Jacobson 2008, Secs. 6.1-6.2); without them the answer would be general "
+                  "relativity's formula (row general-relativity), not this theory's")
 
 
 @observable("binary.post_keplerian")
 def post_keplerian(inputs, ctx):
     """'All parameterized post-Newtonian parameters of ae-theory except the preferred frame parameters
-    alpha_1,2 agree with those of GR for any choice of the c_i' (Jacobson, Sec. 2): beta = gamma = 1, so
-    the first-order periastron advance, clock term and propagation delay are the general-relativistic
-    ones up to preferred-frame and sensitivity corrections of the order of the couplings."""
-    return with_coupling_uncertainty(relativity.post_keplerian_parameters(inputs, ctx), ctx)
+    alpha_1,2 agree with those of GR for any choice of the c_i' (Jacobson, Sec. 2)."""
+    raise Abstain("out of scope: beta = gamma = 1 for any couplings (Jacobson 2008, Sec. 2), so the first-order timing "
+                  "formulas are general relativity's (row general-relativity); the aether's own preferred-frame and "
+                  "sensitivity corrections for a neutron-star binary are not printed in a source on this machine")
 
 
 @observable("freefall.self_gravity")

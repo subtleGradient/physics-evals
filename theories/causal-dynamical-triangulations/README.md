@@ -15,8 +15,10 @@ with Newton's constant and a positive cosmological constant as inputs and no mat
 
 ## Cells
 
-No cell of its own.  Borrowed from status-quo as `postulated` (general relativity assumed as the
-classical limit): the gravity pack, and the dynamics pack except the preferred-frame test.
+No cell of its own, and nothing borrowed.  The programme assumes general relativity as its classical
+limit but computes neither the field of a body nor waves or binaries from the triangulations, so the
+gravity and dynamics packs are out of scope; general relativity's answers are the row
+`general-relativity`'s.  (Until turn 5 they were borrowed here from status-quo as `postulated`.)
 
 Out of scope, on the programme's own statement: the lorentz pack and
 `dynamics/preferred-frame-gravity`.  The review (1203.3591 p.13) says that to be viable the approach

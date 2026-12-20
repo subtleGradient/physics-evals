@@ -19,12 +19,12 @@ Page numbers are of the first PDF unless said otherwise.
 
 The five evals of the quantum pack superpose photon polarizations, spin states of trapped atoms, or the two paths
 of a single photon. In none do the branches differ in where mass is, so Delta_E = 0 and the model is quantum
-theory there. The answers are borrowed from `theories/status-quo` (`modules/quantum_foundations.py`) and drawn as
+theory there. The answers are borrowed from `theories/quantum-theory` (`modules/quantum_foundations.py`) and drawn as
 borrowed. The row adds nothing in those cells and is not tested by them.
 
 ## Results (run of 2026-12-15, no probes)
 
-The five Bell, GHZ and delayed-choice cells of the quantum pack are the status quo's (see its row for the verdicts).
+The five Bell, GHZ and delayed-choice cells of the quantum pack are quantum theory's (see its row for the verdicts).
 The sixth, the radiation test, is the row's own and fails (last section). Everything else is out of
 scope: the model changes nothing about gravity, particles or cosmology that the papers here compute.
 

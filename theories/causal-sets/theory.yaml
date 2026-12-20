@@ -1,6 +1,8 @@
 name: causal-sets
 version: "0.1"
 kind: alternative
+scope: [cosmology]
+tags: [research, domain:cosmology, era:1975-today]
 summary: >
   Causal set theory: spacetime is a locally finite partially ordered set, and a continuum spacetime is an
   approximation in which the order is the causal structure and the number of elements is the volume in
@@ -10,10 +12,12 @@ summary: >
   arXiv:astro-ph/0209274v1, Eqs. 1-2; Zwane et al., arXiv:1703.06265v4, Eq. 2.4).  That is an order of
   magnitude with its own spread and is answered as such on cosmology/dark-energy-density.  (2) Its
   statement that discreteness does not break local Lorentz invariance (Surya p.1, p.3): no energy-dependent
-  speed of light, the same answers as special relativity on the lorentz pack.  (3) Its continuum
-  approximation, which is taken here to be general relativity; that the dynamics yields it is a conjecture
-  of the programme, not a result (Surya p.25: "no complete proof" of the Hauptvermutung).  (2) and (3)
-  are general relativity's modules, borrowed from status-quo and drawn as imported.
+  speed of light: the same answers as special relativity, which is why the lorentz pack is not this row's.  (3) Its continuum
+  approximation, which the programme takes to be general relativity; that the dynamics yields it is a
+  conjecture, not a result (Surya p.25: "no complete proof" of the Hauptvermutung).  Neither (2) nor (3)
+  is computed from the causal set, so the lorentz, gravity and dynamics packs are out of scope; the
+  answers they would repeat are special relativity's and general relativity's (row general-relativity).
+  The row answers one eval, with its own code.
 command: [python3, main.py]
 constants: [c, G, hbar, pc]
 parameters:

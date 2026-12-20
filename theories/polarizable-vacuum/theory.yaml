@@ -1,6 +1,9 @@
 name: polarizable-vacuum
 version: "0.1"
 kind: continuum
+scope: [gravity, dynamics, lorentz]
+tags: [fringe, domain:gravity, domain:dynamics, domain:lorentz, era:1930-1974]
+extends: ether-lorentz
 summary: >
   The Dicke / Puthoff picture: gravity is a variable refractive index K of the vacuum, which slows light to
   c/K, shrinks rods and slows clocks by 1/sqrt(K).  Around a static mass K = exp(2GM/rc^2), which gives the

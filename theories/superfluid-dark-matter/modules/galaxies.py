@@ -8,9 +8,9 @@ condensate's mass and nothing else.
 Choices the source does not make, or that are made here for want of the source:
 
   * the mass of a galaxy's halo.  The model says dark matter clusters as cold dark matter on large
-    scales, so the halo of a galaxy of given stellar mass is taken from the same abundance matching
-    theories/status-quo uses (borrowed; the numbers are re-declared in theory.yaml), and all of it
-    is put in the zero-temperature condensate;
+    scales (it extends Lambda-CDM), so the halo of a galaxy of given stellar mass is taken from the
+    abundance matching of theories/lambda-cdm (borrowed from the row this one extends; the numbers are
+    re-declared in theory.yaml), and all of it is put in the zero-temperature condensate;
   * the phonon force is the spherical deep-regime solution sqrt(a0 g_N), applied to the Newtonian
     field of the eval's mass model point by point (as theories/mond does for its law), with no
     finite-temperature correction;
@@ -24,9 +24,9 @@ from scipy.optimize import minimize_scalar
 
 import medium
 
-# Two theory-neutral pieces of the standard model's galaxy module, and no observable: the abundance-matching
-# halo mass (a statement about how cold dark matter clusters) and the thin-lens projection of a spherical mass.
-standard = borrow("status-quo", "modules/galaxies.py", only=[])
+# Two pieces of Lambda-CDM's galaxy module, and no observable: the abundance-matching halo mass (a statement
+# about how cold dark matter clusters, which this model keeps) and the thin-lens projection of a spherical mass.
+standard = borrow("lambda-cdm", "modules/galaxies.py", only=[])
 
 KILOMETRE = 1e3
 

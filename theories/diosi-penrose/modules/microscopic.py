@@ -13,7 +13,7 @@ traps, or two paths of one photon.  In none of them do the branches differ in wh
 a photon has no rest mass for mu to describe, and the two spin states of an atom have the same mass
 density.  Delta_E is zero, the collapse time is infinite, and the model's master equation reduces to
 the Schroedinger equation: "gravity, whose effects are negligible at the level of atoms and molecules"
-(p. 3).  The answers are therefore those of quantum theory, borrowed from theories/status-quo and
+(p. 3).  The answers are therefore those of quantum theory, borrowed from theories/quantum-theory, the row it
 declared.  That is a consequence of Eqs. 1-2, not an extra postulate, but nothing the model adds is
 tested by these cells.
 
@@ -22,4 +22,4 @@ radiate (Eq. 4, p. 8), is what has been tested; no eval on this board asks for i
 """
 from pe_theory import borrow
 
-borrow("status-quo", "modules/quantum_foundations.py")
+borrow("quantum-theory", "modules/quantum_foundations.py")

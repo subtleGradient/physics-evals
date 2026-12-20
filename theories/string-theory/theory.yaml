@@ -1,18 +1,20 @@
 name: string-theory
 version: "0.2"
 kind: alternative
+scope: []
+tags: [research, era:1930-1974]
 summary: >
   String theory (the critical superstring and its compactifications), scored on what it predicts for the
   evals of this repository and on nothing else.  Its low-energy limit in a vacuum with massive moduli is
-  general relativity coupled to gauge fields and matter, so the gravity, dynamics and Lorentz packs are
-  answered by general relativity's modules, and the cosmology pack by flat Lambda-CDM with the same fitted
-  inputs the status quo uses (the cosmological constant among them): all borrowed from status-quo and
-  flagged as borrowed; nothing in those cells is a prediction of string theory.  The gauge group and the
-  particle masses and couplings depend on the choice of vacuum, which the theory does not make: those
-  questions are declined, with that reason.  No answer on this board distinguishes string theory from
-  the status quo; the data that would are listed in the README.
+  general relativity coupled to gauge fields and matter.  Nothing is computed here from a string action,
+  so the gravity, dynamics and Lorentz packs, which would only repeat general relativity's answers, are
+  out of scope (rows general-relativity and lambda-cdm); until turn 5 they and a flat Lambda-CDM cosmology
+  with fitted inputs were borrowed from status-quo.  The gauge group, the particle masses and couplings and
+  the cosmological constant depend on the choice of vacuum, which the theory does not make: those questions
+  are declined, with that reason.  The row answers no eval; the data that would test string theory on its
+  own ground are listed in the README.
 command: [python3, main.py]
-constants: [c]
+constants: []
 parameters: []
 observables:
   particle.mass:
@@ -44,11 +46,10 @@ claims:
     - name: "moduli and the dilaton: scalar fields that set the shape of the extra dimensions and the couplings, assumed massive"
       share_of_energy_budget: null
     - name: "dark energy: a cosmological constant"
-      share_of_energy_budget: 0.705
-      note: "1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
-    - name: "cold dark matter"
-      share_of_energy_budget: 0.248
-      note: "Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+      share_of_energy_budget: null
+      note: "the size of the cosmological constant depends on the vacuum; the theory does not predict it (and the swampland conjecture, row swampland-quintessence, says it cannot be a constant)"
+    - name: "dark matter, if any: depends on the vacuum"
+      share_of_energy_budget: null
   untested_predictions:
     - "Every particle has a tower of heavier copies, the excited states of the string: decided by a collider that reaches the string scale, which the theory does not fix and which may lie near the Planck scale"
     - "If a modulus or the dilaton is light, bodies of different composition fall at different rates (Damour and Polyakov 1994): decided by free-fall experiments in orbit; in the vacua this row assumes the effect is zero"

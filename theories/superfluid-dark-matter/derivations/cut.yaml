@@ -1,0 +1,25 @@
+# Why superfluid-dark-matter declines what it does not answer, by observable and by pack.  Read by derivations/sync.py.
+# Nothing is borrowed: the row answers only with its own modules (turn 5, docs/DECOMPOSITION.md).
+observable_reasons:
+  binary.internal_acceleration_ratio: 'out of scope: the paper gives no prediction for a wide binary in the Galactic field.
+    Whether the phonon force acts between two stars a few thousand astronomical units apart depends on where the condensate
+    loses its coherence around each star, a criterion recalled from memory in this row and not re-derived'
+  orbit.external_field_quadrupole: 'out of scope: the paper argues that the phonon force is absent near a star (recalled
+    from memory) and gives no prediction for the quadrupole that the Galaxy''s field would induce at Saturn''s distance
+    if the force acted there'
+  orbit.anomalous_acceleration: 'out of scope: the paper argues that close to a star the condensate loses its coherence,
+    so that no phonon force acts on the planets (recalled from memory, criterion not re-derived); what remains is the push
+    of the cosmological constant, an input of Lambda-CDM (row lambda-cdm, which this row extends)'
+reasons:
+  cosmology: 'out of scope here: on cosmological scales the particles behave as cold dark matter, so the expansion history
+    and the early universe are Lambda-CDM''s unchanged (row lambda-cdm, which this row extends)'
+  gravity: 'out of scope here: gravity is general relativity throughout and the superfluid adds nothing to the field of
+    one body (rows general-relativity and lambda-cdm)'
+  dynamics: 'out of scope here: gravity is general relativity throughout and the superfluid adds nothing to waves or binary
+    pulsars (rows general-relativity and lambda-cdm)'
+  lorentz: 'out of scope here: the dark matter is one more matter field in a Lorentz-invariant vacuum; the superfluid adds
+    nothing to these tests'
+  mechanics: 'out of scope: the historical tests of Newtonian gravity and of sound in air; the superfluid adds nothing to
+    them'
+default_reason: 'out of scope: a theory of the dark matter in galaxies; atoms, nuclei, particles, quantum tests and bulk
+  matter are not its subject'

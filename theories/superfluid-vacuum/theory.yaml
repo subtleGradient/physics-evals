@@ -1,6 +1,8 @@
 name: superfluid-vacuum
 version: "0.1"
 kind: continuum
+scope: [cosmology, lorentz]
+tags: [research, domain:cosmology, domain:lorentz, era:1975-today]
 summary: >
   Volovik's programme, as reviewed in "Superfluid analogies of cosmological phenomena"
   (arXiv:gr-qc/0005091v3): the physical vacuum is a quantum liquid, and relativistic quantum field theory,
@@ -13,8 +15,8 @@ summary: >
   returned as our reading of "of order", so the cell fails strictly and passes only within that spread.  (2) Lorentz invariance holds at low energy and the
   first correction is quartic, E^2 = c^2 p^2 + gamma p^4, superluminal in 3He-A (pp.79, 89): no lag linear
   in energy, and a quadratic one of Planck size, nineteen orders below the gamma-ray-burst data.
-  Laboratory Lorentz tests and the Bell tests are those of the emergent relativistic quantum theory
-  (abstract): borrowed from status-quo.  Gravity is out of scope: the effective metric's dynamics in the
+  Laboratory Lorentz tests and the Bell tests would be those of the emergent relativistic quantum theory
+  (abstract), which the liquid is not solved for: out of scope.  Gravity is out of scope: the effective metric's dynamics in the
   superfluids reviewed is not Einstein's (pp.12, 107).
 command: [python3, main.py]
 constants: [c, G, hbar, pc, eV]

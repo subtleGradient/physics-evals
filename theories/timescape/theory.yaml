@@ -1,6 +1,9 @@
 name: timescape
 version: "0.1"
 kind: alternative
+scope: [cosmology]
+tags: [research, domain:cosmology, era:1975-today]
+extends: general-relativity
 summary: >
   Wiltshire's timescape cosmology (2007): general relativity with ordinary matter and no dark energy, in a
   universe that is not homogeneous below about 100 Mpc/h.  The volume today is mostly voids; observers and
@@ -10,8 +13,9 @@ summary: >
   Heinesen and Wiltshire 2017, Appendix A), with one shape number, the void fraction today, and the Hubble
   constant.  It answers the supernova, chronometer, distance-ladder and BAO-shape questions, and declines the
   two that need a sound horizon, which the printed solution (no radiation) does not give.  Outside cosmology
-  the theory is general relativity by its author's statement; the gravity, dynamics and lorentz answers are
-  general relativity's, borrowed from status-quo and drawn as borrowed.
+  the theory is general relativity by its author's statement, so the row declares that it extends
+  general-relativity: it borrows that row's lensing cell (gamma = 1), and leaves the gravity, dynamics and
+  lorentz packs to it (out of scope here; until turn 5 they were borrowed from status-quo).
 command: [python3, main.py]
 constants: [c, T_cmb]
 parameters:

@@ -40,6 +40,21 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
       superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  bell.ch_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review''s thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); the answers here would be quantum theory''s (row quantum-theory), not computed from the liquid'
+  bell.correlation_scan:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review''s thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); the answers here would be quantum theory''s (row quantum-theory), not computed from the liquid'
+  bell.correlations:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review''s thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); the answers here would be quantum theory''s (row quantum-theory), not computed from the liquid'
   bh.shadow_diameter:
     status: derived
     module: modules/out_of_scope.py
@@ -94,8 +109,8 @@ observables:
   collapse.spontaneous_radiation_counts:
     status: derived
     module: modules/out_of_scope.py
-    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
-      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+    note: 'out of scope: the review''s thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); the answers here would be quantum theory''s (row quantum-theory), not computed from the liquid'
   collider.muon_pair_asymmetry:
     status: derived
     module: modules/out_of_scope.py
@@ -134,8 +149,8 @@ observables:
   constants.alpha_drift:
     status: derived
     module: modules/out_of_scope.py
-    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
-      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+    note: 'out of scope: the review''s thesis is that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract,
+      p.107), so these laboratory answers would be special relativity''s; the liquid is not solved for them'
   constants.proton_electron_mass_ratio:
     status: derived
     module: modules/out_of_scope.py
@@ -298,6 +313,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
       superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  ghz.fourth_correlation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review''s thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); the answers here would be quantum theory''s (row quantum-theory), not computed from the liquid'
   gravity.constant_drift:
     status: derived
     module: modules/out_of_scope.py
@@ -400,6 +420,21 @@ observables:
     note: 'out of scope: quasiparticles see an effective metric, but its dynamics in the superfluids reviewed is not Einstein''s:
       the Einstein action is a small term and non-covariant terms, including a graviton mass, remain (gr-qc/0005091 pp.12,
       107). No field equations for the real vacuum are stated'
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review''s thesis is that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract,
+      p.107), so these laboratory answers would be special relativity''s; the liquid is not solved for them'
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review''s thesis is that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract,
+      p.107), so these laboratory answers would be special relativity''s; the liquid is not solved for them'
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review''s thesis is that Lorentz invariance holds in the low-energy corner (gr-qc/0005091 abstract,
+      p.107), so these laboratory answers would be special relativity''s; the liquid is not solved for them'
   magnetism.rotation_field:
     status: derived
     module: modules/out_of_scope.py
@@ -511,6 +546,11 @@ observables:
     module: modules/out_of_scope.py
     note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
       superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+  photon.delayed_choice_interferometer:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: the review''s thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); the answers here would be quantum theory''s (row quantum-theory), not computed from the liquid'
   photon.incoherent_cross_section:
     status: derived
     module: modules/out_of_scope.py
@@ -524,8 +564,8 @@ observables:
   photon.pulsed_coincidence_ratio:
     status: derived
     module: modules/out_of_scope.py
-    note: 'out of scope: the review argues that chiral fermions and gauge fields emerge near Fermi points, by analogy with
-      superfluid 3He-A; it derives no mass, coupling or spectrum of the real world'
+    note: 'out of scope: the review''s thesis is that low-energy physics is relativistic quantum field theory (gr-qc/0005091
+      abstract); the answers here would be quantum theory''s (row quantum-theory), not computed from the liquid'
   proton.decay_signal_events:
     status: derived
     module: modules/out_of_scope.py
@@ -560,7 +600,7 @@ observables:
     status: derived
     module: modules/out_of_scope.py
     note: 'out of scope: a laboratory condensate is what the review argues from, not what the vacuum theory predicts; its
-      hydrodynamics is standard (status-quo answers it)'
+      hydrodynamics is standard (row quantum-hydrodynamics)'
   unification.alpha_s:
     status: derived
     module: modules/out_of_scope.py

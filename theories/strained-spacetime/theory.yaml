@@ -1,6 +1,8 @@
 name: strained-spacetime
 version: "0.1"
 kind: continuum
+scope: [cosmology]
+tags: [fringe, domain:cosmology, era:1975-today]
 summary: >
   Space-time as a four-dimensional elastic continuum (Tartaglia and Radicella, "A tensor theory of
   space-time as a strained material continuum", arXiv:0903.4096v2; their "cosmic defect" theory).  The
@@ -20,8 +22,9 @@ summary: >
   4.23 against Planck's N_eff = 2.99 +- 0.17 and FAILS at 7.3 sigma, out of sample.  So the cosmology
   cells are in-sample fits that pass background-only tests, the one cell that looks at the early radiation
   fails, and nothing here is evidence for an elastic space-time.  Solar-system statics and the
-  kinematics of matter are general relativity's by the authors' statement (p.21; minimal coupling, p.15):
-  borrowed.  Gravitational waves are not worked out: out of scope.
+  kinematics of matter are general relativity's by the authors' statement (p.21; minimal coupling, p.15),
+  but they are not derived from the elastic term, so they are out of scope here, as is primordial helium
+  (the authors compute no nucleosynthesis).  Gravitational waves are not worked out: out of scope.
 command: [python3, main.py]
 constants: [c, G, k_B, hbar, pc, T_cmb]
 parameters:
@@ -51,7 +54,7 @@ parameters:
     status: postulated
     note: >
       effective number of relativistic neutrino species, the value the Planck 2018 analysis assumes
-      (arXiv:1807.06209, abstract); the same number as in theories/status-quo.  The elastic term's early
+      (arXiv:1807.06209, abstract); the same number as in theories/lambda-cdm.  The elastic term's early
       radiation-like part is additional to it.
 observables:
   cosmo.distance_modulus:

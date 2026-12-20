@@ -1,0 +1,19 @@
+# Why loop-quantum-gravity declines what it does not answer, by observable and by pack.  Read by derivations/sync.py.
+# Nothing is borrowed: the row answers only with its own modules (turn 5, docs/DECOMPOSITION.md).
+reasons:
+  gravity: 'out of scope: the classical limit of loop quantum gravity is intended to be general relativity, but recovering
+    it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general
+    relativity''s answers are the row general-relativity''s'
+  dynamics: 'out of scope: the classical limit of loop quantum gravity is intended to be general relativity, but recovering
+    it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general
+    relativity''s answers are the row general-relativity''s'
+  lorentz: 'out of scope: the programme''s present position is that a discrete area spectrum does not by itself break Lorentz
+    invariance (Rovelli and Speziale 2003), but no number here is derived from the full theory; the early claim of a linear
+    dispersion is the row lqg-linear-dispersion'
+  mechanics: 'out of scope: Newtonian gravity and sound in air are limits of a classical limit that the programme has not
+    yet recovered from the quantum theory'
+  cosmology: 'out of scope: loop quantum cosmology replaces the big bang by a bounce, but no eval here asks for it; the
+    cosmological constant and the matter content are inputs, and flat Lambda-CDM with fitted inputs is the row lambda-cdm'
+  galaxies: 'out of scope: the matter content is an input of the theory; no dark sector or galaxy dynamics is computed'
+default_reason: 'out of scope: the matter content and its couplings are inputs of loop quantum gravity; it adds nothing
+  to the Standard Model at these scales'

@@ -22,8 +22,8 @@ measured top mass.
 ## What is computed here
 
 Neither mass is an input: the theory consumes neither `m_t` nor `m_H`. `modules/criticality.py`
-varies the top mass until the routine of `theories/asymptotic-safety/modules/higgs.py` (borrowed and
-declared; it imposes lambda(M_Planck) = 0 for a given top mass, with two-loop running and tree-level
+varies the top mass until the routine of `modules/standard_model_running.py` (copied in turn 5 from
+`theories/asymptotic-safety/modules/higgs.py`, which was borrowed until then; it imposes lambda(M_Planck) = 0 for a given top mass, with two-loop running and tree-level
 matching) also returns a vanishing slope.
 
     python3 theories/multiple-point-principle/derivations/report.py
@@ -54,7 +54,7 @@ Measured: 172.56 +- 0.31 GeV and 125.20 +- 0.11 GeV.
 ## Borrowed
 
 The whole calculation (beta functions, matching, root search for lambda) is
-`theories/asymptotic-safety/modules/higgs.py`. This row adds the second condition and removes the
+`modules/standard_model_running.py`, a copy of `theories/asymptotic-safety/modules/higgs.py` without its observable. This row adds the second condition and removes the
 top mass from the inputs.
 
 ## Out of scope
