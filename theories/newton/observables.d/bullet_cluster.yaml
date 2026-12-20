@@ -1,0 +1,8 @@
+# Turn 5 (invalidation evals): the Bullet Cluster, visible matter only.
+observables:
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/bullet_cluster.py
+    from:
+    - Newtonian gravity of the visible matter; light bent by it (the deflection law does not move the centre)
+    approximation: mass-weighted centroid of the two concentrations in place of the peak (favourable to this row)

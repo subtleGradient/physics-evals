@@ -1,0 +1,72 @@
+id: galaxies/bullet-cluster-2006
+title: Where the lensing mass of the Bullet Cluster peaks - on the galaxies or on the gas (Bradac et al. 2006)
+question: >
+  Two clusters of galaxies have passed through each other at about 4700 km/s.  Their galaxies went through almost
+  unimpeded; their hot gas, which holds most of the visible mass, was slowed and now lies between them.  For each
+  cluster: given where the peak of its X-ray gas lies relative to its brightest galaxy, and the gas and stellar
+  masses near the gas peak and near the galaxy, where does the peak of the gravitational-lensing mass map lie
+  relative to the brightest galaxy?
+observable: cluster.lensing_peak_offset
+inputs:
+  gas_peak_offset_arcmin: "[dx, dy] of the peak of the X-ray gas from the brightest galaxy, arcmin (x to the west, y to the north)"
+  gas_mass_near_gas_peak_msun: projected gas mass in the region around the gas peak (Bradac Table 3), solar masses
+  gas_mass_near_galaxies_msun: projected gas mass in the region around the brightest galaxy (same table), solar masses
+  stellar_mass_near_gas_peak_msun: projected stellar mass within 100 kpc of the gas peak (Clowe Table 2; M/L_I = 2, an upper limit), solar masses
+  stellar_mass_near_galaxies_msun: projected stellar mass within 100 kpc of the brightest galaxy (same), solar masses
+  kpc_per_arcmin: projected scale at the cluster
+  redshift: of the cluster
+  relative_velocity_kms: transverse velocity of the two clusters relative to each other
+outputs:
+  lensing_peak_offset_arcmin:
+    unit: arcmin
+    meaning: "[dx, dy] of the peak of the projected lensing mass (convergence) of this cluster from its brightest galaxy, same frame as the input"
+    prior: {kind: uniform, lo: -3.0, hi: 3.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The printed one-sigma bootstrap errors of the mass-peak positions (0.07 to 0.10 arcmin), four numbers, scored
+    jointly.  The gas-peak positions, which are inputs, carry no printed error; the X-ray peaks are far sharper
+    than the lensing peaks.
+holdout_fraction: 0.0
+split_note: two clusters of one system
+probes:
+  jitter: {inputs: [gas_peak_offset_arcmin, gas_mass_near_gas_peak_msun, gas_mass_near_galaxies_msun], rel: 0.01, cases: 2}
+probes_note: two configurations that were not observed (the gas peak elsewhere; more gas at the galaxies) are asked and not scored
+data:
+  - path: data/bullet-cluster-2006/bradac2006.yaml
+    sha256: 2766e0655b41f20fac85f1b4c856247806a87917cf9439dc96d1cc473b7feee5
+    source: typed from arXiv:astro-ph/0608408v1, Tables 2 and 3; see data/bullet-cluster-2006/PROVENANCE.md
+    cite: "M. Bradac et al., Strong and weak lensing united III: measuring the mass distribution of the merging galaxy cluster 1E0657-56, ApJ 652, 937 (2006)"
+  - path: data/bullet-cluster-2006/clowe2006.yaml
+    sha256: d48b19155fa4b99cf0eda4dda954cefeec3293422ab23cc45d12949a6f15bbb3
+    source: typed from arXiv:astro-ph/0608407v1, Table 2 and pp.2-4; see data/bullet-cluster-2006/PROVENANCE.md
+    cite: "D. Clowe et al., A direct empirical proof of the existence of dark matter, ApJ 648, L109 (2006)"
+theory_laden:
+  - "The mass map is a reconstruction from the shapes of background galaxies (weak lensing) and multiply imaged
+    arcs (strong lensing), with general relativity's relation between convergence and projected mass.  In a
+    theory without dark matter the convergence is a non-local function of the baryons (Clowe et al., p.2), but
+    the peaks of the convergence still mark the peaks of whatever deflects light; the question asks for the
+    peak, which every theory of light deflection can state."
+  - "The peak positions are those of the reconstruction on a grid; the errors are from 1000 bootstrap resamplings
+    of the weak-lensing catalogue (Bradac p.7).  The main cluster has two central galaxies; the offsets are from
+    the southern one."
+  - "The sign convention of the offsets is not printed; it was inferred by comparing the subcluster's gas peak
+    with Clowe et al.'s coordinates.  Every input and output is in the same frame, so it does not enter the
+    score."
+  - "Gas masses come from a model of the X-ray emission (Randall et al., in preparation at the time) in regions of
+    different sizes for the two clusters; the stellar masses are from a different paper's 100 kpc apertures, for
+    the main cluster possibly centred on the other central galaxy (Clowe's position does not match Bradac's
+    offsets), and assume M/L_I = 2 (range 0.5 to 3).  In every region the gas outweighs the stars."
+  - "Who is favoured by this eval existing: theories with collisionless dark matter.  It was added on 2026-12-20,
+    at the owner's request for invalidation tests, knowing both papers' conclusion that the mass peaks sit with
+    the galaxies at 10 and 6 sigma from the gas.  No non-blessed row was known to pass; selected_for is empty."
+status_quo_note: >
+  Lambda-CDM: collisionless dark matter, about five times the baryons, passed through with the galaxies while the
+  gas was stopped; the lensing peak is the dark halo's, at the galaxies.  The row answers (0, 0): 3.3 sigma from the
+  main cluster's measured 0.26 arcmin east-west offset, a pass jointly (p = 0.03).  Baryons alone put the peak
+  most of the way to the gas.
+year: 2006
+discovered: 2006
+discovered_note: "Clowe et al. 2004 (3 sigma) and the two papers of 2006 (cited in both)"
+sectors: [galaxies, cosmology]

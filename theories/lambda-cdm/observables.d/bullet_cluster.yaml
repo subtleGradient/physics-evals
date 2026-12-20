@@ -1,0 +1,10 @@
+# Turn 5 (invalidation evals): the Bullet Cluster.
+observables:
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/bullet_cluster.py
+    from:
+    - cold dark matter is collisionless and dominates cluster mass; gas is collisional
+    - a cold-dark-matter halo has a projected cusp, so its centre is the maximum of the convergence
+    approximation: halo centred on the brightest galaxy; no subhaloes; reconstruction resolution ignored
+    note: (0, 0) for every input

@@ -1,0 +1,24 @@
+# The Bullet Cluster 1E0657-56: positions of the peaks of the strong+weak lensing mass map and of the X-ray gas,
+# and gas masses near each.  Typed from the text layer of arXiv:astro-ph/0608408v1 (Bradac, Clowe, Gonzalez,
+# Marshall, Forman, Jones, Markevitch, Randall, Schrabback and Zaritsky, ApJ 652, 937 (2006)), PDF sha256
+# 9d51174e7868ba9b2bf45721ad6ed678316aea45e6ce3cf50afea09cc47bb760, fetched from
+# https://arxiv.org/pdf/astro-ph/0608408 on 2026-12-20.  Page numbers are those of the PDF.
+kpc_per_arcmin: {value: 260, where: "p.6: '1 arcmin = 260 kpc at the cluster redshift'"}
+table2:
+  where: "p.8, Table 2: 'Offsets (with 1-sigma errorbars) of the mass peaks and gas peaks from the corresponding southern cD of the main and BCG of the subcluster', Delta x and Delta y in arcmin"
+  sign_convention: "not printed.  The subcluster's gas peak is 0.73 arcmin east of its BCG in Clowe et al. 2006 Table 2 and has Delta x = -0.73 here, so x increases to the west (ours); y is taken to increase to the north.  All offsets are given to a theory in the same frame, so the convention does not enter the score."
+  main: {mass_peak: {dx: [0.26, 0.08], dy: [-0.01, 0.09]}, gas_peak: {dx: 1.06, dy: 0.84}}
+  sub:  {mass_peak: {dx: [-0.05, 0.10], dy: [0.00, 0.07]}, gas_peak: {dx: -0.73, dy: 0.10}}
+  significance: "p.7: 'The 1-sigma error bars are a factor of 10 and 6 smaller than the offsets for the main and subcluster respectively' (of the mass peaks from the gas peaks)"
+table3:
+  where: "p.10, Table 3: gas mass and total (lensing) mass in elliptical regions centred on the gas peaks and on the southern cD / BCG, 1e13 Msun.  The region size of the main gas-peak row is not legible in the text layer; the main cD row reads '125 (0.47) x 250 (0.59)' and both subcluster rows '80 (0.31) x 80 (0.31)' kpc (arcmin)."
+  rows:
+    - {region: main gas peak, m_gas: [2.0, 0.2], m_total: [10.8, 0.6], gas_fraction: [0.19, 0.03]}
+    - {region: main southern cD, m_gas: [1.4, 0.1], m_total: [16.3, 0.9], gas_fraction: [0.09, 0.01]}
+    - {region: sub gas peak, m_gas: [0.42, 0.04], m_total: [2.1, 0.2], gas_fraction: [0.20, 0.06]}
+    - {region: sub BCG, m_gas: [0.18, 0.02], m_total: [4.3, 0.2], gas_fraction: [0.04, 0.01]}
+    - {region: ACS field, m_gas: [13, 1], m_total: [91, 10], gas_fraction: [0.14, 0.03]}
+enclosed_mass_250kpc_1e14_msun:
+  where: "p.6: 'Mmain(< 250 kpc) = (2.8 +- 0.2) x 10^14 Msun, while the sub cluster has Msub(< 250 kpc) = (2.3 +- 0.2) x 10^14 Msun'"
+  main: [2.8, 0.2]
+  sub: [2.3, 0.2]
