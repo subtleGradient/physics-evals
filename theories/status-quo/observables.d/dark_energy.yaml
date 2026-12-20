@@ -1,7 +1,0 @@
-# Additive fragment (th-qg, session 3): the status quo declines cosmology/dark-energy-density and says why.
-observables:
-  cosmo.dark_energy_density:
-    status: derived
-    module: modules/dark_energy.py
-    note: >
-      out of scope: the cosmological constant is an input of general relativity, fitted to the cosmology pack (Omega_m with flatness); neither general relativity nor the Standard Model predicts its size

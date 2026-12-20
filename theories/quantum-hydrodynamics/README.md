@@ -59,7 +59,7 @@ What is honest to say about this result:
 
 Every other observable on the board is out of scope and is declared so with a reason
 (`observables.d/out_of_scope.yaml`, generated like the other parts' by
-`derivations/sync_from_status_quo.py`; see [docs/PARTS.md](../../docs/PARTS.md)).
+`derivations/sync_from_status_quo.py`; see [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md)).
 
 The same theory says that a flow which passes the speed of sound emits phonon pairs spontaneously with a
 thermal spectrum at T = ħκ/(2πk_B), κ being the flow's analogue of surface gravity (Unruh 1981). No

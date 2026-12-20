@@ -74,7 +74,7 @@ One counted cell: sound in air.
 Gravity, spacetime, and the laws of atoms, nuclei, particles and fields: the theory takes the mechanics of
 the constituents as given. A white dwarf needs its own gravity as well (row stellar-structure); the
 quantized circulation of a condensate is the row quantum-hydrodynamics. The reasons are declared per
-observable in `observables.d/out_of_scope.yaml`; the table is in [docs/PARTS.md](../../docs/PARTS.md).
+observable in `observables.d/out_of_scope.yaml`; the table is in [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md).
 
 ## Files
 

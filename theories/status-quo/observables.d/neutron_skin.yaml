@@ -1,8 +1,0 @@
-# Neutron skin: declared so that the board shows a stated reason instead of a blank.  Additive; no parameter.
-observables:
-  nucleus.neutron_skin:
-    status: derived
-    module: modules/neutron_skin.py
-    note: >
-      abstains; the nuclear module has a fitted formula for the charge radius and no neutron density.  The
-      standard calculation (a self-consistent mean field) is not implemented here.

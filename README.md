@@ -234,7 +234,7 @@ that would let the board say more are in [docs/DATA_WISHLIST.md](docs/DATA_WISHL
 | [docs/SCORING.md](docs/SCORING.md) | closeness, tension, probes, description length, eras, cross-sector evals, badges |
 | [docs/CLAIMS.md](docs/CLAIMS.md) | what each theory says about what no eval tests |
 | [docs/ENGINEERING.md](docs/ENGINEERING.md) | the engineering rows: how the libraries were installed, what each answers, the findings |
-| [docs/PARTS.md](docs/PARTS.md) | which module of the status quo belongs to which part |
+| [docs/BLESSED.md](docs/BLESSED.md) | the blessed rows (today's working theories, each its own row), their scope, what they decline, and the evals none answers |
 | [docs/PROTOCOL.md](docs/PROTOCOL.md) | the interface a theory implements |
 | [docs/WRITING_AN_EVAL.md](docs/WRITING_AN_EVAL.md), [docs/WRITING_A_THEORY.md](docs/WRITING_A_THEORY.md) | how to add either |
 | [docs/PROCESS.md](docs/PROCESS.md) | red–green–refactor and invalidation-driven development |

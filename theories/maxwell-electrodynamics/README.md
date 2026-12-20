@@ -61,4 +61,4 @@ Every pass is the status quo's calculation. The two fails are the reason the row
 status quo needs the photon, and the board now shows that. The row was first written tonight by another helper as
 "Maxwell's equations alone, as in the Treatise of 1873" with three answers; version 0.2 restates it as classical
 electrodynamics in its present-day reading and brings it under the generator shared by the other parts
-([docs/PARTS.md](../../docs/PARTS.md)).
+([docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md)).

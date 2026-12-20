@@ -38,7 +38,7 @@ the status quo's modules for them carry the dark sector's parameters:
 ## Out of scope, by pack
 
 This table covers the packs of the first two sessions. For the packs added since (quantum, electromagnetism,
-mechanics, radiation, matter, cross) the reasons are in [docs/PARTS.md](../../docs/PARTS.md), generated from the
+mechanics, radiation, matter, cross) the reasons are in [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md), generated from the
 same table as `observables.d/out_of_scope.yaml`.
 
 | pack | | reason |
@@ -72,7 +72,7 @@ with Omega_b = 5, forced by the CMB acoustic scale), and no value of H0 passed t
 
 ## Added in session 3
 
-The status quo gained modules for the historical packs. Four of their answers need nothing but general relativity's two limits and are borrowed here: Newton's law as the weak-field, slow-motion limit (the Moon test and the third law, `modules/history_mechanics.py`), and special relativity for the direction and speed of light seen by a moving observer or in a moving medium (aberration, `modules/history_em.py`; Fizeau's drag, `modules/tabletop.py`, where the refractive index is an input). Everything else in the new packs is declined with a reason: no charges, no quantum, no theory of matter; Cavendish's density of the Earth is declined because the constant of gravitation is an input. The table of modules and reasons for every part is [docs/PARTS.md](../../docs/PARTS.md).
+The status quo gained modules for the historical packs. Four of their answers need nothing but general relativity's two limits and are borrowed here: Newton's law as the weak-field, slow-motion limit (the Moon test and the third law, `modules/history_mechanics.py`), and special relativity for the direction and speed of light seen by a moving observer or in a moving medium (aberration, `modules/history_em.py`; Fizeau's drag, `modules/tabletop.py`, where the refractive index is an input). Everything else in the new packs is declined with a reason: no charges, no quantum, no theory of matter; Cavendish's density of the Earth is declined because the constant of gravitation is an input. The table of modules and reasons for every part is [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md).
 
 | eval | strict verdict (2026-12-15, about 20:05 PST, no probes) |
 |---|---|

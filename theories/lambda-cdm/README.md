@@ -44,7 +44,7 @@ status quo's. The row adds no evidence; it shows which part of the patchwork ear
 ## Out of scope, by pack
 
 This table covers the packs of the first two sessions. For the packs added since (quantum, electromagnetism,
-mechanics, radiation, matter, cross) the reasons are in [docs/PARTS.md](../../docs/PARTS.md), generated from the
+mechanics, radiation, matter, cross) the reasons are in [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md), generated from the
 same table as `observables.d/out_of_scope.yaml`.
 
 | pack | | reason |
@@ -67,7 +67,7 @@ relation and the weak-lensing acceleration relation fail strictly.
 
 ## Added in session 3
 
-What general-relativity gained (the Newtonian-limit answers of the mechanics pack, aberration and Fizeau's drag) is borrowed here too, since this row contains it. Two more modules of the status quo belong to this row: `modules/dark_energy.py`, which declines to predict the size of the cosmological constant (it is fitted), and `modules/relativistic_species.py`, which returns the number of neutrino species that the fitted cosmology carries as a parameter (a Standard-Model number, assumed by the Planck analysis; a consistency check of an input). The table of modules and reasons for every part is [docs/PARTS.md](../../docs/PARTS.md).
+What general-relativity gained (the Newtonian-limit answers of the mechanics pack, aberration and Fizeau's drag) is borrowed here too, since this row contains it. Two more modules of the status quo belong to this row: `modules/dark_energy.py`, which declines to predict the size of the cosmological constant (it is fitted), and `modules/relativistic_species.py`, which returns the number of neutrino species that the fitted cosmology carries as a parameter (a Standard-Model number, assumed by the Planck analysis; a consistency check of an input). The table of modules and reasons for every part is [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md).
 
 | eval | strict verdict (2026-12-15, about 20:05 PST, no probes) |
 |---|---|
