@@ -1,6 +1,8 @@
 name: tired-light
 version: "0.1"
 kind: historical
+tags: [superseded, domain:cosmology, era:1900-1929]
+scope: [cosmology]
 summary: >
   Tired light in a static Euclidean universe (Zwicky 1929): space does not expand, the universe looks the same
   at all times, and the redshift is a loss of photon energy in proportion to the distance travelled,

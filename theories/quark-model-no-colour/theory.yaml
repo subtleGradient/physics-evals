@@ -1,6 +1,8 @@
 name: quark-model-no-colour
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   The quark model as first proposed (Gell-Mann and Zweig, 1964): hadrons are made of
   point-like spin-1/2 quarks with charges 2/3 and -1/3, each existing in a single

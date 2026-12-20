@@ -1,14 +1,18 @@
 name: semiclassical-radiation
 version: "0.1"
 kind: historical
+scope: [quantum]
+tags: [superseded, domain:quantum, era:1930-1974]
+extends: local-hidden-variables
 summary: >
   The semiclassical theory of light: the electromagnetic field is a classical wave, only matter is
   quantized, and a detector fires with a probability proportional to the local intensity.  It was the
   working alternative to the photon until the 1970s and 1980s (it accounts for the photoelectric effect and
   for interference) and it is what a model that treats light as a wave in a medium amounts to.  It gives
   full interference in a two-path interferometer and cannot give fewer joint detections behind a beam
-  splitter than chance (alpha >= 1).  Being a local field theory, it is bound by the Bell inequalities;
-  there its answers are borrowed from local-hidden-variables.  Kept as a calibrated failure.
+  splitter than chance (alpha >= 1).  Being a local field theory (the field is the hidden variable), it is
+  one of the local realistic models and declares extends: local-hidden-variables, whose most generous local
+  answers it borrows on the Bell evals (its own would be weaker still).  Kept as a calibrated failure.
 command: [python3, main.py]
 constants: []
 parameters: []
@@ -27,6 +31,11 @@ claims:
   untested_predictions: []
   untested_note: its distinctive predictions (no antibunching; Bell inequalities obeyed) have been tested and failed
 observables:
+  interference.higher_order_term:
+    status: derived
+    module: modules/classical_wave.py
+    from: ["the detection probability is proportional to the intensity of the classical field, a square of a sum of fields"]
+    note: zero to rounding for every order (turn 5, invalidation evals)
   photon.delayed_choice_interferometer:
     status: derived
     module: modules/classical_wave.py

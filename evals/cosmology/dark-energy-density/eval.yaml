@@ -35,7 +35,7 @@ scoring:
     and may pass within its own uncertainty, and the board shows both.  A zero or negative answer is
     placed at the bottom of the scale.
 holdout_fraction: 0.0
-selected_for: [causal-sets, vacuum-zero-point-planck-cutoff, superfluid-vacuum, asymmetric-tensor, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr]
+selected_for: [causal-sets, vacuum-zero-point-planck-cutoff, superfluid-vacuum, asymmetric-tensor, asymmetric-tensor-fork]
 selected_note: >
   causal-sets, superfluid-vacuum and the zero-point row: their answers were known to the author of the eval.
   The three asymmetric-tensor rows: the collaborator's manuscripts print Lambda = 2 / R_h^2, that is

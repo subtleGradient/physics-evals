@@ -1,6 +1,8 @@
 name: independent-electron-atom
 version: "0.1"
 kind: historical
+tags: [superseded, built-here, domain:matter, era:1900-1929]
+scope: [matter]
 summary: >
   The atom as electrons that each move in the field of the bare nucleus and do not repel one another: the
   zeroth order of perturbation theory, the starting point of the first quantum-mechanical treatments of
@@ -25,7 +27,7 @@ claims:
 observables:
   gas.refractivity:
     status: derived
-    same_physics_as: status-quo
+    same_physics_as: standard-model
     module: modules/atom.py
     from: ["the Schroedinger equation for each electron in the Coulomb field of the nucleus alone (the repulsion of the electrons deleted)", "the Kramers-Heisenberg sum over p states, computed in the module", "the Lorentz-Lorenz relation"]
     approximation: the repulsion between the electrons is left out entirely; non-relativistic; infinite nuclear mass

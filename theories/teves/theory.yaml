@@ -1,6 +1,9 @@
 name: teves
 version: "0.1"
 kind: alternative
+scope: [galaxies, gravity, dynamics]
+tags: [research, domain:galaxies, domain:gravity, domain:dynamics, era:1975-today]
+extends: mond
 summary: >
   Bekenstein's tensor-vector-scalar theory (2004), the first relativistic completion of MOND, as far as
   Will's review (arXiv:1403.7377, Sect. 3.3.5) states it: gravity is the Einstein-Hilbert action of an
@@ -10,7 +13,7 @@ summary: >
   are not delayed by the scalar: the theory is excluded by GW170817.
 command: [python3, main.py]
 constants: [c, pc, GM_sun]
-borrows: [mond, ether-lorentz]
+borrows: [mond]
 parameters:
   - name: a0_m_s2
     value: 1.1e-10
@@ -139,10 +142,10 @@ observables:
     status: derived
     module: modules/lorentz.py
     from: ["Einstein-Hilbert action for the Einstein metric: tensor modes are present"]
-  lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["all matter and light couple to one physical metric; the frame of the vector field is invisible to them"]}
-  lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["all matter and light couple to one physical metric; the frame of the vector field is invisible to them"]}
-  lorentz.doppler_two_laser_resonance: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["all matter and light couple to one physical metric; the frame of the vector field is invisible to them"]}
-  lorentz.photon_time_of_flight: {status: derived, module: modules/lorentz.py, borrows: ether-lorentz, from: ["light on the null cone of the physical metric at every frequency"]}
+  lorentz.light_speed_anisotropy: {status: derived, module: modules/lorentz.py, note: "abstains: out of scope, one physical metric for all matter and light makes these special relativity's answers, not computed by TeVeS"}
+  lorentz.electron_kinetic_anisotropy: {status: derived, module: modules/lorentz.py, note: "abstains: out of scope, one physical metric for all matter and light makes these special relativity's answers, not computed by TeVeS"}
+  lorentz.doppler_two_laser_resonance: {status: derived, module: modules/lorentz.py, note: "abstains: out of scope, one physical metric for all matter and light makes these special relativity's answers, not computed by TeVeS"}
+  lorentz.photon_time_of_flight: {status: derived, module: modules/lorentz.py, note: "abstains: out of scope, one physical metric for all matter and light makes these special relativity's answers, not computed by TeVeS"}
   freefall.eotvos_parameter: {status: postulated, module: modules/lorentz.py, from: ["universal coupling of matter to the physical metric (assumed by the theory)"], note: "zero by assumption; does not respond to the eval's handle"}
 references:
   - "C. M. Will, Living Rev. Relativity 17, 4 (2014), arXiv:1403.7377, Sect. 3.3.5, Eqs. 48-55 (on this machine)"

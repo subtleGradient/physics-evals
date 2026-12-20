@@ -1,6 +1,8 @@
 name: moseley-1913
 version: "0.1"
 kind: historical
+tags: [superseded, domain:radiation, era:1900-1929]
+scope: [radiation]
 summary: >
   Moseley's law of 1913-14 for the K-alpha X-ray line, read with Bohr's theory: the frequency is
   (3/4) of the Rydberg frequency times (Z - 1)^2.  It put the elements in order of nuclear charge and

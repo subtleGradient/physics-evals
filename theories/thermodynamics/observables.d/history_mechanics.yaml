@@ -1,0 +1,15 @@
+# Copied in turn 5 from theories/status-quo/observables.d/history_mechanics.yaml, with the observables this row answers.
+observables:
+  gas.sound_speed:
+    status: derived
+    module: modules/history_mechanics.py
+    from:
+    - linearized Euler equations of an ideal gas
+    - 'compressions without heat flow (Laplace): dp/p = gamma d rho/rho'
+    - 'equipartition over three translations and two rotations of a diatomic molecule: gamma = 7/5'
+    - vibration of N2 and O2 frozen at room temperature (its quantum is many times kT)
+    note: 'sqrt(gamma p / rho) with gamma = 7/5, for the label ''air'' only.  That air is nitrogen and oxygen, two atoms
+      to a molecule, is carried by the module as knowledge of the substance; moisture, argon and the small thermal excitation
+      of vibration are neglected (each below half a per cent in the speed, by our estimate).
+
+      '

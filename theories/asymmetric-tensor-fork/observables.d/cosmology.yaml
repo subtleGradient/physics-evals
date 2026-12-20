@@ -40,7 +40,7 @@ observables:
   cosmo.time_dilation:
     status: derived
     stated: false
-    same_physics_as: status-quo
+    same_physics_as: general-relativity
     module: modules/cosmology.py
     from:
       - "kept: the redshift is the product of two clock-rate factors and a Doppler factor of a receding source, 1 + z = 1/(1 - v0/c)"
@@ -53,16 +53,13 @@ observables:
     status: postulated
     module: modules/cosmology.py
     from:
-      - "the author's vacuum term: the tension c^4/G spread over the causal area, Lambda = 2/R_h^2"
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L294-L317
+      - "#130 (2026-12-16): the comparison of Lambda = 2/R_h^2 with Planck is withdrawn, and 'a physical Lambda = 2/R_h^2 contradicts CLE's w = -1/3 (Lambda = 0) pure-lensing picture'"
+      - https://github.com/lilalittle/asymmetric-tensor/issues/130#issuecomment-7763177414
+      - "upstream/tom-fixes.tex L138"
     note: >
-      l_p^2/(4 pi K^2) with the row's own horizon K (R_h0_mpc), the same number that fixes a0 and the chronometer rate.
-      The author prints the formula and its comparison with Planck, so the eval names this row under selected_for: the
-      cell is a place to check a printed claim, not a prediction that could have failed unseen.  With the author's
-      quoted R_h = 1.37e26 m the answer would be 2.6% low; with the row's K it is 9.3% high.  The model has no
-      accelerated expansion and its Lambda falls as 1/t^2: the number compared is a vacuum pressure that does nothing in
-      the row's own expansion law.  Under the author's field equation the printed cosmological metric needs the full
-      critical density, not two thirds of it (derivations/FIELD_EQUATION.md, Result 5).
+      abstains (out of scope).  0.2 answered l_p^2/(4 pi K^2) from the printed vacuum term, 9.3% above the eval
+      (TENSION); the eval named this row in selected_for because the author printed the comparison, which he has now
+      withdrawn.
   cosmo.cmb_temperature:
     status: postulated
     module: modules/cosmology.py

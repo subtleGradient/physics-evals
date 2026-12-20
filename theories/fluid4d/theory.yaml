@@ -1,18 +1,27 @@
 name: fluid4d
-version: "0.5"
+version: "0.6"
 kind: continuum
 built_here: true
 lineage: [fluid3d-sink, fluid3d-river]
+tags: [fringe, built-here, domain:gravity, domain:dynamics, domain:mechanics, domain:lorentz, domain:cosmology, domain:galaxies, domain:quantum, era:1975-today]
+scope: [gravity, dynamics, mechanics, lorentz, cosmology, galaxies, quantum]
+scope_note: >
+  The packs the postulates claim: the medium's own field (gravity, its waves, its Newtonian limit), its lack of a
+  rest frame and its one light cone (lorentz), its expansion and the next gradient order (cosmology), its conserved
+  component and P6 (galaxies), and matter as its excitation (quantum, by P4).  Inside them the row answers only what
+  this directory computes; the rest is declared TODO with what it would need (docs/NARROWING.md).  Atoms, nuclei,
+  particles, charge and bulk matter are not claimed.
 summary: >
   The vacuum as one four-dimensional second-gradient fluid: a medium with no reference configuration whose
-  state is its internal metric.  Lovelock's theorem then gives Einstein's equations as its equations of motion
-  (the gravity cells are general relativity's, run from the status quo's code); its conserved excitation is
-  the one dark component, uniform in cosmology (flat Lambda-CDM's expansion with the same two fitted numbers)
-  and displaced toward visible matter in galaxies by a postulated response law (MOND's function with a0 tied
-  to Lambda), which inside the Galaxy's field gives the Sun a quadrupole that Cassini's ranging excludes (a
-  counted FAIL of the row's own).  It is a local classical field theory: it fails the Bell tests, and atoms, nuclei, particles,
-  electromagnetism and bulk matter are out of scope.  Version 0.5 removed every imported quantum and nuclear
-  postulate.  Built here by invalidation; see README.md and docs/KNOBS.md.
+  state is its internal metric.  By Lovelock's theorem its equations of motion are Einstein's, but this row
+  no longer runs general relativity's or Lambda-CDM's code: those cells are TODOs until the medium's own
+  solutions are written here.  What it computes itself: its conserved excitation as the one dark component,
+  displaced toward visible matter in galaxies by a postulated response law (P6, McGaugh's function with a0
+  tied to the medium's tension), which inside the Galaxy's field gives the Sun a quadrupole that Cassini's
+  ranging excludes (a counted FAIL of its own); the next gradient order (R^2, P7), which gives the primordial
+  tilt and an unobservably short Yukawa term.  A local classical field theory: its Bell and GHZ cells are
+  TODOs whose reasons state the FAIL the postulates imply.  Version 0.6 removed every borrow and retyped
+  copy of another row (docs/NARROWING.md).  Built here by invalidation; see README.md and docs/KNOBS.md.
 command: [python3, main.py]
 constants: []
 parameters: []
@@ -31,7 +40,8 @@ claims:
   entanglement_note: >
     by construction and not by conviction: P1-P7 are local classical field equations, so correlations
     between distant results can only come from the fields' common past.  The Bell and GHZ evals of this
-    board refute that, and the row is scored as failing them
+    board refute that.  Until 0.5 the row answered them with local-hidden-variables' code and failed; since
+    0.6 they are TODOs (the row has no source or detector of its own) whose reasons state that FAIL
   unseen:
     - {name: "the medium's conserved excitation, the one dark component (Omega_m fitted, less the baryon density the cosmology evals supply)", share_of_energy_budget: 0.248}
     - {name: "the medium's equilibrium tension Lambda (1 - Omega_m, fitted)", share_of_energy_budget: 0.705}
@@ -47,7 +57,7 @@ claims:
       a0 is made of Lambda and does not change with redshift, so the flat part of a rotation curve at
       z > 1 sits at (G M_bar a0)^(1/4) with today's a0.  The flat part is untested.  The peak speeds of the
       KMOS3D discs (z = 0.6 to 2.5) are no longer untested: galaxies/kmos3d-peak-speed scores them
-      (marginal PASS, chi2/dof 1.88; the status quo's halo recipe 1.43), and the rule this row wrote
+      (marginal PASS, chi2/dof 1.88; the status quo's halo recipe 1.43, run at 0.5), and the rule this row wrote
       before the numbers (derivations/11) says: with a thin disc not contradicted by 0.005 dex, with the
       survey's thick disc CONTRADICTED at z < 1.2 (+0.100 against an allowance of 0.075); the second is
       the consistent comparison.  Decided further by rotation curves that reach the flat part at z > 1,
@@ -59,13 +69,16 @@ claims:
       in clusters (literature, from memory; no cluster data on this machine).
     - >
       Tensor-to-scalar ratio of the primordial spectrum r = 0.0035 (0.0030 to 0.0042 for N = 60 to 50).
-      This is Starobinsky's prediction, not this model's own.  Decided by B-mode polarization of the
+      P7 is the R^2 term of Starobinsky's inflation, so the number is also that row's; it is computed here
+      from P7 (modules/cosmology.py).  Decided by B-mode polarization of the
       microwave background at a sensitivity of 0.001; here only an upper limit is scored.
   untested_note: >
     Apart from the first two entries the model predicts nothing that general relativity, flat Lambda-CDM's
-    expansion and MOND's law with a0 = c^2 sqrt(Lambda/3)/2 pi do not already predict.  The Yukawa term of P7
+    expansion, Starobinsky's R^2 term and MOND's law with a0 = c^2 sqrt(Lambda/3)/2 pi do not already
+    predict.  (Since 0.6 it no longer answers the general-relativity and expansion cells at all: TODOs.)  The Yukawa term of P7
     (strength 1/3, range 6e-29 m; modules/short_range.py) is not listed: it is every R^2 action's term at
     Starobinsky's scale, and no measurement could decide it (torsion balances reach 4e-5 m).
 references:
   - README.md
   - docs/KNOBS.md
+  - docs/NARROWING.md

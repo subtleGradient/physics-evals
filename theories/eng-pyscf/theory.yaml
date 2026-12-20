@@ -1,6 +1,8 @@
 name: eng-pyscf
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:atomic]
+scope: [atomic]
 summary: >
   PySCF 2.15.1 (Apache-2.0; Sun et al. 2018, 2020), the open-source quantum chemistry package used for
   electronic-structure calculations on molecules and solids, answering through an adapter.  Not a theory: an
@@ -34,7 +36,7 @@ observables:
     status: postulated
     module: modules/atoms.py
     from: ["PySCF: Hartree-Fock with the spin-free X2C Hamiltonian, then CISD (exact for two electrons in the basis); even-tempered basis built by pyscf.gto.etbs with the adapter's recipe (14s8p5d3f, exponents scaled by Z^2), not fitted to data; hartree to eV with pyscf.data.nist"]
-    same_physics_as: status-quo
+    same_physics_as: standard-model
     note: >
       Ground levels of one- and two-electron systems only.  Left out because the code does not contain them:
       nuclear motion, the Breit interaction, QED shifts, nuclear size.  No uncertainty is stated.

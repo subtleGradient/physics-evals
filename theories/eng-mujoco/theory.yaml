@@ -1,6 +1,8 @@
 name: eng-mujoco
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:gravity, domain:mechanics]
+scope: [gravity, mechanics]
 summary: >
   MuJoCo 4.1.0 (Apache-2.0; Todorov, Erez and Tassa 2012, now maintained by Google DeepMind), the physics
   engine of robotics research and reinforcement learning, answering through an adapter.  Not a theory: an

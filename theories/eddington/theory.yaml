@@ -1,6 +1,8 @@
 name: eddington
 version: "0.1"
 kind: historical
+tags: [superseded, domain:atomic, era:1900-1929]
+scope: [atomic]
 summary: >
   Eddington's "fundamental theory" of the 1930s, in which the pure numbers of physics are
   counted rather than measured: the fine-structure constant is the reciprocal of the number of

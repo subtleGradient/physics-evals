@@ -1,0 +1,26 @@
+# Higher-order (multi-path) interference in a five-path optical interferometer.  Typed from the text layer of
+# arXiv:1508.03253v3 (Kauten, Keil, Kaufmann, Pressl, Brukner and Weihs, New J. Phys. 19, 033017 (2017)),
+# PDF sha256 e7f0fa311ed872bac4dedc3f7f9171a9fa5cdee8f7a4a117a3e2556734f2e92e, fetched from
+# https://arxiv.org/pdf/1508.03253v3 on 2026-12-20.  Page numbers are those of the PDF.
+definition:
+  where: "p.1-2, Eqs. (3)-(5): epsilon_3 = p_ABC - p_AB - p_AC - p_BC + p_A + p_B + p_C - p_0 (p: detected flux with the named paths open), kappa_3 = epsilon_3 / delta_3 with delta_3 = |I_AB| + |I_AC| + |I_BC| (the sum of the pairwise interference terms); kappa_4, kappa_5 the analogous fourth- and fifth-path terms; averages <kappa> = <epsilon>/<delta> over all path combinations of the five-path interferometer"
+wavelength_nm: {value: 808, where: "p.2-3: 'a continuous-wave single frequency laser at 808 nm'; 'Photon pairs at 808nm are produced'"}
+number_of_paths: {value: 5, where: "title; p.2"}
+regimes:
+  classical: {source: "continuous-wave laser, power-stabilized to 1 mW", photon_statistics: coherent, scale: 1.0e-5,
+              where: "p.3: classical regime with the laser"}
+  semiclassical: {source: "unheralded photons of one arm of a pair source (type-II SPDC in ppKTP, 404 nm pump)", photon_statistics: thermal, scale: 1.0e-4,
+                  where: "p.3: 'free running, where all photons transmitted ... (exhibiting a thermal photon number distribution) in the semi-classical regime'"}
+  quantum: {source: "heralded single photons from the same pair source", photon_statistics: sub-Poissonian, scale: 1.0e-3,
+            where: "p.3: 'conditioned, where only photons are counted if there is a heralding photon (producing a sub-Poissonian distribution) in the quantum regime'"}
+table1_raw:
+  where: "p.3, Table I: mean measured higher-order interferences <kappa_3>, <kappa_4>, <kappa_5> and standard errors, in units of the regime's scale; not scored (biased by detector nonlinearity)"
+  classical: [[9.7, 0.1], [2.7, 0.2], [0.3, 0.3]]
+  semiclassical: [[-9.9, 1.8], [-5.1, 2.1], [-3.8, 3.9]]
+  quantum: [[-1.1, 1.6], [0.3, 1.8], [-2.6, 2.9]]
+table2_corrected:
+  where: "p.4, Table II: kappa-tilde = <kappa> - kappa_th, 'the nonlinearity-corrected higher-order interference for all measurement regimes', in units of the regime's scale; scored"
+  classical: [[0.0, 3.1], [4.3, 4.4], [4.2, 5.1]]
+  semiclassical: [[1.3, 1.8], [-1.6, 2.1], [-3.8, 4.0]]
+  quantum: [[0.0, 1.6], [0.6, 1.8], [-2.7, 2.9]]
+nmr_previous_bound: {value: [0.001, 0.003], where: "p.2: 'The NMR experiment provided the hitherto tightest constraint with kappa_3 = 0.001 +- 0.003'"}

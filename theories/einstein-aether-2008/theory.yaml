@@ -1,16 +1,20 @@
 name: einstein-aether-2008
 version: "0.1"
 kind: alternative
+scope: [dynamics]
+tags: [research, domain:dynamics, era:1975-today]
+extends: einstein-aether
 summary: >
   Einstein-aether theory at couplings that its 2008 status report (Jacobson, arXiv:0801.1547) called
   viable: c+ = c1 + c3 = 0.01 and c- = c1 - c3 = 0.003, with c2 and c4 fixed by the two conditions that
   remove the preferred-frame effects.  All mode speeds are at or above the speed of light, all energies
   positive, the post-Newtonian limit is that of general relativity, and the couplings are small enough
-  for the binary pulsars.  It is on the board to show what one later measurement did to it: the tensor
+  for the binary pulsars (which are nevertheless out of scope: the sources do not print the aether's
+  corrections to general relativity's formulas).  It is on the board to show what one later measurement did to it: the tensor
   waves travel half a percent faster than light.  The implementation is borrowed whole from
   theories/einstein-aether; only the couplings differ.
 command: [python3, main.py]
-borrows: [einstein-aether, status-quo]
+borrows: [einstein-aether]
 constants: [c, day, julian_year]
 parameters:
   - name: c1
@@ -43,13 +47,13 @@ observables:
   binary.orbital_decay:
     status: postulated
     module: main.py
-    borrows: [einstein-aether, status-quo]
+    borrows: [einstein-aether]
     from: ["quadrupole power (G_N A[c_i]/5)(d^3Q/dt^3)^2 with A -> 1 as c_i -> 0 (Jacobson 2008, Sec. 6.1); A and the neutron-star sensitivities are not printed in a source on this machine"]
     note: the general-relativistic value with a stated uncertainty of relative size max|c_i|
   binary.post_keplerian:
     status: derived
     module: main.py
-    borrows: [einstein-aether, status-quo]
+    borrows: [einstein-aether]
     from: ["beta = gamma = 1 for any c_i (Jacobson 2008, Sec. 2)"]
     note: the general-relativistic first-order values; corrections of the order of the couplings stated as sigma
   freefall.self_gravity:

@@ -23,7 +23,7 @@ Matter is one pressureless component.  Baryons enter only through the sound spee
 photon-baryon plasma (Omega_b h^2 is a declared measured number; where an eval supplies it, the
 input is used); photons are a black body at T_cmb, neutrinos massless with N_eff species.  The
 early elastic term is in E(z), so it enters the sound horizon like extra radiation.  The sound
-horizon has the same truncation as theories/status-quo states (recombination history taken as
+horizon has the same truncation as theories/lambda-cdm states (recombination history taken as
 given: z_* and z_drag are inputs), good to about one part in a thousand.
 
 Only the background is implemented.  The paper has no perturbation theory.

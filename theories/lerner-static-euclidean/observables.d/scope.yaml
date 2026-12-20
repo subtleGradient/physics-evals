@@ -108,6 +108,12 @@ observables:
     note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
       law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
       or quantum theory'
+  casimir.force_coefficient:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
+      law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
+      or quantum theory'
   cathode_rays.mass_to_charge:
     status: derived
     module: modules/scope.py
@@ -120,6 +126,17 @@ observables:
     note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
       law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
       or quantum theory'
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
+      law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
+      or quantum theory'
+  cmb.acoustic_peak_height_ratios:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
+      law, ''not a physical model'' (arXiv:1405.0275, p.3); it has no early universe'
   cmb.monopole_spectrum:
     status: derived
     module: modules/scope.py
@@ -192,6 +209,12 @@ observables:
       law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
       or quantum theory'
   contact.charge_sign:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
+      law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
+      or quantum theory'
+  contextuality.square_product:
     status: derived
     module: modules/scope.py
     note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
@@ -369,6 +392,12 @@ observables:
     note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
       law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
       or quantum theory'
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
+      law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
+      or quantum theory'
   gw.speed:
     status: derived
     module: modules/scope.py
@@ -400,6 +429,18 @@ observables:
       law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
       or quantum theory'
   hall.plateau_resistance_difference:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
+      law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
+      or quantum theory'
+  interference.higher_order_term:
+    status: derived
+    module: modules/scope.py
+    note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming
+      law, ''not a physical model'' (arXiv:1405.0275, p.3); it states nothing about gravity, matter, light in the laboratory
+      or quantum theory'
+  interference.talbot_lau_relative_contrast:
     status: derived
     module: modules/scope.py
     note: 'out of scope: the static Euclidean hypothesis of Lerner, Falomo and Scarpa is a distance-redshift law and a dimming

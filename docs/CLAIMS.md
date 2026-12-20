@@ -30,13 +30,13 @@ The blocks are declarations, not scores.  No eval reads them and no verdict depe
 
 ## How the shares are computed
 
-For flat Lambda-CDM as the status quo fits it: dark energy = 1 - Omega_m, cold dark matter = Omega_m - Omega_b,
+For flat Lambda-CDM as the row lambda-cdm fits it: dark energy = 1 - Omega_m, cold dark matter = Omega_m - Omega_b,
 with Omega_b = omega_b_h2 / h^2.  Omega_m and H0 are the row's fitted parameters
-(theories/status-quo/observables.d/_shared.yaml); omega_b_h2 is the baryon density that the evals
+(theories/lambda-cdm/observables.d/_shared.yaml); omega_b_h2 is the baryon density that the evals
 cosmology/planck2018-acoustic-scale and cosmology/desi-dr2-bao-absolute supply as an input
 (data/planck-2018/cmb_summary.yaml).  Radiation, below 0.1%, is neglected.  Rows that borrow that background
 (string-theory, loop-quantum-gravity, asymptotic-safety and others) carry the same two shares, flagged as
-borrowed: their cosmology answers need the dark sector as much as the status quo's do.  Rows with their own
+borrowed: their cosmology answers need the dark sector as much as lambda-cdm's do.  Rows with their own
 background (chaplygin-gas, w0wa-cdm, eds, rh-ct) use their own fitted H0 and parameters in the same formulas,
 so small differences between them reflect the fitted H0, not a different claim.
 
@@ -47,12 +47,7 @@ share was typed into the manifest, and the manifest must be corrected.
 
 | row | shares typed in the manifest | recomputed from its parameters | |
 |---|---|---|---|
-| status-quo | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
 | lambda-cdm | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
-| string-theory | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
-| loop-quantum-gravity | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
-| lqg-linear-dispersion | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
-| asymptotic-safety | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
 | superfluid-dark-matter | 0.705, 0.248 | 0.7050, 0.2478 | agrees |
 | w0wa-cdm | 0.703, 0.249 | 0.7030, 0.2494 | agrees |
 | swampland-quintessence | 0.716, 0.236 | 0.7160, 0.2360 | agrees |
@@ -63,16 +58,16 @@ share was typed into the manifest, and the manifest must be corrected.
 
 ## Tallies
 
-- 152 rows declare claims; 3 do not (asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables).
-- No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-isotropic, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
+- 150 rows declare claims; 2 do not (asymmetric-tensor, asymmetric-tensor-tables).
+- No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
   frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
   here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
   asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.
-- Faster than light: allowed 19, forbidden 70, unspecified 63.
+- Faster than light: allowed 19, forbidden 68, unspecified 63.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newton-emission-refraction, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, large-extra-dimensions-add-1998, eng-pymunk.
-- Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
-- A stated unseen share of the energy budget, largest first: strained-spacetime 95.8%, rh-ct 95.6%, superfluid-dark-matter 95.3%, string-theory 95.3%, status-quo 95.3%, lqg-linear-dispersion 95.3%, loop-quantum-gravity 95.3%, lambda-cdm 95.3%, fluid4d 95.3%, asymptotic-safety 95.3%, w0wa-cdm 95.2%, swampland-quintessence 95.2%, chaplygin-gas 95.2%, eng-astropy 95.0%, eds 89.8%, asymmetric-tensor-fork 67.0%, superfluid-vacuum 50.0%, causal-sets 33.0%, einstein-cartan 0.0%.
+- Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
+- A stated unseen share of the energy budget, largest first: strained-spacetime 95.8%, rh-ct 95.6%, superfluid-dark-matter 95.3%, lambda-cdm 95.3%, fluid4d 95.3%, w0wa-cdm 95.2%, swampland-quintessence 95.2%, chaplygin-gas 95.2%, eng-astropy 95.0%, eds 89.8%, superfluid-vacuum 50.0%, causal-sets 33.0%, einstein-cartan 0.0%.
 - Zero (an empty unseen list and no 'energy_budget: not addressed'): general-relativity, conformal-gravity, dark-matter-emulator, mond, mond-simple-mu, milne, newton.
   For a row that answers questions about galaxies or the universe (newton, mond, milne, general-relativity) the zero
   is a claim: it invokes nothing unseen there.  For a row about atoms, heat or a laboratory engine it only means
@@ -85,21 +80,17 @@ every other block is its row author's.
 
 | theory | kind | faster than light | space+time | entanglement | unseen share | unseen ingredients | untested predictions |
 |---|---|---|---|---|---|---|---|
-| [status-quo](#status-quo) † | status-quo | forbidden | 3+1 | real | 95.3% | 4 | 4 |
-| [general-relativity](#general-relativity) | status-quo-part | forbidden | 3+1 | unspecified | 0.0% | 0 | 3 |
-| [lambda-cdm](#lambda-cdm) | status-quo-part | forbidden | 3+1 | unspecified | 95.3% | 2 | 3 |
-| [maxwell-electrodynamics](#maxwell-electrodynamics) | status-quo-part | forbidden | 3+1 | unspecified | no share stated | 1 | 0 |
-| [quantum-hydrodynamics](#quantum-hydrodynamics) | status-quo-part | unspecified | 3+1 | real | no share stated | 1 | 1 |
-| [quantum-theory](#quantum-theory) | status-quo-part | forbidden | 3+1 | real | no share stated | 1 | 2 |
-| [relativistic-light-quanta](#relativistic-light-quanta) | status-quo-part | forbidden | 3+1 | unspecified | not addressed | 0 | 0 |
-| [sm-hvp-dispersive-2020](#sm-hvp-dispersive-2020) | status-quo-part | forbidden | 3+1 | real | no share stated | 1 | 1 |
-| [sm-hvp-lattice-2025](#sm-hvp-lattice-2025) | status-quo-part | forbidden | 3+1 | real | no share stated | 1 | 2 |
-| [standard-model](#standard-model) | status-quo-part | forbidden | 3+1 | real | no share stated | 2 | 3 |
-| [stellar-structure](#stellar-structure) | status-quo-part | unspecified | 3+1 | unspecified | no share stated | 1 | 2 |
-| [strong-phenomenology](#strong-phenomenology) | status-quo-part | unspecified | 3+1 | unspecified | not addressed | 0 | 2 |
-| [thermodynamics](#thermodynamics) | status-quo-part | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
+| [general-relativity](#general-relativity) | established | forbidden | 3+1 | unspecified | 0.0% | 0 | 3 |
+| [lambda-cdm](#lambda-cdm) | established | forbidden | 3+1 | unspecified | 95.3% | 2 | 3 |
+| [quantum-hydrodynamics](#quantum-hydrodynamics) | established | unspecified | 3+1 | real | no share stated | 1 | 1 |
+| [quantum-theory](#quantum-theory) | established | forbidden | 3+1 | real | no share stated | 1 | 2 |
+| [sm-hvp-lattice-2025](#sm-hvp-lattice-2025) | established | forbidden | 3+1 | real | no share stated | 1 | 2 |
+| [standard-model](#standard-model) | established | forbidden | 3+1 | real | no share stated | 2 | 3 |
+| [stellar-structure](#stellar-structure) | established | unspecified | 3+1 | unspecified | no share stated | 1 | 2 |
+| [strong-phenomenology](#strong-phenomenology) | established | unspecified | 3+1 | unspecified | not addressed | 0 | 2 |
+| [thermodynamics](#thermodynamics) | established | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [aest](#aest) | alternative | forbidden | 3+1 | unspecified | no share stated | 3 | 5 |
-| [asymptotic-safety](#asymptotic-safety) † | alternative | forbidden | 3+1 | real | 95.3% | 3 | 2 |
+| [asymptotic-safety](#asymptotic-safety) † | alternative | forbidden | 3+1 | real | no share stated | 1 | 2 |
 | [brans-dicke](#brans-dicke) † | alternative | forbidden | 3+1 | unspecified | no share stated | 1 | 2 |
 | [causal-dynamical-triangulations](#causal-dynamical-triangulations) | alternative | unspecified | 3+1 | unspecified | no share stated | 2 | 2 |
 | [causal-sets](#causal-sets) | alternative | forbidden | 3+1 | real | 33.0% | 2 | 3 |
@@ -119,7 +110,7 @@ every other block is its row author's.
 | [hydrino-gutcp](#hydrino-gutcp) | alternative | forbidden | 3+1 | denied | no share stated | 1 | 2 |
 | [koide](#koide) † | alternative | unspecified | 3+1 | unspecified | not addressed | 0 | 1 |
 | [lerner-static-euclidean](#lerner-static-euclidean) | alternative | unspecified | 3+1 | unspecified | no share stated | 1 | 3 |
-| [loop-quantum-gravity](#loop-quantum-gravity) † | alternative | forbidden | 3+1 | real | 95.3% | 3 | 2 |
+| [loop-quantum-gravity](#loop-quantum-gravity) † | alternative | forbidden | 3+1 | real | no share stated | 2 | 2 |
 | [mog-stvg](#mog-stvg) | alternative | forbidden | 3+1 | unspecified | no share stated | 2 | 3 |
 | [mond](#mond) † | alternative | unspecified | 3+1 | unspecified | 0.0% | 0 | 2 |
 | [mond-simple-mu](#mond-simple-mu) † | alternative | unspecified | 3+1 | unspecified | 0.0% | 0 | 0 |
@@ -129,7 +120,7 @@ every other block is its row author's.
 | [regge-simple-pole](#regge-simple-pole) † | alternative | forbidden | 3+1 | unspecified | no share stated | 1 | 1 |
 | [rh-ct](#rh-ct) † | alternative | forbidden | 3+1 | unspecified | 95.6% | 1 | 0 |
 | [starobinsky-inflation](#starobinsky-inflation) † | alternative | forbidden | 3+1 | real | no share stated | 1 | 1 |
-| [string-theory](#string-theory) † | alternative | forbidden | 9+1 | real | 95.3% | 5 | 3 |
+| [string-theory](#string-theory) † | alternative | forbidden | 9+1 | real | no share stated | 5 | 3 |
 | [superdeterminism](#superdeterminism) | alternative | forbidden | 3+1 | denied | no share stated | 1 | 1 |
 | [susy-gut](#susy-gut) † | alternative | forbidden | 3+1 | real | no share stated | 5 | 2 |
 | [susy-mssm](#susy-mssm) † | alternative | forbidden | 3+1 | real | no share stated | 4 | 2 |
@@ -139,8 +130,7 @@ every other block is its row author's.
 | [tribimaximal-mixing](#tribimaximal-mixing) † | alternative | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [w0wa-cdm](#w0wa-cdm) † | alternative | forbidden | 3+1 | unspecified | 95.2% | 2 | 1 |
 | [wolfram-model](#wolfram-model) | alternative | forbidden | 3+1 | real | no share stated | 2 | 3 |
-| [asymmetric-tensor-fork](#asymmetric-tensor-fork) | continuum | forbidden | 3+1 | denied | 67.0% | 3 | 8 |
-| [asymmetric-tensor-fork-plus-gr](#asymmetric-tensor-fork-plus-gr) | continuum | forbidden | 3+1 | denied | no share stated | 2 | 1 |
+| [asymmetric-tensor-fork](#asymmetric-tensor-fork) | continuum | forbidden | 3+1 | denied | no share stated | 3 | 8 |
 | [chaplygin-gas](#chaplygin-gas) † | continuum | forbidden | 3+1 | unspecified | 95.2% | 1 | 1 |
 | [cosmic-fabric](#cosmic-fabric) | continuum | forbidden | 4+1 | unspecified | no share stated | 2 | 3 |
 | [fluid3d-river](#fluid3d-river) † | continuum | forbidden | 3+1 | unspecified | no share stated | 1 | 0 |
@@ -185,8 +175,9 @@ every other block is its row author's.
 | [light-corpuscles](#light-corpuscles) | historical | unspecified | 3+1 | denied | not addressed | 0 | 0 |
 | [local-hidden-variables](#local-hidden-variables) | historical | forbidden | 3+1 | denied | no share stated | 1 | 0 |
 | [lorentz-normal-zeeman](#lorentz-normal-zeeman) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
-| [lqg-linear-dispersion](#lqg-linear-dispersion) † | historical | unspecified | 3+1 | real | 95.3% | 3 | 1 |
+| [lqg-linear-dispersion](#lqg-linear-dispersion) † | historical | unspecified | 3+1 | real | no share stated | 1 | 1 |
 | [lyttleton-bondi-1959](#lyttleton-bondi-1959) | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 1 |
+| [maxwell-electrodynamics](#maxwell-electrodynamics) | historical | forbidden | 3+1 | unspecified | no share stated | 1 | 0 |
 | [milne](#milne) † | historical | forbidden | 3+1 | unspecified | 0.0% | 0 | 0 |
 | [mit-bag-model](#mit-bag-model) | historical | forbidden | 3+1 | unspecified | no share stated | 2 | 1 |
 | [moseley-1913](#moseley-1913) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
@@ -204,9 +195,11 @@ every other block is its row author's.
 | [quantum-mechanics](#quantum-mechanics) † | historical | unspecified | 3+1 | real | no share stated | 1 | 1 |
 | [quark-model-no-colour](#quark-model-no-colour) † | historical | unspecified | 3+1 | unspecified | no share stated | 1 | 0 |
 | [rayleigh-jeans](#rayleigh-jeans) | historical | forbidden | 3+1 | unspecified | not addressed | 0 | 0 |
+| [relativistic-light-quanta](#relativistic-light-quanta) | historical | forbidden | 3+1 | unspecified | not addressed | 0 | 0 |
 | [rydberg-1890](#rydberg-1890) | historical | unspecified | 3+1 | unspecified | not addressed | 0 | 0 |
 | [scalar-gluon-model](#scalar-gluon-model) | historical | forbidden | 3+1 | real | no share stated | 1 | 0 |
 | [semiclassical-radiation](#semiclassical-radiation) | historical | forbidden | 3+1 | denied | not addressed | 0 | 0 |
+| [sm-hvp-dispersive-2020](#sm-hvp-dispersive-2020) | historical | forbidden | 3+1 | real | no share stated | 1 | 1 |
 | [sm-lowest-order](#sm-lowest-order) † | historical | forbidden | 3+1 | real | no share stated | 2 | 0 |
 | [sm-massless-neutrinos](#sm-massless-neutrinos) † | historical | forbidden | 3+1 | real | no share stated | 2 | 1 |
 | [sommerfeld-1916](#sommerfeld-1916) | historical | forbidden | 3+1 | unspecified | not addressed | 0 | 0 |
@@ -240,36 +233,15 @@ every other block is its row author's.
 
 ## Row by row
 
-### status-quo
-
-Kind: status-quo. Block written by claims-existing (session 3).
-
-- Faster than light: **forbidden**. Nothing leaves the light cone; fields at spacelike separation commute; the recession of distant galaxies faster than c is not a signal.
-- Dimensions: **3 of space, 1 of time**.
-- Entanglement: **real**.
-- Unseen (95.3%):
-  - dark energy: a cosmological constant: **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected))
-  - cold dark matter: a pressureless component that neither emits nor absorbs light: **24.8%** (Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml))
-  - quarks and gluons: never observed free, only inside hadrons and as jets
-  - the constant Higgs field that fills empty space and gives the masses
-  - Note: The two shares add up to 0.953 of the energy budget: that much of the universe is, in the consensus, something posited and not seen. Dark halos (one per galaxy) are part of the cold dark matter.
-- Unexplained: The values of its fitted numbers, the cosmological constant among them; the disagreement between its fitted H0 and the Cepheid distance ladder (declared in its parameters); quantum gravity.
-- Untested predictions:
-  - The dark energy density is the same at every epoch (w = -1 exactly): decided by baryon acoustic oscillations and supernovae to z = 2 at the per-cent level (the DESI evals of this board are the start of it).
-  - Dark matter clumps exist with no stars in them, down to masses far below a dwarf galaxy: decided by flux-ratio anomalies of lensed quasars and gaps in stellar streams.
-  - A black hole is described by mass and spin alone: decided by two or more ringdown tones of one merger measured to a few per cent.
-  - The Higgs boson couples to itself with the strength fixed by its mass and the Fermi constant: decided by the rate of Higgs-pair production.
-- Source: Our reading of the working consensus (general relativity, flat Lambda-CDM, the Standard Model); the two shares are computed from this row's own fitted parameters, not recalled.
-
 ### general-relativity
 
-Kind: status-quo-part.
+Kind: established.
 
 - Faster than light: **forbidden**. Locally nothing leaves the light cone. The field equations themselves admit solutions with closed timelike curves when the matter is chosen freely; with ordinary matter none is known to form.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**. A classical theory; it makes no statement.
 - Unseen: nothing (0.0%).
-  - Note: Taken alone, with the visible matter only, the row declines the galaxy and cosmology packs; the dark sector that the status quo adds there is declared by the row lambda-cdm.
+  - Note: Taken alone, with the visible matter only, the row declines the galaxy and cosmology packs; the dark sector that the consensus adds there is declared by the row lambda-cdm.
 - Untested predictions:
   - A black hole is described by mass and spin alone (no hair): decided by two or more ringdown tones of one merger measured to a few per cent (next-generation gravitational-wave detectors).
   - The displacement left behind by a burst of gravitational waves (memory): decided by stacking many mergers in the present detectors or by one loud event in the next ones.
@@ -278,35 +250,23 @@ Kind: status-quo-part.
 
 ### lambda-cdm
 
-Kind: status-quo-part.
+Kind: established.
 
 - Faster than light: **forbidden**. As in general relativity; the recession of distant galaxies faster than c is not a signal.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**. A classical theory; it makes no statement.
 - Unseen (95.3%):
-  - dark energy: a cosmological constant: **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as fitted by this row (observables.d/borrowed.yaml))
-  - cold dark matter: a pressureless component that neither emits nor absorbs light: **24.8%** (Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2 at this row's H0 = 68.85; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml), not a parameter of this row. The same computation as in theories/status-quo; docs/session3/claims_table.py recomputes it)
+  - dark energy: a cosmological constant: **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as fitted by this row (observables.d/_shared.yaml))
+  - cold dark matter: a pressureless component that neither emits nor absorbs light: **24.8%** (Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2 at this row's H0 = 68.85; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml), not a parameter of this row. docs/session3/claims_table.py recomputes it)
 - Untested predictions:
   - The dark energy density is the same at every epoch (w = -1 exactly): decided by baryon acoustic oscillations and supernovae to z = 2 at the per-cent level (the DESI evals of this board are the start of it).
   - Dark matter clumps exist with no stars in them, down to masses far below a dwarf galaxy: decided by flux-ratio anomalies of lensed quasars and gaps in stellar streams.
   - The black-body spectrum of the microwave background is distorted by the damping of small-scale sound waves at a level below present limits: decided by an absolute spectrometer in space.
 - Source: Our reading of the base model of Planck Collaboration 2018 results VI (arXiv:1807.06209).
 
-### maxwell-electrodynamics
-
-Kind: status-quo-part.
-
-- Faster than light: **forbidden**.
-- Dimensions: **3 of space, 1 of time**.
-- Entanglement: **unspecified**.
-- Unseen (no share stated):
-  - the electromagnetic field in empty space, known only by its action on charges (for Maxwell: a medium, the ether)
-- Untested predictions: none listed.
-- Source: J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, Art. 784-786, printed pp. 395-397 (~/Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2_ocr.txt, lines 24622-24706), re-read for this line; Art. 785: 'any disturbance is propagated through the medium with the velocity V', and Art. 786 identifies V with the velocity of light. That no signal of any kind outruns light, the entry on entanglement and the wording of the unseen field are our reading.
-
 ### quantum-hydrodynamics
 
-Kind: status-quo-part.
+Kind: established.
 
 - Faster than light: **unspecified**. A non-relativistic effective theory of a laboratory fluid: its excitations at short wavelength outrun the speed of sound, and it claims nothing about signals in empty space.
 - Dimensions: **3 of space, 1 of time**.
@@ -319,7 +279,7 @@ Kind: status-quo-part.
 
 ### quantum-theory
 
-Kind: status-quo-part.
+Kind: established.
 
 - Faster than light: **forbidden**. No signal faster than light: the statistics at one station do not depend on the other station's setting. The correlations themselves cannot be produced by any local model with free settings (Bell); the framework does not say how they come about.
 - Dimensions: **3 of space, 1 of time**. The framework is indifferent to the dimension of space; 3 + 1 is where it is used here.
@@ -331,33 +291,9 @@ Kind: status-quo-part.
   - No deviation from the Born rule in three-path interference (the Sorkin term is exactly zero): decided by triple-slit experiments at higher precision than the present 1e-2 to 1e-3 (from memory).
 - Source: Our reading of the textbook formulation (P. A. M. Dirac, The Principles of Quantum Mechanics, 1930; J. von Neumann, Mathematische Grundlagen der Quantenmechanik, 1932; J. S. Bell, Physics 1, 195 (1964), for what it implies about locality).
 
-### relativistic-light-quanta
-
-Kind: status-quo-part.
-
-- Faster than light: **forbidden**. No particle or signal outruns light in special relativity.
-- Dimensions: **3 of space, 1 of time**.
-- Entanglement: **unspecified**.
-- Unseen: nothing (not addressed).
-- Untested predictions: none listed.
-- Source: Our reading of Einstein (1905, 1917) and Compton (1923), from memory.
-
-### sm-hvp-dispersive-2020
-
-Kind: status-quo-part.
-
-- Faster than light: **forbidden**.
-- Dimensions: **3 of space, 1 of time**.
-- Entanglement: **real**.
-- Unseen (no share stated):
-  - nothing beyond the Standard Model; its hadronic input is measured cross sections
-- Untested predictions:
-  - None left in this row: its one prediction was tested by Fermilab E989 (2021-2025) and missed by about 2.6e-9. Whether the miss is new physics or the e+e- data is decided by new e+e- -> pi+pi- measurements and by lattice QCD.
-- Source: Our reading for ftl, dimensions and entanglement (the Standard Model as a local relativistic quantum field theory; no file cited). The numbers are not recalled: the row's value (11659181.0 +- 4.3)e-10 is typed in data/pdg-2026-typed/muon_listing.yaml (PDG 2026 muon listing, p. 4, footnote 5) and the measurement 116592071.5(14.5)e-11 in data/pdg-2026-typed/g2_review.yaml (PDG 2026 review 'Muon Anomalous Magnetic Moment', Eq. 56.1, p. 1); 'about 2.6e-9' is their difference. The years of E989's publications (2021, 2023, 2025) are Refs. [1], [2] and [4] of that review, p. 9.
-
 ### sm-hvp-lattice-2025
 
-Kind: status-quo-part.
+Kind: established.
 
 - Faster than light: **forbidden**.
 - Dimensions: **3 of space, 1 of time**.
@@ -371,7 +307,7 @@ Kind: status-quo-part.
 
 ### standard-model
 
-Kind: status-quo-part.
+Kind: established.
 
 - Faster than light: **forbidden**. Fields at spacelike separation commute, so no measurement on one side changes the statistics on the other.
 - Dimensions: **3 of space, 1 of time**.
@@ -388,7 +324,7 @@ Kind: status-quo-part.
 
 ### stellar-structure
 
-Kind: status-quo-part.
+Kind: established.
 
 - Faster than light: **unspecified**. The electrons obey special relativity; the star's gravity is Newton's, which has no speed of propagation.
 - Dimensions: **3 of space, 1 of time**.
@@ -402,7 +338,7 @@ Kind: status-quo-part.
 
 ### strong-phenomenology
 
-Kind: status-quo-part.
+Kind: established.
 
 - Faster than light: **unspecified**.
 - Dimensions: **3 of space, 1 of time**.
@@ -415,7 +351,7 @@ Kind: status-quo-part.
 
 ### thermodynamics
 
-Kind: status-quo-part.
+Kind: established.
 
 - Faster than light: **unspecified**. The theory is about equilibrium and small departures from it; it sets no limit of its own on speeds.
 - Dimensions: **3 of space, 1 of time**.
@@ -452,10 +388,8 @@ Kind: alternative. Block written by claims-existing (session 3).
 - Faster than light: **forbidden**. A quantum field theory of the metric whose low-energy limit is general relativity (our reading).
 - Dimensions: **3 of space, 1 of time**. Four at the scales of any experiment; calculations in the programme find that the effective (spectral) dimension falls to two near the Planck length (from memory).
 - Entanglement: **real**. A quantum field theory (our reading).
-- Unseen (95.3%):
+- Unseen (no share stated):
   - an interacting fixed point of gravity at and above the Planck energy, far beyond any experiment
-  - dark energy: a cosmological constant: **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors)
-  - cold dark matter: **24.8%** (Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors)
 - Untested predictions:
   - No new particle changes the running of the couplings between the Fermi scale and the Planck scale (the assumption behind its Higgs-mass answer): decided against it by any such particle found at a collider or in a dark-matter search.
   - The effective dimension of spacetime falls from four to two near the Planck length: no proposed measurement reaches it.
@@ -666,7 +600,7 @@ Kind: alternative.
   - a parent universe whose black hole our expansion began in (Poplawski's scenario, 1007.0587 abstract)
 - Untested predictions:
   - No singularity: the universe expands from a state of minimum but finite radius (1007.0587 abstract). Decided by a measurement that reaches the bounce, e.g. a primordial gravitational-wave background with a cutoff; none exists.
-  - Torsion vanishes in vacuum, so a gyroscope in orbit precesses exactly as in general relativity (gr-qc/0608121 p.2). Gravity Probe B agrees (the borrowed cell gravity/gyroscope-precession); this is a null prediction shared with general relativity, not a discriminating one.
+  - Torsion vanishes in vacuum, so a gyroscope in orbit precesses exactly as in general relativity (gr-qc/0608121 p.2). Gravity Probe B agrees (gravity/gyroscope-precession); this is a null prediction shared with general relativity, not a discriminating one.
   - A spin-spin contact interaction at densities far above nuclear (1007.0587 p.1). Decided by a torsion-pendulum or neutron-spin-rotation experiment in polarized matter many orders more sensitive than today's; the papers give no reachable number.
 - Source: Our reading of Poplawski, arXiv:1007.0587v2, and of Mao, Tegmark, Guth and Cabi, arXiv:gr-qc/0608121v4 (pages in the notes).
 
@@ -746,10 +680,9 @@ Kind: alternative. Block written by claims-existing (session 3).
 - Faster than light: **forbidden**. The programme's present position is that the discreteness of area does not break Lorentz invariance, and its classical limit is assumed to be general relativity (this manifest's summary).
 - Dimensions: **3 of space, 1 of time**. The theory is a quantization of general relativity in three space dimensions and one of time and needs no others (textbook statement, from memory).
 - Entanglement: **real**. A quantum theory (our reading).
-- Unseen (95.3%):
+- Unseen (no share stated):
   - quanta of area and volume at the Planck scale (spin networks), far beyond any experiment
-  - dark energy: a cosmological constant: **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors)
-  - cold dark matter: **24.8%** (Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors)
+  - dark energy and dark matter: not addressed; the cosmological constant and the matter content are inputs
 - Untested predictions:
   - The area of any surface is a sum of discrete quanta of the order of the Planck area (Rovelli and Smolin 1995): no proposed measurement reaches it.
   - The big bang is replaced by a bounce (loop quantum cosmology; from memory): decided, if at all, by a departure from the fitted primordial spectrum at the largest angular scales of the microwave background, where cosmic variance limits what can be learned.
@@ -896,12 +829,12 @@ Kind: alternative. Block written by claims-existing (session 3).
 - Faster than light: **forbidden**. A relativistic quantum theory whose low-energy limit is general relativity with gauge fields (this manifest's summary).
 - Dimensions: **9 of space, 1 of time**. The critical superstring; eleven in all in the M-theory limit (textbook statement, from memory). Six of the nine are taken to be curled up too small to see.
 - Entanglement: **real**. A quantum theory (our reading).
-- Unseen (95.3%):
+- Unseen (no share stated):
   - six more dimensions of space, curled up too small to have been seen
   - a superpartner for every known particle, at masses the theory does not fix
   - moduli and the dilaton: scalar fields that set the shape of the extra dimensions and the couplings, assumed massive
-  - dark energy: a cosmological constant: **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors)
-  - cold dark matter: **24.8%** (Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors)
+  - dark energy: a cosmological constant (the size of the cosmological constant depends on the vacuum; the theory does not predict it (and the swampland conjecture, row swampland-quintessence, says it cannot be a constant))
+  - dark matter, if any: depends on the vacuum
 - Untested predictions:
   - Every particle has a tower of heavier copies, the excited states of the string: decided by a collider that reaches the string scale, which the theory does not fix and which may lie near the Planck scale.
   - If a modulus or the dilaton is light, bodies of different composition fall at different rates (Damour and Polyakov 1994): decided by free-fall experiments in orbit; in the vacua this row assumes the effect is zero.
@@ -1057,36 +990,22 @@ Kind: continuum. Built in this repository.
 
 - Faster than light: **forbidden**. One wave operator with the speed c for both parts of the tensor (P L839-L844); no finite force takes a defect to c (P L573). The phase velocity c/alpha of P L1311 carries no energy ("group velocity v_g < c", same line).
 - Dimensions: **3 of space, 1 of time**. A 4 x 4 tensor on a Minkowski background; "the flat Euclidean background (delta_ij in R^3)" (P L107).
-- Entanglement: **denied**. Our reading of P L2267: the correlations of entangled pairs are attributed to one continuous classical structure ("a continuous loop") with boundary-dependent integration space, and Bell's theorem is called "a geometric category error". The entry stands in a section its author labels a roadmap (P L2215) and gives no formula that yields a number. With a wave speed c and freely chosen settings the model is a local one and is bound by the CHSH inequality; the fork answers the quantum pack on that basis.
-- Unseen (67.0%):
+- Entanglement: **denied**. Our reading of P L2267: the correlations of entangled pairs are attributed to one continuous classical structure ("a continuous loop") with boundary-dependent integration space, and Bell's theorem is called "a geometric category error". The entry stands in a section its author labels a roadmap (P L2215) and gives no formula that yields a number. 0.2 read the model as a local one (wave speed c, freely chosen settings) and answered the quantum pack with the CHSH-bound correlation; that contradicts the author's claim and the numbers were another row's, so since 0.3 the quantum pack abstains (todo: a formula from the continuous loop).
+- Unseen (no share stated):
   - the medium itself: a continuum of density c^5/(2 pi hbar G^2), the Planck density over 2 pi (P L287), which by construction does not gravitate (stress is counted as the deviation from the unloaded state, P L233, L270)
-  - a vacuum term: "the epoch-dependent cosmological parameter" Lambda = 2/R_h^2 (P L294-L317), which with H0 = c/R_h is two thirds of the critical density. Under the author's own field equation the printed cosmological metric needs more, the full critical density with pressure minus its energy density (derivations/FIELD_EQUATION.md, Result 5). The share given is the author's own figure.: **67.0%**
+  - a vacuum term: "the epoch-dependent cosmological parameter" Lambda = 2/R_h^2 (P L294-L317), withdrawn by the author as a physical density on 2026-12-16: it "contradicts CLE's w = -1/3 (Lambda = 0) pure-lensing picture" (#130, https://github.com/lilalittle/asymmetric-tensor/issues/130#issuecomment-7763177414)
   - detached wakes: lensing structures of the medium that have left their baryons, invoked for the Bullet Cluster (P L2294); the fork has no calculation of them and no eval here asks for one
-  - Note: No dark matter (P L1605, Sec. 11) and no accelerated expansion (CLE L229-L238); but a vacuum term is printed (above), so "no dark energy" means no acceleration, not no unseen source. The acoustic peaks of the microwave background are not addressed: with R_h = c t the sound horizon diverges and the manuscripts use the background only as a backlight (CLE L277). Clusters are not addressed beyond the wake sentence. The share is null because the medium's own rest energy is excluded from the budget by definition; counted, it would exceed everything seen by about 120 orders of magnitude.
+  - Note: No dark matter (P L1605, Sec. 11) and no accelerated expansion (CLE L229-L238); the printed vacuum term is withdrawn (above), so there is no dark energy. The acoustic peaks of the microwave background are not addressed: with R_h = c t the sound horizon diverges and the manuscripts use the background only as a backlight (CLE L277). Clusters are not addressed beyond the wake sentence. The share is null because the medium's own rest energy is excluded from the budget by definition; counted, it would exceed everything seen by about 120 orders of magnitude.
 - Untested predictions:
   - A0 depends on epoch: printed as a0/(1+z) (P L1677), while the time form printed in the same box, c/(2 pi t) with t = tau_0/(1+z) (C L187, L889), is a0 (1+z). No longer untested for the peak speeds of discs at z = 0.6 to 2.6: galaxies/kmos3d-peak-speed scores them (TENSION, chi2/dof 2.38, with the printed form; the row is named under selected_for there). The same law with a constant a0 gives 1.68 and with the time form 1.37, so the reading with the best number is not the printed one and is not adopted; the author's own law at that radius (Newtonian above a0(z)) gives 3.68. The far plateau v^4 = a0(z) G M is still untested on the board: against the published KMOS3D zero points (PR-002, off the board) the printed form misses by 0.7 to 0.8 dex and the time form by 0.16 to 0.25 dex. Decided further by rotation curves that reach the flat part at z above 1, with measured gas masses.
-  - Gravitational radiation is a scalar, longitudinal wave (P L825-L830): tested here and failed (lorentz/gw-polarization); it also implies monopole radiation from a pulsating spherical star, which a detection of a core collapse by several interferometers would show.
+  - Withdrawn by the author on 2026-12-16 (#132): gravitational radiation as a scalar, longitudinal wave (P L825-L830), which failed lorentz/gw-polarization here; he now says tensor, with the wave equation open.
   - No white dwarf above M_P^3/(sqrt(2) m_n^2) = 1.31 solar masses (C L2002); decided by dynamical masses of the heaviest white dwarfs.
-  - Compact objects are solid down to their horizon and need not be black holes below 22.7 solar masses (C L2020); decided by surface emission or tidal deformability of 3 to 20 solar-mass objects.
+  - Withdrawn by the author on 2026-12-16 (#132): compact objects need not be black holes below 22.7 solar masses (C L2020).
   - Proper age tau_0/(1+z): 913 Myr at z = 14 (C L906); decided by stellar ages of galaxies at z above 10.
   - A global refractive convergence of the microwave background, with a dipole if we are off centre (CLE L276-L281, L729-L763); decided by a lensing reconstruction without the low-multipole filter.
   - Violation of distance duality by the fork's own F6: d_L/((1+z) D_M) = r_opt/r_true, 1.12 at z = 1 (the author's own D_M = r_opt keeps duality and fails BAO). One indecisive test since 15 December: cosmology/tolman-surface-brightness (not counted), where it makes surface brightness fall as (1+z)^4.3 instead of (1+z)^4; the cell passes at 2.5 sigma and the status quo at 2.6, so these data do not tell the two apart. Decided by supernova and BAO distances at one redshift.
   - The vacuum refracts light in proportion to local field energy, n - 1 = u/P_c with P_c = c^7/(4 pi hbar G^2) (from P L155 and L233): about 3e-113 per J/m^3, far below anything measurable and far below the light-by-light scattering of quantum electrodynamics, which has been observed (from memory).
 - Source: The manuscripts at commit 1e07bee, read by the fork's author; every entry is 'our reading' unless it quotes. P = Asymmetric Tensor Preprint.tex, C = Cheat Sheet - Condensed.tex, CLE = CLE Preprint.tex (line numbers).
-
-### asymmetric-tensor-fork-plus-gr
-
-Kind: continuum. Built in this repository.
-
-- Faster than light: **forbidden**.
-- Dimensions: **3 of space, 1 of time**.
-- Entanglement: **denied**.
-- Unseen (no share stated):
-  - the medium itself (see theories/asymmetric-tensor-fork/theory.yaml)
-  - detached wakes of the medium, invoked for the Bullet Cluster (see the same file)
-- Untested predictions:
-  - Those of theories/asymmetric-tensor-fork, except the scalar gravitational wave, which F2 replaces by Einstein's two tensor modes.
-- Source: The claims of theories/asymmetric-tensor-fork, which this row inherits unchanged, plus the postulate F2.
 
 ### chaplygin-gas
 
@@ -1151,17 +1070,17 @@ Kind: continuum. Built in this repository.
 
 - Faster than light: **forbidden**. Every excitation of the medium travels on one light cone (P2, P4), and no postulate adds an influence outside it.
 - Dimensions: **3 of space, 1 of time**. "four-dimensional" means spacetime. P1 postulates that one of the medium's four directions is time-like; static fields therefore spread over spheres in three dimensions and the medium's own static field, gravity, is inverse-square at second-gradient order.
-- Entanglement: **denied**. By construction and not by conviction: P1-P7 are local classical field equations, so correlations between distant results can only come from the fields' common past. The Bell and GHZ evals of this board refute that, and the row is scored as failing them.
+- Entanglement: **denied**. By construction and not by conviction: P1-P7 are local classical field equations, so correlations between distant results can only come from the fields' common past. The Bell and GHZ evals of this board refute that. Until 0.5 the row answered them with local-hidden-variables' code and failed; since 0.6 they are TODOs (the row has no source or detector of its own) whose reasons state that FAIL.
 - Unseen (95.3%):
   - the medium's conserved excitation, the one dark component (Omega_m fitted, less the baryon density the cosmology evals supply): **24.8%**
   - the medium's equilibrium tension Lambda (1 - Omega_m, fitted): **70.5%**
   - the medium's breathing mode (the scalar of the R^2 term, P7): massive, seen only through the primordial spectrum; its Yukawa term in Newton's law has a range of 6e-29 m (1.3e-24 to 2.7e-33 m over the postulated e-folds) and is not observable on any bench
 - Untested predictions:
   - The dark component is conserved, so a galaxy's halo is gathered from its surroundings: the lensing acceleration relation must fall below the response law beyond a mean radius r_h with r_h * sum(n v_f^2) <= (3/8 pi) Omega_d H0^2 = 140 (km/s)^2/Mpc^2, n and v_f the number density and flat speed of galaxies (derivations/07). MOND has no such budget and a halo model has its own profile. Decided by weak lensing of isolated galaxies beyond 2 Mpc together with the velocity function of galaxies.
-  - A0 is made of Lambda and does not change with redshift, so the flat part of a rotation curve at z > 1 sits at (G M_bar a0)^(1/4) with today's a0. The flat part is untested. The peak speeds of the KMOS3D discs (z = 0.6 to 2.5) are no longer untested: galaxies/kmos3d-peak-speed scores them (marginal PASS, chi2/dof 1.88; the status quo's halo recipe 1.43), and the rule this row wrote before the numbers (derivations/11) says: with a thin disc not contradicted by 0.005 dex, with the survey's thick disc CONTRADICTED at z < 1.2 (+0.100 against an allowance of 0.075); the second is the consistent comparison. Decided further by rotation curves that reach the flat part at z > 1, with measured gas masses.
+  - A0 is made of Lambda and does not change with redshift, so the flat part of a rotation curve at z > 1 sits at (G M_bar a0)^(1/4) with today's a0. The flat part is untested. The peak speeds of the KMOS3D discs (z = 0.6 to 2.5) are no longer untested: galaxies/kmos3d-peak-speed scores them (marginal PASS, chi2/dof 1.88; the status quo's halo recipe 1.43, run at 0.5), and the rule this row wrote before the numbers (derivations/11) says: with a thin disc not contradicted by 0.005 dex, with the survey's thick disc CONTRADICTED at z < 1.2 (+0.100 against an allowance of 0.075); the second is the consistent comparison. Decided further by rotation curves that reach the flat part at z > 1, with measured gas masses.
   - In galaxy clusters the response law puts 2.1 to 4.6 times the visible mass in dark component inside 1 to 2 Mpc of a visible 1e14 solar masses, below the cosmic ratio 5.25 (derivations/07). Decided by mass profiles of clusters with their gas masses. Expected to FAIL: MOND-like laws are known to fall short in clusters (literature, from memory; no cluster data on this machine).
-  - Tensor-to-scalar ratio of the primordial spectrum r = 0.0035 (0.0030 to 0.0042 for N = 60 to 50). This is Starobinsky's prediction, not this model's own. Decided by B-mode polarization of the microwave background at a sensitivity of 0.001; here only an upper limit is scored.
-  - Note: Apart from the first two entries the model predicts nothing that general relativity, flat Lambda-CDM's expansion and MOND's law with a0 = c^2 sqrt(Lambda/3)/2 pi do not already predict. The Yukawa term of P7 (strength 1/3, range 6e-29 m; modules/short_range.py) is not listed: it is every R^2 action's term at Starobinsky's scale, and no measurement could decide it (torsion balances reach 4e-5 m).
+  - Tensor-to-scalar ratio of the primordial spectrum r = 0.0035 (0.0030 to 0.0042 for N = 60 to 50). P7 is the R^2 term of Starobinsky's inflation, so the number is also that row's; it is computed here from P7 (modules/cosmology.py). Decided by B-mode polarization of the microwave background at a sensitivity of 0.001; here only an upper limit is scored.
+  - Note: Apart from the first two entries the model predicts nothing that general relativity, flat Lambda-CDM's expansion, Starobinsky's R^2 term and MOND's law with a0 = c^2 sqrt(Lambda/3)/2 pi do not already predict. (Since 0.6 it no longer answers the general-relativity and expansion cells at all: TODOs.) The Yukawa term of P7 (strength 1/3, range 6e-29 m; modules/short_range.py) is not listed: it is every R^2 action's term at Starobinsky's scale, and no measurement could decide it (torsion balances reach 4e-5 m).
 - Source: Our reading of this row's own postulates (README.md); the model was built in this repository and has no other author.
 
 ### liquid-drop
@@ -1246,12 +1165,12 @@ Kind: continuum. Block written by claims-existing (session 3).
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **unspecified**. The condensate is a quantum state of matter; the row makes no statement of its own.
 - Unseen (95.3%):
-  - dark energy: a cosmological constant (borrowed with the flat Lambda-CDM background of status-quo): **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected))
+  - dark energy: a cosmological constant (the model is Lambda-CDM on cosmological scales; Omega_m copied from lambda-cdm): **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected))
   - dark matter: a light boson that condenses into a superfluid inside galaxies and behaves as cold dark matter elsewhere: **24.8%** (Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml))
 - Untested predictions:
   - In clusters of galaxies the dark matter is too hot to condense, so there is no phonon force there and galaxies in clusters do not follow the radial acceleration relation of field galaxies: decided by the dynamics and lensing of cluster galaxies (no eval here).
   - Light does not feel the phonon force, so lensing by a galaxy shows less mass than its rotation curve: the lensing evals of this board are the start of that test.
-- Source: Our reading of Berezhiani and Khoury (2015), the reference of this manifest (cited there from memory); the shares are computed from this row's declared parameters, which are copied from status-quo.
+- Source: Our reading of Berezhiani and Khoury (2015), the reference of this manifest (cited there from memory); the shares are computed from this row's declared parameters, which are copied from lambda-cdm.
 
 ### superfluid-vacuum
 
@@ -1681,10 +1600,8 @@ Kind: historical. Block written by claims-existing (session 3).
 - Faster than light: **unspecified**. In the row photons of higher energy are slower than c; in Gambini and Pullin's paper the two circular polarisations depart from c in opposite directions (from memory), so one of them is faster: the row does not implement that. The claim needs a preferred frame.
 - Dimensions: **3 of space, 1 of time**.
 - Entanglement: **real**. A quantum theory (our reading).
-- Unseen (95.3%):
+- Unseen (no share stated):
   - a granular structure of space at the Planck length, with a preferred state of rest
-  - dark energy: a cosmological constant: **70.5%** (1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors)
-  - cold dark matter: **24.8%** (Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors)
 - Untested predictions:
   - Empty space is birefringent: the two circular polarisations of light travel at speeds that differ in proportion to the energy (Gambini and Pullin 1999; from memory): decided by the polarisation of gamma rays from distant bursts (no eval here; the published limits are reported to be far stronger than the time-of-flight ones, from memory).
 - Source: Our reading of Gambini and Pullin (1999) and Alfaro, Morales-Tecotl and Urrutia (2000, 2002), the references of this manifest (cited there from memory).
@@ -1701,6 +1618,18 @@ Kind: historical.
 - Untested predictions:
   - Every neutral-looking atom carries a charge of about 2e-18 e per nucleon: TESTED and excluded, particle/neutrality-of-matter-sf6 (and, from memory, by the gas-efflux experiment of Hillas and Cranshaw in 1959-60; arXiv:1102.2766 Table I lists a 1959 gas-efflux limit of 1e-21).
 - Source: Our reading; R. A. Lyttleton and H. Bondi, Proc. R. Soc. A 252, 313 (1959) and H. Bondi and R. A. Lyttleton, Nature 184, 974 (1959), cited from memory, not checked against a file here; cited as refs. [9] and [29] of Bressi et al., arXiv:1102.2766 (on this machine), whose p.1 states the idea in one sentence.
+
+### maxwell-electrodynamics
+
+Kind: historical.
+
+- Faster than light: **forbidden**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen (no share stated):
+  - the electromagnetic field in empty space, known only by its action on charges (for Maxwell: a medium, the ether)
+- Untested predictions: none listed.
+- Source: J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881), vol. 2, Art. 784-786, printed pp. 395-397 (~/Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol2_ocr.txt, lines 24622-24706), re-read for this line; Art. 785: 'any disturbance is propagated through the medium with the velocity V', and Art. 786 identifies V with the velocity of light. That no signal of any kind outruns light, the entry on entanglement and the wording of the unseen field are our reading.
 
 ### milne
 
@@ -1919,6 +1848,17 @@ Kind: historical.
 - Untested predictions: none listed.
 - Source: Our reading. The law is checked against a file here: M. Planck, The Theory of Heat Radiation (1914), Sec. 159, 'Rayleigh's law of radiation', the limit of large lambda T (~/Uploads/19_gutenberg-history-of-physics-books/Planck_The-Theory-of-Heat-Radiation_pg40030.pdf). 'ftl: forbidden' is our reading of Maxwell's equations (theories/maxwell-electrodynamics gives the passage of the Treatise).
 
+### relativistic-light-quanta
+
+Kind: historical.
+
+- Faster than light: **forbidden**. No particle or signal outruns light in special relativity.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **unspecified**.
+- Unseen: nothing (not addressed).
+- Untested predictions: none listed.
+- Source: Our reading of Einstein (1905, 1917) and Compton (1923), from memory.
+
 ### rydberg-1890
 
 Kind: historical. Built in this repository.
@@ -1953,6 +1893,19 @@ Kind: historical.
 - Untested predictions: none listed.
   - Note: Its distinctive predictions (no antibunching; Bell inequalities obeyed) have been tested and failed.
 - Source: Our reading; the prediction alpha >= 1 is stated for this class in Jacques et al., arXiv:quant-ph/0610241, p.2 ('Any description in which light is treated as a classical wave, like the semi-classical theory with quantized photodetectors').
+
+### sm-hvp-dispersive-2020
+
+Kind: historical.
+
+- Faster than light: **forbidden**.
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **real**.
+- Unseen (no share stated):
+  - nothing beyond the Standard Model; its hadronic input is measured cross sections
+- Untested predictions:
+  - None left in this row: its one prediction was tested by Fermilab E989 (2021-2025) and missed by about 2.6e-9. Whether the miss is new physics or the e+e- data is decided by new e+e- -> pi+pi- measurements and by lattice QCD.
+- Source: Our reading for ftl, dimensions and entanglement (the Standard Model as a local relativistic quantum field theory; no file cited). The numbers are not recalled: the row's value (11659181.0 +- 4.3)e-10 is typed in data/pdg-2026-typed/muon_listing.yaml (PDG 2026 muon listing, p. 4, footnote 5) and the measurement 116592071.5(14.5)e-11 in data/pdg-2026-typed/g2_review.yaml (PDG 2026 review 'Muon Anomalous Magnetic Moment', Eq. 56.1, p. 1); 'about 2.6e-9' is their difference. The years of E989's publications (2021, 2023, 2025) are Refs. [1], [2] and [4] of that review, p. 9.
 
 ### sm-lowest-order
 

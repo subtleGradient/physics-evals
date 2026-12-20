@@ -4,26 +4,24 @@ Kept from the manuscripts (permalink base P:
 https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex ):
 
   a0(z) = c^2 / (2 pi R_h0 (1 + z))      yield acceleration, tied to the Hubble radius     P#L1670-L1677
-  g -> g_N            for g_N >> a0       "free rotational state structured by Newtonian
-                                          gravity"                                         P#L1681-L1682
-  g -> sqrt(a0 g_N)   for g_N << a0       v^4 = a0 G M                                      P#L1711-L1716
+  g = g_N             for g_N >= a0       "free rotational state structured by Newtonian
+                                          gravity" (Zone 1)                                 P#L1681-L1682
+  g = sqrt(a0 g_N)    for g_N <  a0       the plateau v^4 = a0 G M (Zone 2)                 P#L1711-L1716
 
-Changed in the fork (departure F1).  The manuscripts switch abruptly between the two
-regimes at r_t = sqrt(G M / a0) and call the matching "a constitutive boundary-matching
-model" whose derivation is open (P#L1717).  The fork replaces the switch by a local,
-smooth constitutive law with the same two limits and the same a0:
+Read point by point (departure F1 since 0.3).  The manuscripts switch from Zone 1 to Zone 2 once
+per galaxy, at r_t = sqrt(G M / a0) with the whole baryonic mass, and call the matching "a
+constitutive boundary-matching model" whose derivation is open (P#L1717).  The fork applies the
+same two regimes and the same threshold at every point: a yield is a local threshold, so the
+medium yields wherever the Newtonian acceleration falls below a0.  The law is continuous at
+g_N = a0 and adds no number.  It is the reading the extraction itself uses for the radial
+acceleration relation (theories/asymmetric-tensor, galaxy.radial_acceleration), here applied to
+every galactic observable alike.
 
-  g = g_N / (1 - exp(-sqrt(g_N / a0)))
-
-The requirement behind the form: a yield is a threshold, so the departure from Newton
-above the threshold must vanish faster than any power of a0/g_N (a power-law tail would
-be seen in the solar system).  This function is the simplest one known to me with that
-property and the two limits; it is also the fitting function of McGaugh, Lelli and
-Schombert (2016), which its authors chose on the SPARC galaxies.  That choice is
-therefore charged to the fork as data-informed (theory.yaml, 'charges'), not claimed
-as a derivation.  No number is added: a0 is still c^2 / (2 pi R_h0).  What three alternatives with
-the same limits do on the dev split is recorded in derivations/compare_yield_laws.out: the smooth
-ones agree to 0.02 in the median chi2/n, so the galactic verdict does not hang on this form.
+Until 0.2 the fork used a smooth function between the two regimes, nu(y) = 1/(1 - exp(-sqrt(y))),
+which is McGaugh, Lelli and Schombert's (2016) fit to SPARC; with a field equation for bound
+systems inside a galaxy it became quasi-linear MOND.  Both were imports from another theory and
+were removed on 2026-12-20 (docs/DECOMPOSITION.md, "No bolt-ons").  This reading was known to
+score worse than the smooth function on SPARC when it was chosen (derivations/yield_law_readings.out).
 """
 import math
 
@@ -37,31 +35,29 @@ def yield_acceleration(ctx, redshift=0.0):
 
 
 def nu(y):
-    """g / g_N as a function of y = g_N / a0 (departure F1; the form is the declared parameter yield_law = exp)."""
-    return 1.0 / (-np.expm1(-np.sqrt(y)))
+    """g / g_N as a function of y = g_N / a0: 1 in Zone 1 (y >= 1), 1/sqrt(y) in Zone 2 (y < 1)."""
+    y = np.asarray(y, dtype=float)
+    with np.errstate(divide="ignore"):
+        return np.where(y >= 1.0, 1.0, 1.0 / np.sqrt(np.maximum(y, 1e-300)))
 
 
 def excess(g_newton, a0):
-    """g - g_N = g_N / (exp(sqrt(g_N / a0)) - 1), written so that it underflows to zero quietly."""
-    root = np.sqrt(np.asarray(g_newton, dtype=float) / a0)
-    with np.errstate(over="ignore"):
-        return g_newton / np.expm1(root)
+    """g - g_N: exactly zero in Zone 1, sqrt(a0 g_N) - g_N below the threshold."""
+    g_newton = np.asarray(g_newton, dtype=float)
+    return np.where(g_newton >= a0, 0.0, np.sqrt(a0 * g_newton) - g_newton)
 
 
 def apparent_mass_slope(x):
     """d/dx of the apparent mass nu(1/x^2) inside radius x, for a point mass; x = r / sqrt(G M / a0), mass in units of M.
-    Equals exp(-1/x) / (x (1 - exp(-1/x)))^2: zero near the body, one far outside (a flat rotation curve)."""
-    x = np.asarray(x, dtype=float)
-    with np.errstate(over="ignore", under="ignore", invalid="ignore", divide="ignore"):
-        value = np.exp(-1.0 / x) / (x * np.expm1(-1.0 / x)) ** 2
-    return np.where(np.isfinite(value), value, 1.0)
+    The apparent mass is 1 inside the threshold radius and x outside it, so the slope is 0 then 1 (a flat rotation curve)."""
+    return np.where(np.asarray(x, dtype=float) > 1.0, 1.0, 0.0)
 
 
-U = np.arange(0.0, 40.0, 0.01)            # r = R cosh(u) along the line of sight; both integrands fall as exp(-u)
+U = np.arange(0.0, 40.0, 0.001)           # r = R cosh(u) along the line of sight; both integrands fall as exp(-u)
 
 
 def lensing_ratio(x):
-    """4 G DeltaSigma(R) / g_N(R) for a point mass with the apparent mass of F1, R = x sqrt(G M / a0).
+    """4 G DeltaSigma(R) / g_N(R) for a point mass with the apparent mass of the yield law, R = x sqrt(G M / a0).
 
     Thin lens, spherical apparent mass m(r) (units of M), r = R cosh(u):
         mass inside the cylinder   m_2D(R) = m(R) + Int_0^inf m'(r) (1 - tanh u) R sinh u du

@@ -1,6 +1,8 @@
 name: lerner-static-euclidean
 version: "0.1"
 kind: alternative
+tags: [fringe, domain:atomic, domain:cosmology, domain:cross, domain:dynamics, domain:electromagnetism, domain:galaxies, domain:gravity, domain:lorentz, domain:matter, domain:mechanics, domain:nuclear, domain:particle, domain:quantum, domain:radiation, era:1975-today]
+scope: [atomic, cosmology, cross, dynamics, electromagnetism, galaxies, gravity, lorentz, matter, mechanics, nuclear, particle, quantum, radiation]
 summary: >
   The hypothesis of Lerner, Falomo and Scarpa (2014): space is Euclidean and does not expand, the redshift
   has some other (unnamed) cause, and the local Hubble law d = c z / H0 holds exactly at all redshifts.  A source

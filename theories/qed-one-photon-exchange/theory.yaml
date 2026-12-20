@@ -1,6 +1,8 @@
 name: qed-one-photon-exchange
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   Muon-pair production in electron-positron annihilation as quantum electrodynamics described it before
   the neutral weak current was known (1973): one virtual photon, lowest order.  The angular distribution is

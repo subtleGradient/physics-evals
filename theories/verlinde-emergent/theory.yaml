@@ -1,6 +1,8 @@
 name: verlinde-emergent
 version: "0.1"
 kind: continuum
+tags: [research, domain:dynamics, domain:galaxies, era:1975-today]
+scope: [dynamics, galaxies]
 summary: >
   Verlinde's emergent gravity (2016) in the form tested by Brouwer et al. 2021: the dark-energy medium
   responds elastically to baryonic matter, and around a static, spherical, isolated mass the response acts

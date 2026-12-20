@@ -1,6 +1,8 @@
 name: oscillator-quark-model
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   The non-relativistic quark model with a harmonic confining force, the working model of hadron
   spectroscopy in the 1960s (Greenberg 1964; Dalitz 1965-66; Faiman and Hendry 1968: from memory, none on

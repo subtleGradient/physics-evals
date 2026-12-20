@@ -1,6 +1,8 @@
 name: light-corpuscles
 version: "0.1"
 kind: historical
+tags: [superseded, domain:quantum, era:pre-1800]
+scope: [quantum]
 summary: >
   Light as corpuscles, each of which follows one path (Newton's emission theory, in the form a two-path
   experiment tests).  A single corpuscle cannot fire two detectors, which is what is measured; and it

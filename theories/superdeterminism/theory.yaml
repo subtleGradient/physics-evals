@@ -1,6 +1,8 @@
 name: superdeterminism
 version: "0.1"
 kind: alternative
+tags: [research, era:1975-today]
+scope: []
 summary: >
   The way out of Bell's theorem that keeps locality and definite outcomes by giving up the free choice of
   settings: the settings of the analysers and the hidden state of the particles share a common past and

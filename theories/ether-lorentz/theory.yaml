@@ -1,6 +1,8 @@
 name: ether-lorentz
 version: "0.1"
 kind: historical
+tags: [superseded, domain:lorentz, era:1900-1929]
+scope: [lorentz]
 summary: >
   Lorentz's ether (1904): light is a wave with speed c in one frame, and matter is held together
   by forces that propagate in the same ether, so that moving rods contract and moving clocks run

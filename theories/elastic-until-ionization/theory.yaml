@@ -1,6 +1,8 @@
 name: elastic-until-ionization
 version: "0.1"
 kind: historical
+tags: [superseded, domain:atomic, era:1900-1929]
+scope: [atomic]
 summary: >
   The picture of collisions between slow electrons and gas molecules with which Franck and Hertz designed and
   read their experiment of 1914: a collision is elastic until the electron has the energy to ionize the

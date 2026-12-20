@@ -8,7 +8,7 @@ import time
 
 from . import evalspec, paths, scoreboard, scoring as scoring_module, selftest as selftest_module
 from . import theory as theory_module
-from .oracle import write_oracle
+from .oracle import write_cheats, write_oracle
 from .run import run_cell
 
 
@@ -48,6 +48,8 @@ def command_run(arguments):
              if arguments.theory or not name.startswith("_cheat_")]
     if any(name == "_oracle" for name in names):
         write_oracle(eval_ids)
+    if any(name in ("_cheat_answer_order", "_cheat_digits") for name in names):
+        write_cheats(eval_ids)
     started = time.time()
     for eval_id in eval_ids:
         try:
@@ -149,8 +151,10 @@ def command_dev_data(arguments):
 
 
 def command_doctor(arguments):
-    landrun = paths.landrun_binary()
-    print(f"sandbox (landrun): {landrun or 'NOT FOUND -- theories would run unsandboxed; see docs/SANDBOX.md'}")
+    from . import theory as theory_module
+    backend = theory_module.sandbox_backend()
+    where = {"landlock": f"Landlock via {paths.landrun_binary()}", "seatbelt": f"Seatbelt via {theory_module.SANDBOX_EXEC}"}
+    print(f"sandbox:           {where.get(backend, 'NOT FOUND -- theories would run unsandboxed (every cell flagged)')}")
     print(f"uploads root:      {paths.uploads_root()} ({'present' if paths.uploads_root().exists() else 'absent'})")
     for eval_id in evalspec.discover():
         try:

@@ -3,20 +3,48 @@
 
     python3 theories/sm-lowest-order/derivations/fit_alpha_s.py
 
-Same procedure as theories/status-quo/derivations/fit_alpha_s.py, with this
-theory's one-loop running.  The held-out cases are never read.
+The same procedure as the status quo's fit_alpha_s.py had, with this theory's one-loop running.  The held-out
+cases are never read.  (The two helpers below were imported from theories/status-quo/derivations/particle_common.py
+until turn 5.)
 """
+import importlib.util
 import sys
 from pathlib import Path
 
 import numpy as np
 from scipy.optimize import minimize_scalar
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "status-quo" / "derivations"))
-from particle_common import ROOT, context, module  # noqa: E402
-
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "sdk" / "python"))
+from harness import constants as harness_constants  # noqa: E402
 from harness import evalspec  # noqa: E402
+from harness import theory as harness_theory  # noqa: E402
+
+
+class Context:
+    def __init__(self, constants, parameters):
+        self.constants, self.parameters = constants, parameters
+        self.outputs, self.calibration = {}, None
+
+
+def context(theory, **overrides):
+    """Constants and parameters exactly as the harness would hand them to the theory."""
+    manifest = harness_theory.load_manifest(theory)
+    parameters = {entry["name"]: entry["value"] for entry in manifest["parameters"] if "value" in entry}
+    parameters.update(overrides)
+    return Context(harness_constants.select(manifest["constants"]), parameters)
+
+
+def module(theory, name):
+    """The theory's modules/<name>.py, imported."""
+    import pe_theory
+    pe_theory._REGISTRY.clear()
+    path = ROOT / "theories" / theory / "modules" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(f"fit_{theory.replace('-', '_')}_{name}", path)
+    loaded = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(loaded)
+    return loaded
 
 
 def main():

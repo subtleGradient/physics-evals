@@ -1,6 +1,8 @@
 name: w0wa-cdm
 version: "0.1"
 kind: alternative
+tags: [research, domain:cosmology, era:1975-today]
+scope: [cosmology]
 summary: >
   Dynamical dark energy in the Chevallier-Polarski-Linder parametrization: flat Lambda-CDM with the
   cosmological constant replaced by a dark energy of equation of state w(a) = w0 + wa (1 - a).  General

@@ -1,6 +1,9 @@
 name: sm-hvp-dispersive-2020
 version: "0.1"
-kind: status-quo-part
+kind: historical
+tags: [superseded, era:1975-today]
+scope: []
+extends: standard-model
 built_here: false
 summary: >
   The Standard Model value of the muon's anomalous magnetic moment as compiled by the Muon g-2 Theory

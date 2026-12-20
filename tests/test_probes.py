@@ -198,8 +198,8 @@ serve()
 
 class Borrowing(unittest.TestCase):
     def test_a_theory_can_reuse_anothers_module_with_its_own_parameters_and_it_is_flagged(self):
-        if paths.landrun_binary() is None:
-            self.skipTest("landrun not available")
+        if theory_module.sandbox_backend() is None:
+            self.skipTest("no sandbox on this machine")
         with tempfile.TemporaryDirectory(dir=paths.THEORIES, prefix="_tmp_lender_") as lender_dir, \
                 tempfile.TemporaryDirectory(dir=paths.THEORIES, prefix="_tmp_borrower_") as borrower_dir:
             lender, borrower = Path(lender_dir), Path(borrower_dir)

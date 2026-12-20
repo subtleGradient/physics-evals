@@ -1,4 +1,4 @@
-"""Motion through the fluid is detectable (borrowed from ether-rigid); free fall is universal; waves are longitudinal."""
+"""Motion through the fluid is detectable (borrowed from ether-rigid, the row this draft extends: absolute time, S1, and light at c relative to the fluid, S4); free fall is universal; waves are longitudinal."""
 from pe_theory import borrow, observable
 
 borrow("ether-rigid", "modules/lorentz.py")

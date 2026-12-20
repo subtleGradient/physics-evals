@@ -1,0 +1,50 @@
+# Copied in turn 5 from theories/status-quo/observables.d/muon.yaml, with the observables this row answers.
+constants:
+- alpha
+- G_F
+- m_Z
+- m_mu
+- c
+- eV
+parameters:
+- name: muon_qed_c2
+  value: 0.76585742
+  status: postulated
+  note: coefficient of (alpha/pi)^2 in the muon's QED anomaly (universal term plus electron and tau loops); a result of
+    QED not recomputed here; PDG 2026 g-2 review, Eq. (56.9), p. 5 (data/pdg-2026-typed/g2_review.yaml)
+- name: muon_qed_c3
+  value: 24.05050977
+  status: postulated
+  note: coefficient of (alpha/pi)^3; same equation
+- name: muon_qed_c4
+  value: 130.8782
+  status: postulated
+  note: coefficient of (alpha/pi)^4, numerical; same equation
+- name: muon_qed_c5
+  value: 750.2
+  status: postulated
+  note: coefficient of (alpha/pi)^5, numerical; same equation
+- name: muon_weak_two_loop_e11
+  value: -40.4
+  status: postulated
+  note: two-loop electroweak contribution in units of 1e-11, -40.4(4); a result of the Standard Model not recomputed here;
+    PDG 2026 g-2 review, p. 6, sentence after Eq. (56.13)
+- name: muon_hvp_e11
+  value: 7045
+  status: postulated
+  note: 'hadronic vacuum polarization in units of 1e-11: leading order from LATTICE QCD (7132(61), an average of several
+    collaborations) plus higher orders (-99.6, +12.4); PDG 2026 g-2 review, Table 56.3, p. 5, line ''HVP LO (lattice) +
+    HVP N(N)LO (e+e-)''.  A calculation by others, carried as a number: a lookup.'
+- name: muon_hvp_error_e11
+  value: 61
+  status: postulated
+  note: its quoted uncertainty; same line
+- name: muon_hlbl_e11
+  value: 115.5
+  status: postulated
+  note: 'hadronic light-by-light scattering in units of 1e-11, 115.5(9.9): dispersive and lattice evaluations combined by
+    the 2025 White Paper; same table, line ''HLbL (phenomenology + lattice + NLO)''.  A lookup.'
+- name: muon_hlbl_error_e11
+  value: 9.9
+  status: postulated
+  note: its quoted uncertainty; same line

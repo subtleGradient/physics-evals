@@ -1,12 +1,14 @@
 name: asymptotic-safety
 version: "0.2"
 kind: alternative
+scope: [particle]
+tags: [research, domain:particle, era:1975-today]
 summary: >
   Asymptotically safe gravity (Weinberg 1979; Reuter 1998): the quantum field theory of the metric is
   completed at high energy by an interacting fixed point, with no new fields.  Far below the Planck scale
-  it is general relativity, so the gravity, dynamics and Lorentz packs are answered by general relativity's
-  modules, and the cosmology pack by flat Lambda-CDM with the same fitted inputs the status quo uses: borrowed
-  from status-quo and flagged as borrowed; nothing there is a prediction of this theory.  Its one prediction on this board is the Higgs
+  it is general relativity; nothing of the fixed point is computed for the gravity, dynamics, Lorentz and
+  cosmology packs, so they are out of scope (until turn 5 they were general relativity's and flat
+  Lambda-CDM's answers, borrowed from status-quo).  Its one prediction on this board is the Higgs
   mass (Shaposhnikov and Wetterich 2010): the fixed point sets the quartic coupling to zero at the Planck
   scale, and the Standard Model's running then gives the mass from the measured top mass and gauge
   couplings.  Computed here with two-loop running and tree-level matching, with its own uncertainty.
@@ -18,7 +20,7 @@ parameters:
     status: measured
     source: "Particle Data Group world average, alpha_s(M_Z) = 0.1180 +- 0.0009 (PDG 2024, QCD review); FROM MEMORY, to be checked against the review"
     note: >
-      strong coupling at the Z mass.  Not the value theories/status-quo fits to particle/alpha-s-running
+      strong coupling at the Z mass.  Not the value the status quo fitted before turn 5 to particle/alpha-s-running
       (0.1206, a lowest-order fit to that eval's dev split): the world average is the input the prediction
       was published with.  Enters through the running of the top Yukawa coupling.
   - name: alpha_s_mz_sigma
@@ -68,12 +70,6 @@ claims:
   unseen:
     - name: "an interacting fixed point of gravity at and above the Planck energy, far beyond any experiment"
       share_of_energy_budget: null
-    - name: "dark energy: a cosmological constant"
-      share_of_energy_budget: 0.705
-      note: "1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
-    - name: "cold dark matter"
-      share_of_energy_budget: 0.248
-      note: "Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
   untested_predictions:
     - "No new particle changes the running of the couplings between the Fermi scale and the Planck scale (the assumption behind its Higgs-mass answer): decided against it by any such particle found at a collider or in a dark-matter search"
     - "The effective dimension of spacetime falls from four to two near the Planck length: no proposed measurement reaches it"

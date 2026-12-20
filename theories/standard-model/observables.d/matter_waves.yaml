@@ -1,0 +1,23 @@
+# Turn 5 (double-slit agent): matter-wave interference of single positrons.
+constants:
+- h
+- c
+- e
+- m_e
+observables:
+  interference.talbot_lau_relative_contrast:
+    status: derived
+    module: modules/matter_waves.py
+    from:
+    - 'M1: free Dirac particle, de Broglie wavelength h / p with (pc)^2 = T^2 + 2 T m_e c^2 (the positron has the electron''s mass: CPT)'
+    - 'M2: paraxial (Fresnel) propagation of the wave, detection probability by the Born rule'
+    - 'M3: an opaque grating multiplies the amplitude by its transmission'
+    approximation: 'thin binary gratings at their nominal open fraction; fully incoherent illumination of the first grating;
+      monochromatic beam; no interaction with the grating walls; no transmission through the bars
+
+      '
+    note: 'the first-harmonic (sinusoidal) contrast in the plane of detection divided by its value at the reference energy:
+      |B_1(xi)| / |B_1(xi_ref)| with xi = lambda L1 L2 / (d2^2 (L1 + L2)), summed over 801 Fourier terms of the second
+      grating (derivation in the module''s docstring).  The first grating''s open fraction cancels.
+
+      '

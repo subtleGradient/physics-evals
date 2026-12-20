@@ -1,6 +1,6 @@
 # evals/electromagnetism — electricity, magnetism and light, 1729 to 2020
 
-Fourteen evals. Twelve are classic experiments scored on the numbers their authors printed (six from the original
+Fifteen evals. Twelve are classic experiments scored on the numbers their authors printed (six from the original
 table-top papers of 1886 to 1923, six from the history-of-physics books in the owner's uploads), with the year
 of the experiment as the eval's year; two are modern measurements of the triboelectric series. Each was committed
 with its error model before any theory was run on it. The observables and their fields are in
@@ -28,6 +28,7 @@ answer that the eval has to fail for the eval to be worth anything.
 | [stern-gerlach-1922](stern-gerlach-1922/README.md) | 1922 | Gerlach and Stern, Z. Phys. 9, 349 and 353: silver beam, number of beams and moment | 3, two cases | yes | PASS: the status quo and its part standard-model. FAIL: classical-orbital-magnetism, sommerfeld-space-quantization | a classical magnetic atom (`classical-orbital-magnetism`: a broadened beam) and space quantization without spin (`sommerfeld-space-quantization`) |
 | [quantum-hall-graphene-gaas-2011](quantum-hall-graphene-gaas-2011/README.md) | 2011 | Janssen et al., arXiv:1202.2985 (New J. Phys. 13, 093026): the Hall resistance of graphene against GaAs on the step of index 2, (−4.7 ± 8.7) × 10⁻¹¹ | 1, one case (a null test with a handle) | yes | PASS: the status quo (0.5 σ). FAIL: classical-carrier-hall | classical carriers (`classical-carrier-hall`: the field over the density, tens of per cent apart) |
 | [compton-shift-1923](compton-shift-1923/README.md) | 1923 | Compton, Phys. Rev. 21, 483: Mo K-alpha at 90°, gamma rays at three angles | 4, two cases | yes | PASS: the status quo and its part standard-model, relativistic-light-quanta. FAIL: classical-wave-light, maxwell-electrodynamics, newtonian-light-quanta | scattering of a classical wave (`classical-wave-light`: no change of wavelength); light quanta with Newtonian kinematics (`newtonian-light-quanta`) |
+| [casimir-parallel-plates-2002](casimir-parallel-plates-2002/README.md) | 2002 | Bressi et al., PRL 88, 041804: the force coefficient between parallel chromium plates, (1.22 ± 0.18) × 10⁻²⁷ N m² | 1 | yes | PASS: standard-model (0.4 σ). FAIL: maxwell-electrodynamics (6.8 σ) | a classical field with no zero-point modes (`maxwell-electrodynamics`: no force) |
 | [triboelectric-series-polymers](triboelectric-series-polymers/README.md) | 2019 | Zou et al., Nat. Commun. 10, 1427: charge density of 49 insulators against mercury | 49 (15 held out) | yes | nobody: every row is out of scope | none: no theory on the board turns the name of a material into its place in the series |
 | [triboelectric-sign-inorganic](triboelectric-sign-inorganic/README.md) | 2020 | Zou et al., Nat. Commun. 11, 2093: sign of the charge of 16 inorganic solids, given work functions | 16 | no (a sign with a scoring convention; same campaign as the polymers) | FAIL: the status quo and its part standard-model (the work-function rule) | none; the status quo's own rule of thumb fails |
 

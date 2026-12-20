@@ -1,6 +1,8 @@
 name: mond
 version: "0.1"
 kind: alternative
+tags: [research, domain:dynamics, domain:galaxies, era:1975-today]
+scope: [dynamics, galaxies]
 summary: >
   Milgrom's modified Newtonian dynamics as an algebraic law: the true
   acceleration is a universal function of the Newtonian acceleration of the

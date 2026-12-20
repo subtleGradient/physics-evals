@@ -10,7 +10,9 @@ observables:
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2240
       - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/FutureTargets.lean#L294-L306
     note: >
-      Zero.  Section 16.1 lists the Michelson-Morley null among "hypothesized physical equivalencies ... presented
+      Zero.  The author keeps the null and repairs the Lean theorem 112 behind it to light speed c alpha_s^2 with
+      ruler alpha_s^-1 dr and clock alpha_s dt (#131, "additional internal contradictions";
+      upstream/tom-fixes.tex L301, LEAN-04).  Section 16.1 lists the Michelson-Morley null among "hypothesized physical equivalencies ... presented
       not as closed derivations, but as a theoretical roadmap" (L2215); the Lean theorem assumes the contraction
       L = L_0 alpha_s and the light speed c alpha_s and concludes equal transit times.  Nothing ties the
       contraction to the matter of the rod, so the answer does not respond to the eval's handle.
@@ -43,6 +45,12 @@ observables:
     status: postulated
     module: modules/lorentz.py
     from:
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
-      - https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
-    note: Scalar only - gravitational radiation is the longitudinal (compressional) wave of the medium.
+      - "#132, item 2 (2026-12-16): the longitudinal P-wave claim is withdrawn; radiation is carried by the transverse-traceless Weyl shear h_ij^TT (+ and x); its dynamical wave equation is open (#129)"
+      - https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464
+      - "upstream/tom-fixes.tex L140 (locked decision 3) and L259 (AMT-04)"
+      - "superseded: https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830 and Cheat Sheet L3444-L3449 (scalar, longitudinal)"
+    note: >
+      Tensor modes present (all three tensor-less classes 0).  Until 2026-12-16 the answer was scalar only, as
+      printed, and failed; the author withdrew it in #132 after being shown the LIGO-Virgo polarization tests, so
+      the new answer is a concession made with the data in view.  Whether a scalar mode survives beside the
+      tensor ones is, in his words, part of the open spin-2 wave equation; the eval does not score mixtures.

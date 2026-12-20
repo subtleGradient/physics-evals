@@ -1,6 +1,8 @@
 name: lande-1923
 version: "0.1"
 kind: historical
+tags: [superseded, domain:atomic, era:1900-1929]
+scope: [atomic]
 summary: >
   Lande's g-formula for the anomalous Zeeman effect (1921-1923), found empirically from the measured patterns
   before the electron's spin was known: g = 1 + [J(J+1) + S(S+1) - L(L+1)] / 2J(J+1) in today's notation, the

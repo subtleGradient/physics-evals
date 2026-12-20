@@ -1,0 +1,61 @@
+id: quantum/multipath-interference-2017
+title: Interference of three, four and five paths beyond the pairwise terms (Sorkin test, five-path interferometer, Kauten et al. 2017)
+question: >
+  Light passes an interferometer with five paths, each of which can be blocked.  The detected rate with a set S of
+  paths open is p_S.  The k-path interference term is the alternating sum over all subsets of S (for three
+  paths: p_ABC - p_AB - p_AC - p_BC + p_A + p_B + p_C - p_0), normalized by the sum of the moduli of the pairwise
+  interference terms; it is averaged over all choices of k of the five paths.  For a laser, for unheralded
+  photons and for heralded single photons, what are the normalized three-, four- and five-path terms
+  (kappa_3, kappa_4, kappa_5)?
+observable: interference.higher_order_term
+inputs:
+  number_of_paths: paths in the interferometer
+  wavelength_nm: wavelength of the light
+  source: label of the light source
+  photon_statistics: label; coherent, thermal or sub-Poissonian
+  orders: "the orders k asked for (3, 4, 5): the number of paths in the alternating sum"
+outputs:
+  kappa:
+    unit: "1"
+    meaning: normalized k-path interference term for each requested order (array); zero if interference occurs only between pairs of paths
+    prior: {kind: uniform, lo: -1.0, hi: 1.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    The paper's standard errors of the nonlinearity-corrected terms (Table II): 3e-5 to 5e-5 for the laser,
+    2e-4 to 4e-4 for unheralded photons, 2e-3 to 3e-3 for heralded photons.  Nine numbers, treated as independent.
+holdout_fraction: 0.0
+split_note: nine published numbers
+probes:
+  jitter: {inputs: [wavelength_nm, number_of_paths], rel: 0.01, cases: 1}
+probes_note: >
+  A null test without a symmetry-breaking handle: a theory with pairwise interference answers zero whatever the
+  inputs and is flagged insensitive.  One question with no measured answer (three paths, electrons) is asked and
+  not scored.
+data:
+  - path: data/sorkin-kauten-2017/kauten2017.yaml
+    sha256: c32e5d0c70caeb561bf1d8affce40febe781d86eca4000fe90fe003e05c42d01
+    source: typed from arXiv:1508.03253v3, Tables I and II and pp.1-4; see data/sorkin-kauten-2017/PROVENANCE.md
+    cite: "T. Kauten, R. Keil, T. Kaufmann, B. Pressl, C. Brukner and G. Weihs, New J. Phys. 19, 033017 (2017)"
+theory_laden:
+  - "The scored values are corrected: the measured averages (Table I) minus the apparent higher-order term that the
+    detectors' nonlinearity would produce (kappa_th), which the authors computed by applying the separately
+    measured nonlinearity of their detectors to the rates predicted by a tomographically reconstructed density
+    matrix of the interferometer, i.e. with quantum theory.  The raw laser value kappa_3 = (9.7 +- 0.1)e-5 is
+    entirely attributed to that nonlinearity.  For the heralded photons the raw data were corrected directly
+    (p.4).  A theory that predicted a higher-order term of order 1e-4 could argue that part of it was subtracted."
+  - "Near-field (non-classical path) effects that give an apparent higher-order term in slit experiments are
+    negligible here because the paths are macroscopic (p.4); a theory is asked about the ideal interferometer."
+  - "Who is favoured by this eval existing: every theory in which probabilities are squared amplitudes (Born's
+    rule), and also classical wave optics, in which detected intensity is a square of a field: both give zero.
+    It discriminates against generalized probabilistic theories with higher-order interference, of which the
+    board has none yet.  Added on 2026-12-20 knowing the result is null; no selected_for."
+status_quo_note: >
+  Quantum theory: by the Born rule the probability is a squared modulus of a sum of amplitudes, which contains
+  only products of pairs; every k-path term with k >= 3 vanishes identically, whatever the state, the phases or
+  the statistics of the light.  Zero, against measured values all within one sigma of zero.
+year: 2017
+discovered: 2010
+discovered_note: "the hierarchy of interference terms is Sorkin's (1994, cited p.1); the first test is the three-slit experiment of Sinha et al. (Science 329, 418 (2010); arXiv:1007.4193), cited as Ref. [1]"
+sectors: [quantum]

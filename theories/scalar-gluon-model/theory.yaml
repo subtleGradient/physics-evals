@@ -1,6 +1,8 @@
 name: scalar-gluon-model
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   Quarks bound by a spin-0 quantum with a Yukawa coupling.  When the third jet was found in 1979 the
   spin of the quantum behind it was an open question, and the scalar model was the alternative against

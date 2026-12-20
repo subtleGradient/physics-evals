@@ -1,6 +1,8 @@
 name: regge-simple-pole
 version: "0.1"
 kind: alternative
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   Total hadronic cross sections from the exchange of simple Regge poles, in the
   form of Donnachie and Landshoff (1992): one pomeron pole with intercept slightly

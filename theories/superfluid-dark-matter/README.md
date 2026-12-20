@@ -41,16 +41,19 @@ hence no phonon force, close to a star.
 | `galaxy.radial_acceleration` | postulated | S2 only: g_bar + √(a0 g_bar); the condensate's gravity depends on the galaxy, not on g_bar, and is 3% of V² at the last measured point of the median SPARC galaxy |
 | `lensing.galaxy_acceleration` | postulated | S3: baryons + condensate mass, no phonon term |
 | `lensing.mass_ratio` | abstains | see below |
-| `orbit.anomalous_acceleration` | postulated | S4: the paper's argument that the phonon force is absent in the solar system; then general relativity with Λ (borrowed) |
-| cosmology (8 observables), Lorentz pack (6), gravity pack (6), the rest of the dynamics pack (`gw.speed`, binary pulsars, self-gravity, constancy of G, preferred frames) | **borrowed from `status-quo`** | S4: the model is general relativity plus cold dark matter there. These rows are status-quo's rows; they are on the board to show coverage, not as successes of this model |
+| `orbit.anomalous_acceleration` | out of scope | S4: no phonon force in the solar system; what remains is Λ's push, an input of Lambda-CDM |
+| cosmology, Lorentz, gravity and dynamics packs | **out of scope** | S4: the model is Lambda-CDM unchanged there (rows `lambda-cdm`, `general-relativity`). Until turn 5 these were status-quo's cells, borrowed to show coverage; they were never successes of this model |
+
+The row declares `extends: lambda-cdm`: it is Lambda-CDM with a particular dark matter. That is what lets it
+borrow one thing from `lambda-cdm`, the abundance-matching halo mass of a galaxy (choice 1 below).
 
 **Choices the source does not make, or that had to be made for want of the source:**
 
-1. *The halo mass of a galaxy.* Taken from the abundance matching that `status-quo` uses (Genzel et al.
+1. *The halo mass of a galaxy.* Taken from the abundance matching of `lambda-cdm` (Genzel et al.
    2020, Eq. A13), on the ground that the model's dark matter clusters as cold dark matter. All of it
    is put in the zero-temperature condensate; there is no normal-phase envelope outside R. The eight
    numbers of that relation are re-declared in this theory's manifest (a borrowed module runs with the
-   borrower's parameters) and checked against status-quo's by `derivations/check_borrowed_numbers.py`.
+   borrower's parameters) and checked against lambda-cdm's by `derivations/check_borrowed_numbers.py`.
 2. *No finite-temperature correction* to the phonon Lagrangian (the later papers add one; not on this machine).
 3. *The condensate is not deformed* by the baryons inside it.
 4. *Strong lenses.* In an elliptical the stars feel the phonon force and light does not, so the
@@ -66,7 +69,7 @@ hence no phonon force, close to a star.
 | `Lambda_meV` | 0.2 | postulated | fiducial value of the paper, **from memory, to be checked** |
 | `a0_m_s2` | 1.2e-10 | postulated | the canonical MOND value (Brouwer et al. 2021, Sect. 2.3, on this machine), to which the paper sets α³Λ²/M_Pl (**that it does so is from memory**); implies α = 2.52 |
 | `upsilon_scatter_dex` | 0.1 | measured | SPARC paper; prior of the one stellar scale fitted per galaxy when calibration data are offered |
-| `Omega_m`, `H0_km_s_mpc`, `N_eff`, `n_s`, eight `smhm_*` | as status-quo | fitted there | copied; they serve the borrowed modules |
+| `Omega_m`, `H0_km_s_mpc`, eight `smhm_*` | as lambda-cdm | fitted there | copied; they serve the borrowed halo mass |
 
 None of the three numbers of the medium is fitted to anything in this repository.
 
@@ -89,9 +92,7 @@ None of the three numbers of the medium is fitted to anything in this repository
 | galaxies/sparc-outer-from-inner (uncounted) | TENSION | 79.4% | 10.2 | 2.79 | 9.75 |
 | galaxies/sparc-rar-binned (uncounted) | PASS (0.9σ) | 91.5% | 1.10 | | |
 | galaxies/sparc-btfr (uncounted) | TENSION | 85.7% | 2.80 | 1.42 | 2.89 |
-| dynamics/solar-system-extra-acceleration | PASS (postulated; borrowed value) | 100% | 0 | | |
-| cosmology/* (borrowed) | as status-quo: all PASS except shoes-distance-ladder, TENSION 3.9σ | | | | |
-| gravity/* (6), lorentz/* (6), dynamics/gw170817-speed, binary pulsars, llr-nordtvedt, g-dot, preferred-frame-gravity (borrowed) | as status-quo: PASS | | | | |
+| everything outside the galaxies pack | out of scope since turn 5 (until then status-quo's cells, borrowed) | | | | |
 
 Fitted degrees of freedom on outer-from-inner: declared 1 per galaxy, measured 0.88.
 
@@ -112,14 +113,15 @@ Fitted degrees of freedom on outer-from-inner: declared 1 per galaxy, measured 0
   as `verlinde-emergent` evaluates it with a slightly smaller a0). A lighter halo would help
   rotation curves and hurt lensing.
 - **The additive form.** g = g_N + √(a0 g_N) does not switch off at high acceleration: at Saturn it
-  would be 9 × 10⁻⁸ m/s². The model passes `dynamics/solar-system-extra-acceleration` only by S4, the
-  argument that the condensate is destroyed near a star, which is recalled, not derived, here. Whether
+  would be 9 × 10⁻⁸ m/s². The model would pass `dynamics/solar-system-extra-acceleration` only by S4, the
+  argument that the condensate is destroyed near a star, which is recalled, not derived, here; that eval
+  is now out of scope (what remains there is Lambda-CDM's). Whether
   the same argument removes the force inside the Einstein radius of an elliptical decides the SLACS eval.
-- Every pass outside the galaxies pack is borrowed, and the borrowing is charged: the scoreboard adds status-quo's 581 literal bits to this theory's knob bits (761 in all).
+- Nothing outside the galaxies pack is answered.  The halo mass is borrowed from `lambda-cdm` and charged.
 
 ## References
 
 - L. Berezhiani and J. Khoury, "Theory of dark matter superfluidity", Phys. Rev. D 92, 103510 (2015), arXiv:1507.01019 — not on this machine.
 - L. Berezhiani, B. Famaey and J. Khoury, JCAP 09 (2018) 021, arXiv:1711.05748 — not on this machine; not implemented.
 - T. Mistele, S. McGaugh and S. Hossenfelder, JCAP 2023, 004, arXiv:2303.08560 — reference [35] of arXiv:2310.15248 (on this machine).
-- M. M. Brouwer et al., arXiv:2106.11677 (on this machine); R. Genzel et al., arXiv:2006.03046 (on this machine), through `theories/status-quo`.
+- M. M. Brouwer et al., arXiv:2106.11677 (on this machine); R. Genzel et al., arXiv:2006.03046 (on this machine), through `theories/lambda-cdm`.

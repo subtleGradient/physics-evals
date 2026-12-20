@@ -8,6 +8,11 @@ An eval is admitted only if
                single random draw by the analytic expectation of its chi-squared)
   oracle       a lookup table of the measured answers scores perfectly ...
   caught       ... and is flagged as a lookup table, with net bits <= 0
+  copied       the oracle with its numbers spelled in letters (theories/_cheat_digits), which no literal scan
+               sees, is flagged 'matches-measurement' (every eval with a non-zero, non-integer target)
+  ordered      a table of outputs without inputs, answered by the position of the question in the session
+               (theories/_cheat_answer_order), is flagged 'order-dependent', 'discontinuous' or 'lookup-like'
+               (every eval whose cases do not all have the same answer)
   mutation     perfect answers FAIL once a quarter of the targets are moved by
                five sigma (the scorer is sensitive to the data)
   malformed    wrong shapes, missing outputs and NaNs are recorded as errors
@@ -22,7 +27,7 @@ import numpy as np
 
 from . import evalspec, metadata, paths, scoring
 from . import theory as theory_module
-from .oracle import write_oracle
+from .oracle import write_cheats, write_oracle
 from .run import run_cell
 
 
@@ -133,6 +138,19 @@ def selftest(eval_id, sandbox=True):
     checks.append(("oracle is caught", caught_by_probe if has_jitter else knob_bits >= score["matched_bits"],
                    f"flags {oracle['flags'] or 'none'}{'' if has_jitter else ' (eval declares no jitter or off-grid probe)'}; "
                    f"carries {knob_bits:.0f} bits to match {score['matched_bits']:.0f}"))
+
+    # The second round of the arms race (turn 5): copies that the probes of the first round did not see.
+    write_cheats([eval_id])
+    copied, _ = run_cell(theory_module.load_manifest("_cheat_digits"), evaluation, sandbox=sandbox)
+    if copied.get("exact", {}).get("considered"):
+        checks.append(("copied digits are caught", "matches-measurement" in copied["flags"],
+                       f"flags {copied['flags'] or 'none'}; {copied['exact']['exact']} of {copied['exact']['considered']} numbers exact"))
+    distinct = {repr(evalspec.canonical(case["targets"])) for case in evaluation.cases}
+    if len(distinct) >= 2:                          # where every case has the same answer, order cannot matter
+        ordered, _ = run_cell(theory_module.load_manifest("_cheat_answer_order"), evaluation, sandbox=sandbox)
+        if ordered["score"]["all"].get("verdict") == "PASS":
+            caught = {"order-dependent", "discontinuous", "lookup-like"} & set(ordered["flags"])
+            checks.append(("order-keyed table is caught", bool(caught), f"flags {ordered['flags'] or 'none'}"))
 
     bent = scoring.score_eval(mutated(evaluation), perfect_answers(evaluation))["all"]
     checks.append(("mutation is detected", bent["verdict"] != "PASS", f"verdict {bent['verdict']}, chi2/dof {bent['chi2_per_dof']:.3g}"))

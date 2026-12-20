@@ -1,13 +1,24 @@
 name: asymmetric-tensor
-version: "0.1"
+version: "0.2"
 kind: continuum
 summary: >
   Minimal extraction of the Asymmetric Metric-Tensor continuum model
   (github.com/lilalittle/asymmetric-tensor at commit 1e07bee).  Each observable
   implements one statement of the manuscripts, cited by permalink, and nothing
-  that the manuscripts do not state.
+  that the manuscripts do not state.  Since 0.2 (2026-12-20) it also folds in what
+  the author, Binyamin Tsadik Bair-Mosheh, settled, corrected or withdrew in his
+  GitHub replies of 2026-12-16 and in the fix ledger he sent (upstream/), each
+  change cited to the comment or ledger line it comes from: the areal metric is
+  canonical, clocks tick at alpha_s, gravitational radiation is transverse-traceless,
+  the strong-coupling formula is withdrawn and the Higgs mass is his.
 command: [python3, main.py]
 constants: []
 parameters: []
+scope: [gravity, dynamics, lorentz, galaxies, cosmology, atomic, particle, nuclear]
+tags: [fringe, "domain:gravity", "domain:dynamics", "domain:lorentz", "domain:galaxies", "domain:cosmology",
+       "domain:atomic", "domain:particle", "domain:nuclear", "era:1975-today"]
 references:
   - https://github.com/lilalittle/asymmetric-tensor/tree/1e07bee2e765b237301ef8e69491dc4f3957f010
+  - "upstream/: snapshot of the author's issues, pull requests and comments, and his fix ledger tom-fixes.tex (taken 2026-12-20)"
+  - https://github.com/lilalittle/asymmetric-tensor/issues/133#issuecomment-7763947979
+  - docs/UPDATE-2026-12-20.md

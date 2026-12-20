@@ -1,6 +1,8 @@
 name: eng-coolprop
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:matter, domain:mechanics]
+scope: [matter, mechanics]
 summary: >
   CoolProp 8.1.0 (MIT licence), the open-source library of thermophysical properties used in refrigeration,
   power-cycle and process engineering, answering through a 60-line adapter.  Not a theory: an installed

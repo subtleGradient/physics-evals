@@ -6,8 +6,8 @@
 Two things, generated so that they can be regenerated when evals are added:
   * every observable an eval asks for that this row does not answer is declared and declined with a one-line
     reason (drawn as OUT OF SCOPE, scored zero);
-  * where the theory's authors say it reduces to Newtonian gravity, the two Newtonian answers of the mechanics
-    pack are borrowed from theories/newton and declared as borrowed.
+  * nothing is borrowed (turn 5: no bolt-ons); where the source asserts agreement with Newton or with general
+    relativity without computing it, the cell is declined with that reason.
 An observable whose eval forbids a constant this row consumes is left undeclared (it shows as a plain abstention).
 """
 import sys
@@ -35,9 +35,14 @@ PACK_REASONS = {
     "gravity": "not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007), which give bounds on a free coupling for Mercury and for light deflection only",
     "dynamics": "not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)",
     "lorentz": "not stated in the sources on this machine (Moffat 2005; Brownstein & Moffat 2007)",
-    "mechanics": "{who} has nothing of its own to say here"
+    "mechanics": "{who} has nothing of its own to say here: below 100 AU its law becomes Newton's (Moffat 2005, Eq. (84), p.14), with no values of M0 and r0 for the Sun in the sources here; Newton's answers are the row newton's"
 }
 OBSERVABLE_REASONS = {
+    # turn 5: until then general relativity's answers, borrowed (from the old reference row, now retired) on the source's assertions of agreement
+    "orbit.perihelion_advance": "Moffat 2005 (arXiv:gr-qc/0506021), Eqs. (70)-(71), p.11: with G = G0 and the vector coupling below the bound (71) the advance of Mercury is 'in agreement with GR', a statement of consistency under a bound on a free coupling, not a calculation; general relativity's answer is the row general-relativity's",
+    "light.deflection": "Moffat 2005, Eq. (74), p.12: with G = G0 the solar deflection is general relativity's 'within the experimental errors', a statement of consistency, not a calculation with solar values of M0 and r0, which the sources here do not give",
+    "binary.orbital_decay": "Moffat 2005, p.12, asserts that 'the STVG gravitational wave radiation formula ... will approximate closely the GR formula' without deriving it",
+    "freefall.eotvos_parameter": "Moffat 2005, p.12: agreement with the Eotvos experiments holds 'for a sufficiently small' vector coupling, a bound on a free parameter, not a computed number",
     "gravity.body_mean_density": "the constant of gravitation G_0 is an input of the theory, not a prediction",
     "gas.sound_speed": "no theory of gases",
     "gravity.constant_drift": "the theory lets G vary in time (abstract, p.1) but the sources on this machine print no rate for today",
@@ -46,7 +51,7 @@ OBSERVABLE_REASONS = {
     # added by fixer-1 (session 3): the pack reason (no expansion history printed) is beside the point for this question
     "cosmo.time_dilation": "not answered in this row: {who} is a metric theory with light on null geodesics, so an interval should stretch with the observed redshift as in general relativity (our reading; Moffat 2005 does not treat supernova light curves), and no module for it has been written"
 }
-NEWTON = "Moffat 2005 (arXiv:gr-qc/0506021), Eq. (84), p.14: for r < 100 AU the law (54) 'becomes the Newtonian acceleration law a(r) = -G0 M / r^2, in agreement with solar physics observations for the inner planets'"
+NEWTON = None
 NEWTON_OBSERVABLES = ["orbit.distance_from_period", "gravity.surface_fall_from_orbit"]
 
 

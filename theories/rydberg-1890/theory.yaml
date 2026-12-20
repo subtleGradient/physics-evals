@@ -1,6 +1,8 @@
 name: rydberg-1890
 version: "0.1"
 kind: historical
+tags: [superseded, built-here, domain:atomic, era:1800-1899]
+scope: [atomic]
 built_here: true
 summary: >
   Rydberg's formula of 1890 for the series of the alkali spectra: term value = N0 / (n - delta)^2, N0 universal,

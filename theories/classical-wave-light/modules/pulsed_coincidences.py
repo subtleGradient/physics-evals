@@ -1,11 +1,16 @@
-"""Coincidences of pulsed light behind beam splitters (evals/quantum).  Added by pk-hom; additive to the row.
+"""Coincidences of pulsed light behind beam splitters (evals/quantum): declined.
 
-The row has a continuous wave and an electron that takes energy from it in proportion to the intensity
-(modules/light.py).  Read as a photodetector, that is a detector whose probability of firing in a short
-interval is proportional to the intensity falling on it: postulate S2 of the row semiclassical-radiation,
-with S1 (the wave divides at a beam splitter) being Maxwell's equations.  The calculation is that row's,
-borrowed and declared.  No classical author wrote about coincidence counting; the reading is ours.
+The row has a continuous wave and a classical electron that takes energy from it in proportion to the intensity
+(modules/light.py).  Reading that electron as a photodetector that fires with a probability proportional to the
+intensity is postulate S2 of semiclassical-radiation, whose matter is quantized; this row's matter is not, and no
+classical author wrote about coincidence counting.  Until turn 5 the cell borrowed semiclassical-radiation's
+calculation; it is now out of scope with that reason.
 """
-from pe_theory import borrow
+from pe_theory import Abstain, observable
 
-borrow("semiclassical-radiation", "modules/pulsed_coincidences.py")
+
+@observable("photon.pulsed_coincidence_ratio")
+def pulsed_coincidence_ratio(inputs, ctx):
+    raise Abstain("out of scope: a classical electron is not a detector that fires; counting coincidences needs a detector "
+                  "that fires with probability proportional to the intensity, which is semiclassical-radiation's postulate "
+                  "(quantized matter), not this theory's, and no classical author discussed coincidence counting")

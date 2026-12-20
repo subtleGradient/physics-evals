@@ -1,20 +1,36 @@
 name: einstein-cartan
 version: "0.1"
 kind: alternative
+scope: [gravity]
+tags: [research, domain:gravity, era:1900-1929]
+extends: general-relativity
 summary: >
   Einstein-Cartan(-Sciama-Kibble) gravity: general relativity with an affine connection that is allowed
   torsion, sourced by the intrinsic spin of matter.  The field equation for torsion is algebraic, so torsion
   does not propagate and vanishes outside matter (Mao, Tegmark, Guth and Cabi, arXiv:gr-qc/0608121v4, p.2);
   the theory "differs significantly from general relativity only at densities of matter much larger than the
-  nuclear density" (Poplawski, arXiv:1007.0587v2, p.1).  Every eval of the gravity, dynamics and lorentz packs
-  is measured in vacuum or in unpolarized matter far below that density, so the answers are general
-  relativity's: borrowed from status-quo, charged and drawn as imported.  This row adds no cell of its own.
+  nuclear density" (Poplawski, arXiv:1007.0587v2, p.1).  Outside a body the field equations are therefore
+  Einstein's, and the row computes the gravity pack from that vacuum solution itself (Schwarzschild, Kerr to
+  first order: modules/vacuum.py); the numbers are general relativity's, as the theory says they must be.
+  The dynamics and lorentz packs are general relativity's too, but this row does not compute waves or
+  matter, so they are out of scope here and left to the row general-relativity, which this row extends.
   What is its own is untested: a bounce at finite density in place of the initial singularity, and a
   spin-spin contact force inside matter (claims block).
 command: [python3, main.py]
-constants: []
+constants: [c]
 parameters: []
-observables: {}
+observables:
+  orbit.perihelion_advance: &vacuum
+    status: derived
+    module: modules/vacuum.py
+    from: ["torsion vanishes in vacuum (gr-qc/0608121 p.2), so outside a body the field equations are Einstein's",
+           "their static solution is Schwarzschild's, Kerr's to first order in the spin; bodies and light on geodesics"]
+    note: computed from the vacuum metric with the shared geodesic code; the same numbers as general relativity's by the theory's own statement
+  light.deflection: *vacuum
+  light.shapiro_delay: *vacuum
+  clock.gravitational_redshift: *vacuum
+  bh.shadow_diameter: *vacuum
+  gyro.precession: *vacuum
 claims:
   source: "our reading of Poplawski, arXiv:1007.0587v2, and of Mao, Tegmark, Guth and Cabi, arXiv:gr-qc/0608121v4 (pages in the notes)"
   ftl: forbidden
@@ -30,7 +46,7 @@ claims:
       share_of_energy_budget: null
   untested_predictions:
     - "No singularity: the universe expands from a state of minimum but finite radius (1007.0587 abstract).  Decided by a measurement that reaches the bounce, e.g. a primordial gravitational-wave background with a cutoff; none exists."
-    - "Torsion vanishes in vacuum, so a gyroscope in orbit precesses exactly as in general relativity (gr-qc/0608121 p.2).  Gravity Probe B agrees (the borrowed cell gravity/gyroscope-precession); this is a null prediction shared with general relativity, not a discriminating one."
+    - "Torsion vanishes in vacuum, so a gyroscope in orbit precesses exactly as in general relativity (gr-qc/0608121 p.2).  Gravity Probe B agrees (gravity/gyroscope-precession); this is a null prediction shared with general relativity, not a discriminating one."
     - "A spin-spin contact interaction at densities far above nuclear (1007.0587 p.1).  Decided by a torsion-pendulum or neutron-spin-rotation experiment in polarized matter many orders more sensitive than today's; the papers give no reachable number."
 references:
   - "N. J. Poplawski, Cosmology with torsion: an alternative to cosmic inflation, Phys. Lett. B 694, 181 (2010), arXiv:1007.0587v2 (~/Uploads/05_arxiv-continuum-analogue-torsion/einstein-cartan-torsion/src__1007.0587.pdf)"

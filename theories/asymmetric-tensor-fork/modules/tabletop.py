@@ -17,6 +17,11 @@ Newton's answers, reached from the model's kept statements):
   T6  A transition of one atom takes up or gives off one transverse wave of the energy between its shells
       (C#L4036-L4039), and a wave of energy E has the frequency E / hbar (used at C#L1833; an input at P#L1179).
 
+Removed in 0.3 (2026-12-20), because the step from the kept statement to the number was the status quo's own
+calculation rather than anything the manuscripts print: the ratio of the units (Maxwell's argument), the fringe
+shift in moving water (special relativity's addition of velocities) and the escape peaks of pair production.  They
+abstain as 'todo' with what the model would need.
+
 Not answered: photoemission from a metal, the scattering of a wave by a free electron, and a wave at a beam
 splitter.  The manuscripts describe light as a transverse wave (C#L3505) and print the energy an atom takes up in a
 transition; they say nothing about these three.  If light is taken up by any electron in indivisible portions
@@ -57,13 +62,12 @@ def force_law_exponent(inputs, ctx):
 
 @observable("em.light_speed_from_units_ratio")
 def light_speed_from_units_ratio(inputs, ctx):
-    """T2 with T3.  The force between charges at rest is Coulomb's.  Seen from a frame in which the charges move
-    at v, the Lorentz transformation (T3) turns part of that force into a force between currents smaller by
-    v^2/c^2, with c the speed of the transverse wave (T1).  The number of electrostatic units in one
-    electromagnetic unit is the speed at which the two forces would be equal: c itself.  This is Maxwell's
-    result, obtained from the kept statements by the textbook argument; the sourced Maxwell equations are not
-    printed in the manuscripts."""
-    return {"light_speed_m_s": [float(ratio) for ratio in inputs["units_ratio_m_s"]]}
+    """Not answered since 0.3.  0.2 answered c by the textbook argument (Coulomb's law seen from a moving frame), which
+    is Maxwell's calculation and not printed in the manuscripts; the sourced field equation of the antisymmetric
+    part, from which the ratio of the units would follow, is not printed (the author's #131 item 4 states only the
+    source-free pair)."""
+    raise Abstain("todo: the sourced field equation of the antisymmetric part (d_mu A^{mu nu} = J^nu with the medium's own constants), "
+                  "from which the ratio of electrostatic to electromagnetic units would follow; 0.2's textbook argument removed")
 
 
 # --- T3: bodies moving through the medium -----------------------------------------------------------------
@@ -78,23 +82,11 @@ def annual_aberration(inputs, ctx):
 
 @observable("light.moving_medium_fringe_shift")
 def moving_medium_fringe_shift(inputs, ctx):
-    """T3.  Water is made of defects that obey the Lorentz transformation of light, and in water at rest light
-    has the phase speed c/n.  For water moving at w the speeds add as that transformation says:
-        u = (c/n' + w) / (1 + w / (c n')) = c/n + w [1 - 1/n^2 - (lambda/n) dn/dlambda]   to first order in w,
-    where n' is the index at the wavelength the moving water sees (the Doppler shift gives the dispersion term).
-    Both beams cross the same column, one with the flow and one against; reversing the flow doubles the shift.
-    The manuscripts say nothing about light in moving matter: this is an inference from T3 ('stated: false'),
-    and it is special relativity's result."""
-    c = ctx.constants["c"]
-    index, wavelength = inputs["refractive_index"], inputs["wavelength_m"]
-    micron = 1.0e-6
-    drag = 1.0 - 1.0 / index ** 2 - (wavelength / micron) / index * inputs["dispersion_dn_dlambda_per_um"]
-    shifts = []
-    for length, speed in zip(inputs["column_length_m"], inputs["medium_speed_m_s"]):
-        u = c / index
-        time_difference = length / (u - drag * speed) - length / (u + drag * speed)
-        shifts.append(2.0 * time_difference * c / wavelength)
-    return {"fringe_displacement_on_reversal": shifts}
+    """Not answered since 0.3.  0.2 answered with special relativity's addition of velocities (Fresnel's coefficient
+    with Lorentz's dispersion term); the manuscripts say nothing about light in moving matter."""
+    raise Abstain("todo: the index of refraction of moving matter from the medium (how a moving body's defects load the medium a light "
+                  "wave crosses); the manuscripts say nothing about light in moving matter, and 0.2's relativistic addition of "
+                  "velocities is removed")
 
 
 # --- T4: the Newtonian limit --------------------------------------------------------------------------------
@@ -118,15 +110,15 @@ def surface_fall_from_orbit(inputs, ctx):
 # --- T5: annihilation ---------------------------------------------------------------------------------------
 @observable("photon.pair_peaks")
 def pair_peaks(inputs, ctx):
-    """T5: each of the two waves released when an electron and a positron at rest cancel carries m c^2.  When a
-    gamma ray makes a pair inside a detector and the positron then cancels with an electron, each of the two
-    waves that leaves the detector takes m c^2 out of the recorded energy."""
+    """T5: each of the two waves released when an electron and a positron at rest cancel carries m c^2.  The escape
+    peaks also need a gamma ray to make a pair inside the detector, which is not printed: not answered since 0.3."""
     rest_energy_kev = ctx.constants["m_e"] * ctx.constants["c"] ** 2 / ctx.constants["e"] / 1.0e3
     if "annihilation_photon_kev" in ctx.outputs:
         if inputs.get("photons") != 2:
             raise Abstain("out of scope: the manuscripts state the release as two waves only")
         return {"annihilation_photon_kev": rest_energy_kev}
-    return {"escape_peak_kev": inputs["gamma_energy_kev"] - inputs["escaped_annihilation_quanta"] * rest_energy_kev}
+    raise Abstain("todo: the creation of an electron-positron pair by a gamma ray in matter, which the manuscripts do not print "
+                  "(0.2 answered the escape peaks with the status quo's pair production; removed)")
 
 
 # --- where the manuscripts are silent ---------------------------------------------------------------------------

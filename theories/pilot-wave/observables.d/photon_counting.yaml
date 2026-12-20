@@ -1,14 +1,14 @@
 # Coincidence counting of pulsed light (evals/quantum: photon-antibunching-quantum-dot, hong-ou-mandel-quantum-dot).
 # Added by pk-hom; additive to the row.
 borrows:
-  status-quo: [modules/photon_counting.py]
+  quantum-theory: [modules/photon_counting.py]
 observables:
   photon.pulsed_coincidence_ratio:
     status: derived
     module: modules/photon_counting_borrowed.py
-    borrows: status-quo
+    borrows: quantum-theory
     from: ["quantum equilibrium"]
     note: >
-      identical to the status quo's answer.  Asserted for light, as for the delayed-choice cell: the
+      identical to quantum theory's answer.  Asserted for light, as for the delayed-choice cell: the
       hidden quantities would be field variables (Bohm 1952, Appendix A, from memory), and no agreed
       pilot-wave theory of photons exists

@@ -9,7 +9,7 @@ observables:
   collider.three_jet_fraction:
     status: derived
     module: modules/three_jets.py
-    same_physics_as: status-quo
+    same_physics_as: standard-model
     approximation: lowest order in alpha_s, with one-loop running of the coupling; no hadronisation model; massless quarks (the status quo's approximation, one order lower in the running)
     from: ["lowest order: the three-jet rate at fixed resolution is alpha_s(E) times a function of the resolution, which cancels in the ratio to the reference energy",
            "this row's one-loop running coupling (modules/particle.py), alpha_s(M_Z) fitted on particle/alpha-s-running"]

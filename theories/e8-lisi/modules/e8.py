@@ -14,8 +14,8 @@ What the paper states that a number can be made of (summary, p. 29):
     normalized as in SU(5) (sin^2 theta_W = 3/8 there, "typical of almost all grand unified theories",
     p. 12).  The paper does no running.  Its new particles "presumably have large masses" (p. 23), so
     between the Z mass and the unification scale the content is the Standard Model's, and the strong
-    coupling that unification then requires at the Z mass is the one minimal SU(5) requires: the
-    module borrows theories/su5-gut/modules/unification.py.  Our inference, declared (stated: false).
+    coupling that unification then requires at the Z mass is the one minimal SU(5) requires.  That
+    calculation is su5-gut's, not this theory's, so the cell is declined (until turn 5 it was borrowed).
 
 2.  The cosmological constant.  The gravitational part of the action is Einstein's with
     Lambda = (3/4) phi^2, phi the magnitude of the Higgs field that multiplies the frame and gives the
@@ -37,7 +37,11 @@ import math
 
 from pe_theory import Abstain, borrow, observable
 
-borrow("su5-gut", "modules/unification.py", only=["unification.alpha_s"])
+
+
+@observable("unification.alpha_s")
+def alpha_s(inputs, ctx):
+    raise Abstain("out of scope: the paper states that the couplings unify with SU(5) normalization (p. 29) but does no running, and the strong coupling at the Z mass would be minimal SU(5)'s answer (row su5-gut), not this theory's")
 
 
 @observable("cosmo.dark_energy_density")

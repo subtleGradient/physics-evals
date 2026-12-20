@@ -1,5 +1,7 @@
 # fluid4d: every knob, what it costs, and what became of it
 
+> **0.6 (2026-12-20):** every borrowed cell this page counts is a TODO since 0.6 (docs/NARROWING.md); the knobs, their costs and their history are unchanged.
+
 A knob is anything in this row that could have been otherwise: a number, a fitted parameter, a
 postulate, a choice of functional form, a declared charge, a stated sigma, a borrowed module.
 This file lists all of them at version 0.4 and says what version 0.5 does with each.

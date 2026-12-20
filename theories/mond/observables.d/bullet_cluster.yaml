@@ -1,0 +1,9 @@
+# Turn 5 (invalidation evals): the Bullet Cluster without dark matter.
+observables:
+  cluster.lensing_peak_offset:
+    status: derived
+    module: modules/bullet_cluster.py
+    from:
+    - g = nu(g_N / a0) g_N with the row's nu and a0
+    - light follows the potential of g (the row's lensing assumption)
+    approximation: two point-like concentrations, apparent masses at about 100 kpc, centroid in place of the peak, no external field

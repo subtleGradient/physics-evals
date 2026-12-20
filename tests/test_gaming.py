@@ -160,7 +160,7 @@ class DescriptionLength(Sandboxed):
     def test_6_what_a_borrowed_module_imports_from_its_lender_is_charged(self):
         # The same narrowing: the named file is charged, the lender's modules it imports are not.
         # (Real instance of the pattern, charged correctly only because its manifest lists the files:
-        # theories/standard-model/modules/borrowed.py preloads four of the status quo's modules by path.)
+        # theories/standard-model/modules/borrowed.py preloaded four of the status quo's modules by path.)
         front = ("import importlib.util\nfrom pathlib import Path\nfrom pe_theory import observable\n"
                  "spec = importlib.util.spec_from_file_location('back', Path(__file__).parent / 'back.py')\n"
                  "back = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(back)\n"
@@ -216,14 +216,17 @@ class DescriptionLength(Sandboxed):
 
     def test_10_a_compressed_blob_is_not_cheaper_than_its_source(self):
         # An opaque file is charged its gzip size; a row may hold its source under a stronger compressor.  Measured on
-        # the largest real payload on the board, the status quo's modules.
+        # the largest real payload on the board: the largest modules/ folder of any row (it was the status quo's, before
+        # the status quo was split into its blessed theories).
         import gzip
         import lzma
-        texts = [complexity.canonical_source(path, path.read_bytes()) for path in sorted((ROOT / "theories" / "status-quo" / "modules").glob("*.py"))]
+        folders = [path for path in (ROOT / "theories").glob("*/modules") if not path.parent.name.startswith("_")]
+        largest = max(folders, key=lambda folder: sum(path.stat().st_size for path in folder.glob("*.py")))
+        texts = [complexity.canonical_source(path, path.read_bytes()) for path in sorted(largest.glob("*.py"))]
         joined = "\n".join(texts).encode()
         as_source = complexity._bits(texts)
         as_blob = complexity._bits_opaque(lzma.compress(joined, preset=9 | lzma.PRESET_EXTREME))
-        self.assertGreaterEqual(as_blob, 0.95 * as_source, f"status quo's modules: {as_source} bits as source, {as_blob} as an xz blob")
+        self.assertGreaterEqual(as_blob, 0.95 * as_source, f"{largest}: {as_source} bits as source, {as_blob} as an xz blob")
 
 
 class Twins(unittest.TestCase):
@@ -249,19 +252,6 @@ class Twins(unittest.TestCase):
         self.assertFalse(scoreboard.told_apart(cell([0.7, -0.8, 2.0, 0.4], 5.17), published), "one number moved by 0.8 of its error: still within three sigma")
         self.assertTrue(scoreboard.told_apart(cell([2.5, -3.0, 3.2, 0.1], 25.5), published), "three numbers moved by two errors each")
 
-    def test_13_only_the_status_quo_may_declare_itself_the_reference(self):
-        import tempfile
-        saved = paths.THEORIES
-        with tempfile.TemporaryDirectory() as directory:
-            paths.THEORIES = Path(directory)
-            try:
-                (Path(directory) / "aaa").mkdir()
-                (Path(directory) / "aaa" / "theory.yaml").write_text(yaml.safe_dump({"name": "aaa", "version": "0", "summary": "x", "command": ["true"], "kind": "status-quo"}))
-                with self.assertRaises(theory.TheoryError):
-                    theory.load_manifest("aaa")
-            finally:
-                paths.THEORIES = saved
-
 
 class Insensitive(unittest.TestCase):
     def test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive(self):
@@ -282,35 +272,35 @@ class BadgesForNothing(unittest.TestCase):
 
     def row(self, name, **extra):
         base = {"theory": name, "kind": "alternative", "counted_PASS": 0, "FAIL": 0, "built_here": False,
-                "versus_reference": {"answers": 0, "identical": 0, "imported_answers": 0, "distinct_firm_pass": 0},
+                "versus_blessed": {"answers": 0, "identical": 0, "imported_answers": 0, "distinct_firm_pass": 0},
                 "complexity": {"description_bits": 10000.0, "imported_share": 0.0}, "claims": None, "eras": {}}
         base.update(extra)
         return base
 
     def union(self, passes):
-        # every answer borrowed: the status quo's, plus one more lender's where the status quo is silent
+        # every answer borrowed: a blessed row's, plus one more lender's where the blessed rows are silent
         return self.row("union", kind="continuum", built_here=True, counted_PASS=passes,
-                        versus_reference={"answers": passes, "identical": passes - 1, "imported_answers": passes, "distinct_firm_pass": 0},
+                        versus_blessed={"answers": passes, "identical": passes - 1, "imported_answers": passes, "distinct_firm_pass": 0},
                         complexity={"description_bits": 400000.0, "imported_share": 1.0},
                         claims={"declared": True, "ftl": "forbidden", "space": 3, "time": 1, "unseen": [], "unseen_share": 0.0})
 
     def test_15_most_firm_passes_does_not_go_to_a_row_whose_every_answer_is_imported(self):
         from harness import ledger
-        rows = [self.row("status-quo", kind="status-quo", counted_PASS=70, versus_reference={"answers": 98, "distinct_firm_pass": 51}),
+        rows = [self.row("lambda-cdm", kind="established", blessed=True, counted_PASS=70, versus_blessed={"answers": 98, "imported_answers": 3, "distinct_firm_pass": 51}),
                 self.union(71)]
-        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows, "status-quo")}
-        self.assertEqual(winners["least likely to get you fired if you pretend to believe it"], "status-quo")
+        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows)}
+        self.assertEqual(winners["least likely to get you fired if you pretend to believe it"], "lambda-cdm")
 
     def test_16_pays_cash_and_least_sci_fi_do_not_go_to_a_row_with_nothing_of_its_own(self):
         # Both badges rank by (own firm passes, all firm passes).  When no candidate has a pass of its own the tie is
         # broken by borrowed passes, and the union wins 'posits nothing unseen; 40 firm passes, 0 of its own'.
         from harness import ledger
-        honest = self.row("small-and-own", counted_PASS=2, versus_reference={"answers": 5, "imported_answers": 0, "distinct_firm_pass": 0},
+        honest = self.row("small-and-own", counted_PASS=2, versus_blessed={"answers": 5, "imported_answers": 0, "distinct_firm_pass": 0},
                           claims={"declared": True, "ftl": "forbidden", "space": 3, "time": 1, "unseen": [], "unseen_share": 0.0})
-        rows = [self.row("status-quo", kind="status-quo", counted_PASS=70, versus_reference={"answers": 98, "distinct_firm_pass": 51},
+        rows = [self.row("lambda-cdm", kind="established", blessed=True, counted_PASS=70, versus_blessed={"answers": 98, "distinct_firm_pass": 51},
                          claims={"declared": True, "ftl": "forbidden", "space": 3, "time": 1, "unseen": [{"name": "dark matter"}], "unseen_share": 0.95}),
                 honest, self.union(40)]
-        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows, "status-quo")}
+        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows)}
         self.assertNotEqual(winners.get("pays cash"), "union")
         self.assertNotEqual(winners.get("least sci-fi"), "union")
 
@@ -320,20 +310,20 @@ class BadgesForNothing(unittest.TestCase):
         # einstein-aether-2008: 20 kbit, 6 firm passes, 7 of 7 answers imported, 0 firm passes not run from borrowed code.
         from harness import ledger
         importer = self.row("importer", counted_PASS=6, own_PASS=0, complexity={"description_bits": 20000.0, "imported_share": 0.95},
-                            versus_reference={"answers": 7, "identical": 6, "imported_answers": 7, "unimported_firm_pass": 0, "distinct_firm_pass": 0})
+                            versus_blessed={"answers": 7, "identical": 6, "imported_answers": 7, "unimported_firm_pass": 0, "distinct_firm_pass": 0})
         own = self.row("own-work", counted_PASS=5, own_PASS=5, complexity={"description_bits": 27000.0, "imported_share": 0.0},
-                       versus_reference={"answers": 7, "identical": 1, "imported_answers": 1, "unimported_firm_pass": 5, "distinct_firm_pass": 0})
-        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges([importer, own], "status-quo")}
+                       versus_blessed={"answers": 7, "identical": 1, "imported_answers": 1, "unimported_firm_pass": 5, "distinct_firm_pass": 0})
+        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges([importer, own])}
         self.assertEqual(winners["easiest to explain at a cocktail party"], "own-work")
 
     def test_18_biggest_iou_is_not_decided_by_a_fitted_hubble_constant(self):
-        # ledger.py: 'Shares are compared in whole per cent (a third digit is a fitted H0, not a different claim); ties go
-        # to the reference row'.  Rounding has an edge: 0.956 (rh-ct, its own H0 in Omega_b) rounds to 96, 0.953 to 95.
+        # ledger.py: 'Shares within one point of the largest are a tie (the difference is a fitted H0, not a different
+        # claim); a tie goes to a blessed row'.  Rounding has an edge: 0.956 (rh-ct, its own H0 in Omega_b) rounds to 96, 0.953 to 95.
         from harness import ledger
         claims = lambda share: {"declared": True, "ftl": "forbidden", "space": 3, "time": 1, "unseen": [{"name": "x"}], "unseen_share": share}  # noqa: E731
-        rows = [self.row("status-quo", kind="status-quo", counted_PASS=70, claims=claims(0.953)), self.row("other-h0", counted_PASS=5, claims=claims(0.956))]
-        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows, "status-quo")}
-        self.assertEqual(winners["biggest IOU"], "status-quo")
+        rows = [self.row("lambda-cdm", kind="established", blessed=True, counted_PASS=70, claims=claims(0.953)), self.row("other-h0", counted_PASS=5, claims=claims(0.956))]
+        winners = {badge["badge"]: badge["theory"] for badge in ledger.badges(rows)}
+        self.assertEqual(winners["biggest IOU"], "lambda-cdm")
 
 
 if __name__ == "__main__":

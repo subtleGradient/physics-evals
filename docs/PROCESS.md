@@ -32,13 +32,14 @@ The aim is the most real progress per minute, without a "perfect or nothing" gat
 
 ## Before every full run
 
-Run `tools/pre_run_sync.sh`. A new eval, or a new module of `theories/status-quo`, makes the generated files stale:
-the borrowed and out-of-scope lists of the parts of the status quo and of `_patchwork` with [PARTS.md](PARTS.md), the
-generated scope and borrowed lists of the rows that have a `derivations/scope.py`, `sync_out_of_scope.py`,
-`sync_borrowed.py` or `sync.py` (with a `cut.yaml`), the generated rows of [evals/ERAS.md](../evals/ERAS.md) and [CLAIMS.md](CLAIMS.md). The script
-regenerates them in order and exits non-zero if a generator or its check fails, if a module of the status quo is in
-no part (assign it in the table `CUT` of `theories/general-relativity/derivations/sync_from_status_quo.py`, or list it
-there under `NO_SINGLE_PART` with what it needs), if an eval directory is not named in its pack's `README.md` (`tools/check_pack_readmes.py`; the row is added by hand), or if a generated file changed and is not committed. A full run
+Run `tools/pre_run_sync.sh`. A new eval makes the generated files stale: the generated scope and borrowed lists of
+the rows that have a `derivations/scope.py`, `sync_out_of_scope.py`, `sync_borrowed.py` or `sync.py` (with a
+`cut.yaml`), the generated rows of [evals/ERAS.md](../evals/ERAS.md) and [CLAIMS.md](CLAIMS.md). The script regenerates
+them in order and exits non-zero if a generator or its check fails, if an eval directory is not named in its pack's
+`README.md` (`tools/check_pack_readmes.py`; the row is added by hand), or if a generated file changed and is not
+committed. The blessed rows ([BLESSED.md](BLESSED.md)) keep their out-of-scope lists by hand: a new eval in their
+packs needs an answer or a reason added to the row. (`theories/status-quo` and its generator were retired in turn 5;
+a row's generator that still reads them is skipped with a line saying so.) A full run
 made with stale lists shows "not implemented" where a row has an answer or a reason, and the board then misstates
 what the row says.
 
@@ -93,14 +94,17 @@ that removes a knob at no cost.
   test than a published theory: an answer identical to a published theory's is drawn
   as that theory's, and an answer that is the status quo's calculation at a lower order
   declares `same_physics_as`. Neither counts as what the row adds.
-- A union of other theories' answers is cheap to describe. The fixture `_patchwork` is
-  such a union with no idea behind it; a row that lands where it lands has shown
-  stapling, not unification. Unification is shown only by an eval that needs two
+- A union of other theories' answers is cheap to describe, and is not a row: a row borrows
+  only from a row it extends (the fixture `_patchwork`, such a union, was deleted in turn 5
+  with the borrows of `fluid4d` it copied). Stapling is not unification. Unification is shown only by an eval that needs two
   sectors in one calculation ([DATA_WISHLIST.md](DATA_WISHLIST.md), section 1).
 - On evals too small to probe, `./pe scan` looks for the scored number in the theory's
   files; a match is flagged `carries-answer` and read by a person.
-- An eval added by someone who knew a theory's answer to it names that theory in
-  `selected_for`. The cell is a place to check a claim, not a pass that could have failed.
+- Foreknowledge is never punished (turn 5): every theory writer is assumed to know every
+  measured fact. An eval may name in `selected_for` the rows it was mined against (an
+  invalidation test); that is information for the reader and changes no score. What is
+  controlled is what a theory can read at runtime (the sandbox) and whether its answers
+  are hard-coded (the probes and detectors in docs/SCORING.md).
 - One survey is counted once. A second reduction of the same objects is shown, not summed;
   when it disagrees with the counted one for a row built here, the row's README says so.
 - A systematic common to all cases of an eval is profiled as one offset, or the verdict is
@@ -118,8 +122,6 @@ that removes a knob at no cost.
   shown, and every row is told which it fails.
 - A reviewer who can work out what a row's cell will read before the row is written says so
   first; the rule for that cell is then fixed before the number exists.
-- The reference row is never `selected_for`: every textbook eval was added knowing the
-  textbook answer. That is said once, here and on the page, instead of on every cell.
 - Helpers run partial runs with `--no-board`; only the lead builds the page, and never while a
   helper's script is editing a row in place.
 - In a shared working tree nobody runs `git revert HEAD`, `git add -A` or `commit -a`:

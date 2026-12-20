@@ -1,19 +1,19 @@
-"""Gravity that moves.  By P1-P3 the medium obeys Einstein's equations, so waves, radiating binaries
-and self-gravitating bodies are general relativity's and are borrowed from status-quo's module.
-One thing is this model's own: the medium's response (P6) also acts in the solar system.  Here only its
-spherical part around an isolated Sun, which is negligible at Saturn; the quadrupole that P6 gives in the
-Galaxy's field is not negligible and is in modules/galactic_field.py."""
-from pe_theory import borrow, observable
+"""The medium in the solar system, around an isolated Sun: its tension pushes, its response (P6) pulls.
+
+The tension Lambda of the medium (modules/medium.py) is a uniform stress; in the weak field it adds the outward
+acceleration Lambda c^2 r / 3 at distance r.  P6 adds the gravity of the dark density it gathers around the Sun,
+g_N (nu - 1) = g_N exp(-sqrt(g_N / a0)) well inside the crossover: zero to machine precision at Saturn.  Both are
+computed here from the row's own constants.  The quadrupole that P6 gives in the Galaxy's field is not negligible
+and is in modules/galactic_field.py.  (Until 0.6 the tension term was read from the status quo's module.)
+"""
+from pe_theory import observable
 
 import medium
-
-relativity = borrow("status-quo", "modules/dynamics.py", exclude=["orbit.anomalous_acceleration"])
 
 
 @observable("orbit.anomalous_acceleration")
 def anomalous_acceleration(inputs, ctx):
-    # The equilibrium tension of the medium pushes (Schwarzschild-de Sitter, as in general relativity);
-    # its critical response pulls, by g_N exp(-sqrt(g_N / a0)) well inside the crossover.
-    tension = relativity.anomalous_acceleration(inputs, ctx)["extra_acceleration_m_s2"]
+    # Sign convention of the eval: positive is toward the Sun.
+    tension_push = medium.equilibrium_tension(ctx) * ctx.constants["c"] ** 2 * inputs["orbit_radius_m"] / 3.0
     g_newton = inputs["gm_m3_s2"] / inputs["orbit_radius_m"] ** 2
-    return {"extra_acceleration_m_s2": tension + float(medium.excess(g_newton, ctx))}
+    return {"extra_acceleration_m_s2": float(medium.excess(g_newton, ctx)) - tension_push}

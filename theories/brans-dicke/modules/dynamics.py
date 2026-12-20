@@ -75,7 +75,7 @@ def preferred_frame(inputs, ctx):
     of a scalar defines no direction: alpha_1 = alpha_2 = 0, xi = 0 (Will, Table 3).  Both fields
     propagate on the cone of the metric; if that cone had the limiting speed r c while matter kept c,
     the boosted static potential would be anisotropic with alpha_2 = 1/r^2 - 1 (see the same observable
-    in theories/status-quo)."""
+    in theories/general-relativity)."""
     ratio = inputs.get("gravity_to_light_speed_ratio", 1.0)
     values = {"alpha_1": 0.0, "alpha_2": 1.0 / ratio ** 2 - 1.0, "xi": 0.0}
     return {name: values[name] for name in ctx.outputs}

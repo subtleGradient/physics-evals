@@ -9,4 +9,4 @@ observables:
       h c / (e lambda), the same formula as the status quo's.  Bohr read Franck and Hertz's 4.9 V this way in 1915
       (Phil. Mag. 30, 394; recalled from memory, the paper is not on this machine): excitation of the resonance
       line, not ionization.  The eval names this row under selected_for: the answer was known to pass.
-    same_physics_as: status-quo
+    same_physics_as: standard-model

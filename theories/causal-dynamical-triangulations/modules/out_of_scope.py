@@ -24,14 +24,30 @@ REASONS = {
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'bell.correlations':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'bh.shadow_diameter':
+        "out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity's answers are the row general-relativity's",
     'binary.internal_acceleration_ratio':
         'out of scope: pure gravity; no matter content',
+    'binary.orbital_decay':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
+    'binary.orbital_decay_from_masses':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
+    'binary.post_keplerian':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
     'blackbody.radiation':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'brownian.avogadro_times_charge':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'casimir.force_coefficient':
+        'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'cathode_rays.mass_to_charge':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'clock.gravitational_redshift':
+        "out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity's answers are the row general-relativity's",
+    'cluster.lensing_peak_offset':
+        'out of scope: pure gravity; no matter content',
+    'cmb.acoustic_peak_height_ratios':
+        'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and no matter (1203.3591 pp.86-92); no expansion history with matter is computed',
     'cmb.monopole_spectrum':
         'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and no matter (1203.3591 pp.86-92); no expansion history with matter is computed',
     'collapse.spontaneous_radiation_counts':
@@ -57,6 +73,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'contact.charge_sign':
+        'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'contextuality.square_product':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'cosmo.bao':
         'out of scope: a de Sitter universe emerges from the simulations, with the cosmological constant as an input and no matter (1203.3591 pp.86-92); no expansion history with matter is computed',
@@ -106,6 +124,8 @@ REASONS = {
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'freefall.eotvos_parameter':
         'out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)',
+    'freefall.self_gravity':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
     'galaxy.radial_acceleration':
         'out of scope: pure gravity; no matter content',
     'galaxy.rotation_curve':
@@ -122,12 +142,26 @@ REASONS = {
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'gravity.body_mean_density':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'gravity.constant_drift':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
     'gravity.preferred_frame':
         'out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)',
     'gravity.surface_fall_from_orbit':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'gravity.yukawa_strength':
+        "out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity's answers are the row general-relativity's",
+    'gw.dispersion_amplitude':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
     'gw.polarization_content':
         'out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)',
+    'gw.potential_delay':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
+    'gw.ringdown_fundamental_mode':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
+    'gw.speed':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
+    'gyro.precession':
+        "out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity's answers are the row general-relativity's",
     'hadron.glueball_mass':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'hadron.multiplet_mass':
@@ -135,6 +169,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'hall.plateau_resistance_difference':
+        'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'interference.higher_order_term':
+        'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'lensing.galaxy_acceleration':
         'out of scope: pure gravity; no matter content',
@@ -144,8 +182,12 @@ REASONS = {
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'light.annual_aberration':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'light.deflection':
+        "out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity's answers are the row general-relativity's",
     'light.moving_medium_fringe_shift':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'light.shapiro_delay':
+        "out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity's answers are the row general-relativity's",
     'lorentz.doppler_two_laser_resonance':
         'out of scope: the triangulations carry a preferred foliation in time, and the review says it has still to be shown that this does not contradict observed physics such as Lorentz invariance at large distances (1203.3591 p.13)',
     'lorentz.electron_kinetic_anisotropy':
@@ -186,6 +228,10 @@ REASONS = {
         'out of scope: the cosmological constant is an input of the path integral (hep-th/0404156 abstract)',
     'orbit.distance_from_period':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
+    'orbit.external_field_quadrupole':
+        "out of scope: nothing about waves or binaries is computed from the triangulations; the programme takes general relativity as its classical limit, and general relativity's answers are the row general-relativity's",
+    'orbit.perihelion_advance':
+        "out of scope: the programme takes general relativity as its classical limit, but its simulations give a de Sitter universe at large scales (1203.3591 pp.86-92), not the field of a body; general relativity's answers are the row general-relativity's",
     'particle.mass':
         'out of scope: a path integral over geometries without matter; it derives nothing about matter or its couplings',
     'phase.coexistence_slope':

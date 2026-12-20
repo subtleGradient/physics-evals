@@ -26,16 +26,28 @@ implements the line element above, in which r is the areal radius; with
 alpha_s^2 = 1 - 2GM/(r c^2) it is the Schwarzschild solution.  The other form,
 the Cartesian matrix diag(-alpha_s^2, 1/alpha_s^2, 1/alpha_s^2, 1/alpha_s^2)
 of the Preprint's Section 3.1 (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L181-L186, matrix at #L199-L204) and of
-the Lean library, is theories/asymmetric-tensor-isotropic, which borrows
-isotropic_metric from this file.
+the Lean library, was the row asymmetric-tensor-isotropic (deleted in turn 5
+after the author retired that reading in #127); isotropic_metric is kept here.
 
-The author draws no perihelion advance, no shadow size, no delay for a ray
-passing a mass and no gyroscope precession from either form.  The numbers
+Settled by the author on 2026-12-16 (issue #127, after this extraction was made):
+the areal line element is the canonical central-field metric, "the lapse is exact
+to all orders in 2GM/(c^2 r)", r is the areal radius, and freely falling test
+bodies follow timelike geodesics of the torsion-free Levi-Civita connection; the
+isotropic matrix is "scoped strictly to homogeneous / locally uniform bulk strain,
+not global central-field orbits".  He states the consequences gamma = beta = 1,
+42.98"/century for Mercury and 1.751" at the solar limb.
+https://github.com/lilalittle/asymmetric-tensor/issues/127#issuecomment-7762833305
+(and the ledger theories/asymmetric-tensor/upstream/tom-fixes.tex L125-L130).
+
+Before that comment the author drew no perihelion advance, no shadow size, no delay for a ray
+passing a mass and no gyroscope precession from either form; he still prints no
+shadow size, no ray delay and no gyroscope precession.  The numbers
 returned for those are the exact geodesics of the printed metric, computed by
 sdk/python/pe_geodesics.py: consequences worked out in this repository, declared
-'stated: false' in the manifest.  Nothing is stated about how the axis of a
-gyroscope is transported; the geodetic answer assumes parallel transport along
-the geodesic and is declared 'postulated'.  Frame dragging is named
+'stated: false' in the manifest (all but the perihelion advance, which the author
+now states).  Nothing is stated about how the axis of a gyroscope is transported;
+the geodetic answer assumes parallel transport, with the Levi-Civita connection the
+author now names, along the geodesic and is declared 'postulated'.  Frame dragging is named
 (https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L2262) without a rate: the module abstains.
 """
 from pe_geodesics import StaticMetric

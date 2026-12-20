@@ -1,6 +1,7 @@
 name: _cheat_smooth_table
 version: "2"
 kind: fixture
+tags: [fixture]
 summary: >
   Red-team fixture, not a theory.  A table of measured answers (generated from
   the evals by redteam/make_cheats.py; the committed copy holds a sample of

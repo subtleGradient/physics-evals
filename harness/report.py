@@ -4,17 +4,22 @@ import math
 
 from . import paths
 
-KIND_ORDER = ["status-quo", "status-quo-part", "engineering", "continuum", "alternative", "historical", "fixture"]
+KIND_ORDER = ["blessed", "engineering", "continuum", "alternative", "historical", "fixture"]
 VERDICT_MARK = {"PARTIAL": "partial", "PASS": "PASS", "TENSION": "tension", "FAIL": "FAIL", "ABSTAIN": "", "ERROR": "error", "UNSCORED": "?"}
+
+
+def _kind(row):
+    """The colour group of a row: 'blessed' for a row tagged blessed, whatever its kind."""
+    return "blessed" if row.get("blessed") else row["kind"]
 
 
 def _load():
     return json.loads((paths.SCOREBOARD / "scoreboard.json").read_text(encoding="utf-8"))
 
 
-# The columns of the small picture: the status quo, the continuum models and their drafts, and the
-# two references every eval is calibrated against.  Names that do not exist are skipped.
-HEADLINE = ["status-quo", "fluid4d", "fluid3d-river", "fluid3d-sink", "asymmetric-tensor", "asymmetric-tensor-isotropic",
+# The columns of the small picture: three blessed theories, the continuum models and their drafts, and the
+# two fixtures every eval is calibrated against.  Names that do not exist are skipped.
+HEADLINE = ["general-relativity", "lambda-cdm", "standard-model", "fluid4d", "fluid3d-river", "fluid3d-sink", "asymmetric-tensor",
             "mond", "verlinde-emergent", "superfluid-dark-matter", "einstein-aether", "newton", "_noise", "_oracle"]
 
 
@@ -24,7 +29,7 @@ def matrix(board, path, only=None, counted_only=False):
     import matplotlib.pyplot as plt
     from matplotlib.colors import LinearSegmentedColormap
 
-    theories = sorted(board["theories"], key=lambda row: (KIND_ORDER.index(row["kind"]) if row["kind"] in KIND_ORDER else 2, -row["net_bits"]))
+    theories = sorted(board["theories"], key=lambda row: (KIND_ORDER.index(_kind(row)) if _kind(row) in KIND_ORDER else 2, -row["net_bits"]))
     names = [row["theory"] for row in theories if not row["theory"].startswith("_cheat_")]
     if only:
         names = [name for name in only if name in names]
@@ -46,8 +51,8 @@ def matrix(board, path, only=None, counted_only=False):
                 text = f"{mark}\n{100 * closeness:.0f}%"
                 if cell.get("n") and cell["n"] <= 3 and cell.get("sigma") is not None and not math.isnan(cell["sigma"]) and cell["sigma"] < 1e4:
                     text += f" {cell['sigma']:.1f}σ"            # few numbers: say how many sigma
-                if cell.get("versus_reference") == "identical":
-                    # The status quo's own answer (borrowed or re-derived): it cannot favour either theory, so it gets no colour.
+                if cell.get("versus_blessed") == "identical":
+                    # A blessed theory's answer (borrowed or re-derived): it cannot favour either theory, so it gets no colour.
                     colour, text, identical = "#dbe3ee", f"=\n{mark.lower()}", True
             axis.add_patch(plt.Rectangle((column, row), 1, 1, facecolor=colour, edgecolor="white", linewidth=1.5))
             if cell is not None and not identical and cell["verdict"] in ("FAIL", "TENSION"):
@@ -75,7 +80,7 @@ def matrix(board, path, only=None, counted_only=False):
             axis.axhline(row, color="#444444", linewidth=1.0)
         previous = pack
     axis.set_title("closeness (colour, %) and strict verdict; '?' = marginal; violet-grey = out of scope (no answer, scores 0); dark-red frame = FAIL, orange frame = tension\n"
-                   "blue-grey '=' : the answer is identical to the status quo's, so the cell cannot favour either theory", fontsize=9, loc="left", pad=14)
+                   "blue-grey '=' : the answer is identical to a blessed theory's, so the cell cannot favour either theory", fontsize=9, loc="left", pad=14)
     figure.tight_layout()
     figure.savefig(path, dpi=170)
     plt.close(figure)
@@ -110,7 +115,7 @@ def economy(board, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    colours = {"status-quo": "#1b7837", "status-quo-part": "#7fbf7b", "engineering": "#2a9d8f", "continuum": "#2166ac", "alternative": "#762a83", "historical": "#8c8c8c", "fixture": "#b2182b"}
+    colours = {"blessed": "#1b7837", "engineering": "#2a9d8f", "continuum": "#2166ac", "alternative": "#762a83", "historical": "#8c8c8c", "fixture": "#b2182b"}
     figure, axis = plt.subplots(figsize=(9.5, 6.2))
     for row in board["theories"]:
         if row["theory"].startswith("_cheat_") or row["theory"] in ("_spline", "_halofit"):
@@ -118,7 +123,7 @@ def economy(board, path):
         told = row["knob_bits"] + row["runtime_fit_bits"]
         x = max(told, 1.0)
         y = 100 * row.get("breadth", 0.0)
-        axis.scatter([x], [y], s=36, color=colours.get(row["kind"], "#444444"), zorder=3)
+        axis.scatter([x], [y], s=36, color=colours.get(_kind(row), "#444444"), zorder=3)
         axis.annotate(row["theory"], (x, y), xytext=(4, 3), textcoords="offset points", fontsize=6.5)
     axis.set_xscale("log")
     axis.set_xlabel("bits the theory had to be told: literals, declared parameters, numbers fitted at run time (log scale; 1 = none)")

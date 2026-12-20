@@ -1,6 +1,8 @@
 name: quantum-mechanics
 version: "0.1"
 kind: historical
+scope: [atomic]
+tags: [superseded, domain:atomic, era:1900-1929]
 summary: >
   Non-relativistic quantum mechanics of 1926-1929: the Schroedinger equation for electrons and a point
   nucleus with Coulomb forces, the nucleus moving, no spin-dependent forces, no relativity, no radiation
@@ -10,33 +12,28 @@ summary: >
 command: [python3, main.py]
 constants: [alpha, m_e, m_u, c, h, e]
 parameters: []
-borrows:
-  bohr: [modules/atomic.py]
-  status-quo: [modules/atomic_twoelectron.py, modules/atomic_bethe.py]
 observables:
   atom.level_energy:
     status: derived
     module: modules/atomic.py
-    borrows: bohr
     from: [Schroedinger equation for one electron in a Coulomb field, reduced mass]
     note: >
-      E_n = -(1/2) mu c^2 (Z alpha)^2 / n^2 for every l and j: the same formula as Bohr's, so the code is
-      borrowed from theories/bohr and the cells are identical to that row's
+      E_n = -(1/2) mu c^2 (Z alpha)^2 / n^2 for every l and j: the same formula as Bohr's, so the cells are
+      identical to that row's; computed here
   atom.ionization_energy:
     status: derived
     module: modules/atomic.py
-    borrows: [bohr, status-quo]
     from: [Schroedinger equation for two electrons and a nucleus, Hylleraas variational wave function, mass polarization]
     note: >
-      One electron: Bohr's formula (borrowed).  Two electrons: the non-relativistic part of the status quo's
-      calculation (theories/status-quo/modules/atomic_twoelectron.py, borrowed), with its relativistic and
+      One electron: the Schroedinger levels (Bohr's formula).  Two electrons: the non-relativistic part of the
+      Hylleraas calculation in modules/atomic_twoelectron.py (copied from the status quo in turn 5), with its relativistic and
       radiative corrections left out: the variational energy for 1s2 1S, 1s2s 3S and 1s2s 1S, first-order
       penetration, exchange and core polarization for 1s.nl with l >= 1, the quantum defect of 1s2s for higher
       s levels.  The stated sigma is the numerical truncation only, not the missing relativity.
 references:
   - "E. Schroedinger, Quantisierung als Eigenwertproblem, Ann. Phys. 79, 361 (1926)"
   - "E. A. Hylleraas, Z. Phys. 54, 347 (1929) (the helium ground state)"
-  - "theories/bohr (one-electron formula); theories/status-quo (two-electron machinery)"
+  - "modules/atomic_twoelectron.py and modules/atomic_bethe.py: copied from the status quo's two-electron machinery in turn 5"
 claims:
   source: "our reading of Schroedinger (1926) and Hylleraas (1929), the references of this manifest; textbook statements otherwise"
   ftl: unspecified

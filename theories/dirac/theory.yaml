@@ -1,6 +1,8 @@
 name: dirac
 version: "0.1"
 kind: historical
+tags: [superseded, domain:atomic, era:1900-1929]
+scope: [atomic]
 summary: >
   The Dirac equation of 1928 for one electron in the Coulomb field of a point nucleus, solved
   exactly, with the nuclear motion taken into account by the reduced mass.  Spin and the fine

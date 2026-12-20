@@ -1,0 +1,14 @@
+# Turn 5 (invalidation evals): the ringdown of a binary-black-hole remnant.
+constants:
+- GM_sun
+- c
+observables:
+  gw.ringdown_fundamental_mode:
+    status: derived
+    module: modules/ringdown.py
+    from:
+    - the end state of a merger in vacuum is a Kerr black hole (uniqueness theorems)
+    - its mass and spin from numerical relativity (fits of Barausse and Rezzolla 2009; Barausse, Morozova and Rezzolla 2012)
+    - its quasi-normal spectrum from the Teukolsky equation (fit of Berti, Cardoso and Will 2006)
+    approximation: fits to numerical relativity and to the Kerr spectrum, coefficients from memory; precession ignored; equal aligned spins
+    note: for GW250114, M_f = 0.952 M and chi_f = 0.686

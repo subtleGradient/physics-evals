@@ -1,6 +1,8 @@
 name: milne
 version: "0.1"
 kind: historical
+tags: [superseded, domain:cosmology, domain:cross, era:1930-1974]
+scope: [cosmology, cross]
 summary: >
   The Milne universe: an empty, open, coasting universe.  Special relativity alone on an expanding cloud
   of test particles, or equivalently the Friedmann model with no matter, no cosmological constant and

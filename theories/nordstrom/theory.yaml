@@ -1,6 +1,8 @@
 name: nordstrom
 version: "0.1"
 kind: historical
+tags: [superseded, domain:dynamics, domain:gravity, era:1900-1929]
+scope: [dynamics, gravity]
 summary: >
   Nordstrom's scalar theory of gravitation of 1913, in the geometric form given by Einstein and Fokker
   (1914): spacetime is conformally flat, g = phi^2 eta, and the Ricci scalar is proportional to the trace

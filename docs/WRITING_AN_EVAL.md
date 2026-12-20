@@ -26,9 +26,9 @@ measured?* It must not care how the answer is produced.
    (`root: uploads`) and the eval is skipped where they are absent. Numbers typed
    from a paper go in a YAML or CSV under `data/` with page or table references,
    never inline in `build.py`.
-   Say there who is favoured by the eval existing. If you knew a theory's answer when you
-   added the eval, and the theory is not the status quo (whose answer to a textbook experiment is always known), name the theory under `selected_for: [...]`: its cell is then flagged
-   `selected` and is not counted among passes that could have failed. If the data are
+   Say there who is favoured by the eval existing. If the eval was mined to test particular rows
+   (an invalidation test), you may name them under `selected_for: [...]`; this is shown to the reader and
+   changes no score, because foreknowledge is never punished. If the data are
    already counted by another eval (the same survey in another reduction, a subset, a
    rebinning), set `counts: false` with a `counts_note`: one survey is counted once.
 7. **Probes.** List the inputs that any reasonable theory must respond to under

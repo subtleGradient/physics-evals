@@ -1,5 +1,12 @@
 # maxwell-electrodynamics
 
+> **Turn 5.** `theories/status-quo` is retired. This row no longer borrows from it: the modules it answered with are
+> copied into its own `modules/` and `observables.d/` (trimmed to the answers this row gives where a module served
+> several rows), its fit scripts into `derivations/`, and the row is charged for them. `observables.d/out_of_scope.yaml`
+> is now kept by hand. What follows, written when the row was a generated part of the status quo, is kept as history;
+> the current scope and tags are in `theory.yaml` and [docs/BLESSED.md](../../docs/BLESSED.md).
+
+
 Classical electrodynamics alone: one part of the patchwork that [status-quo](../status-quo/) is, shown as its own
 row so that the board says which questions Maxwell's equations with the Lorentz force answer by themselves, and
 where they stop.
@@ -54,4 +61,4 @@ Every pass is the status quo's calculation. The two fails are the reason the row
 status quo needs the photon, and the board now shows that. The row was first written tonight by another helper as
 "Maxwell's equations alone, as in the Treatise of 1873" with three answers; version 0.2 restates it as classical
 electrodynamics in its present-day reading and brings it under the generator shared by the other parts
-([docs/PARTS.md](../../docs/PARTS.md)).
+([docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md)).

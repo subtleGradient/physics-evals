@@ -66,6 +66,53 @@ three contenders at TENSION on the holdout.)
 **Counted and uncounted evals.** An eval marked `counts: false` is shown but not
 summed into a theory's totals, because another eval already counts its data.
 
+## Scope
+
+A theory chooses the packs of physics it covers, and is judged within them (`harness/scope.py`, turn 5 part 2).
+
+- **Claimed packs.** The packs in the manifest's `scope:`, and every pack in which the row answers at least one
+  counted eval (an error counts as an answer; an abstention does not; an eval that is not counted claims nothing).
+  Answering an eval of a pack covers the pack: a theory cannot answer the easy evals of a category and leave the hard
+  ones, entanglement for instance, as "out of scope". The rule is the same for every row, which also settles
+  `scope: []` with answers (the packs it answers are its scope), and it cannot be gamed by writing a narrow `scope:`.
+  The cost is that a row whose idea reaches into one or two evals of a large pack owns the whole pack; such packs are
+  marked "claimed by answering" (a star) wherever they are shown, and the remedy is the row's: claim the pack and
+  face it, or abstain there.
+- **States.** Every counted eval of a claimed pack is in one state:
+
+  | state | when | on the strict side |
+  |---|---|---|
+  | firm pass | PASS, not marginal | a pass |
+  | neither | marginal PASS, TENSION, PARTIAL, ERROR | not a pass |
+  | FAIL | FAIL | a fail: the theory is wrong there |
+  | TODO | abstention whose reason starts with `todo:` | a fail: owned and acknowledged, unfinished |
+  | owned gap | any other abstention | a fail: owned, unfinished |
+  | not run | no result for the pair, or `library not installed` | not a pass; not the theory's doing |
+
+  A counted eval outside the claimed packs is **out of scope**: neutral, it counts neither for nor against the row.
+  A `todo:` abstention outside the claimed packs is ordinary out of scope: a TODO does not claim a pack.
+- **Numbers.** *Pass share* = firm passes / counted evals in scope (TODO, gaps and not run all count against it);
+  *own share* = firm passes of the row's own / counted evals in scope; *fail share* = FAIL / counted evals in scope;
+  *owned failures* = FAIL + TODO + gaps; *unfinished* = TODO + gaps + not run.
+- **Its own, within scope.** A firm pass is the row's own unless it runs borrowed code, is identical to the answer of a
+  blessed row (or, for a row built here, a published row, or cannot be told apart from one by the eval's data), is
+  declared a lower-order copy of another row's calculation, or carries a flag that it could not have failed
+  (in-sample, restated, implied, approximate, carries-answer, lookup-like, fits-many-numbers, insensitive, discontinuous, order-dependent, matches-measurement).
+  An answer repeated by a row that extends this row (`extends:`) does not take it away: general relativity keeps
+  Mercury when ΛCDM, which extends it, gives the same number. (This differs from *adds*, below: a pass that no
+  other blessed row has.)
+- **Unfinished evals are never charged to a theory.** Evals of a claimed pack that are shown but not counted, slots
+  waiting for their data, and placeholders in `evals/PLANNED.yaml` (counted per pack from the `id` of each entry;
+  a missing file is no placeholders) are drawn after each row's bar, in outline, and listed per pack above the bars.
+
+**The charts.** Two panels against description length: the share of the evals in its scope that a theory passes firmly
+(a ring at all its firm passes, a solid dot at its own; the frontier runs through the dots, among rows with five or more
+counted evals in scope, so that a row passing its single eval is not alone at 100%), and the share it FAILs, drawn
+downwards on a square-root scale. The area of each ring is the number of counted evals in the row's scope. A narrow
+theory that does its corner well sits high in both panels; a broad theory with many fails sinks in the second; an
+unfinished one sits low in the first and high in the second. Under them, one bar per row shows every state.
+Engineering libraries are not drawn (they are not charged); fixtures are drawn as diamonds and are not on the frontier.
+
 ## 3. How was the answer produced? — metadata and probes
 
 Accuracy alone cannot tell a theory from a table of answers. These can:
@@ -92,8 +139,10 @@ Flags on a cell:
 | `asserted-null` | passes a null test without the response to the handle that a derivation would show |
 | `fits-many-numbers` | draws at least as many independent numbers from the calibration data as the probe can count |
 | `rough-response`, `nondeterministic` | response not proportional to the step; different answers to the same question |
+| `discontinuous` | walking from one measured question to another through questions nobody measured, the answer jumps, and the jump does not shrink when the step is cut (six halvings): a table answered by nearest neighbour, even with a faked smooth response that passes the jitter probe |
+| `order-dependent` | the same measured questions, asked of a fresh process in another order, get other answers: the answer depends on the position of the question in the session, not on the question |
+| `matches-measurement` | half or more of the answered numbers (non-zero, non-integer targets) equal the measured central values to a thousandth of their error bars (measurement and the theory's own stated uncertainty combined). An honest prediction misses a measurement by about its error, because the measurement does; it lands this close once in a thousand. Catches copied numbers on evals with nothing to perturb, which the literal scan misses when the digits are spelled out of literals |
 | `borrows:X` | the calculation is theory X's module, reused |
-| `selected` | the eval was added by someone who knew this theory's answer to it (the eval's `selected_for` names the theory): the cell is a place to check a claim, and a pass there is not counted among the passes that could have failed |
 | `carries-answer` | on an eval with at most 12 scored numbers, a literal of four or more digits or a declared parameter value that the theory can read equals a scored number to the literal's own precision (`./pe scan` lists them, with matches that need a unit prefix). A fitted parameter is supposed to match: the cell is then a restatement. Otherwise read the source |
 | `in-sample` | a parameter of the theory was fitted to this eval (its `fitted_on` names it); read the holdout column |
 | `restated` | as many numbers were fitted to this eval as it has data, or the manifest says the answer restates it: the cell cannot fail and is not counted as a firm pass |
@@ -112,47 +161,47 @@ for the attempts that shaped these rules.
 ## Memorizing against saying nothing: two axes
 
 The owner's question is where a theory sits between memorizing results and being
-too loose to test. The board answers with two axes (the Pareto panels at the top of
+too loose to test. The board answers with two axes (the scope panels at the top of
 [index.html](../index.html); `scoreboard/economy.png` is the older picture):
 
-- **vertical: closeness**, averaged over packs. Noise is at the bottom.
-- **horizontal: bits the theory had to be told**: knob bits plus ten bits per number
-  fitted at run time. A lookup table is far to the right.
+- **vertical: firm passes within the theory's own scope** (and, in the second panel, fails). Noise is at the bottom.
+- **horizontal: description length** of everything the row runs (below). A lookup table is far to the right.
 
 The good corner is the upper left.
 
 **What an alternative adds.** Many answers of an alternative theory are identical
-to the status quo's (a modified gravity that reduces to Schwarzschild near the
+to a blessed row's (a modified gravity that reduces to Schwarzschild near the
 Sun gives Einstein's perihelion). Such a cell cannot favour either. The first
 table of the scoreboard therefore counts, for each theory, how many of its
-answers are identical to the status quo's and, of those that differ, how many
+answers are identical to a blessed row's (for a blessed row: another blessed row's) and, of those that differ, how many
 get a better, the same or a worse verdict. The comparison is made on the answers
 (same χ² against the data), not on who wrote the code: whether a module was
 borrowed or retyped does not matter.
 
-**Out of scope.** An eval a theory does not answer scores zero in every mean and is drawn
-dark and hatched, never blank. A constant the theory consumes and the eval asks for is out
-of scope for it too (an input is not a prediction). The parts of the status quo are rows of
-their own (kind `status-quo-part`) so that the page shows which part earns which cells.
+**Out of scope.** An eval a theory does not answer scores zero in every closeness mean (a measure of breadth). On
+the scope charts and tables it is neutral outside the packs the theory claims, drawn light grey, and inside them an
+owned gap (dark hatching) or a TODO (red stripes), counted as a fail on the strict side ('Scope', above). A constant
+the theory consumes and the eval asks for is not a prediction of it either.
 
-**What a row adds, as two numbers.** `distinct_breadth` ("closeness of the answers that
-differ", the solid marker on the closeness panel) is the closeness over the row's own
-answers that pass or are in tension on evals where the status quo is silent or gets a worse
+**What a row adds, as two numbers.** `distinct_breadth` ("closeness it adds", a column of
+the table of theories) is the closeness over the row's own
+answers that pass or are in tension on evals where every other blessed row is silent or gets a worse
 verdict, not borrowed and without a qualifying flag. An answer is not the row's own if
-it is identical to the status quo's; if its manifest declares it the status quo's calculation
+it is identical to a blessed row's; if its manifest declares it another row's calculation
 at lower order (`same_physics_as`); or, for a row constructed in this repository
 (`built_here: true`), if it is identical to the answer of a published theory outside its
-lineage (each cell lists these twins). `distinct_firm_pass` ("own firm passes the status quo
-lacks", the solid marker on the firm-pass panel) counts firm passes of the row's own on evals
-that the status quo does not also pass firmly, on cells that are not borrowed and carry none
-of the qualifying flags (marginal, in-sample, restated, implied, approximate, selected,
+lineage (each cell lists these twins). `distinct_firm_pass` ("adds: firm passes no other blessed row
+has", the solid marker of the earlier all-evals chart) counts firm passes of the row's own on evals
+that no other blessed row also passes firmly, on cells that are not borrowed and carry none
+of the qualifying flags (marginal, in-sample, restated, implied, approximate,
 carries-answer, lookup-like, fits-many-numbers). Both were introduced by the second review,
 after the first versions rewarded, in turn, borrowing, differing in the fourth decimal, and
 differing by being wrong ([journal/0007](../journal/0007-out-of-scope-a-fork-and-what-unified-means.md)).
 
 **A union is cheap.** A row that takes each sector from a different published theory costs
-few bits and covers much. The fixture `_patchwork` does exactly that with no postulates; read
-any row's position on the Pareto panels against it.
+few bits and covers much. Such a row is not allowed on the board: a row may borrow only from a row it
+extends ([DECOMPOSITION.md](DECOMPOSITION.md)), and the fixture `_patchwork`, which stapled the
+sectors `fluid4d` once borrowed, was deleted with those borrows (turn 5).
 
 **Description length: the one complexity score** (`harness/complexity.py`, third session). "Bits
 told" charges numbers only, so importing general relativity, which has no fitted number, was
@@ -170,9 +219,9 @@ compressed text (gzip or xz, whichever is shorter):
 - any file that is not readable source, at its compressed size.
 
 A row that incorporates another theory, by borrowing or by retyping, pays what that theory
-costs. **Imported** is shown two ways: by answers (identical to the status quo's, a twin of a
-published row, a lower order of the status quo's calculation, or run from borrowed code) and
-by code. The solid marker on the chart is still only what a row adds; for one commit it was
+costs. **Imported** is shown two ways: by answers (identical to a blessed row's, a twin of a
+published row, a lower order of another row's calculation, or run from borrowed code) and
+by code. The solid dot on the charts is still only what is a row's own; for one commit it was
 "passes not run from borrowed code", which rewarded retyping a published answer and put the
 lead's own fork first, and the reviewer had it reverted within ten minutes.
 
@@ -215,7 +264,7 @@ cell runs borrowed code is declared in the manifest and not measured by the harn
 `review/audit3b_borrow_flags.py`, measures it and is run before every full run); `built_here`
 is itself a declaration; a probe cannot tell a weak real dependence on an input from a token
 one (a guess with an exponent of 0.06 on any input is "smooth"), so on one-number evals the
-defence stays `selected_for` and a reader; the measure is of this implementation
+defence is the `matches-measurement` detector and a reader; the measure is of this implementation
 and not of the theory in the abstract (a terse programmer looks more elegant than a verbose
 one; canonical form and compression remove most of that, and what is left is the same for
 every row written here); a compressor stronger than gzip and xz could still save a row a few

@@ -1,6 +1,8 @@
 name: conformal-gravity
 version: "0.1"
 kind: alternative
+tags: [research, domain:galaxies, era:1975-today]
+scope: [galaxies]
 summary: >
   Mannheim's conformal (Weyl) gravity on galactic rotation curves: the fourth-order theory's point source
   has a potential that grows linearly with distance besides the Newtonian one, and the rest of the

@@ -1,6 +1,8 @@
 name: weak-vector-parity-conserving
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   A weak interaction that conserves parity: Fermi's vector coupling of 1934, modelled on electromagnetism,
   written for muon decay as (e-bar gamma nu)(nu-bar gamma mu) with four-component fields, so that both

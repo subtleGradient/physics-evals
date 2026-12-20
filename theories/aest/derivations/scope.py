@@ -6,8 +6,8 @@
 Two things, generated so that they can be regenerated when evals are added:
   * every observable an eval asks for that this row does not answer is declared and declined with a one-line
     reason (drawn as OUT OF SCOPE, scored zero);
-  * where the theory's authors say it reduces to Newtonian gravity, the two Newtonian answers of the mechanics
-    pack are borrowed from theories/newton and declared as borrowed.
+  * nothing is borrowed here (turn 5: no bolt-ons); the Newtonian answers of the mechanics pack, which the theory
+    is built to recover, are declined with that reason.
 An observable whose eval forbids a constant this row consumes is left undeclared (it shows as a plain abstention).
 """
 import sys
@@ -31,10 +31,11 @@ PACK_REASONS = {
     "matter": "{who} is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement",
     "cross": "{who} is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement",
     "electromagnetism": "{who} is a classical theory of gravity and cosmology; it has no theory of matter, of light quanta or of quantum measurement, and neither denies nor reinterprets entanglement",
-    "mechanics": "{who} has nothing of its own to say here",
-    "gravity": "not computed in Skordis & Zlosnik (arXiv:2007.00082)",
+    "mechanics": "{who} is built to return to Newtonian gravity where gradients are far above a0 (requirement (i), p.1), a requirement the action meets, not a computed limit; Newton's answers are the row newton's",
+    "gravity": "{who} is built to return to general relativity where gradients are large (requirement (i), p.1), by tracking or screening of the scalar (p.2), a requirement the action meets, not a computed post-Newtonian limit; general relativity's answers are the row general-relativity's",
     "dynamics": "not computed in Skordis & Zlosnik (arXiv:2007.00082)",
-    "lorentz": "not computed in Skordis & Zlosnik (arXiv:2007.00082)"
+    "lorentz": "matter and light couple only to the metric (p.3), so these would be general relativity's answers; the source does not compute them, and they are the row general-relativity's",
+    "cosmology": "{who} is built to give a FLRW universe resembling Lambda-CDM (p.3), with the dust-like density and the cosmological constant as free parameters (pp.2-3); that background is not computed from the action here, and flat Lambda-CDM's answers are the row lambda-cdm's"
 }
 OBSERVABLE_REASONS = {
     "cosmo.dark_energy_density": "the cosmological constant 'remains a freely specifiable parameter, just as in the Lambda-CDM model' (Skordis & Zlosnik, p.2)",
@@ -45,7 +46,7 @@ OBSERVABLE_REASONS = {
     "cosmo.surface_brightness_dimming": "not answered in this row: the (1 + z)^4 dimming of surface brightness holds in any metric theory and the background 'resembling Lambda-CDM' (p.3) gives the angular-size distance the question needs, so {who} has an answer, Lambda-CDM's (our reading); the source does not treat surface brightness and the answer is not borrowed here",
     "cosmo.surface_brightness_matched_pairs": "the question needs how the sizes of galaxies evolve, which the source does not treat (Lambda-CDM's own row declines it for the same reason)"
 }
-NEWTON = "Skordis & Zlosnik (arXiv:2007.00082), requirement (i), p.1: the theory 'must return to GR (hence, Newtonian gravity)' where gradients of the potential are far above a0, as they are for planets and moons; a requirement the action is built to meet"
+NEWTON = None
 NEWTON_OBSERVABLES = ["orbit.distance_from_period", "gravity.surface_fall_from_orbit"]
 
 

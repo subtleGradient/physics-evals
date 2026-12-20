@@ -1,8 +1,7 @@
-"""Expansion and initial conditions.
+"""Initial conditions: the primordial spectrum from P7.
 
-P5: the medium's tension Lambda plus one cold conserved dark component, so the background is
-flat Lambda-CDM's.  The distance integrals, the sound horizon of the photon-baryon plasma and the
-cooling of the black body are then standard and are borrowed from status-quo's module.
+(Until 0.6 this module also ran the status quo's flat Lambda-CDM background for the distances, the BAO, the
+acoustic scale and the CMB temperature.  That borrow is removed; those cells are TODOs in todo.yaml.)
 
 P7 is this model's own: the next gradient order of the medium's action, l^2 R^2, makes the early
 universe inflate (Starobinsky 1980).  In slow roll on its potential V0 (1 - 1/x)^2, x = exp(sqrt(2/3) phi),
@@ -16,11 +15,8 @@ n_s = 1 - 2/N and r = 12/N^2.  (The formulas are machine-checked in derivations/
 """
 import math
 
-from pe_theory import borrow, observable
+from pe_theory import observable
 from scipy.optimize import brentq
-
-status_quo = borrow("status-quo", "modules/cosmology.py", exclude=["cosmo.primordial_spectrum"])
-background = status_quo.background      # flat Lambda-CDM (P5), handed on to the borrowed surface-brightness module
 
 
 def field_at(efolds):

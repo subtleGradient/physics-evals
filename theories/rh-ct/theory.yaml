@@ -1,6 +1,8 @@
 name: rh-ct
 version: "0.1"
 kind: alternative
+tags: [fringe, domain:cosmology, domain:cross, era:1975-today]
+scope: [cosmology, cross]
 summary: >
   Melia's R_h = ct universe: a Friedmann-Robertson-Walker universe that is spatially flat and whose
   gravitational (Hubble) radius R_h = c/H equals ct at all times, so that a(t) is proportional to t and

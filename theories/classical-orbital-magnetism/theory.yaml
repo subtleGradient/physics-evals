@@ -1,6 +1,8 @@
 name: classical-orbital-magnetism
 version: "0.1"
 kind: historical
+tags: [superseded, domain:electromagnetism, era:1900-1929]
+scope: [electromagnetism]
 summary: >
   Ampere's molecular currents as electrons on orbits: the magnetism of iron is carried by negative
   electrons of the ordinary charge and mass circulating in its atoms, so that magnetic moment and

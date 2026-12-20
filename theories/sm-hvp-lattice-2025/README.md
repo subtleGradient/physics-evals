@@ -1,8 +1,8 @@
 # sm-hvp-lattice-2025
 
 The Standard Model value of the muon anomaly with the hadronic vacuum polarization taken from
-lattice QCD (2025 White Paper, as printed in the PDG 2026 review). It is `status-quo`'s calculation
-(`theories/status-quo/modules/muon.py`), borrowed unchanged, shown as a row of its own so that it
+lattice QCD (2025 White Paper, as printed in the PDG 2026 review). It is `standard-model`'s calculation
+(`theories/standard-model/modules/muon.py`; this row `extends: standard-model`), borrowed unchanged, shown as a row of its own so that it
 can stand next to [`sm-hvp-dispersive-2020`](../sm-hvp-dispersive-2020/), which differs in that one
 input.
 

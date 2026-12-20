@@ -28,7 +28,7 @@ theory and the law implemented here, and Brownstein & Moffat 2007 (arXiv:astro-p
 | lensing.galaxy_acceleration, lensing.mass_ratio | derived | Eq. (75) applied to Eq. (54) |
 | galaxy.radial_acceleration | out of scope | the law is not a function of the Newtonian acceleration alone |
 | gw.speed, gw.potential_delay | **our inference** (`stated: false`) | one metric for light and for waves; see below |
-| orbit.perihelion_advance, light.deflection, binary.orbital_decay, freefall.eotvos_parameter | **borrowed** from general relativity (status-quo's modules), `postulated` | the source's assertions of agreement, pp.11-12 |
+| orbit.perihelion_advance, light.deflection, binary.orbital_decay, freefall.eotvos_parameter | out of scope | the source asserts agreement with general relativity, pp.11-12, but computes no number (until turn 5 these were borrowed from status-quo) |
 | orbit.anomalous_acceleration | out of scope | no M0, r0 for the Sun in the sources here |
 | everything else | not answered | the sources on this machine do not state it |
 
@@ -48,7 +48,7 @@ galaxies with SPARC; the SPARC cells are therefore not clean out-of-sample tests
 | galaxies/kids-lensing-rar | FAIL | 13.4 |
 | galaxies/slacs-light-vs-matter | PASS | 0.4 |
 | dynamics/gw170817-speed, gw170817-shapiro-delay | PASS (implied: our reading) | 1.3 |
-| gravity/mercury-perihelion, gravity/solar-light-deflection, dynamics/binary-pulsar-orbital-decay, lorentz/free-fall-universality | PASS (borrowed) | |
+| gravity/mercury-perihelion, gravity/solar-light-deflection, dynamics/binary-pulsar-orbital-decay, lorentz/free-fall-universality | out of scope since turn 5 (PASS when borrowed from status-quo) | |
 
 ## What fails, and what is honest to say
 
@@ -73,8 +73,10 @@ galaxies with SPARC; the SPARC cells are therefore not clean out-of-sample tests
   gravitational waves to follow a different metric from light; the 2005 action has a single metric, photons do
   not feel the vector force, and so we read both as travelling on the same null cone.  The two cells are flagged
   `implied` and should not be counted as a prediction the theory made in advance.
-- **The borrowed cells** show only that the theory was built not to disturb the solar system.  The source gives
-  bounds on a free coupling, not a computed deviation.
+- **The solar-system cells are out of scope.**  The theory was built not to disturb the solar system, and the
+  source gives bounds on a free coupling, not a computed deviation; borrowing general relativity's numbers
+  for them (as this row did until turn 5) showed nothing of the theory's own.  The two Newtonian cells of the
+  mechanics pack, borrowed from `newton` until then, are out of scope for the same reason.
 - **Not implemented:** clusters (the Bullet Cluster analysis needs maps that are figures in the paper), the
   cosmology of Sect. 8 (a Friedmann equation with free functions of time and no printed distance law), the
   running of M0 and r0 with scale (Fig. 2 of the 2007 paper is a figure; no relation is printed).

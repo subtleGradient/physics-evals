@@ -8,8 +8,8 @@ A theory is a directory  theories/<name>/  with
   anything else        the implementation, in any language
 
 The harness starts 'command' with the theory directory as working directory,
-inside a Landlock sandbox that can read the language runtime, the SDK and the
-theory directory, and nothing else: not data/, not evals/, not the network.
+inside a sandbox (Landlock on Linux, Seatbelt on macOS) that can read the language
+runtime, the SDK and the theory's stage, and nothing else: not data/, not evals/, not the network.
 It then speaks JSON lines over stdin/stdout (docs/PROTOCOL.md).
 """
 import json
@@ -37,18 +37,167 @@ def discover(include_fixtures=True, valid_only=True):
     names = [name for name in names if include_fixtures or not name.startswith("_")]
     if not valid_only:
         return names
-    good = []
+    good, manifests = [], []
     for name in names:
         try:
-            load_manifest(name)
+            manifests.append(load_manifest(name))
             good.append(name)
         except Exception as error:
             import sys
             print(f"warning: skipping theory {name}: {error}", file=sys.stderr)
+    _warn_bolt_ons(manifests)
     return good
 
 
-REFERENCE = "status-quo"
+# ---------------------------------------------------------------------------------------------------------------
+# tags, scope, extends (docs/TAGS.md, docs/DECOMPOSITION.md)
+#
+# There is no single reference row.  The rows tagged 'blessed' (today's consensus, each within its own domain) are
+# the reference set: an answer identical to any of theirs is not another row's own, and an eval some blessed row
+# passes firmly is not one a row can add.  harness/scoreboard.py reads every row against that set.
+
+STANDING_TAGS = ("blessed", "superseded", "research", "fringe", "engineering", "fixture")
+BLESSED = "blessed"
+# Kinds retired by turn 5.  A manifest that still declares one loads, with a warning, as kind 'established'; a row of
+# the old kind 'status-quo-part' with no tags yet is read as tagged 'blessed', so that the board keeps its reference set
+# while the rows are being retagged.  The old combined row ('status-quo') is never blessed by default.
+RETIRED_KINDS = {"status-quo": "established", "status-quo-part": "established"}
+_DEFAULT_VOCABULARY = ({"blessed", "superseded", "research", "fringe", "built-here", "engineering", "fixture"},
+                       ("domain:", "era:", "extends:"))
+_VOCABULARY = None
+_WARNED = set()
+
+
+def warn(name, message):
+    """A load-time warning about a row ('*': about several): printed once per process, never fatal."""
+    import sys
+    if (name, message) in _WARNED:
+        return
+    _WARNED.add((name, message))
+    print(f"warning: {'theories' if name == '*' else 'theory ' + name}: {message}", file=sys.stderr)
+
+
+def tag_vocabulary():
+    """(plain tags, tag prefixes) as docs/TAGS.md lists them: every backquoted tag in the first column of its table, a
+    tag written `prefix:<...>` giving a prefix.  The built-in list stands in when the file is missing."""
+    global _VOCABULARY
+    if _VOCABULARY is None:
+        import re
+        plain, prefixes = set(), set()
+        path = paths.ROOT / "docs" / "TAGS.md"
+        try:
+            for line in path.read_text(encoding="utf-8").splitlines():
+                match = re.match(r"\|\s*`([^`]+)`\s*\|", line)
+                if not match:
+                    continue
+                tag = match.group(1)
+                if "<" in tag:
+                    prefixes.add(tag.split("<", 1)[0])
+                else:
+                    plain.add(tag)
+        except OSError:
+            pass
+        _VOCABULARY = (plain, tuple(sorted(prefixes))) if plain else _DEFAULT_VOCABULARY
+    return _VOCABULARY
+
+
+def _names(value, name, key):
+    """A row name or a list of them (extends:), or a list of strings (tags:, scope:), as a list."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list) or not all(isinstance(item, str) and item.strip() for item in value):
+        raise TheoryError(f"{name}: '{key}' must be a string or a list of strings")
+    return [item.strip() for item in value]
+
+
+def _read_tags(manifest, name):
+    """Validate tags:, scope: and extends:, retire the old kinds, and write the derived 'extends:<row>' tags."""
+    kind = manifest.get("kind")
+    declared = "tags" in manifest
+    tags = _names(manifest.get("tags"), name, "tags")
+    if kind in RETIRED_KINDS:
+        if kind == "status-quo-part" and not declared:
+            tags = [BLESSED]
+        manifest["kind"] = RETIRED_KINDS[kind]
+        manifest["retired_kind"] = kind
+    plain, prefixes = tag_vocabulary()
+    for tag in tags:
+        if tag not in plain and not any(tag.startswith(prefix) and len(tag) > len(prefix) for prefix in prefixes):
+            raise TheoryError(f"{name}: unknown tag {tag!r} (the vocabulary is in docs/TAGS.md)")
+        if tag.startswith("extends:"):
+            raise TheoryError(f"{name}: the tag {tag!r} is written by the harness; declare 'extends: <row>' instead")
+    standing = [tag for tag in tags if tag in STANDING_TAGS]
+    if declared and len(standing) != 1:
+        raise TheoryError(f"{name}: tags must hold exactly one standing tag of {', '.join(STANDING_TAGS)}; it has "
+                          + (", ".join(standing) if standing else "none"))
+    manifest["untagged"] = not declared
+    if len(set(tags)) != len(tags):
+        raise TheoryError(f"{name}: a tag is listed twice")
+    extends = _names(manifest.get("extends"), name, "extends")
+    for other in extends:
+        if other == name:
+            raise TheoryError(f"{name}: a row cannot extend itself")
+        if not (paths.THEORIES / other / "theory.yaml").exists():
+            raise TheoryError(f"{name}: extends unknown theory {other}")
+    manifest["extends"] = extends
+    manifest["scope"] = _names(manifest.get("scope"), name, "scope")
+    manifest["tags"] = tags + [f"extends:{other}" for other in extends]
+    manifest["standing"] = standing[0] if standing else None
+    manifest["blessed"] = BLESSED in tags
+    if "built-here" in tags:
+        manifest["built_here"] = True
+
+
+def is_fixture(manifest):
+    """A harness control, not a theory: its name starts with '_', or its kind or tag says so."""
+    return str(manifest.get("name", "")).startswith("_") or manifest.get("kind") == "fixture" or "fixture" in (manifest.get("tags") or [])
+
+
+def bolt_ons(manifest):
+    """The rows this row borrows code from without extending them: what docs/DECOMPOSITION.md calls a bolt-on.  A row
+    may borrow only from a row it declares in 'extends:'.  Fixtures are exempt (a control borrows to test the harness:
+    _cheat_borrow_oracle)."""
+    if is_fixture(manifest):
+        return []
+    return [other for other in manifest.get("borrows", []) if other not in manifest.get("extends", [])]
+
+
+def _warn_bolt_ons(manifests):
+    """Load-time warnings, one line each, never fatal (the rows are being fixed while this runs): every row that borrows
+    from a row it does not extend, every row that still declares a retired kind, the rows that declare no tags yet.
+    Returns {row: [lenders it does not extend]}."""
+    offenders = {manifest["name"]: bolt_ons(manifest) for manifest in manifests}
+    offenders = {name: found for name, found in offenders.items() if found}
+    if offenders:
+        listed = "; ".join(f"{name} <- {', '.join(lenders)}" for name, lenders in sorted(offenders.items()))
+        warn("*", f"{len(offenders)} rows borrow from rows they do not extend (docs/DECOMPOSITION.md, no bolt-ons): {listed}")
+    retired = sorted(f"{manifest['name']} ({manifest['retired_kind']})" for manifest in manifests if manifest.get("retired_kind"))
+    if retired:
+        warn("*", f"{len(retired)} rows declare a retired kind, read as 'established' (an untagged 'status-quo-part' as tagged "
+                  f"'blessed'): {', '.join(retired)}")
+    untagged = sorted(manifest["name"] for manifest in manifests if manifest.get("untagged"))
+    if untagged:
+        shown = ", ".join(untagged[:12]) + (f" and {len(untagged) - 12} more" if len(untagged) > 12 else "")
+        warn("*", f"{len(untagged)} rows declare no tags (docs/TAGS.md; they load, but every row is to have exactly one standing tag): {shown}")
+    return offenders
+
+
+def blessed_names(names=None):
+    """The rows tagged 'blessed': the reference set every row is read against."""
+    found = []
+    for name in (theory_names() if names is None else names):
+        try:
+            if load_manifest(name).get("blessed"):
+                found.append(name)
+        except Exception:
+            continue
+    return sorted(found)
+
+
+def theory_names():
+    return sorted(path.parent.name for path in paths.THEORIES.glob("*/theory.yaml") if not path.parent.name.startswith("_tmp_"))
 
 
 def _merge_borrows(manifest, declared):
@@ -115,8 +264,7 @@ def load_manifest(name):
             raise TheoryError(f"{name}/theory.yaml lacks '{key}'")
     if manifest["name"] != name:
         raise TheoryError(f"{name}/theory.yaml declares name {manifest['name']!r}")
-    if manifest.get("kind") == "status-quo" and name != REFERENCE:
-        raise TheoryError(f"{name}: only the row '{REFERENCE}' may declare kind status-quo (it is the reference every other row is read against)")
+    _read_tags(manifest, name)
     seen = set()
     for parameter in manifest["parameters"]:
         if "name" not in parameter or "status" not in parameter:
@@ -162,7 +310,8 @@ RUNTIME_READ = ["/usr/bin", "/usr/sbin", "/usr/lib", "/usr/lib32", "/usr/lib64",
 # (and could "predict" the fine-structure constant by reading it).  The sandbox therefore runs in a
 # private mount namespace in which each of these is hidden behind a stub.
 CONSTANT_LIBRARIES = {"scipy/constants": "scipy_constants", "astropy": "empty", "astropy_iers_data": "empty",
-                      "sympy/physics": "empty", "periodictable": "empty", "pint": "empty", "iapws": "empty"}
+                      "sympy/physics": "empty", "periodictable": "empty", "pint": "empty", "iapws": "empty",
+                      "CoolProp": "empty", "xraylib": "empty"}   # fluid and X-ray property tables: measured data
 
 _MASK_CACHE = None
 
@@ -251,27 +400,181 @@ def _landrun_prefix(read, write, environment_keys):
     return argv + ["--"]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# macOS: Seatbelt (sandbox-exec) with a profile generated per run.
+#
+# Landlock does not exist on macOS.  The kernel's own sandbox (the one App Sandbox is built on) does, and
+# /usr/bin/sandbox-exec applies a profile in its Scheme-like language (SBPL) to a process and everything it starts.
+# The profile denies everything by default and then allows: reading the stage, the interpreter, the system's
+# libraries and frameworks; writing the run's scratch directory; nothing on the network.  File metadata (stat) is
+# allowed only on what may be read and on the directories above it, so that neither the existence nor the size nor
+# the time stamp of a file in the repository can be read (reviewer's trick b12 carried numbers as time stamps).
+# The libraries of measured constants (CONSTANT_LIBRARIES) are denied by name inside every site directory, and a
+# harness-provided sitecustomize (sdk/stubs/seatbelt) answers 'import scipy.constants' with the same stub as Linux.
+# ---------------------------------------------------------------------------------------------------------------
+SANDBOX_EXEC = "/usr/bin/sandbox-exec"
+SEATBELT_READ = ["/usr/lib", "/usr/bin", "/bin", "/usr/libexec/rosetta", "/System/Library/Frameworks", "/System/Library/PrivateFrameworks",
+                 "/System/Library/dyld", "/System/Volumes/Preboot/Cryptexes", "/private/var/db/dyld", "/private/var/db/timezone",
+                 "/usr/share/zoneinfo", "/private/etc/localtime", "/private/etc/ssl", "/dev/null", "/dev/urandom", "/dev/random", "/dev/zero"]
+SEATBELT_WRITE = ["/dev/null"]
+_BACKEND = []
+
+
+def sandbox_backend():
+    """'landlock' (Linux, landrun), 'seatbelt' (macOS, sandbox-exec) or None (no sandbox: every cell is flagged)."""
+    if not _BACKEND:
+        import sys
+        backend = None
+        if sys.platform == "darwin":
+            if os.access(SANDBOX_EXEC, os.X_OK):
+                try:
+                    probe = subprocess.run([SANDBOX_EXEC, "-p", _seatbelt_profile([], []), "/usr/bin/true"],
+                                           capture_output=True, timeout=20)
+                    backend = "seatbelt" if probe.returncode == 0 else None
+                except (OSError, subprocess.TimeoutExpired):
+                    backend = None
+        elif paths.landrun_binary() is not None:
+            backend = "landlock"
+        _BACKEND.append(backend)
+    return _BACKEND[0]
+
+
+def _sbpl(text):
+    return '"' + str(text).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def _link_chain(path, links):
+    """The real path of 'path', adding to 'links' every symbolic link met on the way (each is a path the process will
+    stat while the kernel follows it: /tmp, /var, a venv's bin/python, uv's cpython-3.12 alias)."""
+    current = "/"
+    pending = list(Path(os.path.abspath(path)).parts[1:])
+    hops = 0
+    while pending:
+        part = pending.pop(0)
+        candidate = os.path.join(current, part)
+        if os.path.islink(candidate) and hops < 40:
+            hops += 1
+            links.add(candidate)
+            target = os.readlink(candidate)
+            target = target if os.path.isabs(target) else os.path.join(current, target)
+            pending = list(Path(os.path.normpath(target)).parts[1:]) + pending
+            current = "/"
+        else:
+            current = candidate
+    return current
+
+
+def python_roots(command=None, environment=None):
+    """Directories of the Python a row runs: the harness's own (prefix, base prefix, site directories) and, when the
+    row's command names an interpreter, that interpreter's installation (the parent of its bin directory, before and
+    after symbolic links)."""
+    import site
+    import sys
+    import sysconfig
+    roots = {sys.prefix, sys.base_prefix, sysconfig.get_paths()["stdlib"]} | set(site.getsitepackages())
+    if command:
+        found = shutil.which(command[0], path=(environment or os.environ).get("PATH"))
+        if found and not found.startswith(("/usr/bin/", "/bin/")):
+            roots.add(os.path.dirname(os.path.dirname(os.path.abspath(found))))
+            roots.add(os.path.dirname(os.path.dirname(os.path.realpath(found))))
+    return sorted(root for root in roots if root and os.path.isdir(root))
+
+
+def site_directories(roots):
+    found = set()
+    for root in roots:
+        for pattern in ("lib/python3*/site-packages", "lib/python3*/dist-packages", "site-packages"):
+            found.update(str(path) for path in Path(root).glob(pattern) if path.is_dir())
+    return sorted(found)
+
+
+def _seatbelt_profile(read, write, deny=()):
+    """The SBPL text: deny by default; read 'read', write 'write', never read 'deny'; no network."""
+    links, real_read, real_write = set(), set(), set()
+    for path in read:
+        if os.path.exists(path):
+            real_read.add(_link_chain(path, links))
+    for path in write:
+        if os.path.exists(path):
+            real_write.add(_link_chain(path, links))
+    ancestors = {"/"}
+    for path in real_read | real_write | links:
+        parent = os.path.dirname(path)
+        while parent and parent != "/":
+            ancestors.add(parent)
+            parent = os.path.dirname(parent)
+    real_deny = {os.path.realpath(path) for path in deny if os.path.exists(path)}
+    lines = ["(version 1)", "(deny default)",
+             "(allow process-fork)", "(allow process-exec)", "(allow signal (target same-sandbox))",
+             "(allow sysctl-read)", "(allow ipc-posix-sem)",
+             # dyld reads the root directory itself when it starts a program
+             '(allow file-read* (literal "/"))']
+    if ancestors or links:
+        lines.append("(allow file-read-metadata " + " ".join(f"(literal {_sbpl(path)})" for path in sorted(ancestors | links)) + ")")
+    if real_read:
+        lines.append("(allow file-read* " + " ".join(f"(subpath {_sbpl(path)})" for path in sorted(real_read)) + ")")
+    if real_write:
+        lines.append("(allow file-read* file-write* " + " ".join(f"(subpath {_sbpl(path)})" for path in sorted(real_write)) + ")")
+    lines.append("(allow file-write-data " + " ".join(f"(literal {_sbpl(path)})" for path in SEATBELT_WRITE) + ")")
+    if real_deny:
+        # Later rules win: these hold even inside a site directory that is readable as a whole.
+        lines.append("(deny file-read* " + " ".join(f"(subpath {_sbpl(path)})" for path in sorted(real_deny)) + ")")
+    return "\n".join(lines) + "\n"
+
+
+def _seatbelt_prefix(read, write, command=None, environment=None, mask=True):
+    roots = python_roots(command, environment)
+    deny = []
+    if mask:
+        for directory in site_directories(roots):
+            deny += [os.path.join(directory, name) for name in CONSTANT_LIBRARIES]
+    executable = shutil.which(command[0], path=(environment or os.environ).get("PATH")) if command else None
+    programs = [executable] if executable else []                  # its symbolic links are followed, so they are listed
+    profile = _seatbelt_profile(list(SEATBELT_READ) + roots + programs + [str(path) for path in read], [str(path) for path in write], deny)
+    return [SANDBOX_EXEC, "-p", profile]
+
+
+def confined_environment(environment, keys=None):
+    """What a sandboxed process is started with.  landrun passes on only the named keys; sandbox-exec passes on
+    everything, so the harness does the filtering for it."""
+    keys = ENVIRONMENT_KEYS if keys is None else keys
+    if sandbox_backend() != "seatbelt":
+        return environment
+    kept = {key: environment[key] for key in keys if key in environment}
+    if "PYTHONPATH" in kept:
+        kept["PYTHONPATH"] = os.pathsep.join([kept["PYTHONPATH"], str(paths.SDK / "stubs" / "seatbelt")])
+    return kept
+
+
 ENVIRONMENT_KEYS = ("PATH", "HOME", "LANG", "PYTHONPATH", "TMPDIR", "PE_SDK", "PYTHONDONTWRITEBYTECODE",
                     "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MPLCONFIGDIR", "PE_THEORIES")
 
 
-def sandbox_command(manifest, scratch, stage=None):
+def sandbox_command(manifest, scratch, stage=None, environment=None):
     """argv prefix that confines the theory, or None when no sandbox is available.
 
     With a stage (harness/staging.py) the theory reads the stage and nothing of the repository: its own files in
     the form they are charged for, the granted files of its lenders, the SDK modules it names.  Without one (a row
-    of kind 'engineering' run by hand inside the sandbox) it reads its directory and its lenders as they are."""
+    of kind 'engineering' run by hand inside the sandbox) it reads its directory and its lenders as they are.
+    The backend is Landlock on Linux and Seatbelt on macOS (sandbox_backend)."""
     if stage is not None:
-        read = list(RUNTIME_READ) + [stage, paths.SDK / "stubs"]
+        allowed = [stage, paths.SDK / "stubs"]
     else:
-        read = list(RUNTIME_READ) + [paths.SDK] + runtime_entries(manifest)
+        allowed = [paths.SDK] + runtime_entries(manifest)
         product = build_product(manifest)
         if product is not None:
-            read.append(product)
+            allowed.append(product)
         for other in manifest.get("borrows", []):
-            read += borrowed_files(manifest, other)
-    prefix = _landrun_prefix(read, [scratch], ENVIRONMENT_KEYS)
-    return None if prefix is None else mask_command() + prefix
+            allowed += borrowed_files(manifest, other)
+    backend = sandbox_backend()
+    if backend == "seatbelt":
+        command = manifest.get("command")
+        command = command if isinstance(command, list) else str(command or "").split()
+        return _seatbelt_prefix(allowed, [scratch], command, environment)
+    if backend == "landlock":
+        prefix = _landrun_prefix(list(RUNTIME_READ) + allowed, [scratch], ENVIRONMENT_KEYS)
+        return None if prefix is None else mask_command() + prefix
+    return None
 
 
 def toolchain_directories():
@@ -314,9 +617,19 @@ def ensure_built(manifest):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)
             copy.mkdir(parents=True, exist_ok=True)
+            # A toolchain manager (elan) finds its toolchains under its home, not under the scratch HOME.
+            elan = os.environ.get("ELAN_HOME") or os.path.expanduser("~/.elan")
+            if os.path.isdir(elan):
+                environment["ELAN_HOME"] = elan
             environment.update({"HOME": scratch, "TMPDIR": scratch})
-            read = list(RUNTIME_READ) + ["/proc"] + [str(Path(entry).parent) for entry in toolchains]
-            prefix = _landrun_prefix(read, [copy, scratch], ("PATH", "HOME", "LANG", "TMPDIR")) or []
+            toolchain_roots = [str(Path(entry).parent) for entry in toolchains] + ([elan] if os.path.isdir(elan) else [])
+            keys = ("PATH", "HOME", "LANG", "TMPDIR", "ELAN_HOME")
+            if sandbox_backend() == "seatbelt":
+                prefix = _seatbelt_prefix(toolchain_roots + ["/usr/libexec", "/Library/Developer/CommandLineTools"], [copy, scratch],
+                                          command, environment, mask=False)
+                environment = {key: environment[key] for key in keys if key in environment}
+            else:
+                prefix = _landrun_prefix(list(RUNTIME_READ) + ["/proc"] + toolchain_roots, [copy, scratch], keys) or []
             try:
                 done = subprocess.run(prefix + command, cwd=copy, env=environment, capture_output=True, text=True,
                                       timeout=float(build.get("timeout_s", 900)))
@@ -371,8 +684,10 @@ class TheoryProcess:
             "PE_SDK": str(sdk), "TMPDIR": self.scratch.name, "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONPATH": str(sdk / "python"), "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
             "MPLCONFIGDIR": self.scratch.name, "HOME": self.scratch.name, "PE_THEORIES": str(theories)})
-        prefix = sandbox_command(self.manifest, self.scratch.name, self.stage) if self.sandbox_requested else None
+        prefix = sandbox_command(self.manifest, self.scratch.name, self.stage, environment) if self.sandbox_requested else None
         self.sandboxed = prefix is not None
+        if self.sandboxed:
+            environment = confined_environment(environment)
         self.process = subprocess.Popen(
             (prefix or []) + command, cwd=directory, env=environment,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.stderr_file, bufsize=0)

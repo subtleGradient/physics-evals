@@ -38,9 +38,15 @@ REASONS = {
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'brownian.avogadro_times_charge':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'casimir.force_coefficient':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'cathode_rays.mass_to_charge':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'clock.gravitational_redshift':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'cluster.lensing_peak_offset':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'cmb.acoustic_peak_height_ratios':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'cmb.monopole_spectrum':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
@@ -67,6 +73,8 @@ REASONS = {
     'contact.charge_density':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'contact.charge_sign':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'contextuality.square_product':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'cosmo.bao':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
@@ -146,6 +154,8 @@ REASONS = {
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'gw.potential_delay':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'gw.ringdown_fundamental_mode':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'gw.speed':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'gyro.precession':
@@ -157,6 +167,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'hall.plateau_resistance_difference':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'interference.higher_order_term':
+        'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',
     'lensing.galaxy_acceleration':
         'out of scope: this row is one dimensional estimate of the vacuum energy density, not a theory of anything else',

@@ -1,5 +1,7 @@
 # fluid4d: what it would take
 
+> **0.6 (2026-12-20):** the cells this page describes as borrowed (general relativity, the Lambda-CDM background, the Bell cells) are TODOs since 0.6 and are no longer answered (docs/NARROWING.md). What it would take to answer them from the medium is now the list of TODO reasons in modules/todo.py.
+
 The owner's question, asked of this row: what would it take for the model to answer more of the board
 without giving up its core (one medium whose state is a metric, fluid symmetry, gradient expansion,
 matter as excitation: P1 to P4) and without importing another theory's answers?

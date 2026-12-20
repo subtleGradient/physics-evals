@@ -9,3 +9,5 @@ theories/_oracle/answers.d/
 theories/_tmp_*/
 results/
 .DS_Store
+theories/_cheat_answer_order/answers.d/
+theories/_cheat_digits/answers.d/

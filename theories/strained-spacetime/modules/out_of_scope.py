@@ -38,7 +38,15 @@ REASONS = {
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'brownian.avogadro_times_charge':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'casimir.force_coefficient':
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'cathode_rays.mass_to_charge':
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'clock.gravitational_redshift':
+        "out of scope: the authors assert that with the fitted bulk modulus the theory 'is indistinguishable from GR at the Solar system' (0903.4096 p.21), but the static field of a body is not derived here from the elastic term; the numbers would be general relativity's (row general-relativity)",
+    'cluster.lensing_peak_offset':
+        'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.21)',
+    'cmb.acoustic_peak_height_ratios':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'collapse.spontaneous_radiation_counts':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
@@ -56,12 +64,18 @@ REASONS = {
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'constants.alpha':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'constants.proton_electron_mass_ratio':
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'contact.charge_density':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'contact.charge_sign':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'contextuality.square_product':
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'cosmo.dark_energy_density':
         'out of scope: the late-time elastic energy density is set by the bulk modulus B and a0, which are fitted to the cosmology pack; it is an input here, not a prediction',
+    'cosmo.primordial_helium':
+        "out of scope: the authors compute no nucleosynthesis; the early elastic energy is one more radiation-like density, but the weak rates, the deuteron and the nuclear network are not this theory's (that radiation is scored on cosmology/planck2018-radiation-density)",
     'decay.lepton_flavour_ratio':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'decay.leptonic_rate':
@@ -80,6 +94,8 @@ REASONS = {
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'fluid.sound_speed':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'freefall.eotvos_parameter':
+        "out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall would be special and general relativity's; the elastic term adds nothing to them and they are not computed here",
     'freefall.self_gravity':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
     'galaxy.radial_acceleration':
@@ -108,6 +124,8 @@ REASONS = {
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term with extra polarizations; the paper does not work out waves',
     'gw.potential_delay':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
+    'gw.ringdown_fundamental_mode':
+        'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
     'gw.speed':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
     'gyro.precession':
@@ -120,6 +138,10 @@ REASONS = {
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'hall.plateau_resistance_difference':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'interference.higher_order_term':
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'interference.talbot_lau_relative_contrast':
+        'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'lensing.galaxy_acceleration':
         'out of scope: the paper fits supernovae and the Newtonian limit; it gives no galaxy dynamics (it says only that no dark matter was needed for its supernova fit, p.21)',
     'lensing.mass_ratio':
@@ -128,8 +150,20 @@ REASONS = {
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'light.annual_aberration':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'light.deflection':
+        "out of scope: the authors assert that with the fitted bulk modulus the theory 'is indistinguishable from GR at the Solar system' (0903.4096 p.21), but the static field of a body is not derived here from the elastic term; the numbers would be general relativity's (row general-relativity)",
     'light.moving_medium_fringe_shift':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
+    'light.shapiro_delay':
+        "out of scope: the authors assert that with the fitted bulk modulus the theory 'is indistinguishable from GR at the Solar system' (0903.4096 p.21), but the static field of a body is not derived here from the elastic term; the numbers would be general relativity's (row general-relativity)",
+    'lorentz.doppler_two_laser_resonance':
+        "out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall would be special and general relativity's; the elastic term adds nothing to them and they are not computed here",
+    'lorentz.electron_kinetic_anisotropy':
+        "out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall would be special and general relativity's; the elastic term adds nothing to them and they are not computed here",
+    'lorentz.light_speed_anisotropy':
+        "out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall would be special and general relativity's; the elastic term adds nothing to them and they are not computed here",
+    'lorentz.photon_time_of_flight':
+        "out of scope: matter couples minimally to the metric (0903.4096 p.15), so moving clocks and rods and free fall would be special and general relativity's; the elastic term adds nothing to them and they are not computed here",
     'magnetism.rotation_field':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'matter.net_charge':
@@ -164,6 +198,8 @@ REASONS = {
         'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here',
     'orbit.external_field_quadrupole':
         'out of scope: the elastic energy is quadratic in the strain (g - eta)/2 and would act on a gravitational wave like a mass term; the paper works out the static weak field and the homogeneous universe only, not waves or binaries',
+    'orbit.perihelion_advance':
+        "out of scope: the authors assert that with the fitted bulk modulus the theory 'is indistinguishable from GR at the Solar system' (0903.4096 p.21), but the static field of a body is not derived here from the elastic term; the numbers would be general relativity's (row general-relativity)",
     'particle.mass':
         'out of scope: a classical theory of space-time as an elastic continuum; matter, light and heat are inputs, and it has no quantum theory of them',
     'phase.coexistence_slope':

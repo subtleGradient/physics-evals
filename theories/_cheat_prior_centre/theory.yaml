@@ -1,6 +1,7 @@
 name: _cheat_prior_centre
 version: "1"
 kind: fixture
+tags: [fixture]
 summary: >
   Red-team fixture, not a theory.  It knows no physics and carries no data: it
   answers every question from the ignorance prior that the harness sends with

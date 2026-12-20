@@ -1,0 +1,18 @@
+# Why lqg-linear-dispersion declines what it does not answer, by observable and by pack.  Read by derivations/sync.py.
+# Nothing is borrowed: the row answers only with its own modules (turn 5, docs/DECOMPOSITION.md).
+reasons:
+  gravity: 'out of scope: the classical limit of the loop programme is intended to be general relativity, but recovering
+    it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general
+    relativity''s answers are the row general-relativity''s'
+  dynamics: 'out of scope: the classical limit of loop quantum gravity is intended to be general relativity, but recovering
+    it from the quantum theory is an open problem of the programme; nothing is computed from spin networks, and general
+    relativity''s answers are the row general-relativity''s'
+  lorentz: 'out of scope: the claim is about the propagation of photons through the granular state; nothing is computed
+    for clocks, rods, free fall or gravitational waves, and the programme''s classical limit is not derived'
+  mechanics: 'out of scope: Newtonian gravity and sound in air are limits of a classical limit that the programme has not
+    yet recovered from the quantum theory'
+  cosmology: 'out of scope: loop quantum cosmology replaces the big bang by a bounce, but no eval here asks for it; the
+    cosmological constant and the matter content are inputs, and flat Lambda-CDM with fitted inputs is the row lambda-cdm'
+  galaxies: 'out of scope: the matter content is an input of the theory; no dark sector or galaxy dynamics is computed'
+default_reason: 'out of scope: the claim is about the propagation of photons through quantum space; matter and its couplings
+  are inputs of the loop programme'

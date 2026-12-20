@@ -1,6 +1,8 @@
 name: causal-dynamical-triangulations
 version: "0.1"
 kind: alternative
+scope: []
+tags: [research, era:1975-today]
 summary: >
   Causal dynamical triangulations: the gravitational path integral defined as a sum over triangulated
   geometries that share a global time foliation, evaluated by Monte Carlo (Ambjorn, Jurkiewicz and Loll,
@@ -8,9 +10,10 @@ summary: >
   that emerges: a four-dimensional universe (spatial slices of Hausdorff dimension 3.10 +- 0.15,
   hep-th/0404156 p.7) whose large-scale shape is a de Sitter space (1203.3591 pp.86-92), and a spectral
   dimension that runs from 4.02 +- 0.1 at large scales to 1.80 +- 0.25 at short ones (hep-th/0505113 p.8).
-  None of these is measured, so the row has no cell of its own.  The gravity pack and most of the dynamics
-  pack are general relativity's, borrowed as a postulate (the classical limit is assumed; the field of a
-  body is not computed).  The lorentz pack and the preferred-frame test are left out of scope: the
+  None of these is measured, so the row has no cell of its own.  The programme assumes general relativity
+  as its classical limit but computes no field of a body, no wave and no binary from the triangulations,
+  so the gravity and dynamics packs are out of scope (general relativity's answers are the row
+  general-relativity's).  The lorentz pack and the preferred-frame test are out of scope too: the
   review itself says it remains to be shown that the time foliation does not contradict Lorentz
   invariance at large distances (p.13).  On the board for its claims block: it is the one programme in
   the uploads that obtains the number of dimensions as a result.

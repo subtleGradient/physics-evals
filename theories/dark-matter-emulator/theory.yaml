@@ -1,6 +1,9 @@
 name: dark-matter-emulator
 version: "0.1"
 kind: alternative
+scope: [dynamics]
+tags: [research, domain:dynamics, era:1975-today]
+extends: mond
 summary: >
   A class of theories rather than one: no dark matter; matter and light respond to a potential enhanced
   at low acceleration exactly as if the missing mass were there (so rotation curves and lensing come out

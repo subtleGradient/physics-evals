@@ -1,0 +1,586 @@
+\documentclass[10pt, a4paper]{article}
+
+\usepackage[a4paper, margin=0.68in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% --- Color Palette ---
+\definecolor{navy}{RGB}{24, 48, 86}
+\definecolor{sepia}{RGB}{72, 48, 36}
+\definecolor{critred}{RGB}{165, 28, 28}
+\definecolor{highorg}{RGB}{185, 88, 12}
+\definecolor{medamb}{RGB}{145, 110, 0}
+\definecolor{lowgray}{RGB}{90, 96, 104}
+\definecolor{okgreen}{RGB}{24, 118, 66}
+\definecolor{rowshade}{RGB}{246, 247, 249}
+\definecolor{replybg}{RGB}{244, 247, 252}
+\definecolor{lockbg}{RGB}{242, 249, 244}
+\definecolor{planbg}{RGB}{251, 248, 242}
+
+\hypersetup{colorlinks=true, linkcolor=navy, urlcolor=navy, citecolor=navy}
+
+% --- Section & Table Formatting ---
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{sepia}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.75em}{0.30em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.38em}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\emergencystretch=1.5em
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+
+% --- Severity & Status Badges ---
+\newcommand{\sevCrit}{\textcolor{critred}{\textbf{Critical}}}
+\newcommand{\sevHigh}{\textcolor{highorg}{\textbf{High}}}
+\newcommand{\sevMed}{\textcolor{medamb}{\textbf{Medium}}}
+\newcommand{\sevLow}{\textcolor{lowgray}{\textbf{Low}}}
+\newcommand{\sevLowMed}{\textcolor{lowgray}{\textbf{Low--Med}}}
+\newcommand{\stAns}{\textcolor{okgreen}{\textbf{Answered}}}
+\newcommand{\stPend}{\textcolor{highorg}{\textbf{Pending}}}
+
+% --- Callout Boxes ---
+\tcbset{
+    replybox/.style={
+        enhanced, breakable,
+        colback=replybg, colframe=navy!80!black,
+        boxrule=0.7pt, arc=1.5mm,
+        left=3mm, right=3mm, top=2mm, bottom=2mm,
+        fonttitle=\bfseries\small, coltitle=white, colbacktitle=navy
+    },
+    lockbox/.style={
+        enhanced, breakable,
+        colback=lockbg, colframe=okgreen!85!black,
+        boxrule=0.7pt, arc=1.5mm,
+        left=3mm, right=3mm, top=2mm, bottom=2mm,
+        fonttitle=\bfseries\small, coltitle=white, colbacktitle=okgreen!90!black
+    },
+    planbox/.style={
+        enhanced, breakable,
+        colback=planbg, colframe=sepia!85!black,
+        boxrule=0.7pt, arc=1.5mm,
+        left=3mm, right=3mm, top=2mm, bottom=2mm,
+        fonttitle=\bfseries\small, coltitle=white, colbacktitle=sepia!90!black
+    }
+}
+
+\title{\textbf{\Large Asymmetric Metric-Tensor Audit Ledger (v2.1)}\\[0.25em]
+\normalsize Complete Master Document Fix Scorecard (Docs 1--8), GitHub Resolution Tracker (\texttt{1e07bee} / \texttt{03af72a}), \& Execution Game Plan}
+\author{\textbf{Binyamin Tsadik Bair-Mosheh}}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{-0.5cm}
+
+% ======================================================================
+% SECTION 1: EXECUTIVE SUMMARY & CUMULATIVE SCORECARD
+% ======================================================================
+\section{Executive Summary \& Cumulative Fix Scorecard (Documents 1--8)}
+
+This ledger consolidates every verified mathematical error, cross-document contradiction, numerical replay failure, and \texttt{physics-evals} representation risk across all eight manuscripts and code artifacts, updated after completing responses across all eleven tracked GitHub issues (\texttt{\#127--\#132}, \texttt{\#105}, \texttt{\#107}, \texttt{\#18}, \texttt{\#26}, \texttt{\#33}) and the master tracking map (\texttt{\#133}).
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{} L{0.09\textwidth} L{0.35\textwidth} C{0.095\textwidth} C{0.095\textwidth} C{0.095\textwidth} C{0.115\textwidth} C{0.075\textwidth} @{}}
+\toprule
+\textbf{Code} & \textbf{Document / Artifact} & \textbf{Critical} & \textbf{High} & \textbf{Medium} & \textbf{Low/L--M} & \textbf{Total} \\
+\midrule
+\texttt{CLE} & Doc 1: \textit{The Cosmological Lensing Effect} & 3 & 1 & 3 & 3 & \textbf{10} \\
+\texttt{CRS} & Doc 2: \textit{Condensed Reference \& Derivations} & 6 & 3 & 1 & 1 & \textbf{11} \\
+\texttt{AMT} & Doc 3: \textit{Asymmetric Metric-Tensor Preprint} & 4 & 4 & 2 & 1 & \textbf{11} \\
+\texttt{LEAN} & Doc 4: \textit{Asymmetric Tensor v6.2} (\texttt{.lean}) & 4 & 2 & 1 & 1 & \textbf{8} \\
+\texttt{QED} & Doc 5: \textit{Continuum Translation of QED} & 4 & 2 & 1 & 1 & \textbf{8} \\
+\texttt{CM101} & Doc 6: \textit{Cavitation Mechanics 101} (8 Lectures) & 3 & 4 & 1 & 1 & \textbf{9} \\
+\texttt{NUC} & Doc 7: \textit{Trefoil Nucleons V3.4} (+ M04/M05) & 5 & 3 & 1 & 1 & \textbf{10} \\
+\texttt{COV} & Doc 8: \textit{Covalent Bond} (Early Draft / M08) & 3 & 1 & 1 & 1 & \textbf{6} \\
+\midrule
+\textbf{SUM} & \textbf{Grand Total (All 8 Documents)} & \textbf{32} & \textbf{20} & \textbf{11} & \textbf{10} & \textbf{73} \\
+\bottomrule
+\end{tabular}
+\caption{Cumulative fix counts across all audited manuscripts and code artifacts (all 11 tracked issues + \texttt{\#133} answered).}
+\end{table}
+
+\begin{tcolorbox}[lockbox, title={Locked Architectural Decisions (Finalized Across All 11 GitHub Issues + \#133)}]
+\small
+\begin{enumerate}[leftmargin=1.5em, itemsep=2.2pt]
+    \item \textbf{Canonical Static Metric \& Mass-Conservation Reading (\texttt{\#127} --- LOCKED Option~B + Reading~3):}
+    \begin{itemize}[leftmargin=1.3em, nosep]
+        \item Central-field orbits are governed by the \textbf{areal Schwarzschild / Painlev\'e--Gullstrand river metric} $ds^2 = -\alpha_s^2 c^2 dt_S^2 + \alpha_s^{-2} dr^2 + r^2 d\Omega^2$ ($\alpha_s^2 = 1 - 2GM/(c^2 r)$, $v = \sqrt{2GM/r}$, exact Levi-Civita connection $\tilde{\Gamma}^\lambda_{\mu\nu}(S)$, $\gamma=\beta=1$, $42.98''/\text{cy}$ Mercury advance, preserving $r_c = 2GM/c^2$).
+        \item In Cartesian coordinates, central-field strain uses the radial projector $S_{ij} = \delta_{ij} + (\alpha_s^{-2}-1)\hat{r}_i\hat{r}_j$ ($\det S_{\mu\nu} = -1$, $\sqrt{\det S_{ij}} = \alpha_s^{-1}$). Isotropic \texttt{U\_hat} ($\det S = -\alpha_s^{-4}$) is scoped strictly to homogeneous local bulk compression.
+        \item \textbf{Reading~(3) locked:} Test bodies couple to the dimensionless kinematic metric $S_{\mu\nu}$ without the barotropic $\rho/c_s$ conformal prefactor (rejecting Reading~1's distributed vacuum sink $\dot{\rho}_{\mathrm{sink}} = \frac{3}{2}\rho_\tau v/r$ at $1\text{ AU}$; dynamical fluid closure remains an open \texttt{\#129} problem).
+    \end{itemize}
+    \item \textbf{Minimal Closed 1+1D IVP Comparator \& Momentum PDE (\texttt{\#129}, \texttt{\#18} --- LOCKED):}
+    \begin{itemize}[leftmargin=1.3em, nosep]
+        \item Comoving \texttt{U\_hat} ($S_{0i}=0$) admits no non-constant zero-shear $C^2$ $\alpha_s$ witness. Specified a minimal 1+1D zero-shear comparator built from Lean Thm~26b's $S$-orthonormal shifted-Chaplygin EOS: $e_S = P_c(q^{-1}-1)$, $p_S = P_c(1-q)$ ($(e_S+P_c)(P_c-p_S) = P_c^2$, subluminal $c_s = q c$, exact closed-form quadratic primitive recovery on $|M| < E$, linearly degenerate rigid traveling waves at $q_0 c$, plus $q_0 = 0.6$ standing-wave refinement benchmark).
+        \item \textbf{Reading~(2) locked on \texttt{\#18}:} \texttt{CRS}~\S19 targets the modified $\alpha_s$-throttled continuum momentum PDE (not Clay constant-viscosity 3D Navier--Stokes). The remaining Lean \texttt{fderiv} field-level bridge will target the moving-frame stress tensor $T^{\mu\nu}(q, u^\mu)$ from \texttt{\#129}; defect Eq.~(52) remains separate and carries WEP.
+    \end{itemize}
+    \item \textbf{Cosmology, Optical Integral, \& Particle Scope (\texttt{\#128}, \texttt{\#130}, \texttt{\#132}, \texttt{\#26} --- LOCKED):}
+    \begin{itemize}[leftmargin=1.3em, nosep]
+        \item $d_L^{\mathrm{CLE}} = (1+z)r_{\mathrm{opt}}(z)$ is explicitly declared a phenomenological Fermat optical-path ansatz (not derived from $g_{\theta\theta} = r^2$, which gives $(1+z)^2 K\ln(1+z)$ and $\Delta\chi^2 \sim +3250$). Withdrew ``Hubble tension resolution'' ($H_0 = 71.4$ is a SH0ES calibration) and ``$\Lambda = 2/R_h^2$ within 4\% of Planck.''
+        \item Merging Tom's redshift \texttt{cle\_optical\_path\_integral} PR (\texttt{\#26}) and layering the radial \texttt{intervalIntegral} $F_L(s) = L[(e^{s/L}-1)/2 + \frac{1}{4}\ln(2e^{s/L}-1)]$ ($n_L \ge 1$, $r_{\mathrm{opt}} > r$, $\Delta\mu_{10} > 0$, $T_L(r) - r/c > 0$); relabeling Thm~113 as local coordinate-speed algebra.
+        \item Perturbative $\alpha_{\mathrm{QCD}}(\mu)$ running and neutrino masses/oscillations are explicitly \textbf{out of scope}. Withdrew $69.51\text{ MV}$ pion collision threshold and $22.7\,M_\odot$ TOV limit; moved GWs to Weyl $h_{ij}^{TT}$ (dynamical PDE open in \texttt{\#129}); scoped $\lambda = 1/8$ as an un-renormalized tree-level ansatz ($m_H^{\mathrm{tree}} = 123.1\text{ GeV}$).
+    \end{itemize}
+    \item \textbf{Internal Consistency Rules (\texttt{\#131} --- LOCKED):} Clocks tick at $d\tau = \alpha_s dt$ (retiring $\alpha_s^2$); $P_\Phi = \rho_\tau GM/r$ (gravity) separated from $P_{\mathrm{curv}} = \hbar c/(4\pi r^4)$; $K_\tau = 2P_c = \rho_\tau c^2$ exact via $45^\circ$ Tresca projection $1/\mu_\tau = F_p/\sqrt{2} = \epsilon_\tau c^2$; $\eta_{\mathrm{Max}} = \mu_s t_r$ separated from $\mu_{\mathrm{eddy}}$; $De_e, De_P, \Xi_{\mathrm{geom}}$ separated; 12-way $\alpha$ chain split into identities vs.\ $\approx$ approximations.
+    \item \textbf{Nuclear Methodological Rules (\texttt{\#105}, \texttt{\#107} --- LOCKED):} Trefoils are unlinked ($\mathrm{Lk}_{ij}=0$) and homochiral; scales and $\alpha$-centres are \textbf{variational} (free minimization beyond tabulated shapes); heavy Slater $\Sigma_{ab}$ uses $U(N_q)$-invariant species-pair spectator mean; core spin-orbit enters total energy as $\frac{1}{2}\sum_a\langle U_{LS}(a)\rangle$. Withdrew $^{40}\mathrm{Ca} = -342.10\text{ MeV}$ and $^{56}\mathrm{Fe}$ global $M/A$ minimum; froze V3.4's preregistered heavy-anchor failure ($620/225\text{ MeV}$ RMS) and 637-emitter un-hindered $\alpha$-decay scores (`0.674/1.249/1.663 dex`) on the record. Cleavage law ranges over all two-fragment splits; restored $^6\mathrm{He}$ to Table~11 (honest 12/13 signs); labeled Stage~4A conditional on measured $Q_\alpha$ + Woods--Saxon `1.18/0.54`.
+    \item \textbf{Lean Formalization Transparency \& Document Hierarchy (\texttt{\#33}, \texttt{physics-evals} --- LOCKED):} Merging Tom's build-time statement/hypothesis-count generator PR (\texttt{\#33}) and adopting a 4-tier classification (\textit{Core Model-Object} / \textit{\texttt{dyn\_state}} / \textit{Conditional Algebraic Checks} / \textit{Conceptual Placeholders}). Canonical \texttt{physics-evals} sources are \texttt{AMT} Preprint + \texttt{LEAN} (post-fix) + \texttt{NUC} (V3.4 Modules~00--06) + Zenodo \texttt{10.5281/zenodo.25133776}; \texttt{CRS} and \texttt{CM101} are legacy wherever they conflict; \texttt{QED} is a dimensional translation check (\texttt{=}); \texttt{COV} is an early WIP draft.
+\end{enumerate}
+\end{tcolorbox}
+
+% ======================================================================
+% SECTION 2: DETAILED FIX SCORECARDS (DOCS 1-8)
+% ======================================================================
+\section{Detailed Fix Scorecards by Document}
+
+% ----------------------------------------------------------------------
+% DOC 1: CLE
+% ----------------------------------------------------------------------
+\subsection{Document 1 (\texttt{CLE}): \textit{The Cosmological Lensing Effect}}
+
+\scriptsize
+\begin{longtable}{@{} L{0.08\textwidth} L{0.15\textwidth} L{0.09\textwidth} L{0.32\textwidth} L{0.27\textwidth} @{}}
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{CLE-01} & App.~A Steps 2--3, App.~F, \S3.6 & \sevCrit & \textbf{Metric-to-$d_L$ mismatch (\texttt{\#130}, $\Delta\chi^2 \sim +3250$).} App.~F uses $g_{\theta\theta} = r^2$ ($d_A = r_{\mathrm{true}}$). Invoking Etherington ($d_L = (1+z)^2 d_A$) forces $d_L^{\mathrm{metric}} = (1+z)^2 K\ln(1+z) \approx K(z + \frac{3}{2}z^2)$, off by $\sim 1.26\text{ mag}$ at $z=1$. Pipeline instead uses $d_L^{\mathrm{CLE}} = (1+z)r_{\mathrm{opt}}$. & Explicitly state that $d_L^{\mathrm{CLE}} = (1+z)r_{\mathrm{opt}}$ is a phenomenological Fermat optical-path ansatz rather than an Etherington geodesic consequence of $r^2 d\Omega^2$. \\
+\rowcolor{rowshade}
+\texttt{CLE-02} & \S1.2 Eq.~(5) vs.\ \S2.4 \& App.~A & \sevCrit & \textbf{Internal redshift contradiction (\texttt{\#131}).} \S1.2 writes static $1+z = \sqrt{g_{00}(r_0)/g_{00}(r_e)} = (1-v_0^2/c^2)^{-1/2}$ ($z \propto r^2$). \S2.4 and App.~A use free-fall $1+z = (1-v_0/c)^{-1}$ (which is exact in GR for App.~F's metric). & Replace \S1.2 Eq.~(5) with the exact free-fall comoving redshift $1+z = (1-v_0/c)^{-1}$. \\
+
+\texttt{CLE-03} & \S3.6 (DESI Y1 BAO) & \sevCrit & \textbf{DESI DR1 tensions, $K/r_d$ calibration mismatch, \& $D_M$/$D_H$ swap (\texttt{\#130}).} Evaluates model with Planck $K/r_d = 30.24$ ($K \approx 4448\text{ Mpc}$) instead of Pantheon+ $K/r_d = 28.56$, while handicapping $\Lambda$CDM with $H_0 = 73.36$; leaves $D_H$ un-lensed while applying longitudinal delay to $D_M$; $F_{\mathrm{AP}}$ misses by $2.8\text{--}5.7\sigma$ at $z = 0.71\text{--}2.33$ and $D_H$ misses by $+3.9\sigma/+6.3\sigma$ at $z = 0.71, 0.93$. & Pin official DESI DR1 table/covariance in repo; re-run apples-to-apples across $z = 0.51\text{--}2.33$ with matched $K/r_d$ calibration and justify $D_M$ vs.\ $D_H$. \\
+\rowcolor{rowshade}
+\texttt{CLE-04} & Abstract, \S3.3, App.~C, App.~E & \sevHigh & \textbf{Overstated statistics \& diagonal-only $\chi^2$ (\texttt{\#130}).} Abstract claims ``zero-free-parameter'' while Table~2 lists $k=1$; calls $\Delta\chi^2 = +26$--$30$ ($\Delta\mathrm{BIC}>22$, Milne-like $q_0=0$) ``competitive'' and claims residuals ``flatten to zero''; App.~C uses diagonal errors (\texttt{MU\_SH0ES\_ERR\_DIAG}) instead of full \texttt{STAT+SYS} covariance. & State $k=1$ consistently; replace ``flattens to zero'' with an honest $\Delta\chi^2$ discussion; commit unified 5-curve replay script using full \texttt{Pantheon+SH0ES\_STAT+SYS.cov}. \\
+
+\texttt{CLE-05} & \S1.2 Eqs.~(3)--(4) & \sevMed & \textbf{Inverted $a(t)$ vs.\ $n(r)$ sign.} Equating $|dr/dt| = c/a(t)$ to $c/n(r)$ forces $n(r) = a(t) < 1$ in the past, contradicting $n(r) > 1$ in \S1.3. & Rewrite the mapping in proper-to-coordinate speed / conformal time so $n > 1$ aligns with $1/a(t) > 1$. \\
+\rowcolor{rowshade}
+\texttt{CLE-06} & App.~F \& Table~4 & \sevMed & \textbf{Friedmann $H$-analogue vanishes at $z=0$.} With $1/n = 1 - (1-e^{-r/K})^2$, $c\,\partial_r n / n^2 = 0$ at $r=0$ (not $H_0$), and $\nabla^2(1/n)|_0 = -6/K^2 \implies \rho+3p_{\mathrm{eff}} > 0$ (contradicting $w=-1/3$). & Fix or remove the phenomenological Friedmann-analogue equations in App.~F. \\
+
+\texttt{CLE-07} & \S3.7 \& App.~G ($A_L$) & \sevMed & \textbf{Monopole $\kappa_0$ cannot smooth CMB peaks.} An isotropic $\ell=0$ convergence shifts $\theta_*$ horizontally (tightly bounded to $0.03\%$); $A_L \approx 1.18$ measures peak smoothing from small-scale anisotropic deflections ($\ell \sim 50$--$1000$). & Reframe App.~G: monopole shifts $\theta_*$, whereas $A_L$-like smoothing requires inhomogeneous $\langle|\nabla n|^2\rangle$ variance. \\
+\rowcolor{rowshade}
+\texttt{CLE-08} & \S2.2--2.4, App.~F & \sevLowMed & \textbf{Attractive vs.\ outward potential wording.} $\Phi(r) = -\frac{1}{2}c^2(1-e^{-r/K})^2$ deepens outward ($-\partial_r\Phi > 0$), accelerating free-fall galaxies radially outward, not inward. & State explicitly that $\Phi(r)$ deepens toward the horizon, driving outward radial free fall $v_{\mathrm{loc}} = v_0(r)$. \\
+
+\texttt{CLE-09} & App.~D (Chronometer) & \sevLowMed & \textbf{Ad-hoc flat $dr/c$ measure.} Integrates $d\tau = \frac{1}{c}(1-v_0/c)\,dr$ (omitting metric $g_{rr}^{1/2}$ or $n(r)$) to recover standard $R_h=ct$ age $\tau(z) = (K/c)/(1+z)$. & Present $\tau(z) = (K/c)/(1+z)$ directly from the $R_h=ct$ kinematic baseline in \S1.2. \\
+\rowcolor{rowshade}
+\texttt{CLE-10} & \S3.4, App.~E, Bib. & \sevLow & \textbf{SH0ES $H_0$ calibration degeneracy (\texttt{\#130}) \& citation hygiene.} $H_0 = c/K = 71.4$ is degenerate with $M_B$ (SH0ES anchor through a $q_0=0$ curve; mock $\Lambda$CDM $73 \to 70.5\text{--}70.8$); \S3.4 misstates Planck $H_0$; App.~E calls coasting $K(1+z)\ln(1+z)$ a ``linear Hubble Law''; \texttt{Beutler2011}/\texttt{Buchert2000} uncited. & Withdraw the ``Hubble tension resolution'' claim in \S3.4; fix Fig.~3 caption; cite \texttt{Beutler2011} at 6dFGS and remove/cite \texttt{Buchert2000}. \\
+\end{longtable}
+\normalsize
+
+% ----------------------------------------------------------------------
+% DOC 2: CRS
+% ----------------------------------------------------------------------
+\subsection{Document 2 (\texttt{CRS}): \textit{Condensed Reference \& Formal Derivations} (40 Sections)}
+
+\scriptsize
+\begin{longtable}{@{} L{0.08\textwidth} L{0.15\textwidth} L{0.09\textwidth} L{0.32\textwidth} L{0.27\textwidth} @{}}
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{CRS-01} & \S38 Step~1 vs.\ Step~10 & \sevCrit & \textbf{Two incompatible static metrics in the same section (\texttt{\#127}).} Step~1 writes areal $\mathrm{diag}(-\alpha_s^2, \alpha_s^{-2}, r^2, r^2\sin^2\theta)$ yet asserts $\det(S_{\mu\nu}) = -\alpha_s^{-4}$ and $\sqrt{\det S_{ij}} = \alpha_s^{-3}$ (which hold only for Step~10's isotropic diagonal). & Per locked \texttt{\#127} Option~B: keep Step~1's areal metric with $\det S = -1$ ($\sqrt{\det S_{ij}} = \alpha_s^{-1}$), and scope Step~10's isotropic diagonal strictly to homogeneous bulk strain. \\
+\rowcolor{rowshade}
+\texttt{CRS-02} & Table~1, Box~15, Box~16 & \sevCrit & \textbf{$\alpha_s$ vs.\ QCD coupling collision (\texttt{\#128}).} Assigns $\alpha_s$ three conflicting roles: compliance $1/\gamma$, QCD coupling $\alpha_s = m_e c^2/E$ (off from ALEPH $\alpha_{\mathrm{QCD}}(M_Z)$ by $2.1\times 10^4$, and power-law $1/E$ vs.\ log running between $m_\tau$ and $M_Z$), and $\alpha_s^2 = 1 - g^2/g_{\max}^2$. & Strip all identification of vacuum admittance $\alpha_s$ with perturbative $\alpha_{\mathrm{QCD}}(\mu)$ from Table~1, Box~15, and Box~16; declare $\alpha_{\mathrm{QCD}}(\mu)$ out of scope. \\
+
+\texttt{CRS-03} & \S3, \S8, \S38 vs.\ \S16 Step~6 & \sevCrit & \textbf{Clock-rate contradiction: $\alpha_s$ vs.\ $\alpha_s^2$ (\texttt{\#131}).} \S3/\S8/\S38 give $d\tau = \alpha_s\,dt_{bg}$, while \S16 Step~6 derives $\Omega_{\mathrm{local}} = \alpha_s^2 \Omega_0 \implies \Delta\tau = \alpha_s^2 \Delta t$ ($2\times$ GR gravitational redshift, ruled out by Pound--Rebka/GPS). & Remove the $\alpha_s^2$ balloon-clock argument from \S16 Step~6 and lock $d\tau = \alpha_s dt$ (matching \S8 Step~4's $c_{\mathrm{obs}} = c$ proof). \\
+\rowcolor{rowshade}
+\texttt{CRS-04} & Box~28--29 \& \S30 & \sevCrit & \textbf{Zero-mass Hamiltonian collapse \& Dirac volume mismatch (\texttt{\#131}).} Setting $P_{\mathrm{shear}} = \alpha P_c$ (\S21, \S29 Step~5) inside Box~29's $\alpha_{\mathrm{rest}}^2 = 1 - P_{\mathrm{shear}}/(\alpha P_c \alpha_g^2)$ at $\alpha_g=1$ gives $\alpha_{\mathrm{rest}} = 0 \implies \mathcal{H}_{\mathrm{rest}} = m_{\mathrm{obs}} = v_{\max} = 0$. \S30 sets $\bar{\psi}\psi = 1/V_{\mathrm{added}}$ (Step~1) and $1/V_\psi = \alpha/(2V_{\mathrm{added}})$ (Step~3, $274\times$ mismatch) and equates $[\text{J}\cdot\text{m}^{-3/2}]$ to $[\text{s}^{-1}]$. & Separate core-wall cavitation stress ($r=r_c$) from volume-averaged stress in Box~28--29; reconcile $V_\psi$ vs.\ $V_{\mathrm{added}}$ and dimensional scaling in \S30. \\
+
+\texttt{CRS-05} & Box~4, 5, 7, 9, \S39 Step~11 & \sevCrit & \textbf{Cosmology $H(z)$, $D_L$, $\alpha_s(z)$, and $\Lambda$ contradictions (\texttt{\#130}, \texttt{\#131}).} Box~4's $\frac{c}{R_{h,0}(1+z)} \iff \frac{1}{t}$ is false by $(1+z)^2$; Box~5 sets $D_L = R_{h,0}(1+z)\ln(1+z)$ vs.\ \texttt{CLE}'s $(1+z)r_{\mathrm{opt}}$; \S7 sets $\alpha_s^{-1} = 1+z$ vs.\ \S5's $\alpha_s^2 = (2z+1)/(1+z)^2$; \S39 derives $\Lambda = 2/R_{h,0}^2$ ($R_{h,0}=4440\text{ Mpc}$) contradicting \S6's $w=-1/3$. & Remove invalid $\iff$ in Box~4; sync Box~5 with \texttt{CLE}; delete \S7's $\alpha_s^{-1} = 1+z$; withdraw \S39's ``within 4\% of Planck'' $\Lambda$ claim. \\
+\rowcolor{rowshade}
+\texttt{CRS-06} & \S15 Steps~6,11, \S31, \S34 Step~5 & \sevCrit & \textbf{Particle/astro empirical failures (\texttt{\#132}).} (1)~\S31 claims longitudinal P-wave GWs (ruled out by LIGO $+/\times$) and reads as massless $\nu$. (2)~\S15 Step~6 classifies $De<1$ as lepton (fails $\mu=1.51, \tau=25.4$) and claims $69.51\text{ MV}$ pion production (kinematically wrong). (3)~\S15 Step~11 claims $22.7\,M_\odot$ collapse limit ($10\times$ above TOV). (4)~\S34 Step~5 has circular $v(G_F)$, broken $1/4$-power typo, and un-renormalized $\lambda=1/8$ ($m_H^{\mathrm{tree}} = 123.1\text{ GeV}$). & Re-map GWs to Weyl $h_{ij}^{TT}$; note small nonzero $m_\nu$ (masses/oscillations out of scope); switch lepton/hadron rule to topology $c(K)=0$ vs.\ $3$; withdraw $69.51\text{ MV}$, $22.7\,M_\odot$, and circular $v(G_F)$; scope $\lambda=1/8$ as un-renormalized tree-level ansatz. \\
+
+\texttt{CRS-07} & \S17 Step~3, \S23 Steps~1--8, \S24, \S39 & \sevHigh & \textbf{Factor-of-2 gravity error, $n(r)$ clash, $1/r$ vs.\ $1/r^4$ (\texttt{\#131}).} \S17 Step~3 gives $\mathbf{F}_g = -2GMm/r^2\hat{\mathbf{r}}$ ($2\times$ Newtonian gravity); \S23 uses $n = 1/\alpha_s$ vs.\ $1/\alpha_s^2$; particle pressure is $1/r$, $1/r^2$, and $1/r^4$ without scoping. & Fix \S17 to $E = mc^2\alpha_s$; distinguish $n_{\mathrm{coord}} = \alpha_s^{-2}$ from Bouguer $n_{\mathrm{areal}} = \alpha_s^{-1}$ in \S23; rename $1/r$ ($P_\Phi$) vs.\ $1/r^4$ ($P_{\mathrm{curv}}$). \\
+\rowcolor{rowshade}
+\texttt{CRS-08} & \S19 (\texttt{eq:dynamic\_elasticity}) & \sevHigh & \textbf{Navier--Stokes overclaim, $2\alpha^2$ viscosity clash, \& $4.2\times 10^{-23}$ $De$ clash (\texttt{\#18}, \texttt{\#131}).} Reading~(2) locked (not Clay constant-viscosity 3D NS); $Re \le 10$ misstated as creeping flow ($Re \ll 1$); $\eta_{\mathrm{Max}}/\mu_{\mathrm{NS}} = 2\alpha^2$; $De_P/De_e = l_p/\bar{\lambda}_e \approx 4.19\times 10^{-23}$. & Retitle \S19 to ``Continuum Cavitation Cutoff for Eddy Cascades (Modified Momentum System)''; fix $Re \ll 1$ wording; relabel $\mu_{\mathrm{NS}} \to \mu_{\mathrm{eddy}}$; separate $De_e$, $De_P$, and $\Xi_{\mathrm{geom}}$; state global $|v|<c$ regularity is open (\texttt{\#129}). \\
+
+\texttt{CRS-09} & \S32 Steps~4,6,10 vs.\ \S38 Step~10; \S39 & \sevHigh & \textbf{$\sqrt{2}$ error in $K_\tau$, transverse wave speed, \& EM definitions (\texttt{\#131}).} $K_\tau/\rho_\tau = \sqrt{2}\,c^2$ vs.\ $K = 2P_c$ ($c^2$); hand-waving ``amplitude cap'' does not reconcile $v_s = \sqrt{\alpha}\,c$ with EM $\omega/k = c$; \S32 ($\mathbf{E} \equiv \mathbf{a}_\perp$) clashes with \S38 ($E_i/a_p \equiv \alpha v_{\perp,i}/c$). & Lock $K_\tau = 2P_c = \rho_\tau c^2$ via $45^\circ$ Tresca projection $1/\mu_\tau = F_p/\sqrt{2} = \epsilon_\tau c^2$ ($1/(\mu_\tau\epsilon_\tau) = c^2$ exact); cite \texttt{AMT}~\S13.1 antisymmetric Maxwell sector for $\omega/k = c$; unify $\mathbf{E}, \mathbf{B}$. \\
+\rowcolor{rowshade}
+\texttt{CRS-10} & \S14 (12-way $\alpha$), \S40 Steps~7--8, \S15, \S36--37 & \sevMed & \textbf{12-way $\alpha$ identity overclaim (\texttt{\#131}), past-fracture tension, \& borrowed flags.} In \S14's 12-way $\alpha$ chain, $2m_e/m_{\pi^\pm}$ ($+0.34\%$) and $2\pi a_e$ ($-0.15\%$) are empirical/1-loop approximations, not identities. \S40's tether snaps at $0.95\text{ fm}$ ($F = 0.295\text{ GeV/fm}$) yet cites $F_{\mathrm{ext}}(r_e) = 0.88\text{ GeV/fm}$ at $2.82\text{ fm}$; $2/9$ factor un-derived. & Mark $2m_e/m_{\pi^\pm}$ and $2\pi a_e$ with $\approx$ and their residuals; fix past-fracture string-tension wording; derive or flag $2/9$; label Hylleraas/QED consistency benchmarks clearly. \\
+
+\texttt{CRS-11} & \S38 Step~10 (\texttt{eq:generalized\_cavitation}) & \sevLowMed & \textbf{Det-cutoff order of limits.} $\det(\hat{U})=0$ algebra is exact, but at $\Omega=0$ it requires $v_\perp = c/\alpha \approx 137c$, whereas $\alpha_s^2$ hits zero at $v_\perp = \sqrt{\alpha}\,c \approx 0.085c$ ($1604\times$ earlier). & State explicitly that $\alpha_s^2 \to 0^+$ is the physical cavitation limit and $\det(\hat{U})=0$ at $v_\perp = c/\alpha$ is an algebraic branch outside $\alpha_s \in (0,1]$. \\
+\end{longtable}
+\normalsize
+
+% ----------------------------------------------------------------------
+% DOC 3: AMT
+% ----------------------------------------------------------------------
+\subsection{Document 3 (\texttt{AMT}): \textit{The Asymmetric Metric-Tensor and the Thermodynamic Equation of State}}
+
+\scriptsize
+\begin{longtable}{@{} L{0.08\textwidth} L{0.15\textwidth} L{0.09\textwidth} L{0.32\textwidth} L{0.27\textwidth} @{}}
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{AMT-01} & Abstract, \S3, \S5.3, \S6.3 & \sevCrit & \textbf{Isotropic metric fails Mercury perihelion (\texttt{\#127}).} $\mathrm{diag}(-\alpha_s^2, \alpha_s^{-2}, \alpha_s^{-2}, \alpha_s^{-2})$ with linear $\alpha_s^2 = 1 - 2GM/(c^2 r)$ gives $\gamma=1, \beta=0 \implies \Delta\phi = 57.31''/\text{cy}$ ($350\sigma$ off $42.98''/\text{cy}$). Abstract claims to recover ``the Schwarzschild metric.'' & Implement locked \texttt{\#127} Option~B + Reading~3: add radial-projected central metric $S_{ij} = \delta_{ij} + (\alpha_s^{-2}-1)\hat{r}_i\hat{r}_j$ (PG/areal Schwarzschild, $\det S = -1$) and scope isotropic \texttt{U\_hat} to homogeneous bulk strain. \\
+\rowcolor{rowshade}
+\texttt{AMT-02} & \S15 Step~1 vs.\ Steps~4--5 & \sevCrit & \textbf{Static redshift gives $z \propto r^2$ and breaks $d_L$ (\texttt{\#130}, \texttt{\#131}).} Step~1 derives $1+z = 1/\alpha_s(r) \approx 1 + \frac{1}{2}(r/R_h)^2$; Step~4 switches silently to $v_0/c = z/(1+z)$; Step~5 uses $d_L = r_{\mathrm{opt}}(1+z)$ without deriving it from $S_{\mu\nu}$'s angular part. & Scope Step~1 strictly to static gravitational wells, use exact free-fall $1+z = (1-v_0/c)^{-1}$ for cosmology, and declare Step~5's $d_L^{\mathrm{CLE}}$ as a Fermat optical-path ansatz. \\
+
+\texttt{AMT-03} & \S5.1, \S6.5, \S13.1, Scope & \sevCrit & \textbf{No closed time-steppable IVP (\texttt{\#129}) + \S5.1 WEP bug (\texttt{\#18}).} (1)~$\partial_\mu \hat{U}^{\mu\nu} = 0$ gives 4 PDEs over 7 fields; comoving \texttt{U\_hat} has no 1D zero-shear non-constant $\alpha_s$ solution. (2)~In \S5.1 Eq.~(\texttt{kinematic\_ns}), dividing by $\rho_{\mathrm{dyn}}/\rho_\tau = v^2/(2c^2)$ diverges as $v \to 0$ and violates WEP; $-\tau^{ij}$ is inserted by hand. & Document the locked 1+1D $S$-frame shifted-Chaplygin comparator (clearly labeled as a comparator) and full 3+1D closure roadmap (Bianchi + Clebsch advection); fix/cut \S5.1's $\rho_{\mathrm{dyn}}$ step and let \S5.2 carry WEP cleanly. \\
+\rowcolor{rowshade}
+\texttt{AMT-04} & \S6.5 (Symmetric Wave) & \sevCrit & \textbf{Longitudinal / scalar gravitational waves (\texttt{\#132}).} Locking $S_{\mu\nu}$ to isotropic $\mathrm{diag}(-\alpha_s^2, \alpha_s^{-2}, \alpha_s^{-2}, \alpha_s^{-2})$ leaves only 1 scalar DOF ($\alpha_s$), giving spin-0 GWs ruled out by LIGO $+/\times$ polarization and binary-pulsar quadrupole damping. & Generalize weak-field wave perturbations in \S6.5 to $S_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ carrying transverse-traceless Weyl shear $h_{ij}^{TT}$ (flagging dynamical spin-2 PDE closure as open under \texttt{\#129}). \\
+
+\texttt{AMT-05} & \S7.2 Step~3 (\texttt{eq:gordon\_metric}) & \sevHigh & \textbf{Gordon metric breaks signature for $\alpha_s < 0.786$.} Adding $(1-\alpha_s^4)\hat{u}_\mu\hat{u}_\nu$ on top of $\hat{U}_{\mu\nu}$ gives $\hat{U}^{\mathrm{opt}}_{00} = 1 - \alpha_s^2 - \alpha_s^4 > 0$ (Euclidean signature) whenever $\alpha_s^2 < (\sqrt{5}-1)/2 \approx 0.618$. & Construct Gordon's optical metric from flat $\eta_{\mu\nu} + (1-\alpha_s^4)\hat{u}_\mu\hat{u}_\nu$ (giving $-\alpha_s^4$ in $00$, matching $v_c = c\alpha_s^2$). \\
+\rowcolor{rowshade}
+\texttt{AMT-06} & \S4.2 vs.\ \S6.1 \& \S15 & \sevHigh & \textbf{$\Lambda$ ``within 4\%'' apples-to-oranges (\texttt{\#130}) \& $G_{\mu\nu}$ clash.} \S4.2 compares $\Lambda = 2/R_h^2$ ($\Omega_\Lambda = 2/3$, $2.5\sigma$ from Planck's $0.685 \pm 0.007$, using $R_h = 4440\text{ Mpc}$) against $\Lambda$CDM-inferred Planck $\Lambda_{\mathrm{obs}}$, conflicting with \S15's pure-lensing picture; \S6.1 writes algebraic $S_{\mu\nu} - \eta_{\mu\nu} = \Lambda^{-1}G_{\mu\nu}$, contradicting \S4.3's differential $G_{\mu\nu} = \mathrm{Inc}(S_{\mu\nu})$. & Withdraw the ``within 4\% of Planck'' claim in \S4.2, standardize $R_{h,0}$, and remove the algebraic $S_{\mu\nu} = \Lambda^{-1}G_{\mu\nu} + \eta_{\mu\nu}$ step in \S6.1. \\
+
+\texttt{AMT-07} & \S5.3 vs.\ \S14 \& Step~5 & \sevHigh & \textbf{$1/r$ vs.\ $1/r^4$ pressure conflict (\texttt{\#131}) \& $h/\hbar$ swap.} Both \S5.3 ($P_{\mathrm{dyn}} = \rho_\tau GM/r$) and \S14 ($P_{\mathrm{dyn}} = \hbar c/(4\pi r^4)$) share the symbol $P_{\mathrm{dyn}}(r)$ without scoping domains. \S14 Step~5 uses unreduced $h$ in $m_h = h/(R_{h,0}c)$ to obtain $1/(2\pi)$ in $a_0$, contradicting Step~3's $\hbar/(rc)$. & Rename \S5.3 to $P_\Phi(r)$ (gravity) and \S14 to $P_{\mathrm{curv}}(r)$ (local core confinement), noting \S14.6 is dimensional scaling; fix the $\hbar \to h$ swap in \S14 Step~5. \\
+\rowcolor{rowshade}
+\texttt{AMT-08} & \S11.6 Steps~7 \& 9 & \sevHigh & \textbf{Plug-flow contradictions \& face-on lensing test.} Step~7 equates $\partial_0 \hat{U}_{ii} \propto (1+z)$ to $H_{\mathrm{app}}(z) \propto (1+z)^{-1}$; Zone~2 says outer stars sit at $d^2 x^i/d\tau^2 = 0$, contradicting Steps~5--6's inward radial acceleration; Step~9 predicts zero anomalous lensing for face-on spirals ($I=0^\circ$). & Fix $(1+z)$ scaling in Step~7; remove conflicting $d^2 x^i/d\tau^2 = 0$ text; flag inclination-dependent lensing clearly as an active empirical discriminator for \texttt{galaxies/}. \\
+
+\texttt{AMT-09} & \S7.1, \S10.2, \S9.7 & \sevMed & \textbf{Preferred-frame boost breaking \& $\det(\hat{U})=0$ branch.} \S7.1/\S10.2 break Lorentz boost invariance for $\alpha_s \neq 1$ (triggering \texttt{physics-evals} null tests unless paired with ruler/clock covariance); \S9.7's $v_\perp = c/\alpha \approx 137c$ lies past $\alpha_s^2 = 0$ ($v_\perp = \sqrt{\alpha}\,c$). & Link \S7.1/\S10.2 explicitly to physical ruler/clock covariance (\S16.1); label \S9.7's $v_\perp = c/\alpha$ as a formal algebraic branch outside $\alpha_s^2 \ge 0$. \\
+\rowcolor{rowshade}
+\texttt{AMT-10} & \S12 Steps~3--6, \S13.1 & \sevMed & \textbf{Unsupported $e^{-r/r_c}$ torsion decay \& Maxwell sign flips.} \S12 Step~5 asserts $e^{-r/r_c}$ decay despite Step~6's algebraic ECSK Lagrangian and Step~3's $\nabla^\lambda A_{\mu\nu}$ (which decays as $1/r^3$ for EM fields). \S13.1 has two opposite sign errors in first-order Maxwell equations that cancel in the wave equation. & Scope torsion to the core Clebsch spin sector and drop the un-derived $e^{-r/r_c}$ formula; fix both first-order signs in \S13.1. \\
+
+\texttt{AMT-11} & Disclaimer \& Bib. & \sevLow & \textbf{Disclaimer phrasing (\texttt{\#33}) \& 12 uncited refs.} Disclaimer overstates \texttt{vacuum\_clebsch\_witness} as general on-shell PDE verification and blurs core proofs with conditional checks; 12 bibliography entries are never cited in text. & Align Disclaimer with the 4-tier \texttt{\#33} classification (explicitly noting \texttt{vacuum\_clebsch\_witness} is trivial vacuum); prune or cite the 12 unused references. \\
+\end{longtable}
+\normalsize
+
+% ----------------------------------------------------------------------
+% DOC 4: LEAN
+% ----------------------------------------------------------------------
+\subsection{Document 4 (\texttt{LEAN}): \textit{Asymmetric Tensor v6.2.lean}}
+
+\scriptsize
+\begin{longtable}{@{} L{0.08\textwidth} L{0.15\textwidth} L{0.09\textwidth} L{0.32\textwidth} L{0.27\textwidth} @{}}
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{LEAN-01} & \S3 (\texttt{U\_hat}, \texttt{U\_isotropic\_diag}), Thm~40 & \sevCrit & \textbf{Formalizes the static metric that fails Mercury (\texttt{\#127}).} Hard-codes isotropic $\mathrm{diag}(-\alpha_s^2, \alpha_s^{-2}, \alpha_s^{-2}, \alpha_s^{-2})$ paired with linear $\alpha_s^2 = 1 - 2GM/(rc^2)$ ($\Delta\phi = 57.31''/\text{cy}$); geodesics and perihelion advance are never formalized. & Add \texttt{S\_radial\_central} (locked Option~B), prove exact PG $\leftrightarrow$ areal diffeomorphism, $\det S_{\mathrm{radial}} = -1$, and PPN $(\gamma=1,\beta=1)$ algebra; pair with standalone Python Mercury geodesic ODE regression. \\
+\rowcolor{rowshade}
+\texttt{LEAN-02} & Thms~20, 29, 32, 34a, 41, 42, 66, 85--87, 90, 108, 118--119, 127, 129 & \sevCrit & \textbf{Headline theorems assume conclusions as hypotheses (\texttt{\#33}).} Tom's elaborated audit of the 23 abstract declarations (checked by \texttt{nanoda}): 5 identities, 14 conditional (6 mention no model object), 3 depend on opaque \texttt{dyn\_state}, 1 unit bookkeeping. E.g.\ \texttt{VolAvg := symPart}; Thms~32, 34a, 41, 86, 108, 127, 129 assume physics premises and run 1--3 lines of algebra. & Merge Tom's build-time statement/hypothesis-count generator PR; partition all declarations into 4 explicit tiers (Core Model-Object / \texttt{dyn\_state} / Conditional Algebraic Checks / Conceptual Placeholders) and pin a current \texttt{formalization-status.md}. \\
+
+\texttt{LEAN-03} & \S5.0--5.1 (\texttt{DynamicClebschFields}, Thm~29) & \sevCrit & \textbf{Underdetermined IVP, un-raised divergence, \& no non-constant comoving witness (\texttt{\#129}, \texttt{\#18}).} \texttt{metric\_divergence} sums flat partial derivatives of un-raised covariant \texttt{U\_hat} (4 eqs for 7 fields; Tom's local audit confirmed steady parallel shear at $\alpha_s=1$ passes); comoving \texttt{U\_hat} ($S_{0i}=0$) forces zero-shear $\alpha_s$ to be constant; Thm~29 uses \texttt{kinematic\_accel\_f} instead of $D_t\mathbf{v}$. & Merge Tom's local Lean audit PR; raise indices in \texttt{metric\_divergence}; build the moving-frame \texttt{fderiv} momentum-PDE bridge (\texttt{\#18}) and 1+1D shifted-Chaplygin $C^2$ simple-wave witness (\texttt{\#129}). \\
+\rowcolor{rowshade}
+\texttt{LEAN-04} & Thm~112 vs.\ 102/113/174; Thm~101 vs.\ 174 & \sevCrit & \textbf{Direct internal contradictions inside the Lean file (\texttt{\#131}).} (1)~Thm~112 (\texttt{michelson\_morley\_invariance}) assumes $v_{\mathrm{light}} = c\alpha_s$, contradicting Thms~102, 113, and 174 ($v_c = c\alpha_s^2$). (2)~Thm~101 formalizes static $1+z = 1/\alpha_g$ ($z \propto r^2$), contradicting Thm~174's free-fall $1+z = (1-v_0/c)^{-1}$. & Fix Thm~112 to use $v_c = c\alpha_s^2$ with proper ruler $\alpha_s^{-1} dr$ and clock $d\tau = \alpha_s dt$; scope Thm~101 explicitly as static-emitter gravitational redshift only. \\
+
+\texttt{LEAN-05} & \S8.2 (Thms~156a--b vs.\ 156d) & \sevHigh & \textbf{v5.5 vs.\ v6.0 mass-mechanism contradiction.} Thm~156b's \texttt{h\_match} ($2r_c^2\Omega^2 = \alpha^2(v_\perp^2 + l_p^2\Omega^2)$) forces $r_c = (\alpha/\sqrt{2})l_p \approx 0.005\,l_p < l_p$ at $v_\perp=0$, violating the Planck floor and contradicting v6.0's Thm~156d ($\frac{1}{\alpha}P_{\mathrm{shear}} = P_c$). & Retire or refactor Thm~156b's \texttt{h\_match} bridge via Thm~50a's $2/\alpha^3$ normalization. \\
+\rowcolor{rowshade}
+\texttt{LEAN-06} & Thm~180, Thm~75b, Thm~113 & \sevHigh & \textbf{Partial calculus proofs assuming \texttt{HasDerivAt} \& local-only Shapiro (\texttt{\#26}).} Thms~180 \& 75b pass \texttt{h\_dlin}/\texttt{h\_dlog : HasDerivAt ...} as hypotheses and evaluate no \texttt{intervalIntegral}; Thm~113 only rearranges $c/(r/t) = 1/\alpha_s^2$. & Merge Tom's redshift \texttt{cle\_optical\_path\_integral} PR; add radial \texttt{intervalIntegral} $F_L(s) = L[(e^{s/L}-1)/2 + \frac{1}{4}\ln(2e^{s/L}-1)]$ proving $n_L \ge 1$, $r_{\mathrm{opt}} > r$, $\Delta\mu_{10} > 0$, $T_L(r) - r/c > 0$; discharge Thms~180/75b from Mathlib; relabel Thm~113 as local speed identity. \\
+
+\texttt{LEAN-07} & Thms~40, 45, 99, 148, 152, 183, \texttt{P\_dyn\_f} & \sevMed & \textbf{v5/v6 normalization drift \& inherited Preprint bugs.} Thm~183 omits $1/\alpha$ on $P_{\mathrm{shear}}$; \texttt{P\_dyn\_f} and Thms~40/148/152 omit $\Delta P_{\mathrm{macro}} + \frac{1}{\alpha}P_{\mathrm{shear}}$; Thm~45 inherits \texttt{AMT-05} signature flip; Thm~99 inherits \texttt{AMT-07}'s unreduced $h$. & Sync Thm~183 and \texttt{P\_dyn\_f} with v6.0's $\frac{1}{\alpha}P_{\mathrm{shear}}$ ledger; fix \texttt{U\_optical} and Thm~99. \\
+\rowcolor{rowshade}
+\texttt{LEAN-08} & Header docstring \& Line~6 import & \sevLow & \textbf{Header overclaims (\texttt{\#33}) \& import path.} Overview claims to derive Casimir, Schwinger $a_e$, and BTFR from \texttt{U\_hat}; line~6 imports \texttt{Mathlib.Basic.Real.Basic} (verify against standard \texttt{Mathlib.Data.Real.Basic}). & Rewrite module docstring to match the 4-tier \texttt{\#33} classification; verify line~6 import against \texttt{lakefile}. \\
+\end{longtable}
+\normalsize
+
+% ----------------------------------------------------------------------
+% DOC 5: QED
+% ----------------------------------------------------------------------
+\subsection{Document 5 (\texttt{QED}): \textit{Continuum Translation of the QED Lagrangians}}
+
+\scriptsize
+\begin{longtable}{@{} L{0.08\textwidth} L{0.15\textwidth} L{0.09\textwidth} L{0.32\textwidth} L{0.27\textwidth} @{}}
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{QED-01} & Abstract, \S3--8, Eq.~(18), Summary Table & \sevCrit & \textbf{Algebraic tautologies framed as 9-digit parity (\texttt{physics-evals} \texttt{=} flag).} Benchmarks~I--VI and Row~8 (Electroweak VEV) cancel all continuum constants identically back to CODATA/SM inputs ($P_c V_\tau \equiv m_e c^2$, $e_\tau B_\tau \equiv e B_0$, $\frac{E_p}{\sqrt{2\pi}}\sqrt{\frac{\epsilon_\tau}{\rho_\tau A_F}} \equiv (\sqrt{2}G_F^0)^{-1/2}$). & Reframe Benchmarks~I--VI and Row~8 honestly as dimensional re-parameterizations / consistency checks proving unit-lossless translation, not independent predictions. \\
+\rowcolor{rowshade}
+\texttt{QED-02} & Table~2 Rows~4--5, Eqs.~(10)--(11), Bench.~I & \sevCrit & \textbf{$1/\alpha \approx 137$ cross-doc contradiction with \texttt{CRS}/\texttt{AMT}/\texttt{LEAN} v6.0+ (\texttt{\#131}).} Sets core speed $v_\circlearrowleft = c$ and $P_{\mathrm{shear}} \equiv P_c$, whereas v6.0+ sets $v_s = \sqrt{\alpha}\,c$, $P_{\mathrm{shear}} = \alpha P_c$, and bulk-normalized $\frac{1}{\alpha}P_{\mathrm{shear}} = P_c$. & Update Table~2, Eqs.~(10)--(11), and Benchmark~I to use $v_s = \sqrt{\alpha}\,c$ and $\frac{1}{\alpha}P_{\mathrm{shear}} = P_c$ (matching \texttt{AMT} Eq.~\texttt{cavitation\_phase\_lock}). \\
+
+\texttt{QED-03} & \S2.1 Eqs.~(6)--(11) (Pauli--Dirac) & \sevCrit & \textbf{Rest-mass sign flip \& orbital-vs-internal momentum conflation.} Dividing $-c^2(\hat{\mathbf{p}}-q\mathbf{A})^2 - m^2 c^4$ by $-2mc^2$ yields $+\frac{1}{2}mc^2$, not $-\frac{1}{2}mc^2$; drops $i q\hbar c\boldsymbol{\alpha}\cdot\mathbf{E}$ silently; conflates center-of-mass $\hat{\mathbf{p}} = -i\hbar\nabla$ with internal $m_e c$ vortex circulation (double-counting magnetic coupling). & Fix the $+\frac{1}{2}mc^2$ sign in Eq.~(6), state $\mathbf{E}=0$ explicitly, and separate center-of-mass $\hat{\mathbf{p}}$ from internal spin/vortex circulation. \\
+\rowcolor{rowshade}
+\texttt{QED-04} & After \texttt{\textbackslash end\{document\}} (Bench.~VIII) & \sevCrit & \textbf{Orphaned section + 15\%--36\% arithmetic errors.} All of Benchmark~VIII sits after \texttt{\textbackslash end\{document\}} (ignored by LaTeX). Step~1 prose writes $(1+2I_1)=11/8$ while its equation writes $\frac{9}{Z_{\mathrm{eff}}^4}(1 + \frac{I_1^2}{2I_0})a_0^3 = 1.172\,a_0^3$ ($-15.2\%$ vs.\ $1.383\,a_0^3$, while $11/8$ gives $+10.3\%$); London $C_6$ evaluates to $0.931$ ($-36\%$ vs.\ $1.461$). & Cut Benchmark~VIII until derived cleanly, or move before \texttt{\textbackslash end\{document\}}, fix the mismatched formulas, and print the actual evaluated numbers. \\
+
+\texttt{QED-05} & \S2.5 Eqs.~(19)--(20), Table~3 Rows~2--3 & \sevHigh & \textbf{String tension evaluated $3\times$ past fracture + $m_{pr}/m_n$ drift (\texttt{CRS-10}).} Dual tether breaks at $0.951\text{ fm}$ ($F = 0.295\text{ GeV/fm}$), yet Table~3 cites $F_{\mathrm{ext}}(r_e) = 0.872\text{ GeV/fm}$ at $2.818\text{ fm}$ (past breaking). Uses $m_{pr}$ vs.\ \texttt{CRS}'s $m_n$; $2/9$ factor un-derived. & Reconcile fracture force vs.\ UTS, standardize $m_{pr}$ vs.\ $m_n$ across \texttt{QED}/\texttt{CRS}, and derive or flag the $2/9$ factor. \\
+\rowcolor{rowshade}
+\texttt{QED-06} & Table~2 Rows~3 \& 5, Abstract & \sevHigh & \textbf{Dimensional errors in curl operators.} Table~2 Row~5 writes $\frac{1}{2}\rho_\tau |\nabla\times(\lambda\nabla\beta_\Omega)|^2 - P_c = 0$ (off by $[\text{m}^2]$, already fixed in \texttt{CRS} Box~30); Row~3 equates $[\text{J}\cdot\text{m}^{-3/2}]$ to $[\text{s}^{-1}]$. & Replace $|\nabla\times(\lambda\nabla\beta_\Omega)|^2$ with $|\lambda\nabla\beta_\Omega|^2$ in Table~2 Row~5 and include dimensional scaling in Row~3. \\
+
+\texttt{QED-07} & Bench.~II--V, VII; Table~3 Row~1 & \sevMed & \textbf{Un-derived physical mechanisms \& scope overclaims (\texttt{\#132}).} $g=2$ requires external $S=\hbar/2$; $a_e = \alpha/2\pi$ is asserted (and misses CODATA by $0.15\%$); classical TIR off a stationary $1.5r_c$ sphere gives $\Delta\lambda=0$; 3-mode He is standard 1929 Hylleraas (\texttt{=}), while $\frac{I_1^2}{2I_0}$ undershoots exact infinite-mass He; $\text{U}^{91+}$ matches $1s_{1/2}$ only. & Add concise 1-line scope caveats on each of these five benchmarks so they are not misread as complete dynamical derivations. \\
+\rowcolor{rowshade}
+\texttt{QED-08} & Lean~4 Box (\texttt{QEDTranslation.lean}) & \sevLowMed & \textbf{Overstated formalization framing (\texttt{\#33}).} Claiming Lean ``machine-checks'' 9-digit parity via \texttt{norm\_num} on algebraic identities reinforces \texttt{\#33}. & Clarify that \texttt{QEDTranslation.lean} checks the dimensional lattice, operator algebra, Stokes/Hylleraas coefficients, and arithmetic consistency of the dictionary. \\
+\end{longtable}
+\normalsize
+
+% ----------------------------------------------------------------------
+% DOC 6: CM101
+% ----------------------------------------------------------------------
+\subsection{Document 6 (\texttt{CM101}): \textit{Cavitation Mechanics 101} (8-Lecture Manual)}
+
+\scriptsize
+\begin{longtable}{@{} L{0.08\textwidth} L{0.15\textwidth} L{0.09\textwidth} L{0.32\textwidth} L{0.27\textwidth} @{}}
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{CM-01} & Lec.~7.3 Eqs.~(92)--(94) & \sevCrit & \textbf{Kirchhoff $Lk^2$ error flips $m_n-m_p$ sign \& $\tau_n$ self-consistency trap (\texttt{\#132}).} Eq.~(92) inserts total $Lk^2$ ($16$ vs.\ $12.25$) into torsional rod energy instead of actual ribbon twist $Tw_{\mathrm{rib}}^2$ ($0.0099$ vs.\ $0.0209$), which reverses $\Delta U_{\mathrm{Tw}}$ to negative ($\Delta M(n-p) \approx -1.5\text{ MeV}$). Eq.~(94) plugs experimental $\Delta M = 1.2933\text{ MeV}$ into $f_R$ instead of the model's $+1.1832\text{ MeV}$ (which gives $\tau_n \approx 1850\text{ s}$, $+110\%$ off). & Replace the invalid $Lk^2$ torsional formula with a valid reconnection/writhe energy functional (or retire in favor of \texttt{NUC}); compute $\tau_n$ from the model's own $\Delta M$ (or explicitly flag experimental $f_R$). \\
+\rowcolor{rowshade}
+\texttt{CM-02} & Lec.~2.4 Eq.~(25), 4.1 Eq.~(34), 4.5 Eq.~(50), 8.5 Eqs.~(94)--(96) & \sevCrit & \textbf{Four-way $\alpha_s$ scaling clash \& $2\times$ GR redshift bug (\texttt{\#131}).} Eq.~(25) gives $E_{\mathrm{local}}=\alpha_s^2 m_0 c^2$ vs.\ Eq.~(50) $m_{\mathrm{eff}}c^2=\alpha_s m_0 c^2$; Eq.~(34) gives $K_0 \propto P_{\mathrm{ext}}^{1/4} \propto \alpha_s^{1/2}$ vs.\ $\alpha_s$; Eqs.~(94)--(95) give $\Delta\tau_{\mathrm{clock}} = \alpha_s^2\Delta t$ ($2\times$ GR redshift), contradicting Eq.~(96)'s own metric ($d\tau = \alpha_s dt$). & Unify all four sections to locked $d\tau = \alpha_s dt$ and $m_{\mathrm{eff}} = \alpha_s m_0$ (matching \texttt{CRS-03}) and reconcile $K_0 \propto P_{\mathrm{ext}}^{1/4}$. \\
+
+\texttt{CM-03} & Lec.~6.2 Table, 6.4 Eq.~(75), 8.2 Eq.~(90) & \sevCrit & \textbf{Half-integer $Lk_p=-3.5$ vs.\ integer Hopf degree \& hidden discrete choices (\texttt{\#132}).} Orientable ribbons in $\mathbb{R}^3$ have integer $Lk \in \mathbb{Z}$ ($-3.5$ requires a M\"obius strip), and $\pi_2(S^2)$ hedgehog degree is not $2\Delta Lk$. Choosing $Lk_0=-4.0, Lk_p=-3.5$ forces the $Tw_{\mathrm{rib}}$ sign flip; combined with un-derived $1/\sqrt{3}$, $\rho_{st}^{\pm 1/4}$, and $\cos 45^\circ$ (on un-defined $\mathcal{V}_{\mathrm{mag}}$), Eq.~(90) is not zero-parameter. & Retire half-integer $Lk_p=-3.5$ in favor of \texttt{NUC}; define $\mathcal{V}_{\mathrm{mag}}(b)$ explicitly; count discrete structural choices honestly rather than labeling $\mu_{p,n}$ zero-parameter. \\
+\rowcolor{rowshade}
+\texttt{CM-04} & Lec.~7.3 Eq.~(93), Lec.~8.3 \& Synthesis Table & \sevHigh & \textbf{Borrowed $SU(6)$ $\frac{5}{3}$ \& fitted deuteron labeled ``Zero-Parameter'' (\texttt{physics-evals}).} Eq.~(93) borrows $SU(6)$'s $g_A = 5/3$ externally; Lec.~8.3 fits $(g_S, g_M)$ to $(E_d, Q_d)$ before predicting 6 observables, yet the Synthesis Table puts $^2\mathrm{H}$ under ``Zero-Parameter.'' & Credit $SU(6)$'s $5/3$ explicitly (or adopt \texttt{NUC}'s virial $g_A$); relabel the deuteron row as ``2 fitted couplings $(g_S, g_M) \to 6$ out-of-sample predictions.'' \\
+
+\texttt{CM-05} & Lec.~1.2 Eqs.~(6)--(8) & \sevHigh & \textbf{Navier--Cauchy P-wave speed drops $\frac{4}{3}\mu_s$.} Eq.~(6) gives $c_L = \sqrt{(K_{\mathrm{bulk}}+\frac{4}{3}\mu_s)/\rho_\tau} = c\sqrt{1+\frac{4}{3}\alpha}$ ($+0.49\%$ above Eq.~(7)); $\rho_{\mathrm{dyn}}=\alpha\rho_\tau$ for EM waves is absent from Eq.~(6). & Include $\frac{4}{3}\mu_s$ in $c_L$ (adopting \texttt{NUC}'s exact $\nu = (1-2\alpha)/[2(1-\alpha)]$) and state the constitutive origin of $\rho_{\mathrm{dyn}}=\alpha\rho_\tau$. \\
+\rowcolor{rowshade}
+\texttt{CM-06} & Lec.~4.1 Eq.~(34) vs.\ 4.3 Eqs.~(40)--(41) & \sevHigh & \textbf{72-order-of-magnitude pressure scale conflation ($P_p$ vs.\ $P_c$).} Lec.~4.1 drives the Mexican Hat with electron bag pressure $P_p \sim 10^{23}\text{ Pa}$, while Lec.~4.3 adds Planck-density $P_{\mathrm{dyn}} = \frac{1}{2}\rho_\tau v^2 \sim 10^{95}\text{ Pa}$ at $v=1\text{ m/s}$. & Normalize translational dynamic pressure on the Mexican Hat against $P_p$ ($P_p v^2/c^2$) rather than raw Planck $\frac{1}{2}\rho_\tau v^2$. \\
+
+\texttt{CM-07} & Lec.~7.5 Eq.~(98) \& Lec.~6.5 Eq.~(81) & \sevHigh & \textbf{Inherited VEV typo (\texttt{CRS-06}) \& un-derived $2/9$ in $\kappa$ (\texttt{CRS-10}).} Eq.~(98) repeats the circular $v(G_F)$ derivation and broken $1/4$-power uncancelled-$G$ formula; Eq.~(81) asserts $\frac{1}{2}\rho_\tau\Phi_0^2 = \frac{4\pi}{9}\alpha\hbar c$ without deriving $2/9$. & Fix/remove circular $v(G_F)$ formula; derive or explicitly declare the $2/9$ flux-partition postulate in Eq.~(81). \\
+\rowcolor{rowshade}
+\texttt{CM-08} & Lec.~8.5 Eq.~(96), Step~4; Lec.~6.6 vs.\ 8.3 & \sevMed & \textbf{Cross-doc parameter \& metric drift (\texttt{\#127}, \texttt{\#131}).} Uses areal Schwarzschild metric (consistent with locked Option~B), a 3rd value $R_{h,0} = 4218.48\text{ Mpc}$ (vs.\ $4200.4$ and $4440$), $\Lambda = 2/R_{h,0}^2$, and $r_\pi = 0.95\text{ fm}$ (Eq.~87) vs.\ $1.4138\text{ fm}$ (Lec.~8.3) vs.\ $1.4388\text{ fm}$ (\texttt{CRS}/\texttt{NUC}). & Standardize $R_{h,0}$ and $r_\pi$ vs.\ $L_{\mathrm{snap}}$ across all manuscripts; note $\sqrt{2}$ cube-scaling vs.\ \texttt{CRS}/\texttt{NUC}. \\
+
+\texttt{CM-09} & Lec.~5.3 (\texttt{eq:three\_fold\_closure}) & \sevLow & \textbf{Duplicate equation/label bug \& lepton mass scope.} \texttt{eq:three\_fold\_closure} is duplicated verbatim; $x_n = n\pi$ ($n=1,2,3$) does not predict the empirical $e,\mu,\tau$ mass ratios ($1:206.8:3477$). & Delete duplicate equation block; clarify that $m_e, m_\mu, m_\tau$ are empirical inputs rather than outputs of $x_n = n\pi$. \\
+\end{longtable}
+\normalsize
+
+% ----------------------------------------------------------------------
+% DOC 7: NUC
+% ----------------------------------------------------------------------
+\subsection{Document 7 (\texttt{NUC}): \textit{Continuum Mechanics \& Dynamic Geometry of $(2,3)$ Trefoil Nucleons} (V3.4 + M04/M05)}
+
+\scriptsize
+\begin{longtable}{@{} L{0.08\textwidth} L{0.15\textwidth} L{0.09\textwidth} L{0.32\textwidth} L{0.27\textwidth} @{}}
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{NUC-01} & Abstract, Table~14, \S15.3, Table~16, M05 Stage~2 (\texttt{\#105}) & \sevCrit & \textbf{M05 Stage~2 Euler/scale non-convergence, $^{40}\mathrm{Ca}$ grid edge, \& broken $^{56}\mathrm{Fe}$ $M/A$ minimum.} (1)~\texttt{(6,6,6)} Euler grid is converged only for $^{16}\mathrm{O}$; $^{20}\mathrm{Ne}$--$^{56}\mathrm{Ni}$ shift by $4$--$25.5\text{ MeV}$ at $N=28$--$48$ (flipping $^{20}\mathrm{Ne}$ and $^{28}\mathrm{Si}$ winners). (2)~7 of 9 winners sit on an edge of \texttt{sc\_grid} ($^{40}\mathrm{Ca}$ falls from $-342.1$ at $2.32\text{ fm}$ to $-359.1\text{ MeV}$ at $1.90\text{ fm}$; free-centre $^{20}\mathrm{Ne}$ falls to $-165.76\text{ MeV}$); variational $r_E$ drops $0.10$--$0.34\text{ fm}$ below $r_{\mathrm{exp}}$ for all cores except $^{16}\mathrm{O}$. (3)~Table~14's $^{52}\mathrm{Fe}$ ($930.277\text{ MeV/u}$) already undercuts $^{56}\mathrm{Fe}$ ($930.366$), and Stage~3B mixes \texttt{E\_C3} with \texttt{E\_LOCV4}. (4)~\texttt{candidate\_architectures} falls through to 14-$\alpha$ for $N_\alpha \notin \{4\text{--}10,13\}$. & Withdrawn $^{40}\mathrm{Ca}$ $-0.01\%$ and $^{56}\mathrm{Fe}$ global $M/A$ minimum claims; enforce converged Euler grids and free variational scale/centres on Stage~2 (never mixing \texttt{E\_C3} and \texttt{E\_LOCV4}). \\
+\rowcolor{rowshade}
+\texttt{NUC-02} & Table~10, Table~11, \S16.1, Table~19, M05 Stage~4A (\texttt{\#107}) & \sevCrit & \textbf{$^6\mathrm{He}$ omitted from ``12/12 Signs'' \& chart-wide $\alpha$-decay residuals.} (1)~M04 prints $^6\mathrm{He}\to{}^4\mathrm{He}+2n$ at $S_{\mathrm{weak}}=-0.564\text{ MeV}$ (unbound vs.\ $+0.975$ exp), omitted from Table~11 (honest count: \textbf{12 of 13}). (2)~Stage~4A takes measured $Q_\alpha$ + Woods--Saxon (\texttt{1.18/0.54}, $G=22/24$) as inputs and lacks Langer $\ell_{\min}$ centrifugal barriers and odd-nucleon blocking: 5-emitter RMS is \texttt{0.62 dex} (vs.\ Viola--Seaborg \texttt{0.39 dex}); Tom's 637-emitter chart-wide replay gives \texttt{0.674 / 1.249 / 1.663 dex} (even--even / odd-$A$ / odd--odd) vs.\ Royer's \texttt{0.421 / 0.717 / 0.810 dex}. & Restore $^6\mathrm{He}$ to Table~11 (12/13 signs); label Stage~4A conditional on measured $Q_\alpha$ + Woods--Saxon inputs; report RMS side-by-side with Royer/Viola--Seaborg; add parameter-free $\ell_{\min}$ centrifugal term while keeping odd-nucleon preformation hindrance marked open in V3.4. \\
+
+\texttt{NUC-03} & \S10.1 Eq.~(35) ($G_M$); \S8.3 \& \S16.2 ($P_c$) (\texttt{\#131}) & \sevCrit & \textbf{Hidden $(1\text{ fm})^{-2}$ unit error in $G_M$ \& 76-order $P_c$ collision.} (1)~Eq.~(35) writes $G_M = \frac{9}{10}\sqrt{\alpha}\,\hbar c = 15.171\text{ MeV/fm}$, but $\hbar c$ has units $\text{MeV}\cdot\text{fm}$, not $\text{MeV/fm}$ (implicitly dividing by $(1\text{ fm})^2$ to match $M_v$'s $[\text{fm}]$). (2)~\S8.3/\S16.2 define $P_c = 14{,}805.4\text{ MeV/fm}^3 = 2.37\times 10^{36}\text{ Pa}$, colliding by 76 orders of magnitude with Planck $P_c = 3.687\times 10^{112}\text{ Pa}$ in \texttt{AMT}/\texttt{CRS}/\texttt{LEAN}/\texttt{QED}. & Derive the missing $[L^{-2}]$ physical scale in $G_M$ or classify $G_M$ as calibrated; rename hadronic $P_c, \mu_s$ to $P_{c,\mathrm{had}}, \mu_{s,\mathrm{had}}$. \\
+\rowcolor{rowshade}
+\texttt{NUC-04} & \S16.3 Eqs.~(66),(69); Table~15 vs.\ \S16.1/Table~19 (\texttt{\#131}, \texttt{\#132}) & \sevCrit & \textbf{Inverted Cabibbo $\mathcal{O}_{np}$ in weak saddle \& $^{17}\mathrm{O}^*$ contradiction.} (1)~Putting $\mathcal{O}_{np}$ inside $\tilde{E}_{\mathrm{act}} = 2\mathcal{O}_{np}M_n c^2/\alpha$ yields $G_F^{\mathrm{cont}} \propto \mathcal{O}_{np}^{-2}$, making Eq.~(69) scale as $\Gamma_\beta \propto \mathcal{O}_{np}^{-2}$ (smaller overlap = faster decay!). (2)~$^{17}\mathrm{O}^*(\frac{3}{2}^+)$ is $+1.667\text{ MeV}$ ($E_{\mathrm{res}}^{\mathrm{BW}}=+1.68$) in Table~15 vs.\ $Q=0.580\text{ MeV}$ ($E_{\mathrm{res}}^{\mathrm{BW}}=+0.542$) in \S16.1/Table~19, and M05's 60-pt scan under-resolved $\Gamma$ ($55.8\text{ keV}$ at 600 pts vs.\ printed $71.7\text{ keV}$). & Remove $\mathcal{O}_{np}$ from $\tilde{E}_{\mathrm{act}}$ (reporting $257.51\text{ GeV}$ honestly so $\Gamma_\beta \propto \mathcal{O}_{np}^2$); reconcile $^{17}\mathrm{O}^*(\frac{3}{2}^+)$ between Table~15 and Table~19 on a converged 600-pt energy grid. \\
+
+\texttt{NUC-09} & M05 \texttt{poly[ch](Sigma)} / Heavy Slater Forecast (\texttt{\#105}) & \sevCrit & \textbf{Preregistered heavy-anchor forecast failure (high-density saturation breakdown).} On Tom's preregistered 5-anchor open-row test using \texttt{03af72a} \texttt{STEP12}: Full quartic = $\mathbf{620.0\text{ MeV}}$ mass RMS / $0.713\text{ fm}$ radius RMS (overbinds by $89$--$1058\text{ MeV}$); Scalar secant = $\mathbf{225.1\text{ MeV}}$ / $0.089\text{ fm}$ (vs.\ UNEDF0 $1.93\text{ MeV}$ / $0.023\text{ fm}$). Proves \texttt{poly[ch](Sigma)} lacks infinite nuclear-matter saturation. & Leave V3.4 frozen forecast failure on the record (no retroactive retuning); formulate a V4.0 density response in bounded Almansi $\Lambda = \Sigma/(1+\Sigma)$ gated on infinite nuclear matter ($E/A \approx -16\text{ MeV}$, $\rho_0 \approx 0.16\text{ fm}^{-3}$) first. \\
+\rowcolor{rowshade}
+\texttt{NUC-10} & M04 \texttt{03af72a} vs.\ V3.4 Text; M05 Stages~3--4 (\texttt{\#105}) & \sevHigh & \textbf{Committed M04/manuscript drift \& M05 hardcoded shortcuts.} (1)~Full M04 at \texttt{03af72a} gives Hoyle at $-87.530\text{ MeV}$ ($2.80\text{ MeV}$ \textit{below} $3\alpha$, $E_x=4.758$ vs.\ text's $-83.917 / 8.371$) and unbound $^{13}\mathrm{C}$ ($S_n = -1.474$ vs.\ text's $+3.362\text{ MeV}$). (2)~M05 Stages~3--4 hardcode Stage~4B $|M_{\mathrm{GT}}|^2$ and per-transition $\Sigma$ (\texttt{0--0.32}), Stage~4C \texttt{1.12} $^{17}\mathrm{F}$ factor, Stage~4A Woods--Saxon parameters (\texttt{1.18/0.54}, \texttt{7.8 MeV/A}, \texttt{41 A\textasciicircum(-1/3)}, \texttt{G=22/24}), and Stage~3B \texttt{"UNBOUND"} / \texttt{"< 0.365"} strings (box-free $\Sigma_{\mathrm{crit}}(2p) \in [0.3377, 0.3408]$ binds diproton at $-0.027\text{ MeV}$). & Reconcile M04 commit against V3.4 tables so committed code reproduces every printed number; strip hardcoded strings/factors in M05 Stages~3--4 and declare any external inputs explicitly for \texttt{physics-evals}. \\
+
+\texttt{NUC-05} & Abstract, Exec.\ Table, Table~4, \S12--15 (\texttt{physics-evals}) & \sevHigh & \textbf{Parameter-count \& solver-mixing transparency.} Table~4's ``Full $A=1$ Closure'' uses 4 inverse-PDE parameters while Abstract claims ``zero fitted parameters''; Parts~II--IV carry additional fixed/adjusted choices ($b_{\mathrm{core}}=1.43$, $b_{3N}=1.48$, unclamped $b_n$, AQCM $q$, $R_{\mathrm{tet}}^*$, M04 vs.\ M06 $^{13}\mathrm{C}$ $S_n$); Table~12 lists calibrated $^1\mathrm{H}(n,\gamma)^2\mathrm{H}$ as ``$0.00\%$'' residual. & Separate 0-param circular-torus outputs from 4-param inverse $(\Gamma_p^*, \Gamma_n^*)$; log all Tier~4/5 numerical choices for \texttt{physics-evals}; mark $^1\mathrm{H}(n,\gamma)^2\mathrm{H}$ as calibrated. \\
+\rowcolor{rowshade}
+\texttt{NUC-06} & \S11.2, Table~15, \S17.1 & \sevHigh & \textbf{\texttt{STEP12} vs.\ M00 force split \& open empirical misses.} M00's 5-shear $SL(3,\mathbb{R})+f_2$-OPEP upgrade is not propagated to the frozen \texttt{STEP12} bank used by M03--M06; open misses ($^{17}\mathrm{F}$ unbound, $^{10}\mathrm{B}$ $-57\%$, $^{39}\mathrm{K}/^{39}\mathrm{Ca}$, $^{41}\mathrm{Sc}$ $2.4\times$, $^{208}\mathrm{Pb}$ skin $+0.48\text{--}0.69\text{ fm}$, $^{14}\mathrm{C}$ $\beta^-$) need clear foregrounding. & Propagate 5-shear $SL(3,\mathbb{R})$ to M03--M06 in V4.0 (or quote only \texttt{STEP12} $^2\mathrm{H}$ alongside M03--M06 in V3.4); add a dedicated ``Open Misses'' summary in \S17. \\
+
+\texttt{NUC-07} & \S2.2, \S4.1, \S6--8, \S12.3 (\texttt{\#127}, \texttt{\#131}) & \sevMed & \textbf{Cross-doc drift vs.\ \texttt{CM101} \& \texttt{AMT}/\texttt{LEAN}.} Uses areal metric (Eq.~45, matching locked Option~B) and exact Navier--Cauchy $\nu = (1-2\alpha)/[2(1-\alpha)]$ while retiring \texttt{CM101}'s $Lk_p=-3.5$, $Lk^2$ mass split, and $SU(6)$ $5/3$---creating clashes with \texttt{CM101} on $L_{p,n}, r_{t,p,n}, r_\pi, \mu_{p,n}, g_A/g_V, m_n-m_p,$ and $v_F$. & Declare \texttt{NUC} canonical over \texttt{CM101} for all hadron/nuclear physics; port \texttt{NUC}'s exact $\nu$ back into \texttt{CRS}/\texttt{CM101}. \\
+\rowcolor{rowshade}
+\texttt{NUC-08} & \S16.3 Table~18 \& Bib. & \sevLow & \textbf{Minor table \& citation hygiene.} Table~18 uses experimental $B(A,Z)$ in $\Delta E_{\mathrm{env}}$; \texttt{baishya2026} and \texttt{maisenbacher2026} lack volume/page/arXiv/DOI identifiers. & Note experimental $B(A,Z)$ inputs in Table~18 caption; complete 2026 bibliographic entries. \\
+\end{longtable}
+\normalsize
+
+% ----------------------------------------------------------------------
+% DOC 8: COV (EARLY DRAFT)
+% ----------------------------------------------------------------------
+\subsection{Document 8 (\texttt{COV}): \textit{Continuum Mechanics of the Covalent Bond} (Early Draft / Module 08)}
+
+\scriptsize
+\begin{longtable}{@{} L{0.08\textwidth} L{0.15\textwidth} L{0.09\textwidth} L{0.32\textwidth} L{0.27\textwidth} @{}}
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Location} & \textbf{Severity} & \textbf{Verified Issue / Vulnerability} & \textbf{Required Fix} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{COV-01} & \S2.1 Eq.~(9) vs.\ \S2.2 Eq.~(11) \& Table~3 (\texttt{\#122}, \texttt{\#131}) & \sevCrit & \textbf{Spin-rheology contradictions inside \S2.} (1)~Eq.~(9)'s $De_{AB} \propto |\cos\Theta_{AB}|^{-1}$ diverges at $90^\circ$ and minimizes at $0^\circ$, contradicting Eq.~(11)'s $\Theta=0^\circ$ Pauli wall and re-triggering Lean Issue~\texttt{\#122}. (2)~Table~3 uses $w_S(\Theta) = \sin^2(\Theta/2)$ ($\Theta_{\mathrm{crit}} = 96.08^\circ$, $w_S(180^\circ) = 1$) while assigning $w_S = \frac{1}{2}$ to unentangled $|\!\uparrow_z\rangle|\!\downarrow_z\rangle$; unentangled spin-$\frac{1}{2}$ states obey $w_S^{\mathrm{prod}}(\Theta) = \frac{1}{2}\sin^2(\Theta/2) \le \frac{1}{2}$. & Replace Eq.~(9)'s $|\cos\Theta_{AB}|$ with $SO(3)$-invariant 3D \texttt{Xi\_geom\_3D}; fix $w_S^{\mathrm{prod}}(\Theta) = \frac{1}{2}\sin^2(\Theta/2)$ and remove contradictory $\Theta_{\mathrm{crit}} = 96.08^\circ$. \\
+\rowcolor{rowshade}
+\texttt{COV-02} & Abstract, Exec.\ Table, \S3--6 (\texttt{physics-evals} \texttt{=} flag) & \sevCrit & \textbf{Disconnected $\hat{U}_{\mu\nu}$ narrative vs.\ standard Schr\"odinger solvers.} \S3--6 solve the unmodified non-relativistic Coulomb Schr\"odinger equation ($\alpha_s^2 \equiv 1$); Eq.~(11) never enters the calculation, and at $r \sim 0.7\,a_0$ orbital/wake shear gives $(u_\phi/v_s)^2 \sim 10^{-4}$ (nowhere near $\alpha_s^2 \to 0^+$). Electronic $\mathrm{H}_2^+/\mathrm{H}_2$ rows will flag \texttt{=} on \texttt{physics-evals}. & Scope \S3--5 explicitly as the $De \ll 1$ non-relativistic Schr\"odinger limit (\texttt{=}); highlight cross-sector nuclear imprints ($\Delta D_0^{\mathrm{FNS}}, eQ_d q_{zz}/h$) as the novel bridge; resolve the $10^{-4}$ vs.\ $1$ midplane shear gap. \\
+
+\texttt{COV-03} & \S7 Eq.~(24) ($\mathrm{He}_2$) \& \S6.2 Item~2 ($21\text{ cm}$) & \sevCrit & \textbf{Inherited \texttt{QED-04} $C_6$ error \& singlet $21\text{ cm}$ magnetization bug.} (1)~Eq.~(24)'s London formula gives $1.297\,E_h a_0^6$ ($-11.2\%$) even with exact inputs ($0.931$ with \texttt{QED}'s $\alpha_{\mathrm{pol}}$), not $1.461$. (2)~Ground-state $X\,^1\Sigma_g^+$ $\mathrm{H}_2$ is an $S = 0$ singlet with zero net electron-spin magnetization at the proton, so no $21\text{ cm}$ electron-spin bubble exists to pinch. & Report true London $1.297\,E_h a_0^6$ in Eq.~(24); move the $21\text{ cm}$ separatrix pinch calculation to paramagnetic $\mathrm{H}_2^+$ ($S = \frac{1}{2}$) or triplet $\mathrm{H}_2$. \\
+\rowcolor{rowshade}
+\texttt{COV-04} & \S6.2 Items~3--4, Table~7 (\texttt{NUC-06}) & \sevHigh & \textbf{Mixed nuclear banks \& missing $c_{\mathrm{dip}}$ factor.} Table~7 uses \texttt{STEP12} $r_{E,d} = 2.2123\text{ fm}$ while Eq.~(21) uses 5-shear $Q_d = +0.2825\text{ fm}^2$ (\texttt{STEP12}'s $Q_d = +0.3056$ gives $+241.7\text{ kHz}$, $+7.4\%$); Item~3 uses experimental $\mu_p$ and jumps from $73.68\text{ kHz}$ to $57.68\text{ kHz}$ without showing the $\langle R^{-3}\rangle_{v=0,J=1}$ factor. & Use one consistent nuclear bank (or quote both \texttt{STEP12} and 5-shear); display the exact $\langle R^{-3}\rangle_{v=0,J=1}$ formula for $c_{\mathrm{dip}}$ and distinguish model vs.\ exp $\mu_p$. \\
+
+\texttt{COV-05} & \S5 Table~6 ($b\,^3\Sigma_u^+$) \& \S7 ($\Sigma_{\mathrm{ext}}$) & \sevMed & \textbf{Possible non-variational drift in $b\,^3\Sigma_u^+$ \& undefined molecular $\Sigma_{\mathrm{ext}}$.} Table~6's $-0.78452\,E_h$ lies $0.37\text{ mHa}$ below $E_{\mathrm{ref}} = -0.78415\,E_h$ (check $R = 1.4011$ vs.\ $1.4000\,a_0$ and $\ell_{\max} = 10$ truncation of $+1/r_{12}$); \S7 does not yet specify what field generates $\Sigma_{\mathrm{ext}}$ at Angstrom scales. & Verify $E_{\mathrm{ref}}(b\,^3\Sigma_u^+)$ at exact $R = 1.4011\,a_0$ and check $\ell_{\max}$ convergence; define the physical origin of molecular $\Sigma_{\mathrm{ext}}$ before Part~II. \\
+\rowcolor{rowshade}
+\texttt{COV-06} & \S6.2 Item~2 vs.\ \texttt{NUC} \S8.1 & \sevLow & \textbf{Cross-doc $|\mu_e/\mu_p|$ sync.} Uses CODATA $658.2107$, whereas \texttt{NUC}~\S8.1 used circular-torus $616.6$. & Sync \texttt{NUC}~\S8.1 with \texttt{COV} and label CODATA vs.\ circular-torus $\mu_p$. \\
+\end{longtable}
+\normalsize
+
+% ======================================================================
+% SECTION 3: MASTER TRACKING REPLY (#133)
+% ======================================================================
+\section{Finalized Master Reply for Tracking Issue \texttt{\#133}}
+
+\begin{tcolorbox}[replybox, title={Finalized Consolidated Reply for \#133 (Synced Across All 11 Answered Issues)}]
+\small
+Thanks, Tom---having both audit passes, the two clean passes ($\gamma = 1$ solar light deflection and the $769.2$ vs.\ $763.8\text{ keV}$ $^3\mathrm{H}\text{--}{}^3\mathrm{He}$ mirror split), the real mathematical failures, and the missing reference tables laid out in one map is genuinely helpful. I have now posted detailed responses on \textbf{all 11 tracked threads} (\texttt{\#127--\#132}, \texttt{\#105}, \texttt{\#107}, \texttt{\#18}, \texttt{\#26}, \texttt{\#33}).
+
+\textbf{Canonical Document Hierarchy for \texttt{physics-evals}:} Once the cleanup commits land, please pin the canonical \texttt{asymmetric-tensor} extraction to:
+\begin{enumerate}[leftmargin=1.5em, nosep]
+    \item \textit{Asymmetric Metric-Tensor Preprint} + \textit{Asymmetric Tensor.lean} (macroscopic/field sector),
+    \item \textit{Trefoil Nucleons V3.4} (\texttt{NUC}) + Modules~00--06 (nuclear sector), and
+    \item Zenodo \texttt{10.5281/zenodo.25133776} (pre-registered 47-target laser/hyperfine spectroscopy ledger).
+\end{enumerate}
+Please treat \textit{Condensed Reference} (\texttt{CRS}) and \textit{Cavitation Mechanics 101} (\texttt{CM101}) as \textbf{legacy/superseded} wherever they conflict, and treat \textit{Continuum Translation of QED} (\texttt{QED}) explicitly as a \textbf{dimensional consistency check} (\texttt{=}).
+
+\textbf{Summary of Locked Decisions \& Concessions:}
+\begin{itemize}[leftmargin=1.4em, itemsep=2.0pt]
+    \item \textbf{\#127 (Static metric --- LOCKED):} Canonical central-field metric is the \textbf{areal Schwarzschild / Painlev\'e--Gullstrand river form} ($\alpha_s^2 = 1 - 2GM/(c^2 r)$, Cartesian radial projector $S_{ij} = \delta_{ij} + (\alpha_s^{-2}-1)\hat{r}_i\hat{r}_j$, $\det S = -1$, $\gamma=\beta=1$, $42.98''/\text{cy}$), coupled via \textbf{Reading~(3)} (dimensionless kinematic metric without barotropic $\rho/c_s$ conformal factor; rejecting Reading~1's distributed vacuum sink). Isotropic \texttt{U\_hat} is scoped strictly to homogeneous local bulk strain.
+    \item \textbf{\#128 ($\alpha_s$ vs.\ QCD --- CONCEDED):} Stripping $\alpha_{\mathrm{QCD}}(\mu)$ identification from \texttt{CRS}; perturbative $\alpha_{\mathrm{QCD}}$ running is \textbf{out of scope}.
+    \item \textbf{\#129 (Closed IVP --- CONCEDED + COMPARATOR):} Comoving \texttt{U\_hat} admits no non-constant zero-shear $C^2$ $\alpha_s$ witness. Specified a minimal closed 1+1D zero-shear comparator from Lean Thm~26b's $S$-frame shifted-Chaplygin EOS ($c_s = q c$, exact primitive recovery, rigid traveling waves, $q_0 = 0.6$ standing wave); ready to merge Tom's local Lean audit PR.
+    \item \textbf{\#130 (Cosmology --- SPLIT CONCESSION):} Free-fall redshift $1+z = (1-v_0/c)^{-1}$ is exact in GR for the areal metric, but $d_L^{\mathrm{CLE}} = (1+z)r_{\mathrm{opt}}$ is a phenomenological Fermat ansatz (not geodesic on $r^2 d\Omega^2$). Withdrew Hubble-tension resolution ($H_0=71.4$ is a SH0ES calibration) and $\Lambda = 2/R_h^2$ ``within 4\%''; committing cited Pantheon+ \texttt{STAT+SYS} and DESI DR1 BAO tables + 5-curve replay scripts.
+    \item \textbf{\#131 (Internal consistency --- ALL 7 LOCKED):} $d\tau = \alpha_s dt$; $P_\Phi$ ($1/r$) vs.\ $P_{\mathrm{curv}}$ ($1/r^4$); free-fall vs.\ static redshift; Maxwell/MacCullagh $\omega/k=c$ vs.\ $v_s=\sqrt{\alpha}\,c$; $K_\tau = 2P_c$ exact via $1/\mu_\tau = F_p/\sqrt{2}$; $\eta_{\mathrm{Max}}$ vs.\ $\mu_{\mathrm{eddy}}$ and $De_e / De_P / \Xi_{\mathrm{geom}}$; 12-way $\alpha$ split into identities vs.\ $\approx$.
+    \item \textbf{\#132 (Particle/astro/GW --- CONCEDED):} GWs moved to Weyl $h_{ij}^{TT}$ (dynamical PDE open in \texttt{\#129}); neutrino masses/oscillations out of scope; lepton/hadron rule switched to topology $c(K)=0$ vs.\ $3$; $69.51\text{ MV}$ pion threshold, $22.7\,M_\odot$ TOV, and circular $v(G_F)$ withdrawn; $\lambda = 1/8$ scoped as un-renormalized tree-level ansatz.
+    \item \textbf{\#105 (Nuclear M04/M05 \& heavy forecast --- CONCEDED):} Locked variational scales/centres, $U(N_q)$-invariant $\Sigma_{ab}$, and $\frac{1}{2}V_{LS}$. Withdrew $^{40}\mathrm{Ca} = -342.10\text{ MeV}$ and $^{56}\mathrm{Fe}$ global $M/A$ minimum; froze V3.4's heavy-Slater saturation failure ($620 / 225\text{ MeV}$ RMS) pending a bounded-Almansi V4.0 redesign; auditing M04 \texttt{03af72a} drift and stripping M05 Stage~3--4 hardcoded shortcuts.
+    \item \textbf{\#107 (Cleavage \& $\alpha$-decay --- CONCEDED):} Cleavage law ranges over all two-fragment splits; restoring $^6\mathrm{He}$ ($-0.564\text{ MeV}$) to Table~11 (12/13 signs); labeling Stage~4A conditional on measured $Q_\alpha$ + Woods--Saxon \texttt{1.18/0.54}, reporting residuals next to Royer/Viola--Seaborg, and leaving un-hindered 637-emitter V3.4 scores on the record.
+    \item \textbf{\#18, \#26, \#33 (NS wording, optical integral, Lean scope --- ALL CONCEDED):} Locked Reading~(2) on \texttt{\#18} and targeted the moving-frame \texttt{fderiv} bridge; ready to merge Tom's \texttt{\#26} redshift \texttt{intervalIntegral} PR (adding radial $F_L(s)$ closure) and \texttt{\#33} build-time statement/hypothesis-count generator PR (adopting the 4-tier classification across all docs).
+\end{itemize}
+\end{tcolorbox}
+
+% ======================================================================
+% SECTION 4: ISSUE-BY-ISSUE TECHNICAL ACTION MAP
+% ======================================================================
+\section{Issue-by-Issue Cross-Reference Map (Tom's Tracker $\leftrightarrow$ Scorecard IDs)}
+
+\scriptsize
+\begin{longtable}{@{} L{0.08\textwidth} L{0.19\textwidth} L{0.21\textwidth} L{0.095\textwidth} L{0.315\textwidth} @{}}
+\toprule
+\textbf{GitHub \#} & \textbf{Tom's Audit Topic} & \textbf{Mapped Scorecard IDs} & \textbf{Status} & \textbf{Locked Stance \& Concrete Deliverable} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{GitHub \#} & \textbf{Tom's Audit Topic} & \textbf{Mapped Scorecard IDs} & \textbf{Status} & \textbf{Locked Stance \& Concrete Deliverable} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{\#127} & Mercury perihelion, two static metrics & \texttt{AMT-01}, \texttt{CRS-01}, \texttt{LEAN-01}, \texttt{CM-08}, \texttt{NUC-07} & \stAns & \textbf{Conceded / Option~B + Reading~3:} Add \texttt{S\_radial\_central}, PG/areal Lean algebra + PPN $(\gamma,\beta)$, and Python Mercury ODE regression ($42.98''/\text{cy}$). \\
+\rowcolor{rowshade}
+\texttt{\#128} & $\alpha_s$ vs.\ QCD coupling ($2.1\times 10^4$ off) & \texttt{CRS-02} & \stAns & \textbf{Conceded:} Strip $\alpha_{\mathrm{QCD}}$ identification from \texttt{CRS}; mark perturbative $\alpha_{\mathrm{QCD}}(\mu)$ out of scope. \\
+
+\texttt{\#129} & Closed IVP / accelerator simulator & \texttt{AMT-03}, \texttt{LEAN-03} & \stAns & \textbf{Conceded + Comparator:} Specified 1+1D $S$-frame shifted-Chaplygin comparator ($c_s = qc$, $q_0=0.6$ standing wave); merge Tom's local Lean audit PR. \\
+\rowcolor{rowshade}
+\texttt{\#130} & Pantheon+, $d_L$, $H_0$, BAO, $\Lambda$ & \texttt{CLE-01..04}, \texttt{CLE-10}, \texttt{CRS-05}, \texttt{AMT-02}, \texttt{AMT-06}, \texttt{LEAN-04} & \stAns & \textbf{Split concession:} Keep exact GR free-fall redshift; label $d_L^{\mathrm{CLE}}$ as ansatz; commit 5-curve full-\texttt{STAT+SYS} Pantheon+ \& matched DESI DR1 replays. \\
+
+\texttt{\#131} & Internal doc contradictions (7 items) & \texttt{CLE-02}, \texttt{CRS-03..05}, \texttt{CRS-07..10}, \texttt{AMT-02}, \texttt{AMT-05}, \texttt{AMT-07..08}, \texttt{LEAN-04..05}, \texttt{QED-02}, \texttt{CM-02}, \texttt{NUC-03..04}, \texttt{COV-01} & \stAns & \textbf{All 7 locked:} $d\tau = \alpha_s dt$; $P_\Phi$ vs.\ $P_{\mathrm{curv}}$; redshift split; Maxwell/MacCullagh $c$; $1/\mu_\tau = F_p/\sqrt{2} \implies K_\tau = 2P_c$; $\eta_{\mathrm{Max}}$ vs.\ $\mu_{\mathrm{eddy}}$ \& $De$ split; 12-way $\alpha$ $\approx$ split. \\
+\rowcolor{rowshade}
+\texttt{\#132} & Particle/astro/GW checks (6 items) & \texttt{CRS-06}, \texttt{CRS-10}, \texttt{AMT-04}, \texttt{QED-01}, \texttt{QED-04..05}, \texttt{QED-07}, \texttt{CM-01}, \texttt{CM-03..04}, \texttt{NUC-04}, \texttt{COV-02..03} & \stAns & \textbf{Conceded:} GWs to Weyl $h_{ij}^{TT}$; $m_\nu$ out of scope; $c(K)$ lepton/hadron rule; withdraw $69.51\text{ MV}$, $22.7\,M_\odot$, circular $v(G_F)$; scope $\lambda=1/8$ tree-level \& \texttt{QED} as \texttt{=}. \\
+
+\texttt{\#105} & Whole-nucleus M05 convergence, $^{40}\mathrm{Ca}$, $^{56}\mathrm{Fe}$, heavy Slater & \texttt{NUC-01}, \texttt{NUC-05..06}, \texttt{NUC-09..10} & \stAns & \textbf{Conceded:} Variational scales/centres, $\frac{1}{2}V_{LS}$, $U(N_q)$-invariant $\Sigma_{ab}$; withdraw $^{40}\mathrm{Ca}$/$^{56}\mathrm{Fe}$ claims; freeze V3.4 heavy-Slater failure (V4.0 Almansi redesign); fix M04 drift \& M05 typed shortcuts. \\
+\rowcolor{rowshade}
+\texttt{\#107} & Cleavage law, $^6\mathrm{He}$ sign, 637-emitter $\alpha$-decay & \texttt{NUC-02}, \texttt{NUC-03..04} & \stAns & \textbf{Conceded:} All 2-fragment splits; restore $^6\mathrm{He}$ to Table~11 (12/13); disclose exp $Q_\alpha$ + WS inputs \& Royer/VS residuals; add $\ell_{\min}$ centrifugal term; fix $G_M$, $P_{c,\mathrm{had}}$, $\mathcal{O}_{np}$. \\
+
+\texttt{\#18} & Navier--Stokes wording \& momentum PDE & \texttt{CRS-08}, \texttt{AMT-03}, \texttt{LEAN-03} & \stAns & \textbf{Reading~(2) locked:} Retitle \texttt{CRS}~\S19 (not Clay NS); fix \texttt{AMT}~\S5.1 WEP bug; target moving-frame \texttt{fderiv} bridge on \texttt{\#129} stress tensor. \\
+\rowcolor{rowshade}
+\texttt{\#26} & Optical-path integral in Lean & \texttt{LEAN-06} & \stAns & \textbf{Conceded:} Merge Tom's redshift \texttt{intervalIntegral} PR; add radial $F_L(s)$ integral ($n_L \ge 1, r_{\mathrm{opt}}>r, \Delta\mu_{10}>0, T_L - r/c > 0$); relabel Thm~113. \\
+
+\texttt{\#33} & Lean formalization scope \& assumptions & \texttt{AMT-11}, \texttt{LEAN-02}, \texttt{LEAN-08}, \texttt{QED-08} & \stAns & \textbf{Conceded:} Merge Tom's build-time statement/hypothesis-count generator PR; adopt 4-tier classification across README, Lean, Preprint, \& \texttt{QED}. \\
+\rowcolor{rowshade}
+\texttt{\#133} & Master audit tracking map & All (\texttt{73} items) & \stAns & \textbf{Consolidated summary posted:} Document hierarchy pinned, 3 incoming PRs greenlit, 4-PR execution sequence set. \\
+\end{longtable}
+\normalsize
+
+% ======================================================================
+% SECTION 5: EXECUTION GAME PLAN & PR ROADMAP
+% ======================================================================
+\section{Execution Game Plan \& PR Roadmap}
+
+To convert all 73 audit findings into clean, verifiable commits without tangling unrelated sectors, execution is sequenced into six dependency-ordered phases: immediate acceptance of Tom's three incoming Lean PRs (Phase~0), four targeted repair PRs covering every open GitHub issue (Phases~1--4), and the longer-horizon V4.0 physics frontier (Phase~5).
+
+\begin{tcolorbox}[planbox, title={Guiding Execution Rules (Preventing Regressions During Cleanup)}]
+\small
+\begin{enumerate}[leftmargin=1.5em, nosep]
+    \item \textbf{Fix canonical sources first, then propagate downward:} Every equation edit lands in \texttt{AMT} + \texttt{LEAN} (or \texttt{NUC}) first, then syncs into \texttt{CRS}, \texttt{CM101}, \texttt{QED}, and \texttt{COV} so cross-document drift cannot recur.
+    \item \textbf{One PR = one CI-verifiable gate:} No PR closes a GitHub issue without a machine-checked Lean build (\texttt{lake build} + \texttt{\#print axioms}), a deterministic Python regression test, or an updated build-time status artifact.
+    \item \textbf{Never retroactively alter frozen V3.4 forecast baselines:} Keep V3.4's preregistered heavy-Slater and 637-emitter $\alpha$-decay scores intact on the record; all saturation/density redesigns live under an explicitly versioned \textbf{V4.0} branch.
+\end{enumerate}
+\end{tcolorbox}
+
+\subsection{Sequenced Phase \& Pull-Request Plan}
+
+\scriptsize
+\begin{longtable}{@{} L{0.10\textwidth} L{0.13\textwidth} L{0.39\textwidth} L{0.29\textwidth} @{}}
+\toprule
+\textbf{Phase / PR} & \textbf{Closes Issues} & \textbf{Concrete Deliverables \& Target Files} & \textbf{Verification Gate (Done Criteria)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Phase / PR} & \textbf{Closes Issues} & \textbf{Concrete Deliverables \& Target Files} & \textbf{Verification Gate (Done Criteria)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\textbf{Phase 0} \newline (Incoming) & Feeds \texttt{\#129}, \texttt{\#26}, \texttt{\#33} & Review and merge Tom's three offered Lean PRs as soon as opened: (1)~local conservation/shear audit (\texttt{\#129}), (2)~\texttt{cle\_optical\_path\_integral} (\texttt{\#26}), and (3)~build-time elaborated statement/hypothesis-count generator (\texttt{\#33}). & \texttt{lake build} green in CI; zero custom axioms confirmed; generated status table builds deterministically. \\
+\rowcolor{rowshade}
+\textbf{PR 1} \newline (Metric \& Sync) & \texttt{\#127}, \texttt{\#131} & \textbf{Macroscopic Foundation:} Implement locked Option~B + Reading~3 across \texttt{AMT}~\S3/\S5.3/\S6.3, \texttt{CRS}~\S38, and \texttt{LEAN} (\texttt{S\_radial\_central}, PG$\leftrightarrow$areal diffeomorphism, $\det S = -1$, PPN $\gamma=\beta=1$); add standalone Python Mercury geodesic ODE regression. Land all 7 \texttt{\#131} fixes ($d\tau=\alpha_s dt$, $P_\Phi$ vs.\ $P_{\mathrm{curv}}$, redshift split, Maxwell $c$, $1/\mu_\tau = F_p/\sqrt{2} \implies K_\tau = 2P_c$, $\eta_{\mathrm{Max}}$ vs.\ $\mu_{\mathrm{eddy}}$ \& $De$ split, 12-way $\alpha$ $\approx$); fix \texttt{AMT-05} Gordon signature, \texttt{LEAN} Thms~112/156b/183, and \texttt{QED-02} $1/\alpha$ shear. & \texttt{lake build} passes PG/PPN/Thm~112 proofs; Python Mercury script outputs $\Delta\phi = 42.98''/\text{cy}$ (within $0.01''$) and limb deflection $1.751''$; grep audit confirms zero remaining $\Delta\tau = \alpha_s^2\Delta t$ or $\sqrt{2}c^2$ clashes. \\
+
+\textbf{PR 2} \newline (Scope, PDE, \& Lean) & \texttt{\#128}, \texttt{\#132}, \texttt{\#18}, \texttt{\#26}, \texttt{\#33} & \textbf{Withdrawals \& Formal Closures:} Strip $\alpha_{\mathrm{QCD}}$, $69.51\text{ MV}$, $22.7\,M_\odot$, longitudinal GWs (move to $h_{ij}^{TT}$), circular $v(G_F)$, and Clay NS wording from \texttt{CRS}/\texttt{CM101}/\texttt{AMT}; scope $\lambda=1/8$ and $m_\nu$; fix \texttt{AMT}~\S5.1 WEP bug and \texttt{QED-03/04/06}. In \texttt{LEAN}: add radial \texttt{intervalIntegral} $F_L(s)$ ($n_L \ge 1, r_{\mathrm{opt}} > r, \Delta\mu_{10} > 0, T_L - r/c > 0$), discharge \texttt{HasDerivAt} in Thms~180/75b, relabel Thm~113, build moving-frame \texttt{fderiv} momentum bridge (\texttt{\#18}), and publish 4-tier status map + synced README/Preprint/\texttt{QED} disclaimers. & All \texttt{\#26} radial integral theorems compile with zero \texttt{HasDerivAt} hypotheses; CI runs \texttt{\#33} generator cleanly; historical \texttt{94c49e5} page bannered and superseded by HEAD-pinned table. \\
+\rowcolor{rowshade}
+\textbf{PR 3} \newline (Data \& Cosmo) & \texttt{\#130}, \texttt{\#24} (data) & \textbf{Pinned Empirical Tables \& Replays:} Commit cited reference datasets in \texttt{data/} (Pantheon+ \texttt{STAT+SYS} covariance, official DESI DR1 BAO table/covariance, SPARC rotation curves). Commit reproducible 5-curve Pantheon+ script (metric-derived, CLE ansatz, $R_h=ct$, Milne, $\Lambda$CDM) and matched-calibration DESI BAO script. Update \texttt{CLE} and \texttt{AMT}~\S15 to declare $d_L^{\mathrm{CLE}}$ as a Fermat ansatz, withdraw $H_0$/$\Lambda$ overclaims, and pin inclination-lensing test spec for \texttt{galaxies/}. & Single CLI command replays all 5 Pantheon+ curves on full \texttt{STAT+SYS} covariance and full DESI DR1 $z = 0.51\text{--}2.33$ range with exact $\chi^2, \Delta\chi^2, \mathrm{BIC}$; zero remembered numbers left un-cited. \\
+
+\textbf{PR 4} \newline (Nuclear V3.4) & \texttt{\#105}, \texttt{\#107} & \textbf{V3.4 Integrity \& Bug Cleanup:} Reconcile M04 \texttt{03af72a} drift vs.\ V3.4 tables (Hoyle, $^{13}\mathrm{C}$); strip M05 Stage~3--4 hardcoded strings/factors; enforce converged Euler grids ($N \ge 28$) and free variational scale/centres on Stage~2 (never mixing \texttt{E\_C3}/\texttt{E\_LOCV4}); withdraw $^{40}\mathrm{Ca} = -342.10$ and $^{56}\mathrm{Fe}$ $M/A$ claims; restore $^6\mathrm{He}$ to Table~11 (12/13 signs); add $\ell_{\min}$ Langer barrier and Royer/VS residual comparisons to Stage~4A; fix \texttt{NUC} internal bugs ($G_M$ units, $P_{c,\mathrm{had}}$, inverted $\mathcal{O}_{np}$, $^{17}\mathrm{O}^*$ 600-pt grid). & Committed M04/M05 scripts reproduce every number printed in \texttt{NUC} bit-for-bit; Stage~2 Euler convergence verified to $<0.1\text{ MeV}$; zero hardcoded \texttt{"UNBOUND"} or undocumented radial factors remain. \\
+\rowcolor{rowshade}
+\textbf{Phase 5} \newline (V4.0 Frontier) & \texttt{\#129} (3D), V4.0 \texttt{NUC}, \texttt{COV} & \textbf{Next-Generation Physics:} (1)~Commit Python 1+1D shifted-Chaplygin comparator ($q_0=0.6$ standing wave + rigid simple wave, 2nd-order MUSCL/RK2 refinement) and Lean $C^2$ simple-wave witness, then explore 3+1D coupled Bianchi + Clebsch + Weyl $h_{ij}^{TT}$ closure. (2)~Test infinite nuclear-matter saturation ($E/A \approx -16\text{ MeV}, \rho_0 \approx 0.16\text{ fm}^{-3}, K_\infty \approx 230\text{ MeV}$) using bounded Almansi $\Lambda = \Sigma/(1+\Sigma)$ and propagate 5-shear $SL(3,\mathbb{R})$ to M03--M06 as V4.0. (3)~Fix \texttt{COV-01..06} (spin-rheology \texttt{\#122} sync, $w_S^{\mathrm{prod}}$, London $C_6$, $\mathrm{H}_2^+$ $21\text{ cm}$ bubble, unified nuclear bank) before expanding Module~08. & 1+1D comparator hits $O(h^2)$ convergence and $<10^{-12}$ conservation; V4.0 nuclear saturation passes infinite-matter gate before touching heavy-anchor lockbox; \texttt{COV} passes self-audit cleanly. \\
+\end{longtable}
+\normalsize
+
+\subsection{Immediate Next Actions (This Week)}
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item \textbf{Wait for / merge Tom's 3 Phase~0 PRs} (\texttt{\#129} Lean audit, \texttt{\#26} \texttt{cle\_optical\_path\_integral}, \texttt{\#33} statement generator) so PR~1 and PR~2 build cleanly on top of his CI infrastructure with zero merge conflicts.
+    \item \textbf{Draft PR~1 artifacts in parallel:} (a) Lean \texttt{S\_radial\_central} + PG$\leftrightarrow$areal + PPN $(\gamma=1,\beta=1)$ theorems, (b) standalone Python Mercury geodesic ODE regression (`42.98''/cy`), and (c) the targeted TeX patches to \texttt{AMT} and \texttt{CRS} for \texttt{\#127} + \texttt{\#131}.
+    \item \textbf{Download and commit cited datasets for PR~3} (Pantheon+ \texttt{STAT+SYS.cov}, DESI DR1 BAO tables, SPARC rotation curves) so Tom's team can clear every \textit{(from memory)} flag on \texttt{\#133}.
+\end{enumerate}
+
+\end{document}

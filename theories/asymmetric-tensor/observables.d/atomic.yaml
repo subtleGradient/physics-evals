@@ -1,6 +1,11 @@
 # Atomic statements of the Cheat Sheet (evals/atomic/).  Owner: pk-atomic.
 # The Preprint (L2269) and the Lean library (rydberg_energy_quantization) state only E_n ~ 1/n^2;
 # every absolute number below is the Cheat Sheet's, hence 'postulated'.
+# 2026-12-16: the author asks that the Cheat Sheet be read as legacy wherever it conflicts with the Preprint, the Lean
+# library and Trefoil Nucleons (#133, https://github.com/lilalittle/asymmetric-tensor/issues/133#issuecomment-7763947979).
+# The levels below do not conflict with the Preprint's E_n ~ 1/n^2, so they are kept.  His third canonical source, the
+# Zenodo pre-registration 10.5281/zenodo.25133776 (47 nuclear-structure forecasts for laser spectroscopy: Zemach radii,
+# Bohr-Weisskopf parameters), answers no eval on the board.
 # alpha is an input of the manuscripts (Cheat Sheet L4468-L4476 calls e^2/(4 pi epsilon_0 hbar c) its classical
 # definition; Cavitation Mechanics L135 gives it the measured value), so constants.alpha is not declared.
 constants: [alpha, m_e, m_u, c, h, e]

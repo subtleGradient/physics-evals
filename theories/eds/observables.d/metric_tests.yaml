@@ -7,18 +7,16 @@
 # RESULT (2026-12-15 21:14 PST, without probes, not the board): PASS at 0.2 sigma on both time-dilation evals (counted;
 # milne's module, the same numbers as every expanding row: nesting, not evidence for this row).  Tolman (not counted):
 # PASS at 3.0 sigma, chi2/dof 5.8, marginal, a little worse than milne's 2.7 sigma.  As expected.
-borrows: {milne: [modules/time_dilation.py, modules/surface_brightness.py]}
+# Turn 5: written in this row (modules/metric_tests.py); until then both were borrowed from milne.
 observables:
   cosmo.time_dilation:
     status: derived
     module: modules/metric_tests.py
-    borrows: milne
     from: ["a Robertson-Walker metric with light on null geodesics: the interval between two signals is stretched by a(t_o)/a(t_e) = 1 + z, whatever a(t)"]
-    note: aging rate 1/(1 + z), exponent 1; milne's module, which is written for any expanding metric
+    note: aging rate 1/(1 + z), exponent 1
   cosmo.surface_brightness_dimming:
     status: derived
     module: modules/metric_tests.py
-    borrows: milne
     from: ["an expanding Robertson-Walker metric: surface brightness falls as (1 + z)^4",
            "this row's own angular-size distance (modules/cosmology.py), which is the q0 = 1/2 distance the reduction assumed",
            "luminosity evolution NOT computed: the midpoint offered by the eval is taken unchanged"]

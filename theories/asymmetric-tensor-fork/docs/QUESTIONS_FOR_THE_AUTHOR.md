@@ -3,7 +3,8 @@
 Places where the manuscripts (commit 1e07bee) print two things that cannot both hold, or print nothing where
 an experiment asks. The fork cannot settle these; each is marked "needs the author" in [GAPS.md](GAPS.md).
 Line numbers: P = Asymmetric Tensor Preprint.tex, C = Cheat Sheet - Condensed.tex, CLE = CLE Preprint.tex.
-Nothing here is a claim about what the author thinks. The derivations behind items 1 to 5, 9 and 14 (Results 1 to 8) are in
+Nothing here is a claim about what the author thinks, except in the section "What the author answered on
+2026-12-16", which quotes him. The derivations behind items 1 to 5, 9 and 14 (Results 1 to 8) are in
 [../derivations/FIELD_EQUATION.md](../derivations/FIELD_EQUATION.md).
 
 | | question | the two statements, or the silence | what hangs on it |
@@ -26,6 +27,50 @@ Nothing here is a claim about what the author thinks. The derivations behind ite
 | 16 | What is the internal motion of a small system that falls in a galaxy's field: the planets of the Sun, a wide pair of stars near the Sun, a dwarf satellite? | The zones are printed for a whole galaxy. The paragraph on satellites says stars with a < a0 "become entrained within the host's bulk flow" and defers "the full orbital calculus of this multi-body entrainment" (P L1759-L1762). Read as printed, the Sun is inside the Newtonian zone (the Galaxy's field there is about 2 a0) and the solar system and a wide binary are Newtonian. | Cassini's bound on a quadrupole in the Sun's field: the printed zones pass; the fork's smooth law F1, completed to a field equation (quasi-linear MOND), fails at 8.4σ (counted). Two analyses of Gaia wide binaries that contradict each other (not counted): Newtonian passes Banik et al. 2024 and fails Chae 2023 at 9.4σ; the fork fails the first at 13.8σ and is in tension with the second. So the data that decide this item also decide between the author's abrupt zones and any smooth law. |
 | 17 | Is the number of baryons conserved when vortices reconnect, and if not, at what rate does a proton turn into a lepton and a meson? | The proton is a three-lobed closed vortex; charge is conserved across "β⁻ reconnection" (C L3470). Nothing is said of baryon number or of rates. | particle/proton-decay-superkamiokande: no decays seen in 306 kiloton-years. A conserved number passes; any rate above about one per 10³⁴ years fails. |
 | 18 | Does the fine-structure constant stay fixed while the medium changes with epoch? And does matter at rest radiate (does the "collapse" at a measuring boundary disturb a bound state, and at what rate)? | α is "the ratio of the continuum's transverse shear capacity to its bulk compressive capacity" (C L307); the horizon, a0, the expansion rate and the vacuum term are given an epoch, the two capacities are not mentioned. A "wavefunction collapse" is named at P L1926 without a rate. | lorentz/fine-structure-drift (clocks, Oklo, meteorites, quasars: no drift seen) and quantum/collapse-radiation-gran-sasso (no excess counts). Both are declined; a first version answered both from silence and was withdrawn. |
+
+## What the author answered on 2026-12-16
+
+Tom put items of this kind to the author as issues #127-#133; he replied on 2026-12-16 and sent a fix ledger
+([../../asymmetric-tensor/upstream/tom-fixes.tex](../../asymmetric-tensor/upstream/tom-fixes.tex), "ledger" below).
+None of his promised manuscript edits has landed (the repository is still at `1e07bee`).
+
+| item | state | the answer, and where |
+|---|---|---|
+| 1 | **answered in part** | Gravitational radiation is not the longitudinal wave: "Conceded directly", it is the transverse-traceless Weyl shear h_ij^TT of a general symmetric perturbation, at speed c. Which equation moves it is open: "deriving the full spin-2 quadrupole wave equation dynamically from one closed continuum PDE ... is still an open problem tied directly to #129" ([#132](https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464); ledger L140, L259 AMT-04). The fork now answers tensor polarization and abstains on the orbital decay. |
+| 2 | **answered in part** | Ten components: the radiation lives in "a general symmetric perturbation S_μν = η_μν + h_μν" (#132). He does not say whether the completion is Einstein's theory; the dynamics is #129, open. |
+| 3 | **open** | #131 item 4 repairs the Lean statement of the source-free pair; no sourced equation is given. |
+| 4 | **answered** | The areal metric is canonical with "the cavitation boundary at r_s = 2GM/c^2" ([#127](https://github.com/lilalittle/asymmetric-tensor/issues/127#issuecomment-7762833305)). No shadow is printed. |
+| 5 | **answered (withdrawn)** | Λ = 2/R_h² "within 4%" is withdrawn "on every point": the comparison is apples to oranges, §4.2 used R_h = 4440 Mpc, and "a physical Λ = 2/R_h² contradicts CLE's w = −1/3 (Λ = 0) pure-lensing picture" ([#130](https://github.com/lilalittle/asymmetric-tensor/issues/130#issuecomment-7763177414); ledger L138). The fork's dark-energy cell abstains. The source of the expansion is still not stated. |
+| 6 | **open, and sharpened** | The ledger now flags the (1+z) step of §11.6 itself: Step 7 equates a strain rate growing as (1+z) with one falling as (1+z)⁻¹, and "must be fixed"; the direction is not chosen (ledger L267, AMT-08). See item 20. |
+| 7 | open | — |
+| 8 | **acknowledged, not settled** | The CLE BAO comparison "applied longitudinal refractive path lengthening r_opt to transverse D_M while leaving longitudinal D_H un-lensed", and used Planck's K/r_d = 30.24 instead of the fitted 28.56; a matched DESI comparison is promised (#130; ledger L175, CLE-03). No choice between r_opt and r_true is made. |
+| 9 | **answered** | "The canonical central-field metric is the areal line element"; geodesics of the Levi-Civita connection; γ = β = 1, 42.98″/century, 1.751″; the isotropic matrix is "scoped strictly to homogeneous / locally uniform bulk strain" (#127; ledger L125-L130). Row `asymmetric-tensor-isotropic` now records a superseded reading. |
+| 10 | open | — |
+| 11 | open | No reply on the Bell formula. The fork no longer answers the Bell tests (it used to as a local model). |
+| 12 | open | — |
+| 13 | **answered (a rule, not a formula)** | Scales and α-centres are variational: "a judgment-free free minimization ... is the only honest rule beyond tabulated shapes"; ⁴⁰Ca's −342.10 MeV and the ⁵⁶Fe M/A minimum are withdrawn, ⁶He's 1n separation is restored ([#105](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7763405670); ledger L143, L405-L415). The rule is run by his modules, not ported here. |
+| 14 | **answered in part** | "Reading 3": S_μν is a dimensionless kinematic metric with no barotropic conformal factor; whether a closed continuum PDE can sustain it "belongs directly in #129" (#127). The flow is the Painlevé–Gullstrand river, v² = 2GM/r, not the GM/(4r) of Result 7; the conflict with eq. 29 is moved to #129. |
+| 15 | open | No reply on the galactic matching. The fork now applies the printed regimes point by point (0.3). |
+| 16 | open | — |
+| 17 | open | — |
+| 18 | open | Clocks: "dτ = α_s dt (first power)", the α_s² clock of Cavitation Mechanics is withdrawn ([#131](https://github.com/lilalittle/asymmetric-tensor/issues/131#issuecomment-7763223490)). Nothing on α's epoch or on collapse. |
+
+Also answered, outside the eighteen: the strong coupling α_s = m_e c²/E is withdrawn and the QCD running coupling is
+"out of scope" ([#128](https://github.com/lilalittle/asymmetric-tensor/issues/128#issuecomment-7762945709)); the Higgs mass is printed as "an un-renormalized
+tree-level geometric ansatz", m_H = v/2 = 123.11 GeV, and the derivation of v from G_F is called circular (#132);
+neutrino masses are out of scope and the 22.7 M☉ limit is withdrawn (#132); H0 = c/K "is a SH0ES calibration" and the
+CLE luminosity distance is "a phenomenological Fermat optical-path ansatz", not a consequence of his metric (#130);
+the hierarchy of sources is the Preprint with the Lean library, Trefoil Nucleons V3.4 with Modules 00-06, and the
+Zenodo pre-registration 10.5281/zenodo.25133776, with the Cheat Sheet and Cavitation Mechanics legacy where they
+conflict ([#133](https://github.com/lilalittle/asymmetric-tensor/issues/133#issuecomment-7763947979)).
+
+## New questions (2026-12-20)
+
+| | question | the two statements, or the silence | what hangs on it |
+|---|---|---|---|
+| 19 | Is the 1/(2π) in a0 = c²/(2πR_h) derived, or is it the swap of h for ħ that the ledger flags? | §14 Step 5 takes m_h = h/(Rc) where Step 3 has ħ/(Rc) (ledger L265, AMT-07). With ħ, a0 = c²/R_h, six times larger, and every galaxy cell fails. | All galaxy cells of both rows. |
+| 20 | Which way does a0 move with redshift, once §11.6 Step 7 is fixed? | AMT-08 says the step "must be fixed" and keeps the inclination-dependent lensing as a discriminator; the direction is not chosen. | galaxies/kmos3d-peak-speed and the KiDS zero point; item 6. |
+| 21 | Which R_h0 is the model's? | 4200.4 Mpc (CLE Table, used by both rows), 4182.7 Mpc (the forward fit quoted in #130), 4218.48 Mpc, and 4440 Mpc (Planck, in the Preprint's §4.2) all appear. | a0, H0, the chronometer rate: a few per cent each. |
 
 ## Data that would decide what is open
 

@@ -4,8 +4,8 @@
     python3 theories/<row>/derivations/sync.py            # write
     python3 theories/<row>/derivations/sync.py --check    # fail if the files are stale
 
-The same script sits in each row th-qg added in session 3 (pattern of
-theories/general-relativity/derivations/sync_from_status_quo.py).  cut.yaml says which modules of
+The same script sits in each row th-qg added in session 3 (pattern of the retired
+parts generator of the old reference row).  cut.yaml says which modules of
 which other theory this row answers with ('take'), and gives a one-line reason, by pack, for
 every observable the row does not answer ('reasons', 'default_reason').  A take may carry
 'status' (the status word the borrowed cells get in this row, when it is weaker than the lender's:
@@ -23,13 +23,6 @@ by hand:
 
 cut.yaml may also carry (added by fixer-2, session 3):
 
-    general_relativity_cells:         for a row whose takes rest on "general relativity is its limit": also take every
-      status: postulated              observable the row general-relativity borrows from the status quo (read from
-      basis: one sentence             theories/general-relativity/observables.d/borrowed.yaml, itself generated) that
-      packs: [gravity, dynamics, lorentz]     is asked only in the listed packs (default: these three), sits in a module
-      exclude: [observable, ...]      not already taken, and is not excluded by a take, not the row's own, and has no
-                                      reason of the row's own (by observable or by pack: the row's refusal wins).
-                                      So a cell general-relativity gains arrives here without a hand-kept list.
     no_reason: [observable, ...]      left as a plain abstention: the pack's reason would be false for this question
                                       and nobody has written a true one.
 
@@ -75,37 +68,6 @@ def build():
     constants, parameters, observables, files, calls = list(own.get("constants") or []), [], {}, {}, []
     own_parameters = [p["name"] for p in own.get("parameters") or []]
     takes = list(cut.get("take") or [])
-    cells = cut.get("general_relativity_cells")
-    if cells:
-        reference = yaml.safe_load((ROOT / "theories" / "general-relativity" / "observables.d" / "borrowed.yaml").read_text(encoding="utf-8"))
-        status_quo = theory_module.load_manifest("status-quo")["observables"]
-        packs_asking = {}
-        for eval_id in evalspec.discover():
-            packs_asking.setdefault(evalspec.load_spec(eval_id)[1]["observable"], set()).add(eval_id.split("/")[0])
-        refused_packs = set(cut.get("reasons") or {})
-        allowed = set(cells.get("packs", ["gravity", "dynamics", "lorentz"])) - refused_packs
-        taken_modules = {take["module"] for take in takes if take["lender"] == "status-quo"}
-        excluded = {name for take in takes for name in take.get("exclude", [])} | set(cells.get("exclude", []))
-        excluded |= set(cut.get("observable_reasons") or {}) | set(cut.get("no_reason") or [])
-        by_module = {}
-        for name, entry in reference["observables"].items():
-            if entry.get("borrows") != "status-quo" or name not in status_quo:
-                continue
-            module = status_quo[name]["module"]
-            asked_in = packs_asking.get(name, set())
-            if module in taken_modules or name in excluded or not asked_in or not asked_in <= allowed:
-                continue
-            by_module.setdefault(module, []).append(name)
-        for module, names in sorted(by_module.items()):
-            stem = Path(module).stem
-            extra = {"lender": "status-quo", "module": module, "only": names,
-                     "fragments": [stem] if (ROOT / "theories" / "status-quo" / "observables.d" / f"{stem}.yaml").exists() else []}
-            if not extra["fragments"]:
-                extra["constants"] = []
-            for key in ("status", "basis", "stated"):
-                if key in cells:
-                    extra[key] = cells[key]
-            takes.append(extra)
     for take in takes:
         lender = take["lender"]
         manifest = theory_module.load_manifest(lender)

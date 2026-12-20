@@ -16,7 +16,7 @@ about what the analogy does not give.  The row scores only the statements that c
 | The zero-point sum is not the vacuum energy; a self-sustained liquid has zero vacuum energy in equilibrium | Eqs. 23-24, p.10; p.11 | |
 | Out of equilibrium the vacuum energy is "of order of the energy density of matter" | p.11, p.16, p.107 | `cosmology/dark-energy-density` (own cell, implied) |
 | Lorentz invariance is a low-energy symmetry; the spectrum is E^2 = c^2 p^2 + gamma p^4, superluminal in 3He-A | pp.76-79, 89, 107 | `lorentz/vacuum-dispersion-grb` (own cell, implied) |
-| Low-energy physics is relativistic quantum field theory | abstract | laboratory Lorentz tests and the quantum pack, **borrowed** |
+| Low-energy physics is relativistic quantum field theory | abstract | laboratory Lorentz tests and the quantum pack **out of scope** (the answers would be special relativity's and quantum theory's) |
 | The effective metric's dynamics is not Einstein's in these liquids: the Einstein action is a small term, non-covariant terms and a graviton mass remain | pp.12, 107 | gravity and dynamics packs **out of scope** |
 
 ## The two own cells
@@ -45,10 +45,11 @@ about what the analogy does not give.  The row scores only the statements that c
 - **Entanglement:** real.  The medium is a quantum many-body system from the start.  The programme
   does not explain quantum theory by a classical medium; it assumes quantum theory for the medium.
 
-## Borrowed
+## Not borrowed
 
-Three laboratory Lorentz tests and the five evals of the quantum pack, from status-quo, on the
-author's statement that the low-energy theory is relativistic quantum field theory.  Their status
-in this row is `postulated`.  Drawn as imported; they are not passes of this row.
+Until turn 5 three laboratory Lorentz tests and the five evals of the quantum pack were borrowed from
+status-quo on the author's statement that the low-energy theory is relativistic quantum field theory.
+The liquid is not solved for any of them, so they are out of scope; quantum theory's answers are the row
+`quantum-theory`'s.
 
 Generated files: `python3 theories/superfluid-vacuum/derivations/sync.py`.

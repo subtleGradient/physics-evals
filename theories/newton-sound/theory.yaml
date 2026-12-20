@@ -1,6 +1,8 @@
 name: newton-sound
 version: "0.1"
 kind: historical
+tags: [superseded, domain:matter, domain:mechanics, era:pre-1800]
+scope: [matter, mechanics]
 summary: >
   Newton's theory of sound (Principia, Book II, Propositions 48 to 50): pulses travel through an elastic
   fluid whose pressure is proportional to its density (Boyle's law) at the speed sqrt(pressure/density).

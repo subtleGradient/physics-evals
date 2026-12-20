@@ -29,7 +29,7 @@ One field, `V = V0 exp(-lambda phi)`, lambda = c = 1 (postulated: "of order 1" r
 same treatment the causal-sets row gets for its coefficient).  Klein-Gordon and Friedmann
 equations, flat space, field frozen at early times.  Omega_m and H0 are fitted by
 `derivations/fit_cosmology.py` to the counted cosmology evals; V0 follows from flatness.  lambda = 0
-reproduces the status quo's chi2 to two decimals (117.97), which checks the integration.
+reproduces flat Lambda-CDM's chi2 to two decimals (117.97, the status quo's fit before turn 5), which checks the integration.
 
 ## Result (derivations/fit_cosmology.out, run 2026-12-15 PST)
 
@@ -61,11 +61,12 @@ that string theory predicted evolving dark energy: c is not derived, the row fit
 sample, the field's coupling to matter is assumed away, and the one out-of-sample check it has
 fails.
 
-## Borrowed
+## Not borrowed
 
-Gravity, dynamics (except the planets' extra acceleration) and the lorentz pack from status-quo, with
-status `postulated`: the field is assumed not to couple to matter.  A scalar this light that did
-couple would be seen in free-fall experiments; the paper does not discuss it.
+Gravity, dynamics and the lorentz pack are out of scope.  Until turn 5 they were general relativity's,
+borrowed from status-quo on the assumption that the field does not couple to matter; the conjecture says
+nothing about gravity between bodies, and a scalar this light that did couple would be seen in free-fall
+experiments, which the paper does not discuss.
 
 Fit: `python3 theories/swampland-quintessence/derivations/fit_cosmology.py`.  Generated files:
 `python3 theories/swampland-quintessence/derivations/sync.py`.

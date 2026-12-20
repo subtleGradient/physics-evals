@@ -24,13 +24,29 @@ REASONS = {
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'bell.correlations':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'bh.shadow_diameter':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
     'binary.internal_acceleration_ratio':
         'out of scope: the matter content is an input; the conjecture says nothing about galaxies',
+    'binary.orbital_decay':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'binary.orbital_decay_from_masses':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'binary.post_keplerian':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
     'blackbody.radiation':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'brownian.avogadro_times_charge':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'casimir.force_coefficient':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'cathode_rays.mass_to_charge':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'clock.gravitational_redshift':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'cluster.lensing_peak_offset':
+        'out of scope: the matter content is an input; the conjecture says nothing about galaxies',
+    'cmb.acoustic_peak_height_ratios':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'cmb.monopole_spectrum':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
@@ -52,9 +68,13 @@ REASONS = {
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'constants.alpha_drift':
         'out of scope: the paper (1806.08362) does not say whether the rolling field couples to light; if it does, alpha drifts, which is the classic signature of quintessence; a zero here would be our assumption',
+    'constants.proton_electron_mass_ratio':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'contact.charge_density':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'contact.charge_sign':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'contextuality.square_product':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'cosmo.dark_energy_density':
         'out of scope: the height of the potential, V0, is fixed here by the fitted matter density and flatness; the conjecture bounds the slope of the potential, not its height',
@@ -84,6 +104,10 @@ REASONS = {
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'fluid.sound_speed':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'freefall.eotvos_parameter':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about moving clocks, rods or free fall; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'freefall.self_gravity':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
     'galaxy.radial_acceleration':
         'out of scope: the matter content is an input; the conjecture says nothing about galaxies',
     'galaxy.rotation_curve':
@@ -98,8 +122,26 @@ REASONS = {
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'ghz.fourth_correlation':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'gravity.constant_drift':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'gravity.preferred_frame':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
     'gravity.surface_fall_from_orbit':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'gravity.yukawa_strength':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'gw.dispersion_amplitude':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'gw.polarization_content':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about moving clocks, rods or free fall; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'gw.potential_delay':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'gw.ringdown_fundamental_mode':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'gw.speed':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'gyro.precession':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
     'hadron.glueball_mass':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'hadron.multiplet_mass':
@@ -107,6 +149,10 @@ REASONS = {
     'hadron.trajectory_mass':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'hall.plateau_resistance_difference':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'interference.higher_order_term':
+        "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'interference.talbot_lau_relative_contrast':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'lensing.galaxy_acceleration':
         'out of scope: the matter content is an input; the conjecture says nothing about galaxies',
@@ -116,8 +162,20 @@ REASONS = {
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'light.annual_aberration':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'light.deflection':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
     'light.moving_medium_fringe_shift':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'light.shapiro_delay':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'lorentz.doppler_two_laser_resonance':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about moving clocks, rods or free fall; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'lorentz.electron_kinetic_anisotropy':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about moving clocks, rods or free fall; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'lorentz.light_speed_anisotropy':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about moving clocks, rods or free fall; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'lorentz.photon_time_of_flight':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about moving clocks, rods or free fall; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
     'magnetism.rotation_field':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'matter.net_charge':
@@ -150,6 +208,10 @@ REASONS = {
         'out of scope: the push on the planets from the dark energy is nine orders below the bounds and its size is an input here (V0)',
     'orbit.distance_from_period':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
+    'orbit.external_field_quadrupole':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
+    'orbit.perihelion_advance':
+        "out of scope: the conjecture bounds the slope of the dark-energy potential and says nothing about gravity between bodies; the paper (1806.08362) does not discuss the field's coupling to matter, and general relativity's answers are the row general-relativity's",
     'particle.mass':
         "out of scope: this row scores one claim of the string programme, the de Sitter swampland conjecture applied to dark energy; the programme's other answers are the row string-theory",
     'phase.coexistence_slope':

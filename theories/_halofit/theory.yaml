@@ -1,6 +1,7 @@
 name: _halofit
 version: "1"
 kind: fixture
+tags: [fixture]
 summary: >
   Reference fixture, not a theory.  An NFW halo and a stellar mass-to-light
   scale fitted beforehand to the whole observed rotation curve of each SPARC

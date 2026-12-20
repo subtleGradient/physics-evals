@@ -34,10 +34,12 @@ The cosmic fabric is (1) an elastic thin hyperplate, with (2) matter-energy fiel
 
 ## Cells
 
-All borrowed from status-quo (general relativity), charged and drawn as imported:
-light deflection, Shapiro delay, gravitational redshift (first order in the potential);
-`dynamics/gw170817-speed` and `lorentz/gw-polarization` (under the authors' assumption).
-Not borrowed: the perihelion of Mercury (second order), gyroscopes, black-hole shadows, binaries.
+None.  Until turn 5 five cells were general relativity's, borrowed from status-quo: light deflection,
+Shapiro delay and gravitational redshift (first order in the potential), `dynamics/gw170817-speed` and
+`lorentz/gw-polarization`.  The plate is not solved for the first three, and the last two are fixed by
+choices made to agree with observation (the density that makes the shear speed c, Poisson's ratio 1),
+so all five are now out of scope with those reasons; general relativity's answers are the row
+`general-relativity`'s.
 
 **The row adds no cell of its own.**  It is on the board for its claims block: an elastic model that
 reproduces linearized gravity needs a fourth spatial dimension, Poisson's ratio 1, and a density

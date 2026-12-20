@@ -1,6 +1,7 @@
 name: _spline
 version: "1"
 kind: fixture
+tags: [fixture]
 summary: >
   Calibration fixture, not a theory.  Where an eval offers calibration data it
   interpolates them (piecewise linearly along the first shared array input,

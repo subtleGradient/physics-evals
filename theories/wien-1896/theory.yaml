@@ -1,6 +1,8 @@
 name: wien-1896
 version: "0.1"
 kind: historical
+tags: [superseded, domain:cosmology, domain:electromagnetism, era:1800-1899]
+scope: [cosmology, electromagnetism]
 summary: >
   Wien's law of the black-body spectrum (W. Wien, Ann. Phys. 58, 662, 1896; cited from memory): the energy per unit
   wavelength is C lambda^-5 exp(-c2 / (lambda T)).  It fitted every spectrum measured until 1899 and was taken by

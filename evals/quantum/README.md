@@ -10,8 +10,11 @@ with its own numbers or is drawn as out of scope.
 | [bell-atoms-munich-2016](bell-atoms-munich-2016/README.md) | `bell.correlations` | event tables of two runs of the Munich atom-atom experiment (every valid event; counted here) | 8 (2 runs x 4 correlators) | yes |
 | [bell-spins-delft-2015](bell-spins-delft-2015/README.md) | `bell.correlations` | eight counts printed in Fig. 4a of Hensen et al. (245 trials, electron spins 1.3 km apart; the first test with both loopholes closed; **separates nothing at 3 sigma**: the experiment's own p-value is 0.039, and quantum theory and `local-hidden-variables` both pass) | 4 | no (reviewer's ruling: the weakest of four experiments on an observable already counted; counting it would hand every local row a pass from 245 trials) |
 | [bell-photons-nist-2015](bell-photons-nist-2015/README.md) | `bell.ch_ratio` | NIST's counts per setting pair for the published run | 1 | yes |
+| [multipath-interference-2017](multipath-interference-2017/README.md) | `interference.higher_order_term` | Kauten et al. 2017 (NJP 19, 033017): three-, four- and five-path interference terms of a five-path interferometer, laser and single photons, Table II | 9 | yes |
 | [bell-photons-innsbruck-1998](bell-photons-innsbruck-1998/README.md) | `bell.correlation_scan` | the experimenters' coincidence counts for a scan of one analyser | 84 (21 voltages x 4 correlations) | yes |
 | [ghz-four-photons-2003](ghz-four-photons-2003/README.md) | `ghz.fourth_correlation` | four visibilities typed from Zhao et al. 2003 (three given, one scored) | 1 | yes |
+| [contextuality-ions-2009](contextuality-ions-2009/README.md) | `contextuality.square_product` | Kirchmair et al. 2009 (Nature 460, 494): the six row and column products of the Mermin-Peres square for two ions in the singlet state, Fig. 2 (five given, one scored) | 1 | yes |
+| [positron-talbot-lau-2019](positron-talbot-lau-2019/README.md) | `interference.talbot_lau_relative_contrast` | Sala et al. 2019 (Sci. Adv. 5, eaav7610): fringe contrast of single positrons behind two gratings at 16, 11, 9 and 8 keV relative to 14 keV, Table 1; a de Broglie wave loses contrast away from the Talbot revival, a ballistic shadow does not | 4 | no (allowance of 0.15 ours: with the printed errors the ideal wave answer misses at 8 and 9 keV, and the authors call their model qualitative) |
 | [delayed-choice-single-photon-2006](delayed-choice-single-photon-2006/README.md) | `photon.delayed_choice_interferometer` | three numbers typed from Jacques et al. (anticorrelation, visibility closed, visibility open) | 3 | no (error allowance set by the builder knowing the numbers) |
 | [collapse-radiation-gran-sasso](collapse-radiation-gran-sasso/README.md) | `collapse.spontaneous_radiation_counts` | two counts typed from Donadi et al. (measured and simulated background, 1 to 3.8 MeV, germanium underground); an exclusion test of spontaneous collapse, scored on the counts and not on the published limit | 1 | yes (error model ruled on by the reviewer before any theory ran) |
 | [photon-antibunching-quantum-dot](photon-antibunching-quantum-dot/README.md) | `photon.pulsed_coincidence_ratio` | a raw coincidence histogram of a pulsed single emitter behind a beam splitter (Zenodo record 18234291, here without any description): zero-delay peak over the mean of 26 side peaks, 0.0214; any classical wave gives at least 1 | 1 | no (reviewer's ruling before the target was computed: the record is undescribed, and the allowance of 0.1 that lets an ideal emitter's 0 pass is ours) |
@@ -23,7 +26,10 @@ The first three are counted from event or count tables. The last two are typed f
 with its page; the GHZ eval uses the printed error, the delayed-choice eval an allowance of ours and is
 therefore shown and not counted. The delayed-choice eval is the nearest thing to the double-slit
 experiment for which the uploads hold numbers: one quantum, two paths, and the choice between
-"which path" and "interference" made after the quantum is inside.
+"which path" and "interference" made after the quantum is inside. For matter, the nearest is the
+positron eval: single positrons through two gratings, where a de Broglie wave loses contrast away from the
+energy of the Talbot revival and a ballistic shadow does not. It too is shown and not counted (an allowance
+of ours; see its README).
 
 ## What the three Bell evals have in common
 
@@ -73,7 +79,14 @@ the allowance; `local-hidden-variables`, `asymmetric-tensor-fork` and `maxwell-e
   images into a fringe visibility needs an image analysis that was not attempted here. The papers in
   `18_arxiv.../matter-wave-double-slit` (Bach 2013, Juffmann 2012, Shayeghi 2019) and the delayed-choice
   paper of Kim et al. (2000) give their results as figures; nothing was digitised by eye. (Jacques et al.
-  print three numbers in their text; those are the delayed-choice eval.)
+  print three numbers in their text; those are the delayed-choice eval.) Searched on 2026-12-20 for open
+  copies with fringe numbers and errors, without success: Zeilinger et al. 1988 (neutrons, Rev. Mod. Phys.,
+  paywalled; profile a figure), Arndt et al. 1999 and the C. R. Physique 2001 follow-up (C60, paywalled),
+  Nairz et al. 2001 (C70 single slit, arXiv:quant-ph/0105061: two beam widths in the text, no errors, velocity
+  not given), Brezger et al. 2002 and Eibenberger et al. 2013 (Talbot-Lau visibilities, model-dependent; the
+  printed V = 33(2) % at 10 123 u is below the paper's own closed formula evaluated by us with its stated parameters and velocity spread, about 46 %), Frabboni et al. 2012
+  (camera length not given), Harada et al. 2018 (fringe spacings without errors), Jacques et al. 2005 (biprism;
+  alpha = 0.13 +- 0.01 set by background light the paper does not quantify).
 - **Quantum eraser kit** (`quantum-eraser_open-source-kit_18001275`): results are PNG pictures only.
 - **NIST raw time tags**: the one processed HDF5 file supplied is a run NIST marks "BAD SET, DO NOT
   ANALYZE" and has no clicks; see [data/nist-bell-2015/PROVENANCE.md](../../data/nist-bell-2015/PROVENANCE.md).

@@ -1,6 +1,8 @@
 name: defect-count-gravity
 version: "0.1"
 kind: alternative
+tags: [fringe, domain:lorentz, era:1975-today]
+scope: [lorentz]
 summary: >
   Gravity that counts particles: every nucleon is pulled with the same force, whatever it is
   bound into, while inertia is the body's measured mass, binding energy included.  The simplest

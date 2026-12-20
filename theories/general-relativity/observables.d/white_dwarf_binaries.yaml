@@ -1,0 +1,17 @@
+# Copied in turn 5 from theories/status-quo/observables.d/white_dwarf_binaries.yaml, with the observables this row answers.
+constants:
+- GM_sun
+- c
+- day
+observables:
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/white_dwarf_binaries.py
+    from:
+    - Kepler's third law for the two-body problem
+    - Einstein's quadrupole formula for a circular orbit
+    - energy balance between the orbit and the radiated power (four steps in the module)
+    note: 'Leading order.  No dipole radiation whatever the two bodies are (strong equivalence principle).  The next post-Newtonian
+      order, about 1e-5 of the answer, is returned as sigma.
+
+      '

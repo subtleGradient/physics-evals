@@ -24,14 +24,30 @@ REASONS = {
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'bell.correlations':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'bh.shadow_diameter':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity's answers are the row general-relativity's",
     'binary.internal_acceleration_ratio':
         'out of scope: the matter content is an input; causal set theory as reviewed by Surya (2019) predicts no dark sector for galaxies',
+    'binary.orbital_decay':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'binary.orbital_decay_from_masses':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'binary.post_keplerian':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
     'blackbody.radiation':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'brownian.avogadro_times_charge':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'casimir.force_coefficient':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'cathode_rays.mass_to_charge':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'clock.gravitational_redshift':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'cluster.lensing_peak_offset':
+        'out of scope: the matter content is an input; causal set theory as reviewed by Surya (2019) predicts no dark sector for galaxies',
+    'cmb.acoustic_peak_height_ratios':
+        'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'cmb.monopole_spectrum':
         'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
     'collapse.spontaneous_radiation_counts':
@@ -50,9 +66,15 @@ REASONS = {
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'constants.alpha':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'constants.alpha_drift':
+        "out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be special relativity's; the causal set computes none of these numbers itself",
+    'constants.proton_electron_mass_ratio':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'contact.charge_density':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'contact.charge_sign':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'contextuality.square_product':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'cosmo.bao':
         'out of scope: Lambda is a stochastic function of cosmic time (Ahmed et al. 2002); an expansion history exists only for one realization, and the authors fit realizations with the random seed as a free parameter (Zwane et al. 2018, PDF p.8). Only the size of Lambda today is answered (cosmology/dark-energy-density)',
@@ -98,6 +120,10 @@ REASONS = {
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'fluid.sound_speed':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'freefall.eotvos_parameter':
+        "out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be special relativity's; the causal set computes none of these numbers itself",
+    'freefall.self_gravity':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
     'galaxy.radial_acceleration':
         'out of scope: the matter content is an input; causal set theory as reviewed by Surya (2019) predicts no dark sector for galaxies',
     'galaxy.rotation_curve':
@@ -109,11 +135,29 @@ REASONS = {
     'gas.refractivity_extrapolation':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'gas.sound_speed':
-        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not computed here',
     'ghz.fourth_correlation':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'gravity.constant_drift':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'gravity.preferred_frame':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
     'gravity.surface_fall_from_orbit':
-        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not computed here',
+    'gravity.yukawa_strength':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'gw.dispersion_amplitude':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'gw.polarization_content':
+        "out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be special relativity's; the causal set computes none of these numbers itself",
+    'gw.potential_delay':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'gw.ringdown_fundamental_mode':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'gw.speed':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'gyro.precession':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity's answers are the row general-relativity's",
     'hadron.glueball_mass':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'hadron.multiplet_mass':
@@ -121,6 +165,10 @@ REASONS = {
     'hadron.trajectory_mass':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'hall.plateau_resistance_difference':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'interference.higher_order_term':
+        'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'interference.talbot_lau_relative_contrast':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'lensing.galaxy_acceleration':
         'out of scope: the matter content is an input; causal set theory as reviewed by Surya (2019) predicts no dark sector for galaxies',
@@ -130,8 +178,20 @@ REASONS = {
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'light.annual_aberration':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'light.deflection':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity's answers are the row general-relativity's",
     'light.moving_medium_fringe_shift':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
+    'light.shapiro_delay':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'lorentz.doppler_two_laser_resonance':
+        "out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be special relativity's; the causal set computes none of these numbers itself",
+    'lorentz.electron_kinetic_anisotropy':
+        "out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be special relativity's; the causal set computes none of these numbers itself",
+    'lorentz.light_speed_anisotropy':
+        "out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be special relativity's; the causal set computes none of these numbers itself",
+    'lorentz.photon_time_of_flight':
+        "out of scope: discreteness does not break local Lorentz invariance (Surya p.1, p.3), so these answers would be special relativity's; the causal set computes none of these numbers itself",
     'magnetism.rotation_field':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'matter.net_charge':
@@ -163,7 +223,11 @@ REASONS = {
     'orbit.anomalous_acceleration':
         'out of scope: the push on the planets is Lambda c^2 r / 3; Lambda here is a fluctuating quantity of order H^2 whose value in a given realization is not predicted (nine orders of magnitude below the planetary bounds either way)',
     'orbit.distance_from_period':
-        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as the status quo does; that is not borrowed here (the general-relativity row does not borrow it either)',
+        'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. Where this theory reduces to general relativity, its Newtonian limit answers the gravity ones as Newton does (row newton); that is not computed here',
+    'orbit.external_field_quadrupole':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); no wave or binary is computed from the causal set, and general relativity's answers are the row general-relativity's",
+    'orbit.perihelion_advance':
+        "out of scope: that a manifold-like causal set obeys general relativity is the programme's conjecture, with no complete proof (Surya p.25); nothing here is computed from the causal set, and general relativity's answers are the row general-relativity's",
     'particle.mass':
         'out of scope: causal set theory has quantum fields on a fixed causal set (Surya 2019, Sec. 5) but no derivation of the matter content or couplings of the Standard Model',
     'phase.coexistence_slope':

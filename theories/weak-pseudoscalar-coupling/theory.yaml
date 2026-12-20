@@ -1,6 +1,8 @@
 name: weak-pseudoscalar-coupling
 version: "0.1"
 kind: historical
+tags: [superseded, domain:particle, era:1930-1974]
+scope: [particle]
 summary: >
   The decay of the pion (and kaon) to a lepton and a neutrino through a direct pseudoscalar coupling of
   universal strength, one of the forms of the four-fermion interaction open before 1958.  With such a

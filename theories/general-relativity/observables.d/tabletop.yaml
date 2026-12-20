@@ -1,0 +1,11 @@
+# Copied in turn 5 from theories/status-quo/observables.d/tabletop.yaml, with the observables this row answers.
+constants:
+- c
+observables:
+  light.moving_medium_fringe_shift:
+    status: derived
+    module: modules/tabletop.py
+    from:
+    - 'special relativity: Lorentz transformation of velocity and of frequency'
+    - phase velocity c/n in the rest frame of the medium
+    note: drag coefficient 1 - 1/n^2 - (lambda/n) dn/dlambda at first order in the speed of the medium; chain in the module

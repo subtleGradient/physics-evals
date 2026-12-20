@@ -1,6 +1,8 @@
 name: koide
 version: "0.1"
 kind: alternative
+tags: [fringe, domain:particle, era:1975-today]
+scope: [particle]
 summary: >
   Koide's relation (1981-83) between the pole masses of the three charged leptons:
   (m_e + m_mu + m_tau) / (sqrt(m_e) + sqrt(m_mu) + sqrt(m_tau))^2 = 2/3.  An unexplained empirical

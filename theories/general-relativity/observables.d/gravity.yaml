@@ -1,0 +1,53 @@
+# Copied in turn 5 from theories/status-quo/observables.d/gravity.yaml, with the observables this row answers.
+constants:
+- c
+observables:
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - 'Einstein''s vacuum field equations: Schwarzschild metric'
+    - test bodies on timelike geodesics
+    note: apsidal angle of the bound geodesic, exact; 6 pi GM / (c^2 a (1 - e^2)) per orbit at first order
+  light.deflection:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric
+    - light on null geodesics
+    note: (1 + cos psi)/sin psi times 2GM/(c^2 R) at first order; 1.75 arcsec at the solar limb
+  light.shapiro_delay:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric
+    - light on null geodesics
+    note: 8 GM/c^3 ln(b_far/b_near) for the round trip at first order; second-order terms included
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric
+    - ideal clocks read proper time
+    note: sqrt(g_tt(upper)/g_tt(lower)) - 1
+  gyro.precession:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric, parallel transport of the spin (geodetic case)
+    - linearized field of a rotating body, Lense-Thirring (frame-dragging case)
+    note: 'Geodetic: 2 pi [1 - sqrt(1 - 3GM/(r c^2))] per orbit.  Frame dragging: GM j cos(delta) / (2 c^2 r^3) for a polar
+      orbit, first order in the angular momentum.  The body is treated as a sphere; the oblateness of the Earth changes
+      the geodetic rate at the 1e-3 level (see the eval).
+
+      '
+  bh.shadow_diameter:
+    status: derived
+    module: modules/gravity.py
+    from:
+    - Schwarzschild metric
+    - light on null geodesics
+    note: '2 sqrt(27) GM/(c^2 D) for a hole that does not rotate.  Rotation (the Kerr metric) makes the shadow smaller by
+      up to 7.5% depending on spin and viewing angle; it is not computed here, and the eval carries that spread in its error.
+
+      '

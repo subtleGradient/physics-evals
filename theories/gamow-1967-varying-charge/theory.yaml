@@ -1,6 +1,8 @@
 name: gamow-1967-varying-charge
 version: "0.1"
 kind: historical
+tags: [superseded, domain:lorentz, era:1930-1974]
+scope: [lorentz]
 summary: >
   George Gamow's 1967 variant of Dirac's large-numbers hypothesis: the coincidence between the ratio of
   electric to gravitational forces in the hydrogen atom and the age of the universe in atomic units is kept

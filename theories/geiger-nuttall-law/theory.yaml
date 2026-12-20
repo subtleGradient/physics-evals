@@ -1,6 +1,8 @@
 name: geiger-nuttall-law
 version: "0.1"
 kind: historical
+tags: [superseded, built-here, domain:radiation, era:1900-1929]
+scope: [radiation]
 built_here: true
 summary: >
   The Geiger-Nuttall law as one straight line for all even-even alpha emitters: log10 of the half-life

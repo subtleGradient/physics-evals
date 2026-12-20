@@ -1,6 +1,8 @@
 name: sommerfeld-space-quantization
 version: "0.1"
 kind: historical
+tags: [superseded, domain:electromagnetism, era:1900-1929]
+scope: [electromagnetism]
 summary: >
   Space quantization in the old quantum theory (Debye 1916, Sommerfeld 1916): the orbit of the outer
   electron has one quantum of angular momentum and may stand parallel, perpendicular or antiparallel

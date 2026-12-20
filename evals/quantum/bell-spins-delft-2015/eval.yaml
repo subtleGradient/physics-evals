@@ -65,8 +65,8 @@ theory_laden:
     has to face.  The builder computed before writing this that quantum theory's ideal answer and the
     best local answer both pass; the rows are named under selected_for."
 selected_for: [quantum-theory, pilot-wave, local-hidden-variables, standard-model, eng-qutip, diosi-penrose, csl, csl-adler,
-               logarithmic-nonlinear-vacuum, superfluid-vacuum, fluid4d, asymmetric-tensor-fork, asymmetric-tensor-fork-plus-gr,
-               semiclassical-radiation, _patchwork]   # every row that answers bell.correlations with the quantum module or with the local bound: the outcome of each was known (reviewer's instruction)
+               logarithmic-nonlinear-vacuum, superfluid-vacuum, fluid4d, asymmetric-tensor-fork,
+               semiclassical-radiation]   # every row that answers bell.correlations with the quantum module or with the local bound: the outcome of each was known (reviewer's instruction)
 counts: false
 counts_note: >
   Shown, not counted (ruling of the independent reviewer, audit-evals-a, 2026-12-16).  (a) By this eval's

@@ -1,0 +1,10 @@
+# Copied in turn 5 from theories/status-quo/observables.d/uv_surface_brightness.yaml, with the observables this row answers.
+observables:
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/uv_surface_brightness.py
+    note: 'out of scope: needs the size evolution of disc galaxies at fixed ultraviolet luminosity, which an expanding model
+      implies through galaxy formation and this row does not compute; and the pairs were matched with the distance c z /
+      H0, so in this row''s geometry they are not matched samples
+
+      '

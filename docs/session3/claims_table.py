@@ -27,11 +27,11 @@ susy-mssm susy-mssm-tree teves tired-light tribimaximal-mixing verlinde-emergent
 
 # The extraction of the collaborator's theory (the frozen row and its two variants) carries no block: the table says
 # that this is deliberate.  Any other row without a block is printed as 'no claims block'.
-NO_BLOCK_BY_DESIGN = ["asymmetric-tensor", "asymmetric-tensor-isotropic", "asymmetric-tensor-tables"]
+NO_BLOCK_BY_DESIGN = ["asymmetric-tensor", "asymmetric-tensor-tables"]
 
 # Rows whose typed shares follow from declared parameters; the script recomputes them and says so in the file.
-FLAT_LCDM = ["status-quo", "lambda-cdm", "string-theory", "loop-quantum-gravity", "lqg-linear-dispersion", "asymptotic-safety",
-             "superfluid-dark-matter", "w0wa-cdm",          # dark energy = 1 - Omega_m, dark matter = Omega_m - Omega_b
+FLAT_LCDM = ["lambda-cdm",           # turn 5: string-theory, loop-quantum-gravity, lqg-linear-dispersion and
+             "superfluid-dark-matter", "w0wa-cdm",  # asymptotic-safety no longer fit a background, so they type no share          # dark energy = 1 - Omega_m, dark matter = Omega_m - Omega_b
              "swampland-quintessence", "strained-spacetime"]  # the same two shares: their dark-energy term is a field or an
 #                                                               elastic energy, and the matter they fit is mostly not baryons
 ONE_DARK_COMPONENT = ["chaplygin-gas", "eds", "rh-ct"]       # everything but the baryons: 1 - Omega_b
@@ -53,7 +53,7 @@ def agrees(typed, fresh):
     return len(typed) == len(fresh) and all(abs(a - b) < 0.00051 for a, b in zip(typed, fresh))
 
 
-KIND_ORDER = ["status-quo", "status-quo-part", "alternative", "continuum", "historical", "engineering"]
+KIND_ORDER = ["established", "alternative", "continuum", "historical", "engineering"]
 
 
 def one_line(text):
@@ -120,13 +120,13 @@ def render():
     add("")
     add("## How the shares are computed")
     add("")
-    add("For flat Lambda-CDM as the status quo fits it: dark energy = 1 - Omega_m, cold dark matter = Omega_m - Omega_b,")
+    add("For flat Lambda-CDM as the row lambda-cdm fits it: dark energy = 1 - Omega_m, cold dark matter = Omega_m - Omega_b,")
     add("with Omega_b = omega_b_h2 / h^2.  Omega_m and H0 are the row's fitted parameters")
-    add("(theories/status-quo/observables.d/_shared.yaml); omega_b_h2 is the baryon density that the evals")
+    add("(theories/lambda-cdm/observables.d/_shared.yaml); omega_b_h2 is the baryon density that the evals")
     add("cosmology/planck2018-acoustic-scale and cosmology/desi-dr2-bao-absolute supply as an input")
     add("(data/planck-2018/cmb_summary.yaml).  Radiation, below 0.1%, is neglected.  Rows that borrow that background")
     add("(string-theory, loop-quantum-gravity, asymptotic-safety and others) carry the same two shares, flagged as")
-    add("borrowed: their cosmology answers need the dark sector as much as the status quo's do.  Rows with their own")
+    add("borrowed: their cosmology answers need the dark sector as much as lambda-cdm's do.  Rows with their own")
     add("background (chaplygin-gas, w0wa-cdm, eds, rh-ct) use their own fitted H0 and parameters in the same formulas,")
     add("so small differences between them reflect the fitted H0, not a different claim.")
     add("")
@@ -148,6 +148,8 @@ def render():
     by_name = {name: normal for name, manifest, claims, normal in rows}
     stale = []
     for name in FLAT_LCDM + ONE_DARK_COMPONENT:
+        if name not in by_name:
+            continue                                               # a row that is gone (status-quo, removed in turn 5)
         typed = [item["share_of_energy_budget"] for item in by_name[name]["unseen"] if isinstance(item.get("share_of_energy_budget"), (int, float))]
         fresh = recomputed_shares(name)
         good = agrees(typed, fresh)

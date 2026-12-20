@@ -1,18 +1,21 @@
 name: loop-quantum-gravity
 version: "0.2"
 kind: alternative
+scope: []
+tags: [research, era:1975-today]
 summary: >
   Loop quantum gravity, scored on what it predicts for the evals of this repository.  It is a
-  quantization of general relativity with no new fields; its classical limit is assumed (not shown) to be
-  general relativity, so the gravity, dynamics and Lorentz packs are answered by general relativity's
-  modules, borrowed from status-quo and flagged as borrowed.  The present-day position of the programme,
-  that the discreteness of area and volume does not break Lorentz invariance, is what this row answers on
-  lorentz/vacuum-dispersion-grb (zero lag, borrowed); the early claim of an energy-dependent speed of
-  light is the separate row lqg-linear-dispersion.  The cosmology pack is answered by flat Lambda-CDM with
-  the same fitted inputs the status quo uses (borrowed; nothing there is a prediction of this theory).
-  Matter content and couplings are inputs of the theory, not predictions: not answered.
+  quantization of general relativity with no new fields; its classical limit is intended to be general
+  relativity, but recovering it is an open problem of the programme, and nothing here is computed from
+  spin networks.  The row therefore answers no eval: the gravity, dynamics and Lorentz packs would repeat
+  general relativity's answers and the cosmology pack flat Lambda-CDM's with fitted inputs, which until
+  turn 5 were borrowed from status-quo; they are out of scope with that reason (rows general-relativity and
+  lambda-cdm).  The programme's present-day position, that the discreteness of area does not break Lorentz
+  invariance, is stated in the claims; the early claim of an energy-dependent speed of light is the
+  separate row lqg-linear-dispersion.  Matter content and couplings are inputs of the theory, not
+  predictions.
 command: [python3, main.py]
-constants: [c]
+constants: []
 parameters: []
 observables: {}
 references:
@@ -31,12 +34,8 @@ claims:
   unseen:
     - name: "quanta of area and volume at the Planck scale (spin networks), far beyond any experiment"
       share_of_energy_budget: null
-    - name: "dark energy: a cosmological constant"
-      share_of_energy_budget: 0.705
-      note: "1 - Omega_m for a flat universe, with Omega_m = 0.295 as declared in this row's parameters (radiation, below 0.001, neglected); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
-    - name: "cold dark matter"
-      share_of_energy_budget: 0.248
-      note: "Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2; H0 = 68.85 as declared in this row's parameters; omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale (data/planck-2018/cmb_summary.yaml); borrowed with the flat Lambda-CDM background of status-quo: an input of this row's cosmology answers, not a claim of the theory's authors"
+    - name: "dark energy and dark matter: not addressed; the cosmological constant and the matter content are inputs"
+      share_of_energy_budget: null
   untested_predictions:
     - "The area of any surface is a sum of discrete quanta of the order of the Planck area (Rovelli and Smolin 1995): no proposed measurement reaches it"
     - "The big bang is replaced by a bounce (loop quantum cosmology; from memory): decided, if at all, by a departure from the fitted primordial spectrum at the largest angular scales of the microwave background, where cosmic variance limits what can be learned"

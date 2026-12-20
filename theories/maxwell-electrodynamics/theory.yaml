@@ -1,19 +1,23 @@
 name: maxwell-electrodynamics
 version: "0.2"
-kind: status-quo-part
+kind: historical
+tags: [superseded, domain:electromagnetism, era:1800-1899]
+scope: [electromagnetism]
 summary: >
-  Classical electrodynamics alone: Maxwell's equations with the Lorentz force on point charges, read as they
-  stand in the status quo today (no ether; special relativity is the symmetry of the equations), with no
-  quantum and no statistical mechanics.  One part of the patchwork that theories/status-quo is.  Where the
-  status quo's answer needs nothing else it is borrowed unchanged: the exponent of the law of electric force,
-  the delay of electromagnetic action in air, the speed of light from the ratio of the electric units, the
-  aberration of starlight, Fizeau's drag, the mass-to-charge ratio of cathode rays (the two constants of the
-  electron taken as measured), and the four special-relativistic cells of the lorentz pack.  Where classical
-  electrodynamics has an answer of its own that is not the status quo's, the row gives that answer and fails:
-  the scattered wavelength of X-rays (Thomson's scattering: unchanged) and the change of the photoelectric
-  stopping potential with frequency (none), both borrowed from the historical row classical-wave-light.
-  It declines the radiation of a black body (with classical statistics added it gives the divergent law
-  of the row rayleigh-jeans), spin magnetism, the Bell tests, atoms, and everything outside electromagnetism.
+  Classical electrodynamics: Maxwell's equations with the Lorentz force on point charges, read as they are
+  used today (no ether; special relativity is the symmetry of the equations), with no quantum and no
+  statistical mechanics.  Superseded by quantum electrodynamics (row standard-model), of which it is the
+  classical limit, as Newton's gravity is of general relativity.  It answers the exponent of the law of
+  electric force, the delay of electromagnetic action in air, the speed of light from the ratio of the
+  electric units, the aberration of starlight, Fizeau's drag, the mass-to-charge ratio of cathode rays (the
+  two constants of the electron taken as measured), the four special-relativistic cells of the lorentz pack
+  and the classical optics of polarizable media.  Where classical electrodynamics has an answer of its own
+  that the quantum theory replaced, the row gives that answer and fails: the scattered wavelength of X-rays
+  (Thomson's scattering: unchanged) and the change of the photoelectric stopping potential with frequency
+  (none).  It declines the radiation of a black body (with classical statistics added it gives the
+  divergent law of the row rayleigh-jeans), spin magnetism, the Bell tests, atoms, and everything outside
+  electromagnetism.  Its code is its own (copied in turn 5 from the retired patchwork theories/status-quo
+  and from the historical row classical-wave-light).
 command: [python3, main.py]
 constants: []
 parameters: []
@@ -28,4 +32,4 @@ claims:
 references:
   - "J. C. Maxwell, A Treatise on Electricity and Magnetism, 2nd ed. (1881) (Uploads/21_archive-org-history-of-physics-computing/1881_Maxwell_treatise-vol1_ocr.txt and -vol2_ocr.txt)"
   - "H. A. Lorentz, Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Koerpern (1895): the force on a moving charge (from memory; not in the uploads)"
-  - "theories/status-quo (modules borrowed: history_em, tabletop, lorentz); theories/classical-wave-light (module borrowed: light)"
+  - "the modules were written for theories/status-quo and theories/classical-wave-light and copied here when the status quo was retired (turn 5)"

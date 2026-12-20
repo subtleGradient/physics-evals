@@ -1,6 +1,8 @@
 name: eng-pypde
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:matter, domain:mechanics]
+scope: [matter, mechanics]
 summary: >
   py-pde 0.60.0 (MIT; Zwicker 2020), a general finite-difference solver for partial differential equations
   on regular grids, used in soft-matter and pattern-formation research and in teaching, answering the
@@ -36,11 +38,11 @@ observables:
     status: postulated
     module: modules/acoustics.py
     from: ["conservation of mass, momentum and energy for a small disturbance of a fluid at rest, no heat conduction (Euler 1757; Laplace 1816 for the energy equation), integrated by py-pde's Runge-Kutta stepper on 256 points", "Mayer's relation, used by the adapter to turn the given heat capacities and expansion coefficient into the coefficients of the local equation of state"]
-    same_physics_as: status-quo
+    same_physics_as: thermodynamics
   gas.sound_speed:
     status: postulated
     module: modules/acoustics.py
     from: ["as above", "air taken as an ideal gas of diatomic molecules with frozen vibrations (cv = 5/2 R), the adapter's assumption and the status quo's"]
-    same_physics_as: status-quo
+    same_physics_as: thermodynamics
 references:
   - "D. Zwicker, py-pde: A Python package for solving partial differential equations, J. Open Source Softw. 5 (2020) 2158"

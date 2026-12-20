@@ -56,8 +56,11 @@ binary.orbital_decay_from_masses
 binary.post_keplerian
 blackbody.radiation
 brownian.avogadro_times_charge
+casimir.force_coefficient
 cathode_rays.mass_to_charge
 clock.gravitational_redshift
+cluster.lensing_peak_offset
+cmb.acoustic_peak_height_ratios
 cmb.monopole_spectrum
 collapse.spontaneous_radiation_counts
 collider.muon_pair_asymmetry
@@ -71,6 +74,7 @@ constants.alpha_drift
 constants.proton_electron_mass_ratio
 contact.charge_density
 contact.charge_sign
+contextuality.square_product
 cosmo.bao
 cosmo.bao_absolute
 cosmo.cmb_acoustic_scale
@@ -111,12 +115,15 @@ gravity.yukawa_strength
 gw.dispersion_amplitude
 gw.polarization_content
 gw.potential_delay
+gw.ringdown_fundamental_mode
 gw.speed
 gyro.precession
 hadron.glueball_mass
 hadron.multiplet_mass
 hadron.trajectory_mass
 hall.plateau_resistance_difference
+interference.higher_order_term
+interference.talbot_lau_relative_contrast
 lensing.galaxy_acceleration
 lensing.mass_ratio
 lepton.anomalous_magnetic_moment

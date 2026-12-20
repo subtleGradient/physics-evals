@@ -1,6 +1,8 @@
 name: eng-radioactivedecay
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:radiation]
+scope: [radiation]
 summary: >
   radioactivedecay 0.6.1 (MIT; Malins and Lemoine 2022), a library for radioactive decay chains used in
   radiation protection and nuclear engineering, answering through an adapter.  Not a theory: a table.  It

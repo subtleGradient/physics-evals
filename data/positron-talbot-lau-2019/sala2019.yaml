@@ -1,0 +1,39 @@
+# Single-positron interference in a period-magnifying two-grating Talbot-Lau interferometer.  Typed from the text
+# layer of the publisher's PDF of S. Sala, A. Ariga, A. Ereditato, R. Ferragut, M. Giammarchi, M. Leone, C. Pistillo
+# and P. Scampoli, "First demonstration of antimatter wave interferometry", Sci. Adv. 5, eaav7610 (2019),
+# doi:10.1126/sciadv.aav7610, distributed under CC BY-NC 4.0 (p.1).  PDF fetched on 2026-12-20 from the Milan
+# institutional repository, https://air.unimi.it/retrieve/dfa8b99e-6ef2-748b-e053-3a05fe0a3a96/eaav7610.full.pdf,
+# sha256 ce29223d8531b956142094d67786171a58e847bb564b66d4d67339e6d13546ff.  Page numbers are those of the PDF (1 of 7 ...).
+# The text layer prints the micro sign as "m"; lengths marked _um below are micrometres in the paper.
+particle: positron
+source: {where: "p.1: positrons from the beta decay of 22Na, moderated by a tungsten film, 'accelerated up to 16 keV by means of a purely electrostatic system'"}
+energy_spread_fraction: {upper_bound: 0.001, where: "p.1: 'A monochromatic and continuous beam is thus formed with an energy spread less than 0.1%'"}
+coherence: {where: "p.1: 'The L-NESS beam features a coherence length of the order of a few nanometers'; p.2: 'the ratio l_det/lambda_dB ~ 800 remained approximately constant'"}
+grating_periods_um:
+  d1: {value: 1.210, error: 0.001, where: "p.1: 'periodicity d1 = (1.210 +- 0.001) um'"}
+  d2: {value: 1.004, error: 0.001, where: "p.1: 'd2 = (1.004 +- 0.001) um'"}
+open_fraction_nominal: {value: 0.5, where: "p.1: 'Both gratings have a nominal open fraction of 50%'"}
+grating_thickness_nm: {value: 700, where: "p.1: 'gold-coated 700-nm-thick silicon nitride (SiN) gratings'; p.6: '~10-nm-thick gold layer'"}
+expected_fringe_period_um: {value: 5.90, error: 0.04, where: "p.1: 'to produce a d3 = (5.90 +- 0.04) um periodic interference pattern'"}
+grating_separation_mm: {value: 118.1, error: 0.2, where: "p.2, Fig. 1 caption: 'separated by L1 = (118.1 +- 0.2) mm'"}
+design_detector_distance_mm: {value: 576, error: 5, where: "p.2, Fig. 1 caption: 'Interference fringes with d3 periodicity are expected at L2 = (576 +- 5) mm'"}
+resonance_condition: {where: "p.1-2, Eq. 1: L1/L2 = d1/d2 - 1; p.2: 'We configured the interferometer for maximum contrast at E = 14 keV (lambda_dB = 10.3 pm) by setting L1 = d1 d2 / lambda_dB'"}
+peak_contrast_distance_mm: {value: 573, error: 1, where: "p.4: 'the peak contrast of the periodic signal was observed for different energies at the same distance L2 = (573 +- 1) mm'"}
+single_particle: {where: "p.4: 'the typical transit time through the interferometer (10 ns) and the average time distance between two consecutive positrons (10 ms)'; p.2: residual beam rate at the detector 'about 100 e+/s'"}
+table1:
+  where: "p.4, Table 1: 'Measured fringe period d3, contrast C, and peak contrast position Y0'.  Contrast in per cent; errors 'computed from the fit parameters' (p.4); d3 errors stat and syst (0.8% pixel-to-length conversion, p.3)"
+  columns: [energy_kev, d3_um, d3_stat_um, d3_syst_um, contrast_percent, contrast_error_percent, y0_mm, y0_error_mm]
+  rows:
+    - [16, 5.853, 0.001, 0.050, 45.8, 1.5, -2.9, 0.6]
+    - [14, 5.851, 0.001, 0.050, 49.1, 0.5, -2.3, 0.6]
+    - [11, 5.852, 0.001, 0.050, 43.6, 0.8, -2.2, 0.6]
+    - [9, 5.852, 0.001, 0.050, 26.7, 0.8, -2.3, 0.6]
+    - [8, 5.850, 0.001, 0.050, 14.4, 0.8, -2.2, 0.6]
+relative_contrast_definition: {where: "p.5: 'The measured contrast drop from the resonance value, defined as C/Cmax(E), is shown in Fig. 5 as a function of the energy and compared with the quantum-mechanical and classical predictions'"}
+model_caveat: {where: "p.5: 'We emphasize that the model contains several simplifying assumptions and is, thus, only suitable for a qualitative comparison with the data.'"}
+classical_reading: {where: "p.4: 'incompatible with classical moire deflectometry, where particles propagate on ballistic trajectories through the gratings'; p.5: such a geometry 'could, in principle, produce a fringe pattern with the same periodicity from geometrical shadow effects alone'"}
+bar_transmission_percent:
+  where: "p.6: PENELOPE simulation of transmission through a grating bar, 'well approximated by a Gaussian function with a standard deviation of about 0.6 rad'; the authors judge its contribution to the background suppressed by 1e4 (p.5-6)"
+  energies_kev: [16, 14, 11, 9, 8]
+  values: [[64.3, 0.3], [49.2, 0.3], [16.4, 0.3], [1.5, 0.5], [0.1, null]]
+  note: "the 8 keV value is printed as an upper bound, '<0.1%'"

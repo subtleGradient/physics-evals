@@ -1,32 +1,15 @@
-# Read by derivations/sync.py.
-take:
-- lender: status-quo
-  module: modules/gravity.py
-  fragments:
-  - gravity
-  exclude:
-  - gyro.precession
-  status: postulated
-  basis: Postulated on the paper's statement that the Lagrangian admits the Schwarzschild metric and that bodies and light
-    follow its extremals (gr-qc/0608121 p.19, Table VI p.21).
+# Why hayashi-shirafuji-teleparallel declines what it does not answer, by observable and by pack.  Read by derivations/sync.py.
+# Nothing is borrowed: the row answers only with its own modules (turn 5, docs/DECOMPOSITION.md).
 reasons:
-  mechanics: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air.  The theory has
-    the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here
-
-    '
+  mechanics: 'out of scope here: these are the historical tests of Newtonian gravity and of sound in air. The theory has
+    the Newtonian limit by construction and would answer the gravity ones as Newton does; not borrowed here'
   dynamics: 'out of scope: Mao et al. (arXiv:gr-qc/0608121) work out the stationary weak field of one body only; they state
-    nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian
-
-    '
+    nothing about gravitational waves, binary pulsars or preferred-frame effects for this Lagrangian'
   lorentz: 'out of scope: the Weitzenbock tetrad is fixed up to global Lorentz transformations only (gr-qc/0608121 p.16);
-    what that does to matter and to gravitational-wave polarisations is not worked out in the paper
-
-    '
+    what that does to matter and to gravitational-wave polarisations is not worked out in the paper'
   cosmology: 'out of scope: the paper treats the field of one body; no cosmology is stated'
   galaxies: 'out of scope: the paper treats the field of one body; no dark sector is stated'
 default_reason: 'out of scope: the Hayashi-Shirafuji theory is a classical theory of gravity and spacetime; matter, light
   and heat are inputs, and it has no quantum theory of them'
-# Added by fixer-2 (session 3): left as a plain abstention.  The default reason ("no quantum theory of matter") would be
-# false for the law of gravity at short range, which is a question about the field of one body.
 no_reason:
 - gravity.yukawa_strength

@@ -1,0 +1,13 @@
+# Copied in turn 5 from theories/status-quo/observables.d/history_em.yaml, with the observables this row answers.
+constants:
+- c
+observables:
+  light.annual_aberration:
+    status: derived
+    module: modules/history_em.py
+    from:
+    - 'special relativity: the direction of a light ray in the frame of a moving observer (Lorentz transformation of the
+      wave vector)'
+    - 'circular orbit: the observer''s speed is 2 pi times the radius over the period, and the radius is c times the light-time'
+    note: sine of the angle = v/c = 2 pi tau / T for a star at right angles to the motion in the Sun's frame; the first-order
+      result is the classical one

@@ -1,8 +1,8 @@
 """Motion through the medium, free fall and gravitational waves.
 
-The four null statements are kept from the manuscripts as the extraction has them.  Since 0.2 the polarization of
-gravitational waves is the manuscripts' own again (scalar), and the isotropy of the electron's inertia is the
-author's assertion with no borrowed calculation.
+The four null statements are kept from the manuscripts as the extraction has them.  The polarization of
+gravitational waves follows the author: scalar as printed until 0.2, tensor since his reply of 2026-12-16 (0.3).
+The isotropy of the electron's inertia is the author's assertion with no borrowed calculation.
 """
 import math
 
@@ -78,20 +78,17 @@ def eotvos_parameter(inputs, ctx):
 
 @observable("gw.polarization_content")
 def polarization_content(inputs, ctx):
-    """The model's own statement, kept since 0.2 (0.1 replaced it by Einstein's two tensor modes, departure F2,
-    which is now the row asymmetric-tensor-fork-plus-gr):
-    "The Symmetric Wave (Longitudinal Propagation) ... drives the longitudinal geometric strain (metric
-    compression and expansion) through the continuum",
-    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/AsymmetricTensor/Asymmetric%20Tensor%20Preprint.tex#L825-L830
-    "Longitudinal: Operates as propagating P-waves ... Dynamic fluctuations in this compressive field
-    propagate as Gravitational Radiation",
-    https://github.com/lilalittle/asymmetric-tensor/blob/1e07bee2e765b237301ef8e69491dc4f3957f010/Continuum%20Mechanics/Cheat%20Sheet%20-%20Condensed.tex#L3444-L3449
-    A compressional wave of the one scalar alpha_s has no tensor part, for any source.  The other printed
-    dynamics, eq. 29 on the printed tensor, allows no wave at all (derivations/FIELD_EQUATION.md, Result 2);
-    neither has the two transverse modes that are observed."""
-    answer = {name: 0.0 for name in ctx.outputs}
-    answer["no_tensor_scalar_only"] = 1.0
-    return answer
+    """Tensor modes present, by the author's statement of 2026-12-16 (0.3).
+
+    Printed at 1e07bee: gravitational radiation is the longitudinal compression of the medium (P#L825-L830,
+    C#L3444-L3449), which 0.2 carried and which failed.  In #132 the author withdrew it ("Conceded directly") and
+    moved radiation to "transverse-traceless Weyl shear h_ij^TT" of a general symmetric perturbation; the spin-2
+    wave equation is open (#129):
+    https://github.com/lilalittle/asymmetric-tensor/issues/132#issuecomment-7763280464
+    Here the fork follows the author rather than its own derivation from the printed four-function tensor
+    (derivations/FIELD_EQUATION.md, Result 2, which has no transverse-traceless part): the author's reply widens
+    the symmetric part to ten components.  A concession made with the LIGO-Virgo result in view."""
+    return {name: 0.0 for name in ctx.outputs}
 
 
 @observable("lorentz.electron_kinetic_anisotropy")

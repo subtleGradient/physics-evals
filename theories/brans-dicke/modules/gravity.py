@@ -13,14 +13,30 @@ computed by sdk/python/pe_geodesics.py.
 Black holes: 'black holes in Brans-Dicke theory are identical to their GR counterparts' (Will, Sec. 5.4,
 citing Hawking and Thorne & Dykla): the shadow is that of the Schwarzschild metric.
 
-Rotation: the dragging of frames scales as (1 + gamma + alpha_1/4)/2 (Will, Eq. 69), with alpha_1 = 0.
+Rotation: the dragging of frames scales as (1 + gamma + alpha_1/4)/2 (Will, Eq. 69), with alpha_1 = 0, times
+the Lense-Thirring rate G J / (2 c^2 r^3) on a polar orbit (times cos(declination) for an axis in the orbital
+plane), written out below.  Nothing is taken from another row.
 """
+import math
+
 import pe_gravity
 from pe_geodesics import GeodesicError, StaticMetric
-from pe_theory import Abstain, borrow, observable
+from pe_theory import Abstain, observable
 
-relativity = borrow("status-quo", "modules/gravity.py", only=[])
 BETA = 1
+
+
+def schwarzschild(gm, c):
+    """The metric of a Brans-Dicke black hole, which is Schwarzschild's (Will, Sec. 5.4)."""
+    rs = 2 * gm / c ** 2
+    return StaticMetric(lambda r: 1 - rs / r, lambda r: 1 / (1 - rs / r), lambda r: r * r, "Schwarzschild")
+
+
+def lense_thirring(inputs, ctx):
+    """The rate that gamma = 1 would give on a circular polar orbit, mas per year."""
+    c = ctx.constants["c"]
+    rate = inputs["gm_m3_s2"] * inputs["spin_angular_momentum_per_mass_m2_s"] / (2 * c ** 2 * inputs["orbit_radius_m"] ** 3)
+    return rate * math.cos(math.radians(inputs["gyro_declination_deg"])) / pe_gravity.ARCSEC * 1e3 * pe_gravity.JULIAN_YEAR_S
 
 
 def gamma(ctx):
@@ -68,10 +84,10 @@ def redshift(inputs, ctx):
 @observable("gyro.precession")
 def gyroscope(inputs, ctx):
     if "frame_dragging_mas_per_yr" in ctx.outputs:
-        return {"frame_dragging_mas_per_yr": (1.0 + gamma(ctx)) / 2.0 * relativity.frame_dragging(inputs, ctx)}
+        return {"frame_dragging_mas_per_yr": (1.0 + gamma(ctx)) / 2.0 * lense_thirring(inputs, ctx)}
     return answer("geodetic_mas_per_yr", pe_gravity.geodetic_mas_per_yr, inputs, ctx)
 
 
 @observable("bh.shadow_diameter")
 def shadow(inputs, ctx):
-    return {"shadow_diameter_uas": pe_gravity.shadow_diameter_uas(relativity.schwarzschild, inputs)}
+    return {"shadow_diameter_uas": pe_gravity.shadow_diameter_uas(schwarzschild, inputs)}

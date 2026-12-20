@@ -1,6 +1,8 @@
 name: liquid-drop
 version: "0.1"
 kind: continuum
+tags: [superseded, domain:nuclear, era:1930-1974]
+scope: [nuclear]
 summary: >
   The nucleus as a drop of incompressible, uniformly charged liquid with surface
   tension (Weizsaecker 1935, Bethe and Bacher 1936), plus the two terms that are

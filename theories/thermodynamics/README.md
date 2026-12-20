@@ -1,5 +1,12 @@
 # thermodynamics
 
+> **Turn 5.** `theories/status-quo` is retired. This row no longer borrows from it: the modules it answered with are
+> copied into its own `modules/` and `observables.d/` (trimmed to the answers this row gives where a module served
+> several rows), its fit scripts into `derivations/`, and the row is charged for them. `observables.d/out_of_scope.yaml`
+> is now kept by hand. What follows, written when the row was a generated part of the status quo, is kept as history;
+> the current scope and tags are in `theory.yaml` and [docs/BLESSED.md](../../docs/BLESSED.md).
+
+
 Thermodynamics and statistical mechanics, as one part of the patchwork that
 [theories/status-quo](../status-quo/) is. Like the other parts it owns no code: every answer is borrowed
 unchanged from the status quo's modules and is shown on the board as such. The directory keeps its first
@@ -67,7 +74,7 @@ One counted cell: sound in air.
 Gravity, spacetime, and the laws of atoms, nuclei, particles and fields: the theory takes the mechanics of
 the constituents as given. A white dwarf needs its own gravity as well (row stellar-structure); the
 quantized circulation of a condensate is the row quantum-hydrodynamics. The reasons are declared per
-observable in `observables.d/out_of_scope.yaml`; the table is in [docs/PARTS.md](../../docs/PARTS.md).
+observable in `observables.d/out_of_scope.yaml`; the table is in [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md).
 
 ## Files
 

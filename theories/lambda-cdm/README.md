@@ -1,5 +1,18 @@
 # lambda-cdm
 
+> **Turn 5.** `theories/status-quo` is retired. This row no longer borrows from it: the modules it answered with are
+> copied into its own `modules/` and `observables.d/` (trimmed to the answers this row gives where a module served
+> several rows), its fit scripts into `derivations/`, and the row is charged for them. `observables.d/out_of_scope.yaml`
+> is now kept by hand. What follows, written when the row was a generated part of the status quo, is kept as history;
+> the current scope and tags are in `theory.yaml` and [docs/BLESSED.md](../../docs/BLESSED.md).
+>
+> The scope narrowed to the model's own concept: the row `extends: general-relativity` and no longer answers that row's
+> isolated systems (the gravity, dynamics, lorentz and mechanics cells, and aberration and Fizeau's drag); it borrows from
+> general-relativity only the two metric-only answers inside its own packs (time dilation at z, wide binaries). It now
+> answers the two hot-big-bang evals with its own copies of the modules: `cosmology/cmb-spectrum-firas` and
+> `cross/primordial-helium`; and still the cosmological constant's push on the planets (`dynamics/solar-system-extra-acceleration`).
+
+
 Flat Lambda-CDM by itself, as one part of the patchwork that [status-quo](../status-quo/) is.
 
 ## What the theory is
@@ -31,7 +44,7 @@ status quo's. The row adds no evidence; it shows which part of the patchwork ear
 ## Out of scope, by pack
 
 This table covers the packs of the first two sessions. For the packs added since (quantum, electromagnetism,
-mechanics, radiation, matter, cross) the reasons are in [docs/PARTS.md](../../docs/PARTS.md), generated from the
+mechanics, radiation, matter, cross) the reasons are in [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md), generated from the
 same table as `observables.d/out_of_scope.yaml`.
 
 | pack | | reason |
@@ -54,7 +67,7 @@ relation and the weak-lensing acceleration relation fail strictly.
 
 ## Added in session 3
 
-What general-relativity gained (the Newtonian-limit answers of the mechanics pack, aberration and Fizeau's drag) is borrowed here too, since this row contains it. Two more modules of the status quo belong to this row: `modules/dark_energy.py`, which declines to predict the size of the cosmological constant (it is fitted), and `modules/relativistic_species.py`, which returns the number of neutrino species that the fitted cosmology carries as a parameter (a Standard-Model number, assumed by the Planck analysis; a consistency check of an input). The table of modules and reasons for every part is [docs/PARTS.md](../../docs/PARTS.md).
+What general-relativity gained (the Newtonian-limit answers of the mechanics pack, aberration and Fizeau's drag) is borrowed here too, since this row contains it. Two more modules of the status quo belong to this row: `modules/dark_energy.py`, which declines to predict the size of the cosmological constant (it is fitted), and `modules/relativistic_species.py`, which returns the number of neutrino species that the fitted cosmology carries as a parameter (a Standard-Model number, assumed by the Planck analysis; a consistency check of an input). The table of modules and reasons for every part is [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md).
 
 | eval | strict verdict (2026-12-15, about 20:05 PST, no probes) |
 |---|---|

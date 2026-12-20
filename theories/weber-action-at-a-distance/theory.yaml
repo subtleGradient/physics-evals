@@ -1,6 +1,8 @@
 name: weber-action-at-a-distance
 version: "0.1"
 kind: historical
+tags: [superseded, domain:electromagnetism, era:1800-1899]
+scope: [electromagnetism]
 summary: >
   The electrodynamics of action at a distance (W. Weber 1846; F. Neumann 1845; cited from memory): electric
   particles act on one another along the line joining them with a force that depends on their distance, relative

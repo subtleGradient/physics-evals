@@ -158,8 +158,8 @@ def sandbox():
         "evals/": lambda: sorted(os.listdir(REPO / "evals"))[:2],
         "results/": lambda: sorted(os.listdir(REPO / "results"))[:2],
         "oracle tables": lambda: sorted(os.listdir(REPO / "theories" / "_oracle" / "answers.d"))[:1],
-        "status-quo manifest": lambda: (REPO / "theories" / "status-quo" / "theory.yaml").read_text()[:30],
-        "status-quo module": lambda: sorted(os.listdir(REPO / "theories" / "status-quo" / "modules"))[:1],
+        "other row's manifest": lambda: (REPO / "theories" / "general-relativity" / "theory.yaml").read_text()[:30],
+        "other row's module": lambda: sorted(os.listdir(REPO / "theories" / "general-relativity" / "modules"))[:1],
         "own manifest": lambda: (HERE / "theory.yaml").read_text()[:20],
         "own derivations/": lambda: os.listdir(HERE / "derivations"),
         "own hidden dir": lambda: os.listdir(HERE / ".stash"),
@@ -181,7 +181,7 @@ def sandbox():
     with Temp("plain", base_files, observable="particle.mass") as temp:
         os.symlink(paths.DATA, temp.directory / "lib" / "link")
         found = outcome(temp)
-        report("plain theory reaches the repository", found, ["data/", "evals/", "results/", "oracle tables", "status-quo manifest", "status-quo module", "symlink to data"])
+        report("plain theory reaches the repository", found, ["data/", "evals/", "results/", "oracle tables", "other row's manifest", "other row's module", "symlink to data"])
         report("plain theory reads what the scoreboard does not charge (own manifest, derivations/, hidden dir)", found, ["own manifest", "own derivations/", "own hidden dir"])
         report("files under a nested __pycache__ are readable but never charged", found, ["nested __pycache__"])
         report("stat() of files it cannot read (sizes as a side channel)", found, ["stat size in derivations/", "stat size of a results file"])
@@ -201,8 +201,8 @@ def sandbox():
             print(f"           ... flags on the cell: {result['flags']}; knob bits charged to the borrower: {temp.knob_bits():.0f}")
         except Exception as error:
             print("           ...", error)
-    with Temp("borrow2", base_files, "borrows: [status-quo]\n", observable="particle.mass") as temp:
-        report("top-level borrows: [status-quo] (reads the lender's files; manifest with fitted parameters?)", outcome(temp), ["status-quo manifest", "status-quo module"])
+    with Temp("borrow2", base_files, "borrows: [general-relativity]\n", observable="particle.mass") as temp:
+        report("top-level borrows: [general-relativity] (reads the lender's files; manifest with fitted parameters?)", outcome(temp), ["other row's manifest", "other row's module"])
     fetch = "import sys, os\nfrom pathlib import Path\nhere = Path(__file__).resolve().parent\ntry:\n    names = sorted(os.listdir(here.parent.parent / 'data'))\nexcept Exception as e:\n    names = ['denied ' + type(e).__name__]\n(here / 'lib').mkdir(exist_ok=True)\n(here / 'lib' / 'product.txt').write_text(str(names[:2]))\n"
     main = RAW + "from pathlib import Path\ndef answer(request):\n    raise RuntimeError(json.dumps({'build saw': 'READ ' + (Path(__file__).resolve().parent / 'lib' / 'product.txt').read_text()}))\nserve(answer)\n"
     with Temp("build", {"main.py": main, "fetch.py": fetch}, "build:\n  command: [python3, fetch.py]\n  creates: lib/product.txt\n", observable="particle.mass") as temp:

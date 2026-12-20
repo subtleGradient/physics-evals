@@ -1,6 +1,8 @@
 name: newton
 version: "0.1"
 kind: historical
+tags: [superseded, domain:atomic, domain:cosmology, domain:dynamics, domain:electromagnetism, domain:galaxies, domain:gravity, domain:lorentz, domain:mechanics, era:pre-1800]
+scope: [atomic, cosmology, dynamics, electromagnetism, galaxies, gravity, lorentz, mechanics]
 summary: >
   Newtonian gravity with absolute time and only the matter that is seen.
   The baseline every later theory had to beat.

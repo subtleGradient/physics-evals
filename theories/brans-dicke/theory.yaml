@@ -1,6 +1,8 @@
 name: brans-dicke
 version: "0.1"
 kind: alternative
+scope: [gravity, dynamics]
+tags: [research, domain:gravity, domain:dynamics, era:1930-1974]
 summary: >
   The scalar-tensor theory of Jordan, Fierz, Brans and Dicke: the metric of general relativity plus
   one massless scalar field that sets the local value of the gravitational constant, with one coupling
@@ -10,7 +12,6 @@ summary: >
   coupling of order one where the scalar matters, as the classic rival of general relativity and a
   known-wrong comparator: the solar system requires omega > 40,000.
 command: [python3, main.py]
-borrows: [status-quo]
 constants: [c]
 parameters:
   - name: omega_bd

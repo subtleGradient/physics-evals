@@ -1,0 +1,18 @@
+# Why wolfram-model declines what it does not answer, by observable and by pack.  Read by derivations/sync.py.
+# Nothing is borrowed: the row answers only with its own modules (turn 5, docs/DECOMPOSITION.md).
+reasons:
+  gravity: 'out of scope: the authors claim that for classes of rules the continuum limit obeys Einstein''s equations (Gorard
+    2004.14810, Sects. 2.3-3.3), but the rule of our universe is not known and nothing is computed from a hypergraph; general
+    relativity''s answers are the row general-relativity''s'
+  dynamics: 'out of scope: the authors claim that for classes of rules the continuum limit obeys Einstein''s equations (Gorard
+    2004.14810, Sects. 2.3-3.3), but the rule of our universe is not known and nothing is computed from a hypergraph; general
+    relativity''s answers are the row general-relativity''s'
+  lorentz: 'out of scope: the authors claim that causal invariance gives a discrete Lorentz covariance (Gorard, abstract),
+    with no size for any residual effect; nothing is computed from a hypergraph, and the exact answers are special relativity''s'
+  mechanics: 'out of scope: Newtonian gravity and sound in air would follow only through the claimed continuum limit; nothing
+    is computed from a hypergraph'
+  cosmology: 'out of scope: the model fixes neither the matter content nor the cosmological constant; Gorard''s Sect. 3.4
+    offers a formalism, not numbers'
+  galaxies: 'out of scope: dark matter is ''(possibly) relic oligons'' (2004.08210 p. 357); nothing is computed'
+default_reason: 'out of scope: the masses and couplings of particles, the gauge group and the dimension of space are specific
+  to the rule (2004.08210 p. 419), which is not known'

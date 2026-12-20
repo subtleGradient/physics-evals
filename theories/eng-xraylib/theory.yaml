@@ -1,6 +1,8 @@
 name: eng-xraylib
 version: "0.1"
 kind: engineering
+tags: [engineering, built-here, domain:electromagnetism, domain:radiation]
+scope: [electromagnetism, radiation]
 summary: >
   xraylib 4.3.0 (BSD 3-clause; Schoonjans et al. 2011), the library of tabulated X-ray data used at
   synchrotron beamlines and in X-ray fluorescence analysis, answering through an adapter.  Not a theory: a
@@ -35,12 +37,12 @@ observables:
     status: postulated
     module: modules/xrays.py
     from: ["xraylib.ComptonEnergy(E, pi): energy and momentum conservation for a photon and a free electron at rest (Compton 1923), with the electron rest energy the library carries (510.998928 keV)"]
-    same_physics_as: status-quo
+    same_physics_as: standard-model
   scattering.scattered_wavelength:
     status: postulated
     module: modules/xrays.py
     from: ["xraylib.ComptonEnergy(E, theta) and the library's conversion constant KEV2ANGST"]
-    same_physics_as: status-quo
+    same_physics_as: standard-model
   photon.incoherent_cross_section:
     status: lookup
     module: modules/xrays.py
