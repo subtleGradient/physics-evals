@@ -1463,7 +1463,7 @@
   invalidates: [newton, mond]
 
 - id: gravity/s2-gravitational-redshift
-  question: "Combined gravitational and transverse Doppler redshift of S2 at pericentre (f = 0.90 +- 0.17)."
+  question: "Combined gravitational and transverse Doppler redshift of S2 at pericentre (f = 0.90 +- 0.09 stat +- 0.15 sys)."
   observable: gravity.gravitational_redshift
   era: 1975-today
   region: west
