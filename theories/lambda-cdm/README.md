@@ -1,5 +1,18 @@
 # lambda-cdm
 
+> **Turn 5.** `theories/status-quo` is retired. This row no longer borrows from it: the modules it answered with are
+> copied into its own `modules/` and `observables.d/` (trimmed to the answers this row gives where a module served
+> several rows), its fit scripts into `derivations/`, and the row is charged for them. `observables.d/out_of_scope.yaml`
+> is now kept by hand. What follows, written when the row was a generated part of the status quo, is kept as history;
+> the current scope and tags are in `theory.yaml` and [docs/BLESSED.md](../../docs/BLESSED.md).
+>
+> The scope narrowed to the model's own concept: the row `extends: general-relativity` and no longer answers that row's
+> isolated systems (the gravity, dynamics, lorentz and mechanics cells, and aberration and Fizeau's drag); it borrows from
+> general-relativity only the two metric-only answers inside its own packs (time dilation at z, wide binaries). It now
+> answers the two hot-big-bang evals with its own copies of the modules: `cosmology/cmb-spectrum-firas` and
+> `cross/primordial-helium`; and still the cosmological constant's push on the planets (`dynamics/solar-system-extra-acceleration`).
+
+
 Flat Lambda-CDM by itself, as one part of the patchwork that [status-quo](../status-quo/) is.
 
 ## What the theory is

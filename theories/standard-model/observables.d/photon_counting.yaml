@@ -1,0 +1,26 @@
+# Copied in turn 5 from theories/status-quo/observables.d/photon_counting.yaml, with the observables this row answers.
+observables:
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/photon_counting.py
+    from:
+    - Q1
+    - Q2
+    - 'F1: each pulse is one mode of the field (a harmonic oscillator); photons are identical bosons, so several pulses
+      live on the Fock space of the modes'
+    - 'F2: linear optics is a unitary on the modes'
+    - 'F3: a detector absorbs one quantum from the mode that reaches it; the joint probability is the norm of d_B d_A |psi>
+      (Glauber''s photodetection formula, adopted as the detector model, not derived here)'
+    - 'the source emits exactly one photon per pulse (an input: ''single-emitter-pulsed'')'
+    approximation: 'an ideal source and ideal optics: exactly one photon per pulse, successive photons identical, 50:50
+      splitters, no background and no dark counts.  What a real quantum dot adds (a second excitation within a pulse, photons
+      that are not identical) is not modelled, and no error is stated
+
+      '
+    note: 'eight pulse modes, the lowering operators as 256 x 256 matrices, the detector modes built from F2 and applied
+      to |1,1,...,1>.  Behind one beam splitter the zero-delay coincidence is a a |1> = 0.  In the interferometer with one
+      period of delay the two ways of getting one photon into each output cancel for identical photons (ratio 0), do not
+      cancel for orthogonal ones (1/2), and the peaks at one period are 3/4.  Laser pulses of random phase: 1 behind a beam
+      splitter, 1/2 at zero delay in the interferometer.
+
+      '

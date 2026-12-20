@@ -1,17 +1,19 @@
 name: standard-model
 version: "0.2"
-kind: status-quo-part
+kind: established
+tags: [blessed, domain:atomic, domain:particle, domain:electromagnetism, domain:quantum, era:1930-1974]
+scope: [atomic, particle, electromagnetism, quantum]
 summary: >
-  The Standard Model alone: the SU(3) x SU(2) x U(1) quantum field theory in flat spacetime with its
-  measured inputs (alpha, G_F, the masses, alpha_s fitted at one scale).  One part of the patchwork that
-  theories/status-quo is, with every answer borrowed from it unchanged.  It is the theory of the particle
-  and atomic packs (QED bound states) and of the special-relativistic cells of the lorentz pack.  It
-  contains quantum electrodynamics, so it also answers the electromagnetism pack (the photon, the spin of
-  the electron, and classical electrodynamics as the limit), the gamma-ray questions of the radiation pack
-  and, being a quantum theory, the Bell tests of the quantum pack.  It contains no gravity, so the gravity,
-  dynamics, mechanics, cosmology and galaxy packs are out of scope; nuclei, Regge trajectories and total
-  hadronic cross sections are not computed from it here and are left to strong-phenomenology; matter in
-  bulk and the black body need statistical mechanics as well and are left to thermodynamics.
+  The Standard Model: the SU(3) x SU(2) x U(1) quantum field theory in flat spacetime with its measured
+  inputs (alpha, G_F, the masses, alpha_s fitted at one scale).  It is the theory of the particle and
+  atomic packs (QED bound states) and of the special-relativistic cells of the lorentz pack.  It contains
+  quantum electrodynamics, so it also answers the electromagnetism pack (the photon, the spin of the
+  electron, and classical electrodynamics as the limit), the gamma-ray questions of the radiation pack
+  and, being a quantum theory, the Bell tests of the quantum pack.  It contains no gravity, so the
+  gravity, dynamics, mechanics, cosmology and galaxy packs are out of scope; nuclei, Regge trajectories and
+  total hadronic cross sections are not computed from it here and are left to strong-phenomenology; matter
+  in bulk and the black body need statistical mechanics as well and are left to thermodynamics.  Its code
+  is its own (copied in turn 5 from the retired patchwork theories/status-quo).
 command: [python3, main.py]
 constants: []
 parameters: []
@@ -33,4 +35,4 @@ claims:
     - "The electric dipole moment of the electron is many orders of magnitude below present limits: any value found near those limits refutes the model alone"
 references:
   - "S. Navas et al. (Particle Data Group), Phys. Rev. D 110, 030001 (2024)"
-  - "theories/status-quo (modules borrowed: the list is in observables.d/borrowed.yaml and in docs/PARTS.md)"
+  - "the modules were written for theories/status-quo (sessions 1-3) and copied here when it was retired (turn 5); docs/BLESSED.md"

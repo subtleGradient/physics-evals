@@ -1,0 +1,11 @@
+# Copied in turn 5 from theories/status-quo/observables.d/regge.yaml, with the observables this row answers.
+observables:
+  hadron.trajectory_mass:
+    status: postulated
+    module: modules/regge.py
+    from:
+    - 'straight Regge trajectories, M^2 linear in J: G. F. Chew and S. C. Frautschi (1961, 1962); not derived from QCD here'
+    note: 'the line in (J, M^2) through the given members, extrapolated.  No uncertainty is stated: the rule is phenomenological
+      and its accuracy (a few per cent) is what the eval measures.
+
+      '

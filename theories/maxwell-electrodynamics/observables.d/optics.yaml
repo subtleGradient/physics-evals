@@ -1,0 +1,43 @@
+# Copied in turn 5 from theories/status-quo/observables.d/optics.yaml, with the observables this row answers.
+observables:
+  dielectric.liquid_index_from_gas:
+    status: postulated
+    module: modules/optics.py
+    from:
+    - the Lorentz local field E + P/(3 epsilon_0) in an isotropic medium (Lorentz 1880, Lorenz 1869; chain in the module)
+    - 'ASSUMED: the polarizability of the atom is the same in the liquid as in the dilute gas'
+    approximation: 'the atom''s polarizability unchanged by condensation; the gas dispersion continued by two resonance
+      terms fitted to the gas table given in the question
+
+      '
+    note: '(n^2 - 1)/(n^2 + 2) of the liquid = that of the gas times the ratio of number densities.  The status quo proper
+      would compute the electronic structure of the liquid; this repository does not.
+
+      '
+  dielectric.condensed_dispersion_from_gas:
+    status: postulated
+    module: modules/optics.py
+    from:
+    - the Lorentz local field (as above)
+    - 'ASSUMED: the polarizability of the atom, resonances included, is the same in the liquid or solid as in the dilute
+      gas'
+    approximation: 'as above.  Known to be poor for the solids: in a rare-gas crystal the lowest excitations are excitons
+      at energies shifted from the atom''s lines, which this answer ignores.
+
+      '
+    note: the Lorentz-Lorenz function of the condensed phase is given the wavelength dependence of the gas's
+  gas.refractivity_extrapolation:
+    status: postulated
+    module: modules/optics.py
+    from:
+    - the refractivity of a dilute gas is a sum of resonance terms f_i / (w_i^2 - w^2) over the atom's transitions (Sellmeier
+      1871; Lorentz; Kramers-Heisenberg)
+    - 'ASSUMED: two terms (one for the lines, one for the continuum) are enough, with positions and strengths inferred from
+      the long-wavelength table given in the question'
+    approximation: 'the oscillator strengths and positions of krypton or hydrogen are not computed from first principles;
+      two effective resonances are fitted to the table in the question (one if the second does not halve the residual).  Nothing
+      is fitted to a scored value.
+
+      '
+    note: a continuation of the given table by resonance terms; expected to fall short of the data's precision near the
+      first line

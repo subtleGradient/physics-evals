@@ -1,0 +1,6 @@
+# Copied in turn 5 from theories/status-quo/observables.d/tabletop.yaml, with the observables this row answers.
+constants:
+- m_e
+- c
+- e
+- h

@@ -1,0 +1,9 @@
+# Copied in turn 5 from theories/status-quo/observables.d/dark_energy.yaml, with the observables this row answers.
+observables:
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/dark_energy.py
+    note: 'out of scope: the cosmological constant is an input of general relativity, fitted to the cosmology pack (Omega_m
+      with flatness); neither general relativity nor the Standard Model predicts its size
+
+      '

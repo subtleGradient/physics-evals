@@ -1,0 +1,12 @@
+# Copied in turn 5 from theories/status-quo/observables.d/relativistic_species.yaml, with the observables this row answers.
+observables:
+  cosmo.relativistic_species:
+    status: postulated
+    module: modules/relativistic_species.py
+    from:
+    - three neutrino families of the Standard Model; neutrino decoupling before electron-positron annihilation (the calculation
+      is Mangano et al.'s, from memory; not done here)
+    note: 'returns the parameter N_eff = 3.046 declared in observables.d/cosmology.yaml, the value the Planck 2018 analysis
+      assumes.  A consistency check of an input, not a computed prediction.
+
+      '

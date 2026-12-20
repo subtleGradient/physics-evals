@@ -1,0 +1,15 @@
+# Copied in turn 5 from theories/status-quo/observables.d/surface_brightness.yaml, with the observables this row answers.
+observables:
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/surface_brightness.py
+    from:
+    - 'Robertson-Walker metric: flux falls by (1 + z)^2 beyond the inverse square of D_M, angles are larger by (1 + z):
+      surface brightness falls as (1 + z)^4'
+    - angular-size distance of the flat Lambda-CDM background (Omega_m fitted to the cosmology pack)
+    - 'luminosity evolution of the stars: NOT computed; the midpoint offered by the eval (the paper''s population-synthesis
+      band) is taken unchanged'
+    note: '4 - p + 3.1 log10(D_A / D_A(q0 = 1/2)).  The law is derived; the evolution term is an input of the eval and dominates
+      the uncertainty; the cell says nothing about stellar evolution.
+
+      '

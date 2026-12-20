@@ -1,0 +1,9 @@
+# Copied in turn 5 from theories/status-quo/observables.d/xray_lines.yaml, with the observables this row answers.
+observables:
+  xray.k_alpha:
+    status: derived
+    module: modules/xray_lines.py
+    note: 'out of scope: needs a relativistic self-consistent-field calculation of the whole atom with QED corrections;
+      it exists in print (Deslattes et al. 2003) and is not implemented here
+
+      '

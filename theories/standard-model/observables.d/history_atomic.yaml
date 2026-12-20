@@ -1,0 +1,19 @@
+# Copied in turn 5 from theories/status-quo/observables.d/history_atomic.yaml, with the observables this row answers.
+constants:
+- c
+- m_e
+- m_p
+observables:
+  atom.rydberg_frequency:
+    status: derived
+    module: modules/history_atomic.py
+    from:
+    - 'Schroedinger equation for an electron in the Coulomb field of a proton: ground-state energy mu e^4 / (2 hbar^2) in
+      Gaussian units'
+    - reduced mass mu = m / (1 + m/M)
+    - frequency of a line = difference of two level energies over h
+    note: 'N = 2 pi^2 e^5 / (h^3 (e/m)) / (1 + m/M), with e, e/m and h taken from the inputs, e/m converted from electromagnetic
+      to electrostatic units with c, and m/M from today''s constants (the correction is 0.05 %).  Relativistic and radiative
+      corrections, parts in 100,000, are not computed here (the atomic module has them).
+
+      '

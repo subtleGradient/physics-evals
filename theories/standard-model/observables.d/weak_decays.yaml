@@ -1,0 +1,33 @@
+# Copied in turn 5 from theories/status-quo/observables.d/weak_decays.yaml, with the observables this row answers.
+constants:
+- alpha
+- G_F
+- m_Z
+observables:
+  decay.michel_parameters:
+    status: derived
+    module: modules/weak_decays.py
+    from:
+    - the charged leptons and their neutrinos are left-handed SU(2) doublets coupled to the W (the one amplitude g^V_LL
+      = 1)
+    - 'the general muon-decay spectrum of a local four-fermion interaction: PDG 2026 review Sec. 57, Eqs. (57.7), (57.10),
+      in modules/four_fermion.py'
+    note: 'rho = delta = 3/4, eta = 0, xi = xi'' = xi'''' = 1, by algebra from one amplitude; no radiative corrections (the
+      experiments remove them before quoting the parameters).  The chain: W exchange at energies far below M_W is a contact
+      interaction of two left-handed vector currents; inserting g^V_LL = 1 and zero for the other nine couplings into Eqs.
+      (57.10) gives b = -b'' = 4, A = 16 and a = a'' = c = c'' = alpha = beta = 0.
+
+      '
+  decay.lepton_flavour_ratio:
+    status: derived
+    module: modules/weak_decays.py
+    from:
+    - one SU(2) coupling for the three lepton doublets
+    - tree-level two-body decay rates with massive leptons
+    - 'leading logarithm of the QED correction to pi, K -> l nu (Kinoshita 1959; Marciano and Sirlin 1993): coefficient
+      3 alpha/pi, from memory'
+    note: 'pion and kaon: (m1/m2)^2 [(M^2 - m1^2)/(M^2 - m2^2)]^2 [1 + (3 alpha/pi) ln(m1/m2)]; the non-logarithmic terms
+      of order alpha/pi and the structure-dependent terms are left out and alpha/pi times the ratio is stated as the uncertainty.  W
+      and Z: tree level with lepton masses.
+
+      '

@@ -1,0 +1,100 @@
+# Copied in turn 5 from theories/status-quo/observables.d/particle.yaml, with the observables this row answers.
+constants:
+- alpha
+- G_F
+- m_Z
+- Gamma_Z
+- m_t
+- m_e
+- m_mu
+- m_tau
+- m_p
+- c
+- eV
+- hbar
+parameters:
+- name: alpha_s_mz
+  value: 0.1206
+  status: fitted
+  fitted_on:
+  - particle/alpha-s-running (dev split)
+  note: strong coupling at the Z mass; derivations/fit_alpha_s.py
+- name: delta_alpha_had5_mz
+  value: 0.02783
+  status: measured
+  note: 'five-flavour hadronic contribution to the running of alpha at M_Z, 0.02783(6), from a dispersion integral over
+    low-energy e+e- -> hadrons data; PDG 2024, Sec. 10.2.2, p. 186
+
+    '
+- name: qed_anomaly_four_loop
+  value: -1.912245764926
+  status: postulated
+  note: 'coefficient of (alpha/pi)^4 in the electron anomaly: a numerical evaluation of 891 four-loop QED diagrams (Laporta
+    2017).  A result of QED, not of a fit; but it is not recomputed in this repository, so it is declared ''postulated''
+    and its digits are charged.  Typed from the literature without a copy of the paper on this machine.
+
+    '
+- name: qed_anomaly_five_loop
+  value: 6.7
+  status: postulated
+  note: 'coefficient of (alpha/pi)^5 (Aoyama, Kinoshita, Nio 2019: 6.74(16); an independent evaluation differs in the second
+    digit).  Contributes 4.5e-13; typed from the literature, no copy on this machine.
+
+    '
+- name: m_c_msbar_gev
+  value: 1.273
+  status: measured
+  note: charm mass m_c(m_c), PDG 2025 (mass_width_2025.txt); flavour threshold of the alpha_s running
+- name: m_b_msbar_gev
+  value: 4.183
+  status: measured
+  note: bottom mass m_b(m_b), PDG 2025 (mass_width_2025.txt); flavour threshold of the alpha_s running
+- name: open_charm_threshold_gev
+  value: 3.72968
+  status: measured
+  note: twice the D0 mass (PDG 2025, 1.86484 GeV); above it charm counts in R
+- name: open_bottom_threshold_gev
+  value: 10.55882
+  status: measured
+  note: twice the B+ mass (PDG 2025, 5.27941 GeV); above it bottom counts in R
+observables:
+  qcd.alpha_s_running:
+    status: fitted
+    module: modules/particle.py
+    note: the dependence on scale is derived (two-loop QCD); the value at M_Z is fitted
+  collider.r_ratio:
+    status: derived
+    module: modules/particle.py
+    note: 'quark-parton model with colour, tree-level photon and Z exchange, QCD correction to order alpha_s^2; alpha_s(M_Z)
+      comes from the alpha_s eval, nothing is fitted to R
+
+      '
+  particle.mass:
+    status: derived
+    module: modules/particle.py
+    note: 'W only: from alpha, G_F, M_Z with the running of alpha and the top-quark loop (PDG 2024 Eqs. 10.22-10.23); abstains
+      for the Higgs, whose mass the Standard Model does not predict
+
+      '
+  lepton.anomalous_magnetic_moment:
+    approximation:
+      particle/muon-anomaly: 'muon: the hadronic vacuum polarisation is an input taken from lattice QCD (2025 White Paper,
+        PDG 2026 review Table 56.3), and the QED coefficients and the two-loop weak term are quoted (observables.d/muon.yaml);
+        with the dispersive hadronic input of 2020 the same sum fails at about 5 sigma (row sm-hvp-dispersive-2020)'
+    status: derived
+    module: modules/particle.py
+    note: electron only; QED through five loops plus the muon loop; hadronic and weak loops left out
+  decay.leptonic_rate:
+    status: derived
+    module: modules/particle.py
+    note: 'Fermi theory with two-loop QED corrections and the W propagator.  G_F is defined from the muon lifetime by this
+      formula, so the muon rate is a closure check; the tau rates are predictions
+
+      '
+  hadron.multiplet_mass:
+    status: derived
+    module: modules/particle.py
+    note: 'Gell-Mann-Okubo mass formula (first-order flavour-SU(3) breaking), coefficients solved from the known members
+      given in the question; no parameter of the theory enters
+
+      '

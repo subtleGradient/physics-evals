@@ -1,0 +1,22 @@
+# Copied in turn 5 from theories/status-quo/observables.d/history_mechanics.yaml, with the observables this row answers.
+observables:
+  orbit.distance_from_period:
+    status: derived
+    module: modules/history_mechanics.py
+    from:
+    - 'general relativity in the weak-field, slow-motion limit: an inverse-square attraction'
+    - 'circular orbit: (2 pi / T)^2 r = GM / r^2'
+    note: 'distance proportional to the 2/3 power of the period.  The same calculation as Newton''s; the relativistic correction
+      to the ratio of two distances is of order GM/(r c^2), below 1e-7 for every body asked about, and is not computed.
+
+      '
+  gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/history_mechanics.py
+    from:
+    - 'general relativity in the weak-field limit: an inverse-square attraction'
+    - a sphere attracts as a point at its centre
+    note: 'half of (2 pi / T)^2 n^3 R.  The same calculation as Newton''s, with the same omissions as the question (the
+      satellite''s mass, the Sun, the rotation of the body), which the inputs do not allow to be computed.
+
+      '

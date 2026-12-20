@@ -1,15 +1,19 @@
 name: general-relativity
 version: "0.3"
-kind: status-quo-part
+kind: established
+tags: [blessed, domain:gravity, domain:dynamics, domain:lorentz, era:1900-1929]
+scope: [gravity, dynamics, lorentz]
 summary: >
-  General relativity alone: Einstein's field equations and matter coupled to the metric only (the
-  Einstein equivalence principle).  One part of the patchwork that theories/status-quo is.  It is the
-  theory of the gravity, dynamics and lorentz packs, and it contains Newton's law and special relativity
-  as limits, so it also answers the two Newtonian questions of the mechanics pack and two questions of
-  the electromagnetism pack that need only the kinematics of light (aberration, Fizeau's drag).  What the universe and the galaxies contain, and
-  the value of the cosmological constant, are inputs to the equations and not predictions, so the
-  cosmology and galaxy packs are out of scope except for the two questions whose answer does not depend
-  on those inputs.  It has nothing to say about atoms, nuclei, particles, charges or the constitution of matter.
+  General relativity: Einstein's field equations and matter coupled to the metric only (the Einstein
+  equivalence principle).  It is the theory of the gravity, dynamics and lorentz packs, and it contains
+  Newton's law and special relativity as limits, so it also answers the two Newtonian questions of the
+  mechanics pack and two questions of the electromagnetism pack that need only the kinematics of light
+  (aberration, Fizeau's drag).  What the universe and the galaxies contain, and the value of the
+  cosmological constant, are inputs to the equations and not predictions, so the cosmology and galaxy packs
+  are out of scope except for the questions whose answer does not depend on those inputs (the temperature
+  of the background radiation and the time dilation of supernovae at redshift z, the lens-to-dynamical mass
+  ratio, wide binaries).  It has nothing to say about atoms, nuclei, particles, charges or the constitution
+  of matter.  Its code is its own (copied in turn 5 from the retired patchwork theories/status-quo).
 command: [python3, main.py]
 constants: [T_cmb]
 parameters: []
@@ -25,7 +29,7 @@ claims:
   unseen: []
   unseen_note: >
     taken alone, with the visible matter only, the row declines the galaxy and cosmology packs; the dark
-    sector that the status quo adds there is declared by the row lambda-cdm
+    sector that the consensus adds there is declared by the row lambda-cdm
   untested_predictions:
     - "A black hole is described by mass and spin alone (no hair): decided by two or more ringdown tones of one merger measured to a few per cent (next-generation gravitational-wave detectors)"
     - "The displacement left behind by a burst of gravitational waves (memory): decided by stacking many mergers in the present detectors or by one loud event in the next ones"
@@ -35,7 +39,7 @@ observables:
     status: derived
     module: modules/metric_only.py
     from: ["the two metric potentials of slowly moving matter are equal (post-Newtonian gamma = 1)"]
-    note: one, whatever the lens is made of; the same argument and the same answer as theories/status-quo
+    note: one, whatever the lens is made of; the same argument and the same answer as lambda-cdm's galaxy module
   cosmo.cmb_temperature:
     status: derived
     module: modules/metric_only.py
@@ -43,4 +47,4 @@ observables:
     note: T(z) = T_cmb (1 + z) whatever the expansion history and the matter content
 references:
   - "A. Einstein, Die Feldgleichungen der Gravitation, Sitzungsber. Preuss. Akad. Wiss. (1915) 844"
-  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz, and single answers of history_mechanics, history_em, tabletop)"
+  - "the modules were written for theories/status-quo (sessions 1-3) and copied here when it was retired (turn 5)"

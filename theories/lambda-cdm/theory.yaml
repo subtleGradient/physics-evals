@@ -1,14 +1,20 @@
 name: lambda-cdm
 version: "0.2"
-kind: status-quo-part
+kind: established
+tags: [blessed, domain:cosmology, domain:galaxies, era:1975-today]
+scope: [cosmology, galaxies]
+extends: general-relativity
 summary: >
-  Flat Lambda-CDM alone: general relativity with cold dark matter and a cosmological constant, with its
-  fitted numbers declared (Omega_m, H0, n_s, and the halo relations taken from simulations and abundance
-  matching).  One part of the patchwork that theories/status-quo is, with every answer borrowed from it
-  unchanged.  It is the theory of the cosmology and galaxy packs and contains general relativity, so it
-  answers gravity, dynamics and lorentz as well, and what general-relativity answers of the mechanics and
-  electromagnetism packs; it has nothing to say about atoms, nuclei, particles, charges or the constitution
-  of matter.  The status quo's refusal to predict the size of the cosmological constant is carried here too.
+  Flat Lambda-CDM: general relativity with cold dark matter and a cosmological constant, the hot big bang,
+  with its fitted numbers declared (Omega_m, H0, n_s, and the halo relations taken from simulations and
+  abundance matching).  A model of the universe as a whole: it answers the cosmology and galaxy packs,
+  the spectrum of the background radiation (Planck's distribution carried by the expansion) and the
+  helium made in the first minutes (cross/primordial-helium), both computed in its own code, and the push
+  of its cosmological constant on the planets.  It extends general-relativity, from which it borrows the
+  answers that need only the metric (time dilation at redshift z, wide binaries); the isolated systems of
+  the gravity, dynamics, lorentz and mechanics packs are that row's and are declined here.  It has nothing
+  to say about atoms, nuclei, particles, charges or the constitution of matter, and it does not predict
+  the size of the cosmological constant.
 command: [python3, main.py]
 constants: []
 parameters: []
@@ -22,18 +28,18 @@ claims:
   unseen:
     - name: "dark energy: a cosmological constant"
       share_of_energy_budget: 0.705
-      note: 1 - Omega_m for a flat universe, with Omega_m = 0.295 as fitted by this row (observables.d/borrowed.yaml)
+      note: 1 - Omega_m for a flat universe, with Omega_m = 0.295 as fitted by this row (observables.d/_shared.yaml)
     - name: "cold dark matter: a pressureless component that neither emits nor absorbs light"
       share_of_energy_budget: 0.248
       note: >
         Omega_m - Omega_b = 0.295 - 0.0472, with Omega_b = omega_b_h2 / h^2 at this row's H0 = 68.85;
         omega_b_h2 = 0.02237 is the input of cosmology/planck2018-acoustic-scale
-        (data/planck-2018/cmb_summary.yaml), not a parameter of this row.  The same computation as in
-        theories/status-quo; docs/session3/claims_table.py recomputes it
+        (data/planck-2018/cmb_summary.yaml), not a parameter of this row.  docs/session3/claims_table.py
+        recomputes it
   untested_predictions:
     - "The dark energy density is the same at every epoch (w = -1 exactly): decided by baryon acoustic oscillations and supernovae to z = 2 at the per-cent level (the DESI evals of this board are the start of it)"
     - "Dark matter clumps exist with no stars in them, down to masses far below a dwarf galaxy: decided by flux-ratio anomalies of lensed quasars and gaps in stellar streams"
     - "The black-body spectrum of the microwave background is distorted by the damping of small-scale sound waves at a level below present limits: decided by an absolute spectrometer in space"
 references:
   - "Planck Collaboration 2018 results VI, arXiv:1807.06209 (base Lambda-CDM)"
-  - "theories/status-quo (modules borrowed: gravity, dynamics, lorentz, cosmology, galaxies, dark_energy, relativistic_species, and single answers of history_mechanics, history_em, tabletop)"
+  - "the modules were written for theories/status-quo (sessions 1-3) and copied here when it was retired (turn 5); docs/BLESSED.md"

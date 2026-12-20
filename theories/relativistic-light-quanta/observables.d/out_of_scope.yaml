@@ -1,0 +1,613 @@
+# The questions this row declines, each with its reason.  Written in turn 5 when theories/status-quo was retired;
+# kept by hand from then on (an observable of a new eval that is not listed abstains as not implemented).
+observables:
+  atom.collision_maxima_spacing:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  atom.fine_structure_interval:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  atom.ionization_energy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  atom.lande_g:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  atom.level_energy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  atom.rydberg_frequency:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  atom.valence_term_value:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  atomic_beam.magnetic_splitting:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  bell.ch_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  bell.correlation_scan:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  bell.correlations:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  bh.shadow_diameter:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  binary.internal_acceleration_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  binary.orbital_decay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  binary.orbital_decay_from_masses:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  binary.post_keplerian:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  blackbody.radiation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  brownian.avogadro_times_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cathode_rays.mass_to_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  clock.gravitational_redshift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cmb.monopole_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  collapse.spontaneous_radiation_counts:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  collider.muon_pair_asymmetry:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  collider.r_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  collider.three_jet_energy_sharing:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  collider.three_jet_fraction:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  collider.total_cross_section:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  collider.z_asymmetry_parameter:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  constants.alpha:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  constants.alpha_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  constants.proton_electron_mass_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  contact.charge_density:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  contact.charge_sign:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.bao:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.bao_absolute:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.cmb_acoustic_scale:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.cmb_temperature:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.dark_energy_density:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.distance_modulus:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.distance_modulus_absolute:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.hubble_rate:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.primordial_helium:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.primordial_spectrum:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.relativistic_species:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.surface_brightness_dimming:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.surface_brightness_matched_pairs:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  cosmo.time_dilation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  decay.lepton_flavour_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  decay.leptonic_rate:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  decay.michel_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  dielectric.condensed_dispersion_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  dielectric.liquid_index_from_gas:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  em.force_law_exponent:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  em.light_speed_from_units_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  em.propagation_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  fluid.sound_speed:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  freefall.eotvos_parameter:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  freefall.self_gravity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  galaxy.radial_acceleration:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  galaxy.rotation_curve:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  galaxy.tully_fisher:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gas.refractivity:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gas.refractivity_extrapolation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gas.sound_speed:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  ghz.fourth_correlation:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gravity.body_mean_density:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gravity.constant_drift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gravity.preferred_frame:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gravity.surface_fall_from_orbit:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gravity.yukawa_strength:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gw.dispersion_amplitude:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gw.polarization_content:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gw.potential_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gw.speed:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  gyro.precession:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  hadron.glueball_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  hadron.multiplet_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  hadron.trajectory_mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  hall.plateau_resistance_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  lensing.galaxy_acceleration:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  lensing.mass_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  lepton.anomalous_magnetic_moment:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  light.annual_aberration:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  light.deflection:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  light.moving_medium_fringe_shift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  light.shapiro_delay:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  lorentz.doppler_two_laser_resonance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  lorentz.electron_kinetic_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  lorentz.light_speed_anisotropy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  lorentz.photon_time_of_flight:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  magnetism.rotation_field:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  matter.net_charge:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  matterwave.newton_constant:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  muonic_atom.lamb_shift:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  neutrino.oscillation_parameters:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  nn.np_total_cross_section:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  nucleus.alpha_half_life:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  nucleus.binding_energy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  nucleus.charge_radius:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  nucleus.excitation_energy:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  nucleus.mirror_binding_difference:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  nucleus.neutron_skin:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  nucleus.separation_energies:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  nucleus.shell_gaps:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  orbit.anomalous_acceleration:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  orbit.distance_from_period:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  orbit.perihelion_advance:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  particle.mass:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  phase.coexistence_slope:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  photon.delayed_choice_interferometer:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  photon.incoherent_cross_section:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  photon.pulsed_coincidence_ratio:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  proton.decay_signal_events:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  proton.parton_sums:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  qcd.alpha_s_running:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  qcd.colour_factors:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  star.white_dwarf_radius:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  superfluid.vortex_dipole:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  unification.alpha_s:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  viscoelastic.shear_loss_peak:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'
+  xray.k_alpha:
+    status: derived
+    module: modules/out_of_scope.py
+    note: 'out of scope: this row is special relativity and the light quantum alone (energy and momentum conserved); it
+      says where things happen in energy, not how often, and has no atoms, fields or gravity'

@@ -1,17 +1,19 @@
 name: quantum-hydrodynamics
 version: "0.2"
-kind: status-quo-part
+kind: established
+tags: [blessed, era:1930-1974]
+scope: []
 summary: >
-  The quantum theory of a dilute superfluid alone: the Gross-Pitaevskii equation for the condensate and
+  The quantum theory of a dilute superfluid: the Gross-Pitaevskii equation for the condensate and
   Bogoliubov's theory of its small oscillations.  The fluid velocity is (hbar/m) times the gradient of a
   phase, so circulation comes in units of h/m, vortices have a core of the size of the healing length, and
-  sound waves are quanta (phonons).  One part of the patchwork that theories/status-quo is, with its one
-  answer borrowed from it unchanged.  It consumes one measured constant (hbar) and one number quoted from
-  the literature (an interaction factor for vortices in a trapped cloud).  Where the flow passes the speed
-  of sound the same theory gives spontaneous emission of phonon pairs at the temperature
-  hbar kappa / (2 pi k_B) (Hawking's formula with the flow's analogue of surface gravity); no eval asks
-  for that yet, because no paper on this machine prints a measured temperature next to a measured
-  surface gravity, so the theory declares no observable for it.
+  sound waves are quanta (phonons).  It answers one eval of the matter pack and claims no pack.  It
+  consumes one measured constant (hbar) and one number quoted from the literature (an interaction factor
+  for vortices in a trapped cloud).  Where the flow passes the speed of sound the same theory gives
+  spontaneous emission of phonon pairs at the temperature hbar kappa / (2 pi k_B) (Hawking's formula with
+  the flow's analogue of surface gravity); no eval asks for that yet, because no paper on this machine
+  prints a measured temperature next to a measured surface gravity, so the theory declares no observable
+  for it.  Its code is its own (copied in turn 5 from the retired patchwork theories/status-quo).
 command: [python3, main.py]
 constants: []
 parameters: []
@@ -34,4 +36,4 @@ references:
   - "A. L. Fetter and A. A. Svidzinsky, J. Phys.: Condens. Matter 13 (2001) R135"
   - "S. Middelkamp et al., Phys. Rev. A 84 (2011) 011605(R), arXiv:1104.0092"
   - "W. G. Unruh, Phys. Rev. Lett. 46 (1981) 1351 (sonic horizons); S. W. Hawking, Nature 248 (1974) 30"
-  - "theories/status-quo (module borrowed: quantumfluids)"
+  - "the module was written for theories/status-quo (session 2) and copied here when it was retired (turn 5)"
