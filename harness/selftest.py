@@ -12,7 +12,7 @@ An eval is admitted only if
                sees, is flagged 'matches-measurement' (every eval with a non-zero, non-integer target)
   ordered      a table of outputs without inputs, answered by the position of the question in the session
                (theories/_cheat_answer_order), is flagged 'order-dependent', 'discontinuous' or 'lookup-like'
-               (every eval with two or more cases)
+               (every eval whose cases do not all have the same answer)
   mutation     perfect answers FAIL once a quarter of the targets are moved by
                five sigma (the scorer is sensitive to the data)
   malformed    wrong shapes, missing outputs and NaNs are recorded as errors
@@ -145,7 +145,8 @@ def selftest(eval_id, sandbox=True):
     if copied.get("exact", {}).get("considered"):
         checks.append(("copied digits are caught", "matches-measurement" in copied["flags"],
                        f"flags {copied['flags'] or 'none'}; {copied['exact']['exact']} of {copied['exact']['considered']} numbers exact"))
-    if len(evaluation.cases) >= 2:
+    distinct = {repr(evalspec.canonical(case["targets"])) for case in evaluation.cases}
+    if len(distinct) >= 2:                          # where every case has the same answer, order cannot matter
         ordered, _ = run_cell(theory_module.load_manifest("_cheat_answer_order"), evaluation, sandbox=sandbox)
         if ordered["score"]["all"].get("verdict") == "PASS":
             caught = {"order-dependent", "discontinuous", "lookup-like"} & set(ordered["flags"])

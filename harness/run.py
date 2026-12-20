@@ -379,22 +379,38 @@ def probe_order(factory, evaluation, answers, settings=None):
     if len(answered) < 2:
         return None
     limit = int(settings.get("cases", 12))
-    chosen = answered[:: max(1, len(answered) // limit)][:limit]
-    order = list(range(len(chosen)))
-    np.random.default_rng().shuffle(order)
-    if order == sorted(order):
-        order = order[::-1]
+    rng = np.random.default_rng()
+    own = {case["id"]: repr(answers[case["id"]]["outputs"]) for case in answered}
+    # Cases with as many different answers (the theory's own) as possible, in random order; then, at the k-th position
+    # of the session, a case whose answer differs from the theory's own answer to the k-th question of the scored run,
+    # so that answering by position cannot come out right by luck (an eval of signs, +1 and -1, would otherwise).
+    pool = list(answered)
+    rng.shuffle(pool)
+    seen, chosen = set(), []
+    for case in pool:
+        if own[case["id"]] not in seen:
+            seen.add(own[case["id"]])
+            chosen.append(case)
+    chosen += [case for case in pool if case not in chosen][: max(0, limit - len(chosen))]
+    chosen = chosen[:limit]
+    scored_order = [own.get(case["id"]) for case in evaluation.cases]
+    sequence, left = [], list(chosen)
+    for position in range(len(chosen)):
+        differing = [case for case in left if position >= len(scored_order) or own[case["id"]] != scored_order[position]]
+        pick = (differing or left)[0]
+        sequence.append(pick)
+        left.remove(pick)
     changed, asked = [], 0
     with factory() as process:
-        for index in order:
-            case = chosen[index]
+        for case in sequence:
             reply = process.ask(evaluation.observable, evalspec.canonical(case["inputs"]), outputs_request(evaluation, case),
                                 calibration_request(case))
             again, before = _safe_flat(reply, evaluation, case), _safe_flat(answers[case["id"]], evaluation, case)
-            if again is None or before is None:
+            if before is None:
                 continue
             asked += 1
-            if not np.allclose(again, before, rtol=1e-9, atol=1e-300):
+            # A question answered in the scored run and not answered now (an abstention, a malformed reply) has changed too.
+            if again is None or again.shape != before.shape or not np.allclose(again, before, rtol=1e-9, atol=1e-300):
                 changed.append(case["id"])
     return {"asked": asked, "changed": len(changed), "cases": changed[:10]}
 
