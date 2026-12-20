@@ -4,7 +4,7 @@ import math
 import subprocess
 import time
 
-from . import answer_scan, complexity, ledger, evalspec, metadata, paths, theory as theory_module
+from . import answer_scan, complexity, ledger, evalspec, metadata, paths, scope, theory as theory_module
 
 
 def result_path(theory_name, eval_id):
@@ -289,7 +289,24 @@ def build(record=False):
                 reasons.append(f"not told apart from {listed} by this eval (the answers are within three sigma of each other)")
         return reasons
 
+    # The rows that extend a row, transitively: an answer of a row's that a descendant repeats is still the row's own
+    # (general relativity keeps Mercury when lambda-cdm, which extends it, gives the same number).
+    children = {}
+    for name, manifest in manifests.items():
+        for parent in manifest.get("extends") or []:
+            children.setdefault(parent, set()).add(name)
+
+    def descendants(name):
+        found, todo = set(), [name]
+        while todo:
+            for child in children.get(todo.pop(), ()):
+                if child not in found:
+                    found.add(child)
+                    todo.append(child)
+        return found
+
     relations, borrowed_from, compared_with = {}, {}, {}
+    own_in_scope = set()                                            # (row, eval): a firm pass that is the row's own (harness/scope.py)
     for row in summaries:
         versus = {"answers": 0, "identical": 0, "better": 0, "better_unqualified": 0, "same": 0, "worse": 0,
                   "differ_firm_pass": 0, "distinct_firm_pass": 0, "blessed_silent": 0, "own_stated": 0, "imported_answers": 0, "unimported_firm_pass": 0, "own_answer_firm_pass": 0, "unqualified_firm_pass": 0}
@@ -336,7 +353,12 @@ def build(record=False):
             if in_count and taken:
                 versus["imported_answers"] += 1
             if in_count and firm and not taken:
-                versus["own_answer_firm_pass"] += 1          # firm passes on answers that are nobody else's (the badges rank on it)
+                versus["own_answer_firm_pass"] += 1
+            heirs = descendants(row["theory"])
+            kept = [reason for reason in reasons if not (reason.startswith("= ") and reason[2:] in heirs)]
+            lent = any(flag.startswith("borrows:") for flag in cell.get("flags", []))
+            if in_count and firm and not kept and not lent and not qualified(cell):
+                own_in_scope.add((row["theory"], eval_id))          # firm passes on answers that are nobody else's (the badges rank on it)
             # Firm passes the row computes itself: not run from another row's code and not declared a lower-order copy of
             # another row's calculation.  (By declaration and code, so a theory that derives a blessed answer from its own
             # postulates keeps the pass; the description length charges a retyped module like a borrowed one.)
@@ -361,6 +383,23 @@ def build(record=False):
         row["versus_blessed"] = versus
         for pack, entry in row["packs"].items():
             entry["distinct_closeness"] = distinct.get(pack, 0.0) / entry["available"] if entry["available"] > 0 else 0.0
+
+    # Binding scope (harness/scope.py): each row is judged within the packs it claims.
+    planned = scope.planned_by_pack()
+    uncounted = [eval_id for eval_id in eval_ids if eval_id not in counted]
+    scope_states, by_theory = {}, {}
+    for (theory, eval_id), cell in results.items():
+        if eval_id in specs:
+            score = cell["score"]["all"]
+            by_theory.setdefault(theory, {})[eval_id] = (score["verdict"], score.get("marginal"), _reason(cell))
+    for row in summaries:
+        name = row["theory"]
+        mine = by_theory.get(name, {})
+        report = scope.row_scope(row["scope"], mine, counted, uncounted, slots, planned,
+                                 own=lambda eval_id, name=name: (name, eval_id) in own_in_scope)
+        for eval_id, state in report.pop("states").items():
+            scope_states[(name, eval_id)] = state
+        row["in_scope"] = report
 
     def mean_over_packs(row, key):
         values = [max(0.0, row["packs"].get(pack, {}).get(key, 0.0) or 0.0) for pack in pack_names]
@@ -400,6 +439,12 @@ def build(record=False):
              "badges": ledger.badges(summaries),
              "theories": summaries,
              "slots": [{"id": eval_id, "title": specs[eval_id]["title"]} for eval_id in slots],
+             # How finished each pack is: counted evals, evals shown but not counted, slots waiting for data, placeholders.
+             "pack_status": {pack: {"counted": sum(1 for eval_id in counted if eval_id.split("/")[0] == pack),
+                                    "uncounted": sum(1 for eval_id in uncounted if eval_id.split("/")[0] == pack),
+                                    "slots": sum(1 for eval_id in slots if eval_id.split("/")[0] == pack),
+                                    "planned": int(planned.get(pack, 0))}
+                             for pack in sorted({eval_id.split("/")[0] for eval_id in eval_ids + slots} | set(planned))},
              "cells": {f"{theory}::{eval_id}": {"verdict": cell["score"]["all"]["verdict"],
                                                 "marginal": cell["score"]["all"].get("marginal"),
                                                 "closeness": cell["score"]["all"]["closeness"],
@@ -409,6 +454,7 @@ def build(record=False):
                                                 "holdout": cell["score"].get("holdout"),
                                                 "flags": cell.get("flags", []),
                                                 "reason": _reason(cell),
+                                                "scope_state": scope_states.get((theory, eval_id), "out" if eval_id in counted else None),
                                                 "carried": cell.get("carried"),
                                                 "not_its_own": borrowed_from.get((theory, eval_id)),
                                                 "versus_blessed": relations.get((theory, eval_id)),
@@ -472,9 +518,12 @@ def render(board, results, specs):
              "for a row constructed in this repository (`built_here`), if it is identical to the answer of a published theory outside its own lineage.", "",
              "**Firm passes** are strict verdicts that do not change if the eval's errors are taken 10% smaller or larger (marginal ones are listed per pack). "
              "**Within its own ±** counts further evals where a theory fails strictly but is consistent within the uncertainty it states for its own truncated calculation.", "",
-             "| theory | kind | answers | identical to a blessed row | differ: better (unqualified) / same / worse | firm passes among those that differ | blessed rows silent | "
+             "**Within its own scope** judges each theory on the counted evals of the packs it claims (its manifest's `scope:`, and every pack in which it answers a counted eval; "
+             "a pack claimed only by answering is marked \\*): firm passes / FAIL / TODO (abstained, reason starting `todo:`) / owned gaps (abstained) / not run here, out of the evals in scope. "
+             "TODO and gaps count against the theory like fails on the strict side; evals outside its scope are neutral ([docs/SCORING.md](../docs/SCORING.md), 'Scope').", "",
+             "| theory | kind | scope | within its own scope: firm / FAIL / TODO / gap / not run (of) | answers | identical to a blessed row | differ: better (unqualified) / same / worse | firm passes among those that differ | blessed rows silent | "
              "closeness | closeness the row adds | firm passes | within its own ± | " + " | ".join(board["packs"]) + " |",
-             "|---|---|---|---|---|---|---|---|---|---|---|" + "---|" * len(board["packs"])]
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|" + "---|" * len(board["packs"])]
     for row in shown:
         cells = []
         for pack in board["packs"]:
@@ -489,7 +538,11 @@ def render(board, results, specs):
         compare = [str(versus["identical"]), f"{versus['better']} ({versus['better_unqualified']}) / {versus['same']} / {versus['worse']}",
                    f"{versus['differ_firm_pass']} of {differing}", str(versus["blessed_silent"])]
         kind = row["kind"] + (" · blessed" if row.get("blessed") else "")
-        lines.append(f"| `{row['theory']}` | {kind} | {versus['answers']} | " + " | ".join(compare)
+        report = row.get("in_scope") or {"claimed": [], "by_answer": [], "totals": {}}
+        claimed = ", ".join(pack + ("\\*" if pack in report["by_answer"] else "") for pack in report["claimed"]) or "–"
+        t = report["totals"]
+        within = (f"{t['firm']} / {t['fail']} / {t['todo']} / {t['gap']} / {t['unrun']} ({t['evals']})" if t.get("evals") else "–")
+        lines.append(f"| `{row['theory']}` | {kind} | {claimed} | {within} | {versus['answers']} | " + " | ".join(compare)
                      + f" | **{_pct(row['breadth'])}** | {_pct(row['distinct_breadth'])} | {row['counted_PASS']} | {versus['own_stated']} | " + " | ".join(cells) + " |")
     if board.get("slots"):
         lines += ["", "Slots without data (skipped by the harness until their data exist; not on the board): "
