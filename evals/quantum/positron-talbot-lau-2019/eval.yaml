@@ -1,0 +1,85 @@
+id: quantum/positron-talbot-lau-2019
+title: Single positrons in a two-grating Talbot-Lau interferometer, fringe contrast against energy (Como, 2019)
+question: >
+  Positrons from a radioactive source, accelerated to a kinetic energy E, pass one at a time (about 10 ms apart,
+  10 ns in flight) through two gold-coated silicon nitride gratings of periods 1.210 and 1.004 micrometres
+  (nominal open fraction one half, 700 nm thick) separated by 118.1 mm, and are recorded one by one in a nuclear
+  emulsion 573 mm behind the second grating, where fringes of period 5.9 micrometres appear (d1 L2 / L1).  The
+  beam is spatially incoherent at the first grating (transverse coherence a few nanometres).  The geometry was
+  set for the largest contrast at 14 keV.  At 16, 11, 9 and 8 keV, what is the fringe contrast divided by the
+  contrast at 14 keV?
+observable: interference.talbot_lau_relative_contrast
+inputs:
+  particle: '"positron"'
+  kinetic_energies_kev: the energies asked (16, 11, 9, 8)
+  reference_energy_kev: the energy whose contrast is the denominator (14)
+  grating_periods_um: periods of the first and second grating, [d1, d2]
+  open_fractions: nominal open fractions of the two gratings (slit width over period)
+  grating_thickness_nm: thickness of the grating membranes
+  grating_separation_mm: L1, first to second grating
+  detector_distance_mm: L2, second grating to the plane where the contrast is read (where it peaks)
+  illumination: label; spatial coherence and energy spread of the beam
+outputs:
+  relative_contrast:
+    unit: "1"
+    meaning: contrast (max - min)/(max + min) of a sinusoid fitted to the positions of the positrons, divided by the same at the reference energy (array, one per energy asked)
+    prior: {kind: uniform, lo: 0.0, hi: 2.0}
+scoring:
+  kind: gaussian
+  pass: {chi2_per_dof_max: 2.0}
+  note: >
+    The error is ours: 0.15 on each ratio, fixed by the builder after typing the table, before any theory was
+    run, and after computing the ideal answers of a de Broglie wave and of ballistic particles by hand (see
+    counts_note).  The errors propagated from the printed contrast errors are 0.017 to 0.032 (in the case's
+    meta, with their covariance through the shared 14 keV value); they are not used.  With 0.15 the eval tells
+    a contrast that falls with energy (to 0.29 at 8 keV) from one that does not (1 at every energy), and
+    resolves nothing finer; the verdict is a band in chi-squared per degree of freedom.
+holdout_fraction: 0.0
+split_note: four ratios from one table
+counts: false
+counts_note: >
+  Shown, not counted.  With the printed errors the ideal wave answer (thin binary gratings at their nominal open
+  fraction, incoherent illumination) misses at 9 keV (0.71 against 0.544 +- 0.018) and 8 keV (0.52 against 0.293
+  +- 0.017) by 9 and 13 standard deviations, and no single open fraction fits all four energies; the authors say
+  of their own model that it is 'only suitable for a qualitative comparison with the data' (p.5).  The misfit
+  comes from the apparatus (real gratings, partial coherence, positrons crossing the bars at the higher
+  energies), which the paper does not describe in numbers a theory could use.  The allowance was chosen by a
+  builder who knew that it lets the ideal wave answer pass and the ballistic answer fail, so the eval is not
+  counted.  The counted double-slit evals this was meant to be are listed as blocked in evals/PLANNED.yaml.
+probes:
+  jitter: {inputs: [grating_separation_mm, detector_distance_mm], rel: 0.01, cases: 1}
+probes_note: >
+  The wave answer moves with the geometry (through lambda L1 L2 / d2^2 (L1 + L2)); an answer of 1 at every
+  energy does not and is flagged insensitive.  Two questions are asked and not scored: energies outside the
+  measured range (5 to 20 keV; the wave answer has a zero near 6 keV) and the same interferometer with electrons.
+data:
+  - path: data/positron-talbot-lau-2019/sala2019.yaml
+    sha256: be8bb37d15653ca75066c82caaad7072560a315296c27a9a80eb433f62b26335
+    source: typed from the publisher's PDF (CC BY-NC 4.0), pp.1-6 and Table 1; see data/positron-talbot-lau-2019/PROVENANCE.md
+    cite: "S. Sala, A. Ariga, A. Ereditato, R. Ferragut, M. Giammarchi, M. Leone, C. Pistillo and P. Scampoli, Sci. Adv. 5, eaav7610 (2019)"
+theory_laden:
+  - "The contrasts are the authors' reductions: a period and angle found per microscope view by a Rayleigh test,
+    a sinusoid fitted to the positions folded on that period after subtracting the emulsion's noise, and a
+    Gaussian in the position along the tilted emulsion fitted to the contrasts of the views, whose peak is the
+    tabulated C (pp.3-4).  The per-position contrasts are a figure and were not digitised."
+  - "The detector distance is the measured plane of peak contrast (573 +- 1 mm, the same at all energies, p.4);
+    the design value was 576 +- 5 mm.  The open fraction given is the nominal one (p.1); the real one is not
+    printed."
+  - "Ballistic particles through the same gratings give a shadow (moire) pattern of the same period and a
+    contrast that does not depend on the energy (p.5, the authors' 'classical prediction').  Positrons crossing
+    the grating bars, which do so more at higher energy (64% at 16 keV, under 0.1% at 8 keV by the authors'
+    simulation, p.6), are scattered by about 0.6 rad and judged by the authors to add negligible background."
+  - "Who is favoured by this eval existing: theories in which matter has the de Broglie wavelength h/p.  It was
+    added at the owner's request for the double-slit experiment with matter; the builder knew the outcome and
+    that the ideal wave answer passes only with the allowance.  The row whose pass was known in advance is
+    named under selected_for."
+selected_for: [standard-model]
+status_quo_note: >
+  Standard Model (free Dirac positron): de Broglie wavelength h/p, 10.3 pm at 14 keV, Fresnel propagation through
+  two binary gratings with incoherent illumination of the first.  The first-harmonic contrast goes as |B_1(xi)|,
+  xi = lambda L1 L2 / d2^2 (L1 + L2) = 1.00 at 14 keV (a Talbot revival); relative contrasts 0.98, 0.92, 0.71,
+  0.52 at 16, 11, 9, 8 keV against measured 0.93, 0.89, 0.54, 0.29.  Ballistic particles: 1 at every energy.
+year: 2019
+discovered: 1927
+discovered_note: "the wave nature of the electron: Davisson and Germer, and Thomson and Reid, 1927 (cited by the paper as Refs. 3 and 4); single-electron two-slit build-up Merli, Missiroli and Pozzi 1976 (Ref. 10); this is the first such experiment with antimatter (2019)"
+sectors: [quantum]
