@@ -58,12 +58,12 @@ share was typed into the manifest, and the manifest must be corrected.
 
 ## Tallies
 
-- 150 rows declare claims; 2 do not (asymmetric-tensor, asymmetric-tensor-tables).
+- 151 rows declare claims; 2 do not (asymmetric-tensor, asymmetric-tensor-tables).
 - No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
   frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
   here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
   asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.
-- Faster than light: allowed 19, forbidden 68, unspecified 63.
+- Faster than light: allowed 19, forbidden 69, unspecified 63.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newton-emission-refraction, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, large-extra-dimensions-add-1998, eng-pymunk.
 - Entanglement denied by: hydrino-gutcp, superdeterminism, asymmetric-tensor-fork, fluid4d, light-corpuscles, local-hidden-variables, semiclassical-radiation.
@@ -131,6 +131,7 @@ every other block is its row author's.
 | [w0wa-cdm](#w0wa-cdm) † | alternative | forbidden | 3+1 | unspecified | 95.2% | 2 | 1 |
 | [wolfram-model](#wolfram-model) | alternative | forbidden | 3+1 | real | no share stated | 2 | 3 |
 | [asymmetric-tensor-fork](#asymmetric-tensor-fork) | continuum | forbidden | 3+1 | denied | no share stated | 3 | 8 |
+| [aylott](#aylott) | continuum | forbidden | 3+1 | real | no share stated | 2 | 3 |
 | [chaplygin-gas](#chaplygin-gas) † | continuum | forbidden | 3+1 | unspecified | 95.2% | 1 | 1 |
 | [cosmic-fabric](#cosmic-fabric) | continuum | forbidden | 4+1 | unspecified | no share stated | 2 | 3 |
 | [fluid3d-river](#fluid3d-river) † | continuum | forbidden | 3+1 | unspecified | no share stated | 1 | 0 |
@@ -1006,6 +1007,22 @@ Kind: continuum. Built in this repository.
   - Violation of distance duality by the fork's own F6: d_L/((1+z) D_M) = r_opt/r_true, 1.12 at z = 1 (the author's own D_M = r_opt keeps duality and fails BAO). One indecisive test since 15 December: cosmology/tolman-surface-brightness (not counted), where it makes surface brightness fall as (1+z)^4.3 instead of (1+z)^4; the cell passes at 2.5 sigma and the status quo at 2.6, so these data do not tell the two apart. Decided by supernova and BAO distances at one redshift.
   - The vacuum refracts light in proportion to local field energy, n - 1 = u/P_c with P_c = c^7/(4 pi hbar G^2) (from P L155 and L233): about 3e-113 per J/m^3, far below anything measurable and far below the light-by-light scattering of quantum electrodynamics, which has been observed (from memory).
 - Source: The manuscripts at commit 1e07bee, read by the fork's author; every entry is 'our reading' unless it quotes. P = Asymmetric Tensor Preprint.tex, C = Cheat Sheet - Condensed.tex, CLE = CLE Preprint.tex (line numbers).
+
+### aylott
+
+Kind: continuum. Built in this repository.
+
+- Faster than light: **forbidden**. Nothing travels outside the light cone. The medium runs from each measurement back to the preparation (the herald or the source) and forward to the other measurement; its configuration is fixed by all its boundaries at once, the later ones included. No signal can use this: the projected-displacement measure is unchanged by turning the hidden phase half a turn, which flips one end's result, so each end's results are even whatever the other end does (derivations/01).
+- Dimensions: **3 of space, 1 of time**.
+- Entanglement: **real**. An entangled group is one continuous medium, not separate systems with instructions. The correlations come from configurations of that medium weighted by what happens at all of its ends, including ends that are measured after the preparation (retrocausal in the sense of Costa de Beauregard, Price and Wharton).
+- Unseen (no share stated):
+  - the medium joining an entangled group, from its preparation to its measurements (one string or junction per group)
+  - the hidden phase at each end, read by its sign
+- Untested predictions:
+  - Analog margins. If a read-out's analog response (the time the state-selective ionisation takes, a pulse height) grows with its end's projected displacement |cos(phi - 2a)|, the two sites' analog responses in one event are functions of one hidden phase. At Munich's settings (optical angles 22.5 and 67.5 degrees apart) the rank correlation of the two margins is about -1.0 within the events whose results are equal (at 22.5) and -0.26 within the unequal ones, and these swap at 67.5; at equal settings it is +1 (derivations/03). Quantum theory: an analog response depends on the local result and local noise only, so the two sites' responses are uncorrelated beyond a setting-independent common jitter. Decided by an event-ready Bell test that keeps each read-out's raw analog record (the Munich files keep only the bits).
+  - One contrast per run. A string is intact or broken before any analyser acts, so the Psi- and Psi+ samples of one run share one contrast, and in a scan every pair's contrast is the intact fraction times one factor per analyser, V_00 V_11 = V_01 V_10. So far consistent: Munich April 0.795 and 0.783 (0.5 sigma), June 0.767 and 0.732 (1.5 sigma) (derivations/04); Innsbruck's scan passes with the factorized contrasts. Quantum theory allows the two heralded states different fidelities and a scan four unrelated contrasts. Decided by larger samples.
+  - More than two systems need a coupling that no single shared phase provides: a four-leg junction under the challenge's projected-displacement measure has GHZ contrast (2/pi)^2 = 0.41, under selection at the detectors at most a cosine-preserving 0.52 (derivations/02, 04). The quartic coupling of C2 gives 1. Its own test is the GHZ contrast at more legs: C2 says the intact fraction, not the number of legs, sets it.
+- Source: Our own postulates (README.md); built in this repository from the hypothesis in the owner's challenge (2026-12-20).
 
 ### chaplygin-gas
 
