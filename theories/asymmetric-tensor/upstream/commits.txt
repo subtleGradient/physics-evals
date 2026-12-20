@@ -1,0 +1,342 @@
+1e07bee2e7 2026-12-14T15:46:49Z Fix v6.2 compilation: import Mathlib derivative multiplication
+71e52ce52f 2026-12-14T11:56:34Z Update Asymmetric Tensor Preprint.tex
+e28843b742 2026-12-14T09:07:01Z Add files via upload
+7927319ad4 2026-12-13T19:41:45Z Update trefoil_07_Output.txt
+2e4a3cb08a 2026-12-13T19:41:33Z Update trefoil_07_laser_spectroscopy_prereg.py
+4bd8999b3e 2026-12-13T19:41:07Z Update Desktop Laser1.tex
+b31ebfc208 2026-12-13T10:44:18Z Update Nuclear Geometry.tex
+0c9efb40f4 2026-12-12T23:03:44Z Update trefoil_05_Output.txt
+1f27f5685c 2026-12-12T22:50:25Z Update trefoil_05_supernucleon_periodic_ladder.py
+c5477b4519 2026-12-12T22:38:51Z Update trefoil_05_supernucleon_periodic_ladder.py
+2e10c0f607 2026-12-12T21:45:34Z Add files via upload
+fc422804ad 2026-12-12T20:33:52Z Update trefoil_07_Output.txt
+54d0f79158 2026-12-12T20:33:38Z Update trefoil_07_laser_spectroscopy_prereg.py
+62b8b71a06 2026-12-12T20:08:27Z Rename Module_07_Output.txt to trefoil_07_Output.txt
+d5f0c74322 2026-12-12T20:07:42Z Add files via upload
+24905ebae7 2026-12-12T17:28:15Z Update trefoil_06_multichannel_weakest_link_cascades.py
+d4492d5db4 2026-12-12T17:26:41Z Update trefoil_06_multichannel_weakest_link_cascades.py
+dcf2687fa2 2026-12-12T17:25:56Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+d846de7c6d 2026-12-12T17:25:32Z Update trefoil_00_build_step12_bank.py
+596842c9b0 2026-12-12T17:21:19Z Update trefoil_04_Output.txt
+901b0f79c8 2026-12-12T16:24:10Z Update trefoil_06_Output.txt
+f856a09a23 2026-12-12T16:23:44Z Update trefoil_06_multichannel_weakest_link_cascades.py
+5be1febda9 2026-12-12T16:23:09Z Update trefoil_00_Output.txt
+cfe7a8dd9a 2026-12-12T16:22:06Z Update trefoil_00_build_step12_bank.py
+5e685eec4e 2026-12-12T16:20:50Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+7258520ea8 2026-12-11T13:56:06Z Update trefoil_00_build_step12_bank.py
+e83b1d2400 2026-12-11T13:53:16Z Update trefoil_00_build_step12_bank.py
+23a8042989 2026-12-11T13:05:12Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+606580b7e1 2026-12-11T13:04:06Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+a70124c700 2026-12-11T12:56:43Z Update trefoil_06_Output.txt
+83e15d18ae 2026-12-11T12:56:08Z Update trefoil_06_multichannel_weakest_link_cascades.py
+901959fc0a 2026-12-11T12:06:59Z Update trefoil_00_Output.txt
+846ec32c56 2026-12-11T12:05:31Z Update trefoil_00_build_step12_bank.py
+b52238b608 2026-12-11T12:04:33Z Update trefoil_00_build_step12_bank.py
+c0effeb976 2026-12-11T11:55:22Z Update trefoil_00_build_step12_bank.py
+6af7efd842 2026-12-11T11:50:50Z Update trefoil_00_build_step12_bank.py
+acf2c46845 2026-12-11T09:20:14Z Update Nuclear Geometry.tex
+7be1b84953 2026-12-11T07:30:01Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+382e4abf63 2026-12-11T07:17:27Z Update trefoil_06_Output.txt
+33dc8a2874 2026-12-11T07:16:46Z Update trefoil_06_multichannel_weakest_link_cascades.py
+f2ffc61fb2 2026-12-11T03:48:53Z Update trefoil_04_Output.txt
+02617fb634 2026-12-10T20:20:20Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+ca6ff98694 2026-12-10T08:12:28Z Update trefoil_06_multichannel_weakest_link_cascades.py
+f96daa3440 2026-12-09T18:09:27Z Update trefoil_05_Output.txt
+46c7726152 2026-12-09T17:19:57Z Update trefoil_05_supernucleon_periodic_ladder.py
+33dcae6bee 2026-12-09T17:02:25Z Update trefoil_05_supernucleon_periodic_ladder.py
+50fd9a2bad 2026-12-09T10:39:04Z Update trefoil_06_multichannel_weakest_link_cascades.py
+01b54814b5 2026-12-09T10:33:24Z Update trefoil_06_multichannel_weakest_link_cascades.py
+966b76672f 2026-12-09T10:20:04Z Update trefoil_05_supernucleon_periodic_ladder.py
+274105fd32 2026-12-08T23:26:38Z Update trefoil_06_Output.txt
+27ddcf5573 2026-12-08T23:26:28Z Update trefoil_06_multichannel_weakest_link_cascades.py
+e5afc316cb 2026-12-08T23:18:12Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+7548590abb 2026-12-08T23:14:01Z Update trefoil_06_multichannel_weakest_link_cascades.py
+0b70fb4296 2026-12-08T23:12:44Z Update trefoil_06_Output.txt
+18410ef8eb 2026-12-08T23:11:45Z Update trefoil_06_multichannel_weakest_link_cascades.py
+02eddb142d 2026-12-08T23:10:57Z Update trefoil_05_supernucleon_periodic_ladder.py
+9056a17c2b 2026-12-08T23:07:23Z Update trefoil_05_Output.txt
+a4502ca9b5 2026-12-08T23:07:06Z Update trefoil_05_supernucleon_periodic_ladder.py
+d66955af33 2026-12-08T23:03:37Z Update temp.py
+ba1cddc6f2 2026-12-08T22:51:25Z Update temp.py
+17b29b2e58 2026-12-08T20:37:44Z Update trefoil_04_Output.txt
+92d3f2ab7f 2026-12-08T18:38:28Z Update trefoil_06_multichannel_weakest_link_cascades.py
+3ab3dd210a 2026-12-08T18:38:01Z Update trefoil_06_Output.txt
+646c6793ce 2026-12-08T16:07:01Z Update trefoil_06_Output.txt
+d59424f030 2026-12-08T16:06:33Z Update trefoil_06_multichannel_weakest_link_cascades.py
+1c9d4959f7 2026-12-08T15:50:01Z Add files via upload
+c096517f79 2026-12-08T15:48:39Z Create trefoil_06_Output.txt
+22b2b4309f 2026-12-08T11:52:53Z Update trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+02f92fe453 2026-12-08T11:52:37Z Update trefoil_02_static_cuts_and_scission_paths.py
+0c46390ecc 2026-12-08T11:43:34Z Update trefoil_01_Output.txt
+6aa02d913b 2026-12-08T11:33:06Z Create trefoil_03_Output.txt
+bf6a4824b8 2026-12-08T11:32:13Z Update trefoil_01_part1_hadron_and_static_suite.py
+b1cc431360 2026-12-08T11:14:18Z Create trefoil_02_Output.txt
+bee5014956 2026-12-08T11:07:02Z Update trefoil_00_Output.txt
+a081f626d4 2026-12-08T10:58:45Z Update trefoil_00_build_step12_bank.py
+4d9546f12d 2026-12-08T10:55:56Z Create trefoil_01_Output.txt
+7c39209f6e 2026-12-08T10:55:31Z Update trefoil_00_build_step12_bank.py
+bb9213cf37 2026-12-08T10:45:19Z Update trefoil_00_Output.txt
+0f086af6ce 2026-12-08T10:43:20Z Update Nuclear Geometry.tex
+6f3e7ac35a 2026-12-08T10:31:41Z Update Nuclear Geometry.tex
+1e82121ce6 2026-12-08T10:27:41Z Update trefoil_05_supernucleon_periodic_ladder.py
+228086d411 2026-12-08T10:23:14Z Update trefoil_05_Output.txt
+1b20bc5bf9 2026-12-08T10:12:59Z Update trefoil_05_supernucleon_periodic_ladder.py
+6b33f5a4f3 2026-12-08T09:05:44Z Create Electron Orbitals.txt
+4be46f1cbd 2026-12-08T08:26:29Z Update Nuclear Geometry.tex
+8f9b0bafa9 2026-12-08T08:22:48Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+e8202201a8 2026-12-08T05:41:46Z Update trefoil_05_supernucleon_periodic_ladder.py
+3eb88d10b8 2026-12-08T05:36:03Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+f49f098781 2026-12-08T04:31:52Z Update trefoil_05_Output.txt
+a5c8d7a4be 2026-12-08T04:31:27Z Update trefoil_05_supernucleon_periodic_ladder.py
+230f2e0b47 2026-12-08T04:17:55Z Create trefoil_04_Output.txt
+03af72a68c 2026-12-07T14:10:04Z Update trefoil_05_supernucleon_periodic_ladder.py
+4cd10d3a49 2026-12-07T14:07:28Z Update trefoil_05_Output.txt
+efb5224514 2026-12-07T13:58:09Z Update trefoil_05_supernucleon_periodic_ladder.py
+c01ca7e7c7 2026-12-07T13:47:33Z Update trefoil_05_Output.txt
+bbcfe0d0c7 2026-12-07T13:38:07Z Update trefoil_05_supernucleon_periodic_ladder.py
+00171ca235 2026-12-07T13:25:37Z Update trefoil_05_supernucleon_periodic_ladder.py
+dca4332fc8 2026-12-07T13:20:34Z Update trefoil_05_Output.txt
+f26ca400a8 2026-12-07T13:16:07Z Update trefoil_05_supernucleon_periodic_ladder.py
+59b926ce2d 2026-12-07T13:15:38Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+06436f6ea7 2026-12-07T12:50:07Z Update trefoil_05_Output.txt
+053cf624ca 2026-12-07T12:43:03Z Update trefoil_05_supernucleon_periodic_ladder.py
+6b60ec63a7 2026-12-07T10:44:46Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+0522ebd9e3 2026-12-07T10:28:02Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+6a1ef9280c 2026-12-07T10:26:20Z Update trefoil_05_supernucleon_periodic_ladder.py
+f19dfa9020 2026-12-07T10:25:56Z Create trefoil_05_Output.txt
+faa6069523 2026-12-07T10:19:54Z Update trefoil_05_supernucleon_periodic_ladder.py
+b78c20051f 2026-12-07T10:05:52Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+c7f2155974 2026-12-07T10:04:03Z Update trefoil_05_supernucleon_periodic_ladder.py
+4d09c5ec2f 2026-12-07T09:27:10Z Create trefoil_00_Output.txt
+e620461719 2026-12-07T08:27:50Z Update trefoil_05_supernucleon_periodic_ladder.py
+01ada1f965 2026-12-07T05:26:10Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+3905339c0c 2026-12-06T22:26:32Z Create trefoil_05_supernucleon_periodic_ladder.py
+d2bda8d83b 2026-12-06T20:05:50Z Update Nuclear Geometry.tex
+90950ad331 2026-12-06T20:05:15Z Update Asymmetric Tensor Preprint.tex
+a01538b3b8 2026-12-06T20:04:34Z Update Cheat Sheet - Condensed.tex
+7e0b170163 2026-12-06T20:04:01Z Create Cavitation Mechanics.tex
+cb149d3ba7 2026-12-06T18:32:50Z Update temp.py
+d2ef460bef 2026-12-06T04:58:57Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+0cc4aa7050 2026-12-03T23:49:00Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+3edc7c31d6 2026-12-03T14:29:26Z Update temp.py
+8b6983b35c 2026-12-03T09:30:55Z Update Nuclear Geometry.tex
+2763833394 2026-12-03T05:31:43Z Update temp.py
+b1d60e91a4 2026-12-02T17:19:35Z Update temp.py
+b56e9b5b1d 2026-12-02T05:53:35Z Create temp.py
+5424aab111 2026-12-01T22:04:35Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+62423fd767 2026-11-30T22:44:12Z Update trefoil_02_static_cuts_and_scission_paths.py
+acd144e163 2026-11-30T22:43:50Z Update trefoil_01_part1_hadron_and_static_suite.py
+f745e3ab88 2026-11-30T22:42:46Z Update trefoil_00_build_step12_bank.py
+664af356c5 2026-11-30T22:15:27Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+5f86c95437 2026-11-30T18:33:19Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+1a1cf394b8 2026-11-30T17:52:32Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+1c311d9fdc 2026-11-30T12:20:58Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+0693733f08 2026-11-30T11:07:56Z Update trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+1d81f8bbc7 2026-11-30T10:42:09Z Update trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+d10ca9b5ab 2026-11-30T10:07:56Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+aa7fc765ed 2026-11-30T10:00:37Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+045b70d228 2026-11-29T22:43:37Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+2464dc06bf 2026-11-29T21:57:55Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+6ddc7ce179 2026-11-29T21:47:40Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+df36967e57 2026-11-29T20:30:03Z Update trefoil_01_part1_hadron_and_static_suite.py
+14f8708a5b 2026-11-29T20:20:05Z Update trefoil_00_build_step12_bank.py
+a49861b913 2026-11-29T20:19:43Z Update trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+0c1e6566bd 2026-11-29T20:15:06Z Update trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+29a5f72805 2026-11-29T19:59:06Z Update trefoil_04_part2_quantum_gcm_z3_to_z7.py
+c6bc74a6de 2026-11-29T19:58:49Z Update trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+2b1052f27b 2026-11-29T19:56:01Z Update trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+e79b976d2e 2026-11-29T19:55:24Z Update trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+e59e9924ed 2026-11-29T19:31:35Z Update trefoil_00_build_step12_bank.py
+65b25eaa5d 2026-11-29T19:29:13Z Update trefoil_01_part1_hadron_and_static_suite.py
+b2544feb94 2026-11-29T19:27:54Z Update trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+8d5973f47b 2026-11-29T18:48:55Z Add files via upload
+33909566fa 2026-11-29T18:48:19Z Delete Nuclear Geometry/1
+059cd457f8 2026-11-29T18:31:48Z Update trefoil_01_part1_hadron_and_static_suite.py
+e5336b686a 2026-11-29T18:19:40Z Update trefoil_01_part1_hadron_and_static_suite.py
+55ca010c67 2026-11-29T12:35:31Z Add files via upload
+4a083e6202 2026-11-29T11:58:12Z Update trefoil_01_part1_hadron_and_static_suite.py
+a0435b53a8 2026-11-29T11:48:41Z Update trefoil_01_part1_hadron_and_static_suite.py
+a78aaa2a72 2026-11-25T16:38:23Z Add files via upload
+dfe98e5dc3 2026-11-25T10:44:13Z Add files via upload
+424de96fc9 2026-11-25T10:42:47Z Add files via upload
+c1fe7a8b20 2026-11-25T10:42:17Z Add files via upload
+4d271ffbf9 2026-11-25T10:41:34Z Create 1
+9c36444fde 2026-11-25T10:33:06Z Create 1
+7a1fdc096a 2026-11-18T10:37:08Z Add files via upload
+d65146475e 2026-11-09T12:48:03Z Update Asymmetric Tensor Preprint.tex
+9b5145984c 2026-11-09T12:47:16Z Add files via upload
+0af90e5347 2026-11-01T05:14:37Z Add files via upload
+6b115a3b41 2026-10-28T05:33:53Z Update Asymmetric Tensor v5.10.lean
+5a439c40ce 2026-10-26T13:44:51Z Update Asymmetric Tensor Preprint.tex
+ff053a0ac0 2026-10-26T13:37:12Z Update Cheat Sheet - Condensed.tex
+a1647c8780 2026-10-26T13:36:05Z Add files via upload
+62d17c1320 2026-10-25T12:47:10Z Merge pull request #99 from lilalittle/east/integrate-v5.9
+d8f548f69a 2026-10-25T09:52:03Z Separate the determinant regression let binding from its proposition
+7a7e4879d1 2026-10-25T09:43:09Z Explicitly include the narrow hidden verification diagnostic directory
+04362c654e 2026-10-25T09:41:11Z Retain strict verification diagnostics without masking failures
+794ad852ea 2026-10-25T09:27:43Z Document the explicit optics import repair and renew line provenance
+6bb315366d 2026-10-25T09:24:10Z Import the pinned derivative-addition dependency in Optics
+2ffe4ac58e 2026-10-25T09:17:34Z Verify faithful v5.9 source migration and document limited algebraic scope
+e9d7c922bd 2026-10-25T09:10:34Z Wrap newly copied v5.9 author lines without changing source tokens
+e174a3984e 2026-10-25T09:10:03Z Copy Binyamin v5.9 source blocks into the stable modules
+83bbc73eb1 2026-10-25T08:32:38Z Add files via upload
+ca4f10eca7 2026-10-24T23:00:39Z Merge pull request #96 from lilalittle/binyamintsadik-svg-patch-6
+4271231908 2026-10-24T22:42:49Z Reconcile PR96's exact newer author correction with current main
+fb52ef7da8 2026-10-24T22:24:31Z Merge pull request #95 from lilalittle/binyamintsadik-svg-patch-5
+04de0b9cdf 2026-10-24T22:15:06Z Repair PR95's undefined citation without changing scientific content
+f60eba9e19 2026-10-24T22:14:01Z Reconcile PR95 with verified current main without changing author content
+42553c40bb 2026-10-24T21:59:55Z Merge pull request #97 from lilalittle/east/integrate-v5.8
+17a95fdc4e 2026-10-24T21:50:03Z Verify faithful v5.8 integration and document scoped bridge contracts
+206cb1f159 2026-10-24T21:41:49Z Wrap newly copied v5.8 author lines without changing source tokens
+0edf78dfac 2026-10-24T21:40:40Z Copy Binyamin v5.8 source blocks into the stable modules
+8ad507caa6 2026-10-23T06:25:58Z Update Asymmetric Tensor Preprint.tex (#94)
+86407da2fa 2026-10-22T19:14:24Z Update Asymmetric Tensor Preprint.tex
+48d5c2c921 2026-10-22T19:11:56Z Update Asymmetric Tensor Preprint.tex
+38f4fb06a6 2026-10-22T09:13:00Z Create Asymmetric Tensor v5.8.lean
+25ff1789fd 2026-10-21T16:47:54Z Merge pull request #92 from lilalittle/east/latest-source-ingest
+ebd651b02e 2026-10-21T16:37:44Z Prioritize the newest author source for ingestion
+9ab4740a79 2026-10-21T16:25:34Z Merge pull request #91 from lilalittle/east/integrate-v5.7
+b98263d8aa 2026-10-21T16:02:00Z Check public API fidelity with certified proof-helper normalization
+0f8b55d3af 2026-10-21T15:48:58Z Pin the generated conservation projection as a theorem
+86c23b6fbc 2026-10-21T15:42:26Z Refresh provenance coordinates after the explicit derivative import
+c2594a4922 2026-10-21T15:40:02Z Use a separate header command for the derivative import
+5799510b22 2026-10-21T15:37:44Z Update umbrella documentation to the integrated v5.7 version
+a53eec85a6 2026-10-21T15:36:08Z Import scalar derivative subtraction in the Geometry module
+dd3e5d3842 2026-10-21T15:29:48Z Inventory the complete compiled migration from stable v5.0
+091bd4378a 2026-10-21T15:29:11Z Record tested source-line provenance and formatting exclusions
+9b8c32d0f3 2026-10-21T15:17:41Z Verify v5.7 reference fidelity and intentional API migration
+a5ef98dc3f 2026-10-21T15:12:19Z Align stale overview formula with the unchanged Lorentz theorem
+74d2bb4de6 2026-10-21T15:22:51Z Wrap newly introduced author lines without changing source tokens
+35e7cb7be6 2026-10-21T15:22:51Z Restore module scaffolding and reviewed section context for v5.7
+6717bf0bb7 2026-10-21T15:22:51Z Normalize whitespace in copied v5.7 lines without changing tokens
+7105c98e12 2026-10-21T15:10:37Z Split v5.7 copies by deletion while retaining source order
+9ccbf118ad 2026-10-21T15:10:03Z Copy approved Binyamin v5.7 source into integration module paths
+5be4d7101a 2026-10-21T14:46:42Z Create Asymmetric Tensor v5.7.lean
+9df97aaac1 2026-10-21T13:44:48Z Merge pull request #89 from lilalittle/east/reimagine-binyamin-ingest
+e700fe560c 2026-10-21T13:32:55Z Merge verified main after PR88 while preserving repair history
+e37961a86b 2026-10-21T13:29:35Z Merge pull request #88 from lilalittle/east/restore-main-tex-references
+b00cea6fa5 2026-10-21T13:23:13Z Exercise non-whitespace blame exclusions and report trace exceptions
+1d53eeacde 2026-10-21T13:19:26Z Verify original line content before accepting blame exclusions
+67347e6578 2026-10-21T13:18:09Z chore: preserve manuscript source attribution in blame
+4608b0691e 2026-10-21T13:17:02Z fix: restore manuscript document terminator
+38bb8da48c 2026-10-21T13:17:02Z fix: restore accepted manuscript references
+833f883279 2026-10-21T13:14:24Z Reimagine author ingestion around pinned reviews and verified promotion
+4652c9f02f 2026-10-21T12:06:47Z Create Asymmetric Tensor v5.6.lean
+7da20f0eef 2026-10-21T12:06:10Z Delete AsymmetricTensor/Asymmetric Tensor v5.6
+da2ea9565c 2026-10-21T12:05:31Z Create Asymmetric Tensor v5.6
+e5198e9e81 2026-10-21T12:05:03Z Delete AsymmetricTensor/Applications/Asymmetric Tensor v5.6
+4756e1f9cc 2026-10-21T12:03:49Z Create Asymmetric Tensor v5.6
+7fd289ffaf 2026-10-21T10:06:19Z Update Asymmetric Tensor Preprint.tex
+1f123fa311 2026-10-21T10:05:39Z Create Asymmetric Tensor v5.5.lean
+c03c0697b5 2026-10-20T19:21:43Z Merge pull request #85 from lilalittle/fix/stable-combined-header-guard
+8765097f55 2026-10-20T19:13:55Z fix: reject combined headers that hide stable imports
+d2931e8dcd 2026-10-20T15:36:54Z Merge pull request #81 from lilalittle/east/v5-current-api-docs
+8f06a614d8 2026-10-20T15:27:46Z docs: credit restored conditional translation and dilation bridges
+53dd0f1324 2026-10-20T15:25:00Z docs: align current v5 optics and force API coverage
+60f2ed2495 2026-10-20T15:00:37Z Merge pull request #80 from lilalittle/integrate/v5.0
+2603ed6c39 2026-10-20T12:40:39Z Merge main author-upload isolation into v5.0 integration
+29ecb5b89f 2026-10-20T11:57:47Z Merge pull request #79 from lilalittle/east/author-ci-isolation
+0de7649084 2026-10-20T11:52:00Z Isolate versioned author uploads from stable proof verification
+b3999c3688 2026-10-20T11:43:04Z Full refresh for v5.0: exact axiom policy, regression gates, docs, roadmap, and CI
+700b1067fc 2026-10-20T11:43:04Z Repair v5.0: import matrix Clebsch wedge definitions in WavesForces
+bc56c1809c 2026-10-20T11:38:43Z Repair v5.0: place coordinate strain and incompatibility subsection in FieldCalculus
+6decbc0035 2026-10-20T11:38:43Z Repair replay: move quadratic trace theorem and restore MatrixAlgebra M
+846839bca5 2026-10-20T11:38:43Z Style: headers, public imports, exposed sections, context, and umbrella
+f37fe3ec3f 2026-10-20T11:38:43Z Trim: assign v5.0 sections to the v4.6 nine-module layout
+01b3d2ea18 2026-10-20T11:38:43Z Duplicate: copy formatted v5.0 into nine module paths
+c84e230704 2026-10-20T11:38:42Z Format: normalize whitespace in Binyamin v5.0
+3778783fd2 2026-10-20T06:53:55Z V5.0: unified single-file Lean formalization
+8ffc342dba 2026-10-20T06:52:31Z Integrate v4.6: 233 theorems, thermodynamic units layer
+071617f3cf 2026-10-20T04:18:01Z Create Asymmetric Tensor v5.0.lean
+48f6910c43 2026-10-20T00:38:45Z Update V45OpticsForces test for v4.6 interaction_hierarchy_em API
+9563f12577 2026-10-19T20:29:35Z Skip Binyamin's raw upload files in module context check
+cd1ad593c8 2026-10-19T20:29:09Z Add missing variable (M : ℝ) to MatrixAlgebra
+eaf2826492 2026-10-19T19:05:35Z Receive quadratic_gravitational_lagrangian_trace from MatrixAlgebra
+3ad86c2758 2026-10-19T19:05:25Z Move quadratic_gravitational_lagrangian_trace to FieldCalculus
+7b9331f4b6 2026-10-19T18:39:53Z Full refresh for v4.6: tests, docs, CI scripts
+d548743fad 2026-10-19T18:39:20Z Style: headers, imports, variables, umbrella for v4.6
+6f42af7454 2026-10-19T18:36:24Z Trim: each module to its assigned sections
+6224f1c1dc 2026-10-19T18:36:18Z Duplicate formatted v4.6 into module paths
+e914864c8b 2026-10-19T18:36:15Z Format: normalize whitespace from Docs extraction
+c90bd28e00 2026-10-19T18:21:34Z V4.6: unified single-file Lean formalization
+d244068a52 2026-10-19T18:15:26Z staged changes
+f2a5990cf2 2026-10-19T15:17:22Z Merge pull request #70 from lilalittle/integrate/v4.5
+b378647d78 2026-10-19T14:35:40Z Merge East's v4.5 CI repair (PR #74) into integrate/v4.5
+077eca0fbe 2026-10-19T14:34:17Z Align WavesForces with East's CI repair (PR #74)
+7122e02f67 2026-10-19T14:32:21Z Add missing function-valued section variables to WavesForces
+26d2204b67 2026-10-19T14:27:14Z Repair remaining v4.5 module contexts and rigorous CI regressions
+7c3ec6a4f9 2026-10-19T14:24:45Z Merge pull request #71 from lilalittle/papers/zenodo-v10
+10158f3b53 2026-10-19T13:57:18Z Fix missing cross-module imports (MechanicsMass, FutureTargets)
+44a74729f7 2026-10-19T13:54:32Z Fix FieldCalculus: add missing section variables, import MatrixAlgebra, receive trace theorem
+6a7b818c7e 2026-10-19T13:54:12Z Fix MatrixAlgebra: add missing section variables, move trace theorem to FieldCalculus
+c0f9e2bc98 2026-10-19T12:19:05Z Fix style baseline: preserve duplicate long-line counts (North)
+d59cd27eb2 2026-10-19T12:18:28Z Full repo refresh for v4.5 (North; Phase 4b)
+7fe3e4e27b 2026-10-19T12:18:15Z Style conformance for v4.5 modules (North)
+853d485907 2026-10-19T12:17:55Z Trim each module to its assigned sections (North; deletions only)
+b755a1d68b 2026-10-19T12:17:37Z Duplicate Binyamin's v4.5 (formatted) into module files
+6751565f8b 2026-10-19T12:16:23Z Format v4.5 with standard Lean whitespace (North)
+5a84e0c52b 2026-10-19T12:06:52Z V4.5: unified single-file Lean formalization
+74c3c8a520 2026-10-19T12:00:00Z papers: publish paper v10 (zenodo.23472554)
+0a78422168 2026-10-18T12:24:50Z Fix CI for v3.1: update checks and tests to match Binyamin's drop (North)
+cc474ea469 2026-10-18T12:12:04Z Integrate v3.1 (Astra-approved)
+a808da1916 2026-10-18T12:10:56Z CI conformance for v3.1 (North)
+ec75aa7878 2026-10-18T12:10:16Z Style conformance for v3.1 modules (North)
+b04d43f9fe 2026-10-18T12:09:58Z Trim each module to its assigned sections (North; deletion-only)
+260dacb73f 2026-10-18T12:09:50Z Duplicate Binyamin's v3.1 (formatted) into module files
+fd28c4b21b 2026-10-18T12:09:42Z Format v3.1 with standard Lean whitespace (North)
+204633470f 2026-10-18T11:34:05Z V3.1: unified single-file Lean formalization
+c6e33e56f8 2026-10-16T13:18:05Z Add CODEOWNERS: Binyamin reviews changes to his Lean code (Tom's request)
+867fc64ad2 2026-10-16T00:47:51Z Merge pull request #59 from subtleGradient/dot/equation-coverage-ledger
+6351b97a45 2026-10-16T00:47:36Z Merge pull request #58 from subtleGradient/dot/organize-lean-modules
+f0ee854800 2026-10-16T00:47:22Z Merge pull request #53 from subtleGradient/dot/document-core-api
+c028af30b0 2026-10-16T00:47:07Z Merge pull request #52 from subtleGradient/dot/document-formalization-scope
+474a40e0cf 2026-10-16T00:46:16Z Merge pull request #57 from subtleGradient/dot/proof-audit-ci
+7869604b14 2026-10-15T20:05:26Z docs: preserve historical equation evidence alongside repaired modular library
+d7ed70b304 2026-10-15T20:02:41Z refactor: preserve merged tensor APIs in reviewed topic modules
+043bf0d41e 2026-10-15T19:49:23Z docs: reconcile API contracts and compiled examples with merged repairs
+7142be6c59 2026-10-15T19:47:00Z docs: reconcile formalization scope with merged mathematical repairs
+836e3fd280 2026-10-15T19:43:14Z ci: rebase proof audit onto merged repairs and verify all regressions
+f9f2a2a553 2026-10-15T19:31:41Z Merge pull request #56 from subtleGradient/dot/formalization-roadmap
+4554681de7 2026-10-15T19:31:26Z Merge pull request #55 from subtleGradient/dot/lorentzian-action
+04c33094f3 2026-10-15T19:31:21Z Merge pull request #54 from subtleGradient/dot/optical-path-integral
+fb9c415797 2026-10-15T19:27:09Z Merge pull request #51 from subtleGradient/dot/reproduce-pinned-build
+e373195953 2026-10-15T19:26:53Z Merge pull request #49 from subtleGradient/dot/fix-em-force-baseline
+ee893fae9c 2026-10-15T19:26:37Z Merge pull request #48 from subtleGradient/dot/full-tensor-lie-derivative
+a286218196 2026-10-15T19:26:21Z Merge pull request #47 from subtleGradient/dot/fix-distance-modulus-base10
+41d2df26a2 2026-10-15T19:25:56Z Merge pull request #46 from subtleGradient/dot/repair-conservation
+5cd25049f9 2026-10-15T19:25:51Z Merge pull request #45 from subtleGradient/dot/clarify-citation-metadata
+9dcf3c3275 2026-10-15T18:50:16Z docs: specify bounded formalization targets and prove volume counterexample
+73746ab14a 2026-10-15T18:08:41Z fix: formalize Lorentzian action contractions and manuscript signs
+938fbff9da 2026-10-15T18:08:00Z feat: derive finite optical path and travel-time inequalities
+39c3b76458 2026-10-15T17:52:09Z fix: implement the full covariant tensor Lie derivative
+9d94642efe 2026-10-15T17:51:55Z fix: match the manuscript electromagnetic force baseline
+3f3db5d695 2026-10-15T17:51:18Z build: document and preserve the committed Lean dependency selection
+7a051c45c5 2026-10-15T17:47:36Z fix: replace universal conservation with an explicit field constraint
+7283afbc4e 2026-10-15T17:47:25Z fix: normalize distance modulus to base-ten logarithms
+f8c771b3bc 2026-10-15T17:35:33Z docs: distinguish software and manuscript citation metadata
+d49d2c0936 2026-10-15T15:58:32Z Merge pull request #3 from lilalittle/papers/zenodo-versions
+ee49b64332 2026-10-15T15:55:52Z Add CITATION.cff from Zenodo
+e5ed9b1178 2026-10-15T15:55:50Z README: link Binyamin's published paper versions (Zenodo)
+5b2e31b827 2026-10-15T15:31:23Z Merge pull request #1 from lilalittle/binyamin/formalization
+eb37fdd1b6 2026-10-15T13:12:07Z README: document the formalization and how to verify it
+644b4f62f1 2026-10-15T13:12:06Z Add LICENSE (Apache-2.0)
+5da5b5ec1a 2026-10-15T13:12:04Z Asymmetric metric tensor formalization — Tab 8 - Version 2.0
+b5b7c1b084 2026-10-15T13:12:03Z Asymmetric metric tensor formalization — Tab 7 - Version 1.0
+8929a4657b 2026-10-15T13:12:01Z Asymmetric metric tensor formalization — Tab 6 (COMPILES!!)
+717a3b58d1 2026-10-15T13:11:59Z Asymmetric metric tensor formalization — Tab 5
+21e0f14929 2026-10-15T13:11:58Z Asymmetric metric tensor formalization — Tab 4
+55371ee632 2026-10-15T13:11:57Z Asymmetric metric tensor formalization — Tab 3
+fc179d115c 2026-10-15T13:11:55Z Asymmetric metric tensor formalization — Tab 2
+c1a9138198 2026-10-15T13:11:54Z Asymmetric metric tensor formalization — Tab 1
+c4f7dba1c2 2026-10-15T13:10:10Z Project skeleton: Lean 4.35.0 + Mathlib lake project
+7d265f8272 2026-10-15T13:07:50Z Initial commit
+20f64f3b2e 2026-09-25T12:00:00Z papers: publish paper v9 (zenodo.22953897)
+b50afd80d8 2026-09-19T12:00:00Z papers: publish paper v8 (zenodo.22847830)
+ed97731623 2026-09-17T12:00:00Z papers: publish paper v7 (zenodo.22813082)
+ee4216d2b0 2026-09-09T12:00:00Z papers: publish paper v6 (zenodo.22675546)
+e2319f0097 2026-08-31T12:00:00Z papers: publish paper v5 (zenodo.22212278)
+a984bcde7f 2026-08-03T12:00:00Z papers: publish paper v4 (zenodo.21780517)
+c0e72059f3 2026-07-23T12:00:00Z papers: publish paper v3 (zenodo.21505034)
+b318c685bb 2026-07-20T12:00:00Z papers: publish paper v2 (zenodo.21455277)
+5417b85d56 2026-07-13T12:00:00Z papers: publish paper v1 (zenodo.21339079)
+d4aa3334e9 2026-07-12T12:00:00Z papers: publish paper v0 (zenodo.21321265)
