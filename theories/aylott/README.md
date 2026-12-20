@@ -1,8 +1,8 @@
-# aylott-2026-12-20: entanglement as one continuous elastic medium
+# aylott: entanglement as one continuous elastic medium
 
-**Naming.** This row is `aylott-YYYY-MM-DD`: the date is the day the theory last changed. Any change to the
-theory (postulates, couplings, apparatus rules, code that changes an answer) gets a new row under the new date;
-the dated row stays as it was. Until 2026-12-20 this directory was `theories/continuum`.
+**Naming and versions.** The row is `theories/aylott`, one directory for good. A change to the theory
+bumps `version:` in `theory.yaml` (0.1 on 2026-12-20) and is described in git history; earlier versions are
+reached by their commits. Until 2026-12-20 this directory was `theories/continuum`.
 
 Built in this repository on 2026-12-20 from the owner's challenge ("Can continuum mechanics explain quantum
 entanglement?") and its hypothesis: a rotating field sampled by projected displacement. Branch
@@ -149,7 +149,7 @@ it stays open.
 
 ## 5. Experimental results and residuals
 
-Run with `./pe run -t aylott-2026-12-20 -e 'quantum/bell-*' -e 'quantum/ghz-*' --no-board`:
+Run with `./pe run -t aylott -e 'quantum/bell-*' -e 'quantum/ghz-*' --no-board`:
 
 | eval | verdict | χ²/dof | residuals z, as the harness reports them | quantum-theory |
 |---|---|---|---|---|
