@@ -1,8 +1,8 @@
 # P6 for a bound system inside a galaxy's field (README, "P6 inside a galaxy's field"; the reading was committed
 # before this file and before any run).  g_N in P6 is the total Newtonian field of visible matter, so P6 is the
 # source term of Milgrom's quasi-linear MOND and carries its external-field effect.  No parameter is added:
-# a0 is computed from Omega_m and H0 as everywhere (modules/medium.py) and nu is the response law of P6.
-borrows: {mond: [modules/external_field.py]}
+# a0 is computed from Omega_m and H0 as everywhere (modules/medium.py) and nu is the response law of P6.  The
+# wide-binary cells, which borrowed mond's flux integral until 0.6, are TODOs (todo.yaml).
 observables:
   orbit.external_field_quadrupole:
     status: postulated
@@ -13,15 +13,3 @@ observables:
       expansion and one integration by parts (chain in the module; checked a second way in
       derivations/13_galactic_field.py).  The result is Milgrom's integral for quasi-linear MOND with this row's
       a0; it is about nine times Cassini's bound.  A FAIL of P6, counted.
-  binary.internal_acceleration_ratio:
-    status: postulated
-    module: modules/galactic_field.py
-    from: [P6, "the reading of g_N in P6 as the total Newtonian field of visible matter (README)", "Gauss's theorem for the dark mass inside a sphere about the pair"]
-    borrows: mond
-    same_physics_as: mond
-    note: >
-      The flux integral is the row mond's (its boost() and root-finder, borrowed and called with this row's nu
-      and its a0 from Lambda): MOND's answer in its quasi-linear form, not a calculation of this row's own.
-      The function nu is the same as mond's; the number differs from mond's only through a0 (8.94e-11 from
-      Lambda against mond's fitted 1.1e-10).  The two evals are two disputed reductions of one survey and are
-      not counted.

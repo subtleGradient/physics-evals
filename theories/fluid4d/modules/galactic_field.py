@@ -48,18 +48,15 @@ G M_d(<r) / r^2, with M_d the dark mass of (1) inside the sphere.  By Gauss's th
 
     <g_r> / g_Ni = (1/2) Integral_-1^1 d(xi) nu(|g_N|/a0) (g_Ni + g_Ne xi) / g_Ni ,   g_Ni = G M / r^2.       (6)
 
-(6) is the integral the row 'mond' already has in modules/external_field.py (its boost(); Banik et al. 2024,
-arXiv:2311.03436, Eq. 15).  It is not typed again: that function and its root-finder for (2b) are BORROWED and
-called with this row's nu and this row's a0.  The cell is MOND's integral with a0 from Lambda.
+(6) is not evaluated here yet: until 0.6 the row 'mond''s integral (modules/external_field.py) was borrowed for it.
+The borrow is removed and the cell is a TODO (todo.yaml).
 """
 import math
 
 import numpy as np
-from pe_theory import borrow, observable
+from pe_theory import observable
 
 import medium
-
-mond_field = borrow("mond", "modules/external_field.py", exclude=["binary.internal_acceleration_ratio"])
 
 COSINE, COSINE_WEIGHT = np.polynomial.legendre.leggauss(128)
 NODE, NODE_WEIGHT = np.polynomial.legendre.leggauss(16)
@@ -110,10 +107,3 @@ def external_field_quadrupole(inputs, ctx):
     g_newton_external = galaxy_newtonian_field(inputs["external_field_m_s2"], a0)
     return {"quadrupole_q2_s2": quadrupole(inputs["gm_m3_s2"], g_newton_external, a0)}
 
-
-@observable("binary.internal_acceleration_ratio")
-def internal_acceleration_ratio(inputs, ctx):
-    a0 = medium.critical_acceleration(ctx)
-    external = mond_field.newtonian_equivalent(inputs["external_field_m_s2"] / a0, medium.response)
-    internal = np.atleast_1d(np.asarray(inputs["internal_newtonian_acceleration_m_s2"], dtype=float)) / a0
-    return {"log10_acceleration_ratio": [float(np.log10(mond_field.boost(value, external, medium.response))) for value in internal]}

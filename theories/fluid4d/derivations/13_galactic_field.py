@@ -15,10 +15,8 @@ the first), the Sun's GM from the harness, this row's a0 from its two fitted cos
     review/q2_external_field_check.out (lines 'fluid4d'), not typed.
 (d) Arithmetic check on a printed table: with the a0 of Hees et al.'s Table 2, row nu-hat_1 (this row's
     function), -q = -2 Q2 sqrt(GM) / (3 a0^1.5) against the two printed values (read from the data file).
-(e) The pair of stars: the borrowed flux integral with this row's nu against its two limits,
-    nu(g_Ni/a0) for an isolated pair and nu_e (1 + K_e/3), K_e = d ln nu / d ln y at the Galaxy's Newtonian
-    field, for a pair far inside the Galaxy's field; and the saturated value for the two fields the wide-binary
-    evals pass (read from their data files).
+(e) (removed at 0.6) The pair of stars checked the flux integral borrowed from the row mond; the borrow is
+    removed and the wide-binary cells are TODOs, so the check went with it (see git history).
 
     python3 theories/fluid4d/derivations/13_galactic_field.py > theories/fluid4d/derivations/13_output.txt
 """
@@ -103,18 +101,3 @@ for label, key in (("min", "external_field_min_m_s2"), ("max", "external_field_m
     q2 = field.quadrupole(GM_SUN, g_ne, a0_paper)
     print(f"    g_e {label}: -q here {2 * q2 * math.sqrt(GM_SUN) / (3 * a0_paper ** 1.5):.4f}, printed {table[label]['minus_q']};"
           f"  Q2 here {q2:.3e}, printed {table[label]['q2_s2']:.2e}")
-
-print("(e)  a pair of stars: the borrowed flux integral with this row's nu and a0")
-nu = medium.response
-for name in ("chae2023", "banik2024"):
-    data = yaml.safe_load((ROOT / "data" / "wide-binaries" / f"{name}.yaml").read_text())
-    if "external_field_in_a0" in data:
-        g_e = float(data["external_field_in_a0"]) * float(data["a0_m_s2_of_the_paper"])
-    else:
-        g_e = next(float(value) for key, value in data.items() if key.startswith("external_field") and key.endswith("m_s2"))
-    y_e = field.mond_field.newtonian_equivalent(g_e / a0, nu)
-    slope = (math.log(nu(y_e * 1.0001)) - math.log(nu(y_e / 1.0001))) / (2 * math.log(1.0001))
-    limit = float(nu(y_e)) * (1 + slope / 3)
-    print(f"    {name}: g_e = {g_e:.3e} = {g_e / a0:.3f} a0, g_Ne = {y_e:.4f} a0; ratio at g_Ni = 1e-4 a0: "
-          f"{field.mond_field.boost(1e-4, y_e, nu):.5f}; limit nu_e (1 + K_e/3) = {limit:.5f}; "
-          f"at g_Ni = 1e4 a0: {field.mond_field.boost(1e4, y_e, nu):.6f} (isolated law: {float(nu(1e4)):.6f})")
