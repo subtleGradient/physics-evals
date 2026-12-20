@@ -1,47 +1,43 @@
 name: relativistic-light-quanta
 version: "0.1"
-kind: status-quo-part
+kind: historical
+tags: [superseded, era:1900-1929]
+scope: []
 summary: >
-  Special relativity and the light quantum alone, as one part of the patchwork that theories/status-quo
-  is: a quantum of light has energy h nu and momentum h nu / c; a particle of mass m has rest energy
-  m c^2 and energy^2 = (pc)^2 + (mc^2)^2; energy and momentum are conserved in every collision; an
-  electron and a positron of equal mass can be created from, and annihilate into, radiation.  No field
-  theory, no cross sections, no atoms: it says where things happen in energy, not how often.  Every
-  answer is borrowed unchanged from the status quo's modules.  It answers the kinematic evals of the
-  radiation and electromagnetism packs and is out of scope everywhere else.
+  Special relativity and the light quantum alone: a quantum of light has energy h nu and momentum h nu / c;
+  a particle of mass m has rest energy m c^2 and energy^2 = (pc)^2 + (mc^2)^2; energy and momentum are
+  conserved in every collision; an electron and a positron of equal mass can be created from, and
+  annihilate into, radiation.  No field theory, no cross sections, no atoms: it says where things happen in
+  energy, not how often.  Superseded by quantum electrodynamics (row standard-model).  It answers the
+  kinematic evals of the radiation and electromagnetism packs and is out of scope everywhere else.  Its code
+  is its own (copied in turn 5 from the retired patchwork theories/status-quo).
 command: [python3, main.py]
 constants: [m_e, c, e, h]
 parameters: []
-borrows:
-  status-quo: [modules/gamma_rays.py, modules/tabletop.py]
 observables:
   photon.compton_edge:
     status: derived
-    module: modules/borrowed.py
-    borrows: status-quo
+    module: modules/gamma_rays.py
     from: ["light quantum: energy E, momentum E/c", "relativistic energy and momentum of the electron", "conservation of both"]
-    note: borrowed unchanged from theories/status-quo (modules/gamma_rays.py)
+    note: the energy of the Compton edge
   photon.pair_peaks:
     status: postulated
-    module: modules/borrowed.py
-    borrows: status-quo
+    module: modules/gamma_rays.py
     from: ["rest energy m c^2", "postulated here: electron-positron pairs of equal mass are created from and annihilate into radiation (Dirac 1931; Anderson 1932)",
            "conservation of energy and momentum"]
     note: >
-      borrowed unchanged from theories/status-quo (modules/gamma_rays.py).  That pairs exist is not a
+      That pairs exist is not a
       consequence of relativity and light quanta; it is adopted, hence 'postulated'.
   scattering.scattered_wavelength:
     status: derived
-    module: modules/borrowed.py
-    borrows: status-quo
+    module: modules/tabletop.py
     from: ["as for the Compton edge, at a given angle"]
-    note: borrowed unchanged from theories/status-quo (modules/tabletop.py)
+    note: the Compton shift, at each angle
   photoelectric.stopping_potential_difference:
     status: derived
-    module: modules/borrowed.py
-    borrows: status-quo
+    module: modules/tabletop.py
     from: ["one quantum h nu is absorbed by one electron (Einstein 1905)", "energy conservation"]
-    note: borrowed unchanged from theories/status-quo (modules/tabletop.py)
+    note: Einstein's photoelectric equation between two lines
 claims:
   source: our reading of Einstein (1905, 1917) and Compton (1923), from memory
   ftl: forbidden
@@ -54,4 +50,4 @@ claims:
 references:
   - "A. Einstein, Ann. Phys. 17, 132 (1905) (light quanta); Ann. Phys. 17, 891 (1905) and 18, 639 (1905) (relativity, rest energy); Phys. Z. 18, 121 (1917) (momentum of the quantum); all from memory"
   - "A. H. Compton, Phys. Rev. 21, 483 (1923)"
-  - "theories/status-quo (modules borrowed: gamma_rays, tabletop)"
+  - "the modules were written for theories/status-quo and copied here when it was retired (turn 5)"

@@ -1,0 +1,16 @@
+# Copied in turn 5 from theories/status-quo/observables.d/external_field_quadrupole.yaml, with the observables this row answers.
+constants:
+- pc
+observables:
+  orbit.external_field_quadrupole:
+    status: derived
+    module: modules/external_field_quadrupole.py
+    from:
+    - 'Newtonian limit of general relativity: the uniform part of an external field cancels inside a freely falling system;
+      the tide remains'
+    - a flat Galactic rotation curve at the Sun (an observed property, assumed)
+    note: 'Q2 = (3/2) g_e / R_0 from the in-plane tide, about 1e-30 s^-2; the term 2 pi G rho of the local density is not
+      computed (no such input) and is covered by a stated uncertainty of 100%.  Three to four orders below the measurement
+      error.
+
+      '

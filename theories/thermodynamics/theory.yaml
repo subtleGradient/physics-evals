@@ -1,17 +1,19 @@
 name: thermodynamics
 version: "0.2"
-kind: status-quo-part
+kind: established
+tags: [blessed, domain:matter, era:1800-1899]
+scope: [matter]
 summary: >
-  Thermodynamics and statistical mechanics alone: the first and second laws for matter in bulk,
-  conservation of mass and momentum for a fluid, and Boltzmann's weights over the states of the
-  constituents.  One part of the patchwork that theories/status-quo is, with every answer borrowed from it
-  unchanged.  It relates measured properties of matter to each other (the slope of a vapour-pressure curve
-  to the latent heat, the speed of sound to the heat capacities), and from equipartition it gives the speed
-  of sound in air and the Brownian motion of a suspended drop.  For the radiation of a black body it takes
-  two things from outside and says so: the count of the modes of the field (Maxwell's equations) and the
-  quantum h nu of each mode (Planck's hypothesis; the status quo's module); the statistics are its own, and
-  with classical statistics alone the answer diverges (row rayleigh-jeans).  It has nothing to say about
-  gravity, spacetime, or the laws of atoms, nuclei, particles and fields.
+  Thermodynamics and statistical mechanics: the first and second laws for matter in bulk, conservation of
+  mass and momentum for a fluid, and Boltzmann's weights over the states of the constituents.  It relates
+  measured properties of matter to each other (the slope of a vapour-pressure curve to the latent heat, the
+  speed of sound to the heat capacities), and from equipartition it gives the speed of sound in air and the
+  Brownian motion of a suspended drop.  For the radiation of a black body it takes two things from outside
+  and says so: the count of the modes of the field (Maxwell's equations) and the quantum h nu of each mode
+  (Planck's hypothesis); the statistics are its own, and with classical statistics alone the answer
+  diverges (row rayleigh-jeans).  It has nothing to say about gravity, spacetime, or the laws of atoms,
+  nuclei, particles and fields.  Its code is its own (copied in turn 5 from the retired patchwork
+  theories/status-quo).
 command: [python3, main.py]
 constants: []
 parameters: []
@@ -29,4 +31,4 @@ claims:
 references:
   - "E. Clapeyron, Memoire sur la puissance motrice de la chaleur, J. Ec. Polytech. 14 (1834) 153; R. Clausius, Ann. Phys. 155 (1850) 368"
   - "P. S. Laplace, Sur la vitesse du son dans l'air et dans l'eau, Ann. Chim. Phys. 3 (1816) 238"
-  - "theories/status-quo (modules borrowed: matter, history_thermal, history_radiation, and the sound speed of history_mechanics)"
+  - "the modules were written for theories/status-quo (sessions 1-3) and copied here when it was retired (turn 5)"

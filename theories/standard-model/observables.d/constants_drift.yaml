@@ -1,0 +1,9 @@
+# Copied in turn 5 from theories/status-quo/observables.d/constants_drift.yaml, with the observables this row answers.
+observables:
+  constants.alpha_drift:
+    status: postulated
+    module: modules/constants_drift.py
+    from:
+    - 'local position invariance (Einstein equivalence principle): the couplings of the Standard Model Lagrangian are the
+      same at all times'
+    note: Zero by postulate.  No calculation stands behind it.

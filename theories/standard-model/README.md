@@ -1,5 +1,12 @@
 # standard-model
 
+> **Turn 5.** `theories/status-quo` is retired. This row no longer borrows from it: the modules it answered with are
+> copied into its own `modules/` and `observables.d/` (trimmed to the answers this row gives where a module served
+> several rows), its fit scripts into `derivations/`, and the row is charged for them. `observables.d/out_of_scope.yaml`
+> is now kept by hand. What follows, written when the row was a generated part of the status quo, is kept as history;
+> the current scope and tags are in `theory.yaml` and [docs/BLESSED.md](../../docs/BLESSED.md).
+
+
 The Standard Model of particle physics by itself, as one part of the patchwork that
 [status-quo](../status-quo/) is.
 
@@ -16,7 +23,7 @@ Everything. This row has no code of its own: `derivations/sync_from_status_quo.p
 takes 21 modules of theories/status-quo with 4 helper files that travel with them, 48 observables in all,
 and declares each one `borrows: status-quo`, so every cell of this row is drawn as identical to the status
 quo's. The list is generated into `observables.d/borrowed.yaml`, and the table of every module and the parts
-that take it is [docs/PARTS.md](../../docs/PARTS.md). The modules, by pack:
+that take it is [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md). The modules, by pack:
 
 - atomic: `atomic.py` (with `atomic_bethe.py` and `atomic_twoelectron.py`: bound-state QED for one electron, a
   Hylleraas variational calculation with relativistic and radiative corrections for two), `atomic_alkali.py`
@@ -48,7 +55,7 @@ the status quo, counted once there and once in each part that contains it.
 ## Out of scope, by pack
 
 This table covers the packs of the first two sessions. For the packs added since (quantum, electromagnetism,
-mechanics, radiation, matter, cross) the reasons are in [docs/PARTS.md](../../docs/PARTS.md), generated from the
+mechanics, radiation, matter, cross) the reasons are in [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md), generated from the
 same table as `observables.d/out_of_scope.yaml`.
 
 | pack | | reason |
@@ -76,7 +83,7 @@ six-parameter fit.
 
 ## Added in session 3
 
-The status quo gained many additive modules; those that are quantum field theory in flat spacetime, or a limit of it, are borrowed here: the sodium atom in the Hartree-Fock approximation, the weak decays and the Z pole, jets and colour factors, the muon's anomaly with its quoted hadronic input, three glueball masses quoted from lattice QCD (a lookup), the kinematics and the cross section of Compton scattering, pair creation, the table-top classics that need the photon or the electron's spin, the classical-electrodynamics answers (the limit of QED), and the Bell tests (a quantum field theory is a quantum theory; the row quantum-theory is the framework alone). The row therefore now covers the electromagnetism, quantum and radiation packs as well. Declined with reasons: alpha decay and Regge trajectories (row strong-phenomenology), the black body, Brownian motion and sound (statistical mechanics as well: row thermodynamics), and everything that needs gravity. The table of modules and reasons for every part is [docs/PARTS.md](../../docs/PARTS.md).
+The status quo gained many additive modules; those that are quantum field theory in flat spacetime, or a limit of it, are borrowed here: the sodium atom in the Hartree-Fock approximation, the weak decays and the Z pole, jets and colour factors, the muon's anomaly with its quoted hadronic input, three glueball masses quoted from lattice QCD (a lookup), the kinematics and the cross section of Compton scattering, pair creation, the table-top classics that need the photon or the electron's spin, the classical-electrodynamics answers (the limit of QED), and the Bell tests (a quantum field theory is a quantum theory; the row quantum-theory is the framework alone). The row therefore now covers the electromagnetism, quantum and radiation packs as well. Declined with reasons: alpha decay and Regge trajectories (row strong-phenomenology), the black body, Brownian motion and sound (statistical mechanics as well: row thermodynamics), and everything that needs gravity. The table of modules and reasons for every part is [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md).
 
 This changes what the row's count means. Before tonight it had 8 firm passes; most of the cells below are passes, and all are the status quo's code. They show where the status quo's answers come from, not new evidence.
 

@@ -1,0 +1,35 @@
+# Copied in turn 5 from theories/status-quo/observables.d/glueballs.yaml, with the observables this row answers.
+parameters:
+- name: glueball_lattice_scalar_mev
+  value: 1653
+  status: postulated
+  note: lightest 0++ glueball, lattice QCD, 1653 +- 26 MeV; PDG 2026 review 'Quark Model', Sec. 15.4.2, p. 12 ('the most
+    recent prediction [39]'); a calculation by others carried as a number (data/pdg-2026-typed/glueball_candidates.yaml)
+- name: glueball_lattice_scalar_error_mev
+  value: 26
+  status: postulated
+  note: its quoted uncertainty
+- name: glueball_lattice_tensor_mev
+  value: 2376
+  status: postulated
+  note: lightest 2++ glueball, 2376 +- 32 MeV; same sentence
+- name: glueball_lattice_tensor_error_mev
+  value: 32
+  status: postulated
+  note: its quoted uncertainty
+- name: glueball_lattice_pseudoscalar_mev
+  value: 2561
+  status: postulated
+  note: lightest 0-+ glueball, 2561 +- 40 MeV; same sentence
+- name: glueball_lattice_pseudoscalar_error_mev
+  value: 40
+  status: postulated
+  note: its quoted uncertainty
+observables:
+  hadron.glueball_mass:
+    status: lookup
+    module: modules/glueballs.py
+    note: 'three pure-gauge lattice QCD masses quoted from the PDG 2026 review (Sec. 15.4.2, p. 12); not computed here.
+      The quoted errors are the lattice calculation''s; mixing with quark-antiquark mesons is not included.
+
+      '

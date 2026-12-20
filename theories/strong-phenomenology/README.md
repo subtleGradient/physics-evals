@@ -1,5 +1,12 @@
 # strong-phenomenology
 
+> **Turn 5.** `theories/status-quo` is retired. This row no longer borrows from it: the modules it answered with are
+> copied into its own `modules/` and `observables.d/` (trimmed to the answers this row gives where a module served
+> several rows), its fit scripts into `derivations/`, and the row is charged for them. `observables.d/out_of_scope.yaml`
+> is now kept by hand. What follows, written when the row was a generated part of the status quo, is kept as history;
+> the current scope and tags are in `theory.yaml` and [docs/BLESSED.md](../../docs/BLESSED.md).
+
+
 The fitted models that [status-quo](../status-quo/) uses where the strong interaction cannot be
 computed from QCD in practice, taken out as a row of their own.
 
@@ -27,7 +34,7 @@ that file; the knob count is an overestimate by that amount.
 ## Out of scope, by pack
 
 This table covers the packs of the first two sessions. For the packs added since (quantum, electromagnetism,
-mechanics, radiation, matter, cross) the reasons are in [docs/PARTS.md](../../docs/PARTS.md), generated from the
+mechanics, radiation, matter, cross) the reasons are in [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md), generated from the
 same table as `observables.d/out_of_scope.yaml`.
 
 | pack | | reason |
@@ -43,7 +50,7 @@ measured to a few keV. The closeness is what a fit with about twenty coefficient
 
 ## Added in session 3
 
-Three more modules of the status quo are fits or rules of thumb about hadrons and nuclei and are borrowed here: straight Regge trajectories (`modules/regge.py`, postulated, not derived from QCD), alpha-decay half-lives by barrier penetration with one fitted radius (`modules/alpha_decay.py`), and the neutron skin, which the status quo declines (`modules/neutron_skin.py`). The table of modules and reasons for every part is [docs/PARTS.md](../../docs/PARTS.md).
+Three more modules of the status quo are fits or rules of thumb about hadrons and nuclei and are borrowed here: straight Regge trajectories (`modules/regge.py`, postulated, not derived from QCD), alpha-decay half-lives by barrier penetration with one fitted radius (`modules/alpha_decay.py`), and the neutron skin, which the status quo declines (`modules/neutron_skin.py`). The table of modules and reasons for every part is [docs/BLESSED.md](../../docs/BLESSED.md) (formerly docs/PARTS.md).
 
 | eval | strict verdict (2026-12-15, about 20:05 PST, no probes) |
 |---|---|

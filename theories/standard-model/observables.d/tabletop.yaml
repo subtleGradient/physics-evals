@@ -1,0 +1,73 @@
+# Copied in turn 5 from theories/status-quo/observables.d/tabletop.yaml, with the observables this row answers.
+constants:
+- h
+- e
+- c
+- m_e
+observables:
+  magnetism.rotation_field:
+    status: postulated
+    module: modules/tabletop.py
+    from:
+    - 'Larmor''s theorem: rotation at W is equivalent to a field W/gamma (derived in the module)'
+    - g = 2 for the electron's spin (Dirac 1928; adopted)
+    - the magnetism of iron is spin magnetism, its orbital moment being quenched by the crystal field (Van Vleck; adopted,
+      not derived here)
+    note: '2 pi n m/e, against the rotation: 3.57e-7 gauss per revolution per second.  Stated uncertainty 5 percent for
+      the unquenched orbital share of the moment, which is not computed (its size is recalled from memory). Declines for
+      materials other than iron and steel.
+
+      '
+  photoelectric.stopping_potential_difference:
+    status: derived
+    module: modules/tabletop.py
+    from:
+    - light of frequency nu is absorbed in quanta of energy h nu, one per electron (Einstein 1905)
+    - energy conservation
+    note: (h/e) times the difference of the two frequencies; air wavelengths taken as vacuum wavelengths
+  light.moving_medium_fringe_shift:
+    status: derived
+    module: modules/tabletop.py
+    from:
+    - 'special relativity: Lorentz transformation of velocity and of frequency'
+    - phase velocity c/n in the rest frame of the medium
+    note: drag coefficient 1 - 1/n^2 - (lambda/n) dn/dlambda at first order in the speed of the medium; chain in the module
+  scattering.scattered_wavelength:
+    status: derived
+    module: modules/tabletop.py
+    from:
+    - a light quantum has energy hc/lambda and momentum h/lambda
+    - relativistic energy and momentum of the electron
+    - conservation of both in a two-body collision
+    note: lambda + (h/mc)(1 - cos theta), for a free electron at rest; chain in the module
+  atomic_beam.magnetic_splitting:
+    status: postulated
+    module: modules/tabletop.py
+    from:
+    - 'quantization of the projection of angular momentum: 2J + 1 orientations (derived from the commutation relations;
+      textbook)'
+    - Lande factor with g = 2 for the electron's spin (Dirac; adopted)
+    - the ground term of the atom, 2S1/2 for silver (spectroscopy; adopted, recalled from memory, not computed)
+    note: two beams and one Bohr magneton for silver; the radiative correction to g (a part in a thousand) is left out
+  cathode_rays.mass_to_charge:
+    status: postulated
+    module: modules/tabletop.py
+    from:
+    - cathode rays are electrons (J. J. Thomson 1897; the identification is adopted, the mass and the charge are measured
+      constants)
+    note: m_e/e, the same in every gas; the relativistic mass increase at these speeds (under one percent) is neglected
+  contact.charge_density:
+    status: derived
+    module: modules/tabletop.py
+    note: 'abstains; the status quo has no calculation from the name of a commercial insulator to its contact charge
+
+      '
+  contact.charge_sign:
+    status: postulated
+    module: modules/tabletop.py
+    from:
+    - equality of the electrochemical potential of electrons in two bodies in equilibrium
+    - 'assumed: a momentary contact with an insulator reaches that equilibrium, and a literature work function describes
+      the surface (the reading of Zou et al. 2020)'
+    note: electrons flow to the larger work function; a range of work functions is answered with the mean sign over the
+      range
