@@ -30,8 +30,8 @@ susy-mssm susy-mssm-tree teves tired-light tribimaximal-mixing verlinde-emergent
 NO_BLOCK_BY_DESIGN = ["asymmetric-tensor", "asymmetric-tensor-isotropic", "asymmetric-tensor-tables"]
 
 # Rows whose typed shares follow from declared parameters; the script recomputes them and says so in the file.
-FLAT_LCDM = ["lambda-cdm", "string-theory", "loop-quantum-gravity", "lqg-linear-dispersion", "asymptotic-safety",
-             "superfluid-dark-matter", "w0wa-cdm",          # dark energy = 1 - Omega_m, dark matter = Omega_m - Omega_b
+FLAT_LCDM = ["lambda-cdm",           # turn 5: string-theory, loop-quantum-gravity, lqg-linear-dispersion and
+             "superfluid-dark-matter", "w0wa-cdm",  # asymptotic-safety no longer fit a background, so they type no share          # dark energy = 1 - Omega_m, dark matter = Omega_m - Omega_b
              "swampland-quintessence", "strained-spacetime"]  # the same two shares: their dark-energy term is a field or an
 #                                                               elastic energy, and the matter they fit is mostly not baryons
 ONE_DARK_COMPONENT = ["chaplygin-gas", "eds", "rh-ct"]       # everything but the baryons: 1 - Omega_b
