@@ -9,7 +9,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from harness import constants, metadata, paths, scoring  # noqa: E402
+from harness import constants, metadata, paths, scoring, theory  # noqa: E402
 from harness.theory import TheoryProcess  # noqa: E402
 
 UNIFORM = {"kind": "uniform", "lo": -10.0, "hi": 10.0}
@@ -189,8 +189,8 @@ for line in sys.stdin:
 
 class Sandbox(unittest.TestCase):
     def test_a_theory_reads_its_runtime_files_and_nothing_else(self):
-        if paths.landrun_binary() is None:
-            self.skipTest("landrun not available")
+        if theory.sandbox_backend() is None:
+            self.skipTest("no sandbox on this machine")
         import tempfile
         with tempfile.TemporaryDirectory(dir=paths.ROOT) as directory:
             base = Path(directory)

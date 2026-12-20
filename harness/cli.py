@@ -149,8 +149,10 @@ def command_dev_data(arguments):
 
 
 def command_doctor(arguments):
-    landrun = paths.landrun_binary()
-    print(f"sandbox (landrun): {landrun or 'NOT FOUND -- theories would run unsandboxed; see docs/SANDBOX.md'}")
+    from . import theory as theory_module
+    backend = theory_module.sandbox_backend()
+    where = {"landlock": f"Landlock via {paths.landrun_binary()}", "seatbelt": f"Seatbelt via {theory_module.SANDBOX_EXEC}"}
+    print(f"sandbox:           {where.get(backend, 'NOT FOUND -- theories would run unsandboxed (every cell flagged)')}")
     print(f"uploads root:      {paths.uploads_root()} ({'present' if paths.uploads_root().exists() else 'absent'})")
     for eval_id in evalspec.discover():
         try:

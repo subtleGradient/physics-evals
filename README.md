@@ -256,9 +256,10 @@ that would let the board say more are in [docs/DATA_WISHLIST.md](docs/DATA_WISHL
 ## Requirements
 
 Python 3.12 with numpy, scipy and PyYAML; some evals also need mpmath, pandas, astropy (with
-pyerfa) or h5py to build their cases. For the sandbox, a Linux kernel with
-Landlock and the `landrun` binary at `tools/landrun` (or `PE_LANDRUN`); without it
-theories run unsandboxed and every result carries the flag `unsandboxed`. Large datasets are referenced
+pyerfa) or h5py to build their cases. For the sandbox: on Linux, a kernel with
+Landlock and the `landrun` binary at `tools/landrun` (or `PE_LANDRUN`); on macOS nothing to install, the harness
+uses the system's `sandbox-exec` (Seatbelt) with a profile it writes per run. Without either,
+theories run unsandboxed and every result carries the flag `unsandboxed` (`./pe doctor` says which backend is in use). Large datasets are referenced
 under `PE_UPLOADS` (default `~/Uploads`); evals whose data are absent are skipped.
 
 The engineering rows need a second virtual environment, `.venv-eng`, at the root of the repository (about 4 GB, not
