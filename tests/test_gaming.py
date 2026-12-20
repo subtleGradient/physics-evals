@@ -249,19 +249,6 @@ class Twins(unittest.TestCase):
         self.assertFalse(scoreboard.told_apart(cell([0.7, -0.8, 2.0, 0.4], 5.17), published), "one number moved by 0.8 of its error: still within three sigma")
         self.assertTrue(scoreboard.told_apart(cell([2.5, -3.0, 3.2, 0.1], 25.5), published), "three numbers moved by two errors each")
 
-    def test_13_only_the_status_quo_may_declare_itself_the_reference(self):
-        import tempfile
-        saved = paths.THEORIES
-        with tempfile.TemporaryDirectory() as directory:
-            paths.THEORIES = Path(directory)
-            try:
-                (Path(directory) / "aaa").mkdir()
-                (Path(directory) / "aaa" / "theory.yaml").write_text(yaml.safe_dump({"name": "aaa", "version": "0", "summary": "x", "command": ["true"], "kind": "status-quo"}))
-                with self.assertRaises(theory.TheoryError):
-                    theory.load_manifest("aaa")
-            finally:
-                paths.THEORIES = saved
-
 
 class Insensitive(unittest.TestCase):
     def test_11_a_constant_with_a_vanishing_dependence_on_an_input_is_still_insensitive(self):

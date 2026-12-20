@@ -37,18 +37,169 @@ def discover(include_fixtures=True, valid_only=True):
     names = [name for name in names if include_fixtures or not name.startswith("_")]
     if not valid_only:
         return names
-    good = []
+    good, manifests = [], []
     for name in names:
         try:
-            load_manifest(name)
+            manifests.append(load_manifest(name))
             good.append(name)
         except Exception as error:
             import sys
             print(f"warning: skipping theory {name}: {error}", file=sys.stderr)
+    _warn_bolt_ons(manifests)
     return good
 
 
-REFERENCE = "status-quo"
+# ---------------------------------------------------------------------------------------------------------------
+# tags, scope, extends (docs/TAGS.md, docs/DECOMPOSITION.md)
+#
+# There is no single reference row.  The rows tagged 'blessed' (today's consensus, each within its own domain) are
+# the reference set: an answer identical to any of theirs is not another row's own, and an eval some blessed row
+# passes firmly is not one a row can add.  harness/scoreboard.py reads every row against that set.
+
+REFERENCE = "status-quo"          # retired with the next commit: the scoreboard still reads it
+
+STANDING_TAGS = ("blessed", "superseded", "research", "fringe", "engineering", "fixture")
+BLESSED = "blessed"
+# Kinds retired by turn 5.  A manifest that still declares one loads, with a warning, as kind 'established'; a row of
+# the old kind 'status-quo-part' with no tags yet is read as tagged 'blessed', so that the board keeps its reference set
+# while the rows are being retagged.  The old combined row ('status-quo') is never blessed by default.
+RETIRED_KINDS = {"status-quo": "established", "status-quo-part": "established"}
+_DEFAULT_VOCABULARY = ({"blessed", "superseded", "research", "fringe", "built-here", "engineering", "fixture"},
+                       ("domain:", "era:", "extends:"))
+_VOCABULARY = None
+_WARNED = set()
+
+
+def warn(name, message):
+    """A load-time warning about a row ('*': about several): printed once per process, never fatal."""
+    import sys
+    if (name, message) in _WARNED:
+        return
+    _WARNED.add((name, message))
+    print(f"warning: {'theories' if name == '*' else 'theory ' + name}: {message}", file=sys.stderr)
+
+
+def tag_vocabulary():
+    """(plain tags, tag prefixes) as docs/TAGS.md lists them: every backquoted tag in the first column of its table, a
+    tag written `prefix:<...>` giving a prefix.  The built-in list stands in when the file is missing."""
+    global _VOCABULARY
+    if _VOCABULARY is None:
+        import re
+        plain, prefixes = set(), set()
+        path = paths.ROOT / "docs" / "TAGS.md"
+        try:
+            for line in path.read_text(encoding="utf-8").splitlines():
+                match = re.match(r"\|\s*`([^`]+)`\s*\|", line)
+                if not match:
+                    continue
+                tag = match.group(1)
+                if "<" in tag:
+                    prefixes.add(tag.split("<", 1)[0])
+                else:
+                    plain.add(tag)
+        except OSError:
+            pass
+        _VOCABULARY = (plain, tuple(sorted(prefixes))) if plain else _DEFAULT_VOCABULARY
+    return _VOCABULARY
+
+
+def _names(value, name, key):
+    """A row name or a list of them (extends:), or a list of strings (tags:, scope:), as a list."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, list) or not all(isinstance(item, str) and item.strip() for item in value):
+        raise TheoryError(f"{name}: '{key}' must be a string or a list of strings")
+    return [item.strip() for item in value]
+
+
+def _read_tags(manifest, name):
+    """Validate tags:, scope: and extends:, retire the old kinds, and write the derived 'extends:<row>' tags."""
+    kind = manifest.get("kind")
+    declared = "tags" in manifest
+    tags = _names(manifest.get("tags"), name, "tags")
+    if kind in RETIRED_KINDS:
+        if kind == "status-quo-part" and not declared:
+            tags = [BLESSED]
+        manifest["kind"] = RETIRED_KINDS[kind]
+        manifest["retired_kind"] = kind
+    plain, prefixes = tag_vocabulary()
+    for tag in tags:
+        if tag not in plain and not any(tag.startswith(prefix) and len(tag) > len(prefix) for prefix in prefixes):
+            raise TheoryError(f"{name}: unknown tag {tag!r} (the vocabulary is in docs/TAGS.md)")
+        if tag.startswith("extends:"):
+            raise TheoryError(f"{name}: the tag {tag!r} is written by the harness; declare 'extends: <row>' instead")
+    standing = [tag for tag in tags if tag in STANDING_TAGS]
+    if declared and len(standing) != 1:
+        raise TheoryError(f"{name}: tags must hold exactly one standing tag of {', '.join(STANDING_TAGS)}; it has "
+                          + (", ".join(standing) if standing else "none"))
+    manifest["untagged"] = not declared
+    if len(set(tags)) != len(tags):
+        raise TheoryError(f"{name}: a tag is listed twice")
+    extends = _names(manifest.get("extends"), name, "extends")
+    for other in extends:
+        if other == name:
+            raise TheoryError(f"{name}: a row cannot extend itself")
+        if not (paths.THEORIES / other / "theory.yaml").exists():
+            raise TheoryError(f"{name}: extends unknown theory {other}")
+    manifest["extends"] = extends
+    manifest["scope"] = _names(manifest.get("scope"), name, "scope")
+    manifest["tags"] = tags + [f"extends:{other}" for other in extends]
+    manifest["standing"] = standing[0] if standing else None
+    manifest["blessed"] = BLESSED in tags
+    if "built-here" in tags:
+        manifest["built_here"] = True
+
+
+def is_fixture(manifest):
+    """A harness control, not a theory: its name starts with '_', or its kind or tag says so."""
+    return str(manifest.get("name", "")).startswith("_") or manifest.get("kind") == "fixture" or "fixture" in (manifest.get("tags") or [])
+
+
+def bolt_ons(manifest):
+    """The rows this row borrows code from without extending them: what docs/DECOMPOSITION.md calls a bolt-on.  A row
+    may borrow only from a row it declares in 'extends:'.  Fixtures are exempt (a control borrows to test the harness:
+    _cheat_borrow_oracle)."""
+    if is_fixture(manifest):
+        return []
+    return [other for other in manifest.get("borrows", []) if other not in manifest.get("extends", [])]
+
+
+def _warn_bolt_ons(manifests):
+    """Load-time warnings, one line each, never fatal (the rows are being fixed while this runs): every row that borrows
+    from a row it does not extend, every row that still declares a retired kind, the rows that declare no tags yet.
+    Returns {row: [lenders it does not extend]}."""
+    offenders = {manifest["name"]: bolt_ons(manifest) for manifest in manifests}
+    offenders = {name: found for name, found in offenders.items() if found}
+    if offenders:
+        listed = "; ".join(f"{name} <- {', '.join(lenders)}" for name, lenders in sorted(offenders.items()))
+        warn("*", f"{len(offenders)} rows borrow from rows they do not extend (docs/DECOMPOSITION.md, no bolt-ons): {listed}")
+    retired = sorted(f"{manifest['name']} ({manifest['retired_kind']})" for manifest in manifests if manifest.get("retired_kind"))
+    if retired:
+        warn("*", f"{len(retired)} rows declare a retired kind, read as 'established' (an untagged 'status-quo-part' as tagged "
+                  f"'blessed'): {', '.join(retired)}")
+    untagged = sorted(manifest["name"] for manifest in manifests if manifest.get("untagged"))
+    if untagged:
+        shown = ", ".join(untagged[:12]) + (f" and {len(untagged) - 12} more" if len(untagged) > 12 else "")
+        warn("*", f"{len(untagged)} rows declare no tags (docs/TAGS.md; they load, but every row is to have exactly one standing tag): {shown}")
+    return offenders
+
+
+def blessed_names(names=None):
+    """The rows tagged 'blessed': the reference set every row is read against."""
+    found = []
+    for name in (theory_names() if names is None else names):
+        try:
+            if load_manifest(name).get("blessed"):
+                found.append(name)
+        except Exception:
+            continue
+    return sorted(found)
+
+
+def theory_names():
+    return sorted(path.parent.name for path in paths.THEORIES.glob("*/theory.yaml") if not path.parent.name.startswith("_tmp_"))
 
 
 def _merge_borrows(manifest, declared):
@@ -115,8 +266,7 @@ def load_manifest(name):
             raise TheoryError(f"{name}/theory.yaml lacks '{key}'")
     if manifest["name"] != name:
         raise TheoryError(f"{name}/theory.yaml declares name {manifest['name']!r}")
-    if manifest.get("kind") == "status-quo" and name != REFERENCE:
-        raise TheoryError(f"{name}: only the row '{REFERENCE}' may declare kind status-quo (it is the reference every other row is read against)")
+    _read_tags(manifest, name)
     seen = set()
     for parameter in manifest["parameters"]:
         if "name" not in parameter or "status" not in parameter:

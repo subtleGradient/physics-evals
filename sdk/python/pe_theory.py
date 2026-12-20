@@ -16,9 +16,10 @@ ctx.parameters   the parameter values declared in theory.yaml
 ctx.outputs      {name: {"unit", "n"}} for the requested outputs
 ctx.calibration  None, or {"inputs", "targets", "sigma"} data the theory may fit
 
-To reuse another theory's module (declared under 'borrows' in the manifest):
+To reuse a module of the row this theory extends (declared under 'extends'
+and 'borrows' in the manifest; a row borrows only from a row it extends):
     from pe_theory import borrow
-    borrow("status-quo", "modules/gravity.py")
+    borrow("einstein-aether", "modules/dynamics.py")
 
 Return {output: number | list | numpy array}.  To state the theory's own
 uncertainty or the number of parameters it fitted to the calibration data,
@@ -65,11 +66,12 @@ def observable(name):
 def borrow(theory, relative, only=None, exclude=()):
     """Reuse another theory's module: register its observables in this theory.
 
-        borrow("status-quo", "modules/gravity.py", exclude=["gyro.precession"])
+        borrow("einstein-aether", "modules/dynamics.py", exclude=["gyro.precession"])
 
     The other theory must be listed under 'borrows' in this theory's manifest
     (that is what lets the sandbox read it, and what puts the "borrows" flag
-    on the scoreboard).  The borrowed code runs with this theory's constants
+    on the scoreboard), and under 'extends': a row borrows only from a row it
+    is a version or a direct extension of (docs/DECOMPOSITION.md).  The borrowed code runs with this theory's constants
     and parameters.  Returns the module, so that its functions can be wrapped.
     """
     global _CAPTURE
