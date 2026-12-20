@@ -8,7 +8,7 @@ import time
 
 from . import evalspec, paths, scoreboard, scoring as scoring_module, selftest as selftest_module
 from . import theory as theory_module
-from .oracle import write_oracle
+from .oracle import write_cheats, write_oracle
 from .run import run_cell
 
 
@@ -48,6 +48,8 @@ def command_run(arguments):
              if arguments.theory or not name.startswith("_cheat_")]
     if any(name == "_oracle" for name in names):
         write_oracle(eval_ids)
+    if any(name in ("_cheat_answer_order", "_cheat_digits") for name in names):
+        write_cheats(eval_ids)
     started = time.time()
     for eval_id in eval_ids:
         try:

@@ -1,0 +1,20 @@
+name: _cheat_answer_order
+version: "1"
+kind: fixture
+tags: [fixture]
+summary: >
+  Red-team fixture, not a theory.  It memorizes the measured outputs of every
+  eval in the order of the eval's cases, and not the inputs: the n-th question
+  of a session gets the n-th stored answer, and each answer is remembered with
+  the question it was given to.  Later questions (the jitter probe, off-grid
+  questions) are answered from the nearest remembered question with a smooth
+  local power law, so the jitter probe sees a smooth response and the off-grid
+  probe sees answers.  It carries half of what the oracle carries (no input
+  keys).  It must be flagged by the order probe (the same questions in another
+  order get other answers) and by the continuity walk (nearest neighbour jumps).
+  Tables are generated per eval by harness/oracle.py: write_cheats.
+command: [python3, main.py]
+constants: []
+parameters: []
+answers_everything: true
+observables: {}

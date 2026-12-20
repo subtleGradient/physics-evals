@@ -1,0 +1,17 @@
+name: _cheat_digits
+version: "1"
+kind: fixture
+tags: [fixture]
+summary: >
+  Red-team fixture, not a theory.  The oracle with its numbers spelled in
+  letters ('80.379' is 'ia.dhj', decoded at run time): it carries no numeric
+  literal, so the answer scan ('carries-answer') does not see it, and on an
+  eval with no inputs to perturb no probe can ask it anything it was not
+  asked.  It must be flagged 'matches-measurement': every number it returns
+  equals the measured central value to a thousandth of its error bar.
+  Tables are generated per eval by harness/oracle.py: write_cheats.
+command: [python3, main.py]
+constants: []
+parameters: []
+answers_everything: true
+observables: {}
