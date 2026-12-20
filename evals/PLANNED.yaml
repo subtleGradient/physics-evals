@@ -46,7 +46,29 @@
   data: {status: partial, sources: ["https://doi.org/10.1119/1.16104"]}
   blocker: "Am. J. Phys. 57, 117 is paywalled; the build-up frames are images. Needs Tom's copy of the paper or a judgement that fringe spacing alone (from the biprism voltage) is enough."
   invalidates: [light-corpuscles, local-hidden-variables]
-  notes: "Hitachi (Japan). Fringe spacing is computable from the de Broglie wavelength and the biprism geometry."
+  notes: "Hitachi (Japan). Fringe spacing is computable from the de Broglie wavelength and the biprism geometry.  The open Hitachi double-slit paper of 2018 (Harada et al., Sci. Rep. 8, 1008, 1.2 MV electrons, slits 0.12 um wide 0.8 um apart) prints fringe spacings of 8 and 15 nm at two defocus settings without errors; the second matches lambda Delta f / d_s (15.2 nm), the first does not (6.6 nm), so it is not a clean test either."
+
+- id: quantum/neutron-double-slit-1988
+  question: "Intensity profile of cold neutrons (wavelength about 18.5 Angstrom) behind a single slit and a double slit of about 22 micrometre slits about 100 micrometres apart, scanned 5 m downstream: fringe period and visibility."
+  observable: double_slit.counts_per_bin
+  era: 1975-today
+  region: west
+  year: 1988
+  data: {status: partial, sources: ["https://doi.org/10.1103/RevModPhys.60.1067", "https://arxiv.org/abs/quant-ph/0608021", "https://arxiv.org/abs/0910.3027"]}
+  blocker: "Zeilinger, Gaehler, Shull, Treimer and Mampe, Rev. Mod. Phys. 60, 1067 (1988) is paywalled; the profiles are figures with counting errors.  A copy listed in the Belarusian State University repository (elib.bsu.by, handle 123456789/154561) did not answer on 2026-12-20.  Later arXiv papers re-plot the data without tables.  Needs a copy of the paper and a ruling on reading the fringe period from the figure."
+  invalidates: []
+  notes: "The cleanest matter-wave double slit: neutral, slow, far field, geometry in the paper.  The fringe period lambda L / d tests the de Broglie wavelength of a massive neutral particle; the Shull 1969 single-slit widths (Phys. Rev. 179, 752, paywalled) are the companion."
+
+- id: quantum/electron-diffraction-davisson-germer-1927
+  question: "Bombarding voltages and colatitudes of the electron beams diffracted by a nickel crystal (Table I of Davisson and Germer 1927): the wavelength h/mv against the crystal spacing, including the shift that the crystal's inner potential gives."
+  observable: electron_diffraction.beam_angles
+  era: 1900-1929
+  region: west
+  year: 1927
+  data: {status: found, sources: ["https://archive.org/details/sim_physical-review_1927-12_30_6", "https://archive.org/details/bstj7-1-90"]}
+  blocker: "Phys. Rev. 30, 705 (1927) is public domain in the US and scanned on archive.org (Table I, p.722: 21 beams, voltage, colatitude, intensity), but no uncertainties are printed, and the published comparison with h/mv needs the inner potential of nickel (refraction), which the paper fits.  Needs an error model (e.g. a stated reading accuracy of the angles) ruled on before any row runs."
+  invalidates: [maxwell-electrodynamics]
+  notes: "The first matter-wave interference; the plane-grating beams near grazing (Figs. 14-15) need no inner potential but are figures."
 
 - id: quantum/single-photon-anticorrelation-grangier-1986
   question: "Anticorrelation parameter alpha behind a beam splitter for heralded single photons (classical light gives alpha >= 1), and the interference visibility of the same photons in a Mach-Zehnder."
@@ -65,7 +87,7 @@
   region: west
   year: 1999
   data: {status: partial, sources: ["https://doi.org/10.1038/44348"]}
-  blocker: "Nature paywall; counts are a figure."
+  blocker: "Nature paywall; counts are a figure.  Searched 2026-12-20: the C. R. Physique 2 (2001) 581 follow-up (C60 and C70 at higher contrast) is paywalled too; Nairz, Arndt and Zeilinger, arXiv:quant-ph/0105061 (C70 behind one slit) prints two beam widths (17 and 43 micrometres) without errors and no mean velocity.  Needs a copy of the 1999 or 2001 paper and a ruling on reading peak positions from a figure."
   invalidates: [csl, diosi-penrose, light-corpuscles]
   notes: "Molecules with internal temperature 900 K still interfere: the first bound on macroscopic collapse from matter waves."
 
@@ -76,7 +98,7 @@
   region: west
   year: 2019
   data: {status: partial, sources: ["https://doi.org/10.1038/s41567-019-0663-9"]}
-  blocker: "Visibility against molecular mass is in the paper; the decoherence model for the scored number needs a reviewer's ruling."
+  blocker: "Visibility against molecular mass is in the paper; the decoherence model for the scored number needs a reviewer's ruling.  Fein et al. 2019 is not on arXiv (searched 2026-12-20).  The open precursor, Eibenberger et al., arXiv:1310.8343 (PCCP 15, 14696 (2013)), prints V = 33(2) % at 10 123 u with a classical expectation of 8 %, but the paper's own closed formula with its stated parameters gives about 46 %: the scored number needs the apparatus (absorption, velocity distribution, polarizability) that the text gives only roughly."
   invalidates: [csl, csl-adler, diosi-penrose, grw-1986]
   notes: "The largest objects in a coherent superposition of spatially distinct paths (as of the source)."
 
