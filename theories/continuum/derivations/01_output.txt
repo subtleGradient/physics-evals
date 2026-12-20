@@ -1,0 +1,28 @@
+(a) P(A = B) = 1/2 - cos(delta)/2 = sin^2(delta/2): True
+(b) relative optical angle, P(A=B) uniform phase / this measure / sin^2
+      0.00    0.00%    0.00%    0.00%
+     11.25   12.50%    3.81%    3.81%
+     22.50   25.00%   14.64%   14.64%
+     33.75   37.50%   30.87%   30.87%
+     45.00   50.00%   50.00%   50.00%
+     56.25   62.50%   69.13%   69.13%
+     67.50   75.00%   85.36%   85.36%
+     78.75   87.50%   96.19%   96.19%
+     90.00  100.00%  100.00%  100.00%
+(c) Munich settings in spin space (alpha, beta) -> optical a = alpha/2, b = beta/2; 2e5 events each
+    (  0, -45)  E = -0.7048 +- 0.0016   -cos(alpha - beta) = -0.7071   P(A=+1) = 0.4991
+    (  0,  45)  E = -0.7048 +- 0.0016   -cos(alpha - beta) = -0.7071   P(A=+1) = 0.4989
+    ( 90, -45)  E = +0.7075 +- 0.0016   -cos(alpha - beta) = +0.7071   P(A=+1) = 0.4998
+    ( 90,  45)  E = -0.7099 +- 0.0016   -cos(alpha - beta) = -0.7071   P(A=+1) = 0.4998
+(d) Lambert -> Malus: P(same half | anchored at psi) vs cos^2((psi - beta)/2)
+    circle 0.72680  sphere 0.7272  cos^2 0.72680
+    circle 0.09943  sphere 0.0995  cos^2 0.09943
+    circle 0.50000  sphere 0.5001  cos^2 0.50000
+(e) Psi+ (mirrored far end): E vs -cos(2(a + b))
+    a=0.2 b=0.5: -0.16997  -0.16997
+    a=0.7 b=-0.3: -0.69670  -0.69671
+    a=1.1 b=0.9: +0.65364  +0.65364
+(f) P(A = +1) for a = 0.4 and five b: [0.5, 0.5, 0.5, 0.5, 0.5]
+(g) C3 with the quarter-turn string vs the measure, a = 0.35, b = -0.6 (director angles):
+    measure {(1, 1): 0.33082, (1, -1): 0.16918, (-1, 1): 0.16918, (-1, -1): 0.33082}
+    C3      {(1, 1): 0.33082, (1, -1): 0.16918, (-1, 1): 0.16918, (-1, -1): 0.33082}
