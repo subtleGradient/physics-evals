@@ -163,9 +163,9 @@ def render():
     by_design = [name for name in missing if name in NO_BLOCK_BY_DESIGN]
     if by_design:
         add(f"- No claims block, deliberately: {', '.join(by_design)}.  asymmetric-tensor is the collaborator's own row and is")
-        add("  frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody")
-        add("  here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and")
-        add("  asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.")
+        add("  frozen in this repository; the other is a table of results of the same extraction.  Nobody")
+        add("  here writes declarations on the collaborator's behalf.  The fork row (asymmetric-tensor-fork)")
+        add("  carries a block written here, and says so.")
     for name in missing:
         if name not in NO_BLOCK_BY_DESIGN:
             add(f"- {name}: no claims block.")

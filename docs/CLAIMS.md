@@ -60,9 +60,9 @@ share was typed into the manifest, and the manifest must be corrected.
 
 - 151 rows declare claims; 2 do not (asymmetric-tensor, asymmetric-tensor-tables).
 - No claims block, deliberately: asymmetric-tensor, asymmetric-tensor-tables.  asymmetric-tensor is the collaborator's own row and is
-  frozen in this repository; the other two are a variant and a table of results of the same extraction.  Nobody
-  here writes declarations on the collaborator's behalf.  The fork rows (asymmetric-tensor-fork and
-  asymmetric-tensor-fork-plus-gr) carry blocks written here, and say so.
+  frozen in this repository; the other is a table of results of the same extraction.  Nobody
+  here writes declarations on the collaborator's behalf.  The fork row (asymmetric-tensor-fork)
+  carries a block written here, and says so.
 - Faster than light: allowed 19, forbidden 69, unspecified 63.
 - Allowed in: einstein-aether, einstein-aether-2008, pilot-wave, teves, fluid3d-sink, logarithmic-nonlinear-vacuum, superfluid-vacuum, descartes-vortex, ether-rigid, inverse-distance-attraction, newton, newton-earth-density-guess, newton-emission-refraction, newtonian-light-quanta, oscillator-quark-model, weber-action-at-a-distance, eng-mujoco, eng-pymunk, eng-rebound.
 - Dimensions other than 3+1: geometric-unity, string-theory, swampland-quintessence, cosmic-fabric, large-extra-dimensions-add-1998, eng-pymunk.
