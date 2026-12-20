@@ -1,6 +1,8 @@
 name: swampland-quintessence
 version: "0.1"
 kind: alternative
+scope: [cosmology]
+tags: [research, domain:cosmology, era:1975-today]
 summary: >
   One testable claim of the string programme, scored on its own: the de Sitter swampland conjecture of
   Obied, Ooguri, Spodyneiko and Vafa (arXiv:1806.08362v3).  It says that a consistent quantum theory of
@@ -14,9 +16,9 @@ summary: >
   chi2 = -7.3 for one number); slopes from 0.5 to 0.9 are within Delta chi2 = 4 of that; sqrt(2), the
   smallest value in the paper's table of string constructions (p.9), is excluded by Delta chi2 = +65.
   Out of sample, the uncounted absolute-BAO eval disfavours the row (chi2 69 on 13).  The counted
-  cosmology cells are in-sample fits of two numbers.  Gravity, dynamics and the lorentz pack are general
-  relativity's, borrowed on the assumption, which the paper does not discuss, that the field does not
-  couple to matter.  The programme's other answers are the row string-theory.
+  cosmology cells are in-sample fits of two numbers.  Gravity, dynamics and the lorentz pack are out of
+  scope: the conjecture is about the potential of dark energy, and the paper does not discuss the field's
+  coupling to matter.  The programme's other answers are the row string-theory.
 command: [python3, main.py]
 constants: [c, G, k_B, hbar, pc, T_cmb]
 parameters:
@@ -41,7 +43,7 @@ parameters:
   - name: N_eff
     value: 3.046
     status: postulated
-    note: effective number of relativistic neutrino species, the value the Planck 2018 analysis assumes (arXiv:1807.06209, abstract); as in theories/status-quo.
+    note: effective number of relativistic neutrino species, the value the Planck 2018 analysis assumes (arXiv:1807.06209, abstract); as in theories/lambda-cdm.
 observables:
   cosmo.distance_modulus:
     status: fitted
