@@ -1,11 +1,15 @@
 name: mond-simple-mu
 version: "0.1"
 kind: alternative
+scope: [dynamics, galaxies]
+tags: [research, domain:dynamics, domain:galaxies, era:1975-today]
+extends: mond
 summary: >
   Milgrom's modified dynamics with the "simple" interpolating function mu(x) = x/(1 + x):
   mu(g/a0) g = g_N for an isolated spherical mass.  It approaches the Newtonian regime only as a0/g:
   the true acceleration exceeds the Newtonian one by a0 however strong the field.  It is here as
-  the known-wrong comparator of dynamics/solar-system-extra-acceleration and answers nothing else;
+  the known-wrong comparator of dynamics/solar-system-extra-acceleration (plus the two external-field cells
+  it runs through mond's code with its own interpolating function);
   theories/mond (exponential interpolating function) is the version that answers the galaxy pack.
 command: [python3, main.py]
 constants: []
