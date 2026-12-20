@@ -5,10 +5,13 @@
 #     tools/pre_run_sync.sh
 #
 # Every new eval makes these files stale: the generated scope and borrowed lists of rows, the generated rows of
-# evals/ERAS.md, docs/CLAIMS.md.  The script is idempotent.  It exits non-zero if
+# evals/ERAS.md, docs/CLAIMS.md, and the planned indexes (an eval that is built must leave evals/PLANNED.yaml).  The script is idempotent.  It exits non-zero if
 #   - a generator or one of its checks fails (a stale typed share, ...);
 #   - an eval directory is not named in its pack's README.md (tools/check_pack_readmes.py);
 #   - a generated file changed and is not committed (commit it, then run again).
+#
+# evals/PLANNED.md and theories/PLANNED.md are generated from the PLANNED.yaml files by tools/planned_index.py,
+# which also checks the placeholders (fields, ids, and that every name they cite exists or is planned).
 #
 # theories/status-quo was retired in turn 5 (docs/BLESSED.md): its modules live in the blessed rows, whose lists are
 # kept by hand, and its generator (theories/general-relativity/derivations/sync_from_status_quo.py) is gone.  A row's
@@ -46,12 +49,14 @@ for script in theories/timescape/derivations/borrow_general_relativity.py theori
 done
 step python3 docs/session3/eras_rows.py
 step python3 docs/session3/claims_table.py
+step python3 tools/planned_index.py              # evals/PLANNED.md and theories/PLANNED.md from the PLANNED.yaml files
 
 for script in theories/*/derivations/sync.py; do          # the rows with a derivations/cut.yaml (th-qg's pattern)
     [ -f "$script" ] && run_unless_retired "$script" --check
 done
 step python3 docs/session3/eras_rows.py --check
 step python3 docs/session3/claims_table.py --check
+step python3 tools/planned_index.py --check
 # every eval directory is named in its pack's README.md (a new eval must be added to the pack's table by hand)
 step python3 tools/check_pack_readmes.py
 # two reviewer checks (audit-rows-b) that exit 0 whatever they find: a printed line is a finding and fails the sync.
@@ -67,7 +72,7 @@ for check in review/audit3b_fit_on_implied.py review/audit3b_borrow_flags.py; do
     fi
 done
 
-generated="docs/CLAIMS.md evals/ERAS.md"
+generated="docs/CLAIMS.md evals/ERAS.md evals/PLANNED.md theories/PLANNED.md"
 for directory in theories/*/; do
     for file in observables.d/borrowed.yaml observables.d/out_of_scope.yaml observables.d/scope.yaml \
                 modules/borrowed.py modules/out_of_scope.py modules/scope.py \
