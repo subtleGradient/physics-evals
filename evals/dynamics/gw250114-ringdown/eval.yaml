@@ -1,0 +1,67 @@
+id: dynamics/gw250114-ringdown
+title: Ringing of the black hole left by the merger GW250114 (frequency and damping of the fundamental mode)
+question: >
+  Two compact objects of nearly equal mass and small spin spiral together and merge; the gravitational wave that
+  follows the merger is a damped sinusoid.  Given the total mass of the binary in the detector frame, the mass
+  ratio and the effective spins measured from the inspiral: what are the frequency and the damping time of the
+  dominant (l = m = 2, n = 0) ringing mode, as received?
+observable: gw.ringdown_fundamental_mode
+inputs:
+  detector_frame_total_mass_msun: total mass of the binary times (1 + z), solar masses (median of the inspiral-merger-ringdown fit)
+  mass_ratio: secondary over primary mass (ratio of the medians of the two component masses)
+  chi_eff: effective inspiral spin (mass-weighted spin along the orbital angular momentum)
+  chi_p: effective precessing spin
+outputs:
+  f220_hz:
+    unit: Hz
+    meaning: frequency of the dominant post-merger mode, in the detector frame
+    prior: {kind: loguniform, lo: 30.0, hi: 3000.0}
+  tau220_ms:
+    unit: ms
+    meaning: e-folding time of the amplitude of the same mode, in the detector frame
+    prior: {kind: loguniform, lo: 0.3, hi: 30.0}
+scoring:
+  kind: gaussian
+  pass: {p_min: 0.0027}
+  note: >
+    One-sigma errors are half the printed 90 % intervals divided by 1.645: 3.07 Hz and 0.243 ms.  The two outputs
+    are treated as independent (the paper prints no correlation).  The uncertainty of the input total mass
+    (0.8 %) is not added: the reconstructed f220 is f_Kerr(M, chi) (1 + delta f), whose posterior already carries
+    it, and adding it again would count it twice.
+holdout_fraction: 0.0
+split_note: one event
+probes:
+  jitter: {inputs: [detector_frame_total_mass_msun, mass_ratio], rel: 0.01, cases: 1}
+probes_note: >
+  f220 scales as 1/M and tau220 as M for any theory with no other scale, so the jitter exponents are -1 and +1 in
+  the mass.  Three binaries that were not observed (unequal masses, heavier, spinning) are asked and not scored.
+data:
+  - path: data/lvk-gw250114/gw250114.yaml
+    sha256: 63278325f4ef6a1c9e259d9a8611e52baf5b5bab2e48aec09e598faa7631bfaa
+    source: typed from arXiv:2509.08099v1 (p.4-5) and arXiv:2509.08054v1 (Table I); see data/lvk-gw250114/PROVENANCE.md
+    cite: "LIGO-Virgo-KAGRA, arXiv:2509.08099 (2025); A. G. Abac et al., Phys. Rev. Lett. 135, 111403 (2025)"
+theory_laden:
+  - "The inputs come from a fit of general-relativistic waveforms (NRSur7dq4, a surrogate of numerical
+    relativity) to the whole signal.  A theory whose inspiral differs from general relativity would infer other
+    masses from the same data; the inputs are what general relativity reads off the inspiral, and the eval asks
+    whether the ringing agrees with that reading.  This is the inspiral-merger-ringdown consistency test in the
+    form of a prediction."
+  - "The targets come from the pSEOBNR analysis: an effective-one-body waveform in which the frequency and damping
+    time of the 220 and 440 modes may deviate from their Kerr values (Eq. 2 of arXiv:2509.08099).  The inspiral
+    and merger are general relativity's; only the ringdown is free.  The remnant-alone analysis (pyRing) gives
+    deviations ten times less precise and consistent with zero; it is in the data file, not scored."
+  - "The detector-frame quantities include the redshift (z = 0.09); a theory with another relation between
+    distance and redshift is not affected, because only (1 + z) M enters and it is given."
+  - "The 90 % intervals are slightly asymmetric (+5.1 / -5.0 Hz; +0.42 / -0.38 ms); the mean half-width is used."
+  - "Who is favoured by this eval existing: general relativity (a Kerr black hole forms and rings at its
+    quasi-normal frequencies).  It was added on 2026-12-20 knowing that the analysis found agreement with Kerr.
+    No non-blessed row was known to pass; selected_for is empty."
+status_quo_note: >
+  General relativity: the remnant of a nearly equal-mass, nearly non-spinning binary is a Kerr black hole of
+  0.952 of the total mass and spin 0.686 (fits to numerical relativity: Barausse and Rezzolla 2009; Barausse,
+  Morozova and Rezzolla 2012); its 220 mode (Berti, Cardoso and Will 2006 fit to the Teukolsky spectrum) rings at
+  251 Hz with tau = 4.09 ms for M(1+z) = 71.5 solar masses.
+year: 2025
+discovered: 2016
+discovered_note: "the ringdown of GW150914 was the first (Abbott et al. 2016, from memory); GW250114 is the first with an overtone and the 440 mode resolved (arXiv:2509.08054)"
+sectors: [gravity]

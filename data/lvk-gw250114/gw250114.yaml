@@ -1,0 +1,34 @@
+# GW250114, the loudest binary-black-hole signal to date (LIGO-Virgo-KAGRA, 2025).  Typed from the text layer of two
+# arXiv PDFs fetched on 2026-12-20; page numbers are those of the PDFs.  Credible intervals are 90 %, symmetric,
+# as printed (median +upper -lower).
+sources:
+  spectroscopy: {arxiv: 2509.08099v1, sha256: dc2a63ecad49f0ae2cd68689ea4785c766ae08bd08b1263d0e797865c05d63d3,
+                 cite: "LIGO, Virgo and KAGRA Collaborations, Black Hole Spectroscopy and Tests of General Relativity with GW250114 (2025)"}
+  discovery: {arxiv: 2509.08054v1, sha256: 4d9cbef1158aa4e601a25a85fd543220b7542095a63653cfb9e4b8cb5d5b926d,
+              cite: "A. G. Abac et al. (LVK), GW250114: testing Hawking's area law and the Kerr nature of black holes, Phys. Rev. Lett. 135, 111403 (2025)"}
+ringdown_220_reconstructed:
+  where: "2509.08099 p.5: 'reconstructing the complex frequencies of the two modes from Eq. (2), giving f220 = 251.7+5.1-5.0 Hz, tau220 = 4.09+0.42-0.38 ms, f440 = 503+130-185 Hz, and tau440 = 4.7+2.1-2.7 ms' (pSEOBNR analysis of the full signal, fundamental modes free to deviate from Kerr)"
+  f220_hz: [251.7, 5.1, 5.0]
+  tau220_ms: [4.09, 0.42, 0.38]
+  f440_hz: [503.0, 130.0, 185.0]
+  tau440_ms: [4.7, 2.1, 2.7]
+fractional_deviations_220:
+  where: "2509.08099 p.4: 'delta f220 = 0.02+0.02-0.02 and delta tau220 = -0.01+0.10-0.09' (pSEOBNR); p.5, remnant-alone pyRing: 'delta f220 = 0.09+0.34-0.22 and delta tau220 = -0.14+0.25-0.23'"
+  pseobnr: {delta_f: [0.02, 0.02, 0.02], delta_tau: [-0.01, 0.10, 0.09]}
+  pyring_postmerger: {delta_f: [0.09, 0.34, 0.22], delta_tau: [-0.14, 0.25, 0.23]}
+source_properties_nrsur7dq4:
+  where: "2509.08054 p.28, Table I, column NRSur7dq4 (the paper's reference model)"
+  primary_mass_msun: [33.6, 1.2, 0.8]
+  secondary_mass_msun: [32.2, 0.8, 1.3]
+  mass_ratio_lower_bound: 0.91
+  total_mass_msun: [65.8, 1.1, 1.2]
+  detector_frame_total_mass_msun: [71.5, 0.9, 1.0]
+  final_mass_msun: [62.7, 1.0, 1.1]
+  detector_frame_final_mass_msun: [68.1, 0.8, 0.9]
+  primary_spin_upper: 0.24
+  secondary_spin_upper: 0.26
+  chi_eff: [-0.03, 0.03, 0.04]
+  chi_p: [0.11, 0.15, 0.11]
+  final_spin: [0.68, 0.01, 0.01]
+  redshift: [0.09, 0.01, 0.01]
+  luminosity_distance_mpc: [403, 74, 70]
