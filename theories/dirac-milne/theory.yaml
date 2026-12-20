@@ -1,6 +1,9 @@
 name: dirac-milne
 version: "0.1"
 kind: alternative
+scope: [cosmology]
+tags: [fringe, domain:cosmology, era:1975-today]
+extends: milne
 summary: >
   The Dirac-Milne universe of Benoit-Levy and Chardin (2012): equal amounts of matter and antimatter in
   separate domains, with antimatter given a negative active gravitational mass, so that gravity cancels
