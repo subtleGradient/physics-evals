@@ -836,7 +836,7 @@ def verdict_table(board, rows):
         own = "–" if kind == "fixture" else str(counts["own"])
         share_text = f'{100 * firm / evals:.0f}%' if evals else "–"
         body.append(f'<tr><th><span class="dot" style="background:{KIND_COLOUR[kind]}"></span>{_esc(name)}</th><td class="what">{_esc(what)}</td>'
-                    f'<td class="what">{_esc(claimed)}</td><td>{evals}</td><td><b>{firm}</b> <span class="of">{share_text}</span></td><td><b>{own}</b></td>'
+                    f'<td class="cl">{_esc(claimed)}</td><td>{evals}</td><td><b>{firm}</b> <span class="of">{share_text}</span></td><td><b>{own}</b></td>'
                     f'<td class="{"bad" if counts["fail"] else ""}"><b>{counts["fail"]}</b></td><td>{counts["todo"]}</td><td>{counts["gap"]}</td>'
                     f'<td>{counts["rest"]}</td><td>{counts["unrun"]}</td><td class="of">{counts["out"]}</td>'
                     f'<td>{_bits(_told(row))}</td></tr>')
@@ -1163,7 +1163,8 @@ table.verdict{font-size:13.5px;margin:8px 0 2px 0;border-collapse:collapse}
 table.verdict th,table.verdict td{padding:4px 10px;border-bottom:1px solid #ddd;text-align:center;vertical-align:middle}
 table.verdict thead th{background:#222;color:#fff;font-size:12px;font-weight:600;line-height:1.2}
 table.verdict tbody th{text-align:left;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
-table.verdict td.what{text-align:left;color:#444;font-size:12.5px;max-width:470px}
+table.verdict td.what{text-align:left;color:#444;font-size:12.5px;max-width:470px;min-width:250px}
+table.verdict td.cl{text-align:left;color:#444;font-size:11.5px;max-width:300px;min-width:200px}
 table.verdict td.bad b{color:#b2182b}
 p.lead{font-size:15px;max-width:1120px;margin:8px 0 10px 0;line-height:1.45}
 table.summary td.pk small{display:block;font-weight:400;font-size:10px;line-height:1.1;opacity:.85}
