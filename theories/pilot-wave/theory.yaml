@@ -36,6 +36,12 @@ observables:
     borrows: quantum-theory
     from: ["quantum equilibrium: positions distributed as |psi|^2 give the Born-rule statistics (Bohm 1952)"]
     note: identical to quantum theory's answer
+  interference.higher_order_term:
+    status: derived
+    borrows: quantum-theory
+    module: modules/borrowed.py
+    from: ["quantum equilibrium: positions distributed as |psi|^2 reproduce the Born rule"]
+    note: identical to quantum theory's answer (turn 5, invalidation evals)
   bell.ch_ratio:
     status: derived
     module: modules/borrowed.py

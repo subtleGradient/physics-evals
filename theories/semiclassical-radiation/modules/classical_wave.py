@@ -31,3 +31,30 @@ def delayed_choice_interferometer(inputs, ctx):
     apart = np.full_like(phases, 0.5)                        # each detector sees one path's intensity
     visibility = lambda curve: float((curve.max() - curve.min()) / (curve.max() + curve.min()))  # noqa: E731
     return {"anticorrelation_alpha": alpha, "visibility_closed": visibility(closed), "visibility_open": visibility(apart)}
+
+
+# Turn 5 (invalidation evals): multi-path interference.  The field behind the interferometer is the sum of the
+# classical fields of the open paths, and the detector fires with a probability proportional to the intensity,
+# |sum E_j|^2: single paths and pairs only, so every alternating sum over k >= 3 paths cancels.  Computed for
+# fields of equal amplitude and spread phases; the answer is the rounding error of the sum.
+def _higher_order_term(order, paths):
+    from itertools import combinations
+    phases = 2 * math.pi * np.arange(paths) / (paths + 0.37)
+    fields = np.exp(1j * phases) / math.sqrt(paths)
+    chosen = list(range(order))
+    epsilon = 0.0
+    for size in range(order + 1):
+        for subset in combinations(chosen, size):
+            intensity = abs(np.sum(fields[list(subset)])) ** 2 if subset else 0.0
+            epsilon += (-1) ** (order - size) * intensity
+    delta = sum(abs(2 * np.real(fields[j] * np.conj(fields[l]))) for j, l in combinations(chosen, 2))
+    return epsilon / delta
+
+
+@observable("interference.higher_order_term")
+def higher_order_term(inputs, ctx):
+    paths = int(inputs["number_of_paths"])
+    orders = [int(k) for k in inputs["orders"]]
+    if any(k < 3 or k > paths for k in orders):
+        raise Abstain("the k-path term is defined for 3 <= k <= number of paths")
+    return {"kappa": [_higher_order_term(k, paths) for k in orders]}

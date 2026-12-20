@@ -275,3 +275,32 @@ def ghz_fourth_correlation(inputs, ctx):
     sigma = float(abs(product_expectation(state, inputs["asked_basis"])) / math.sqrt(np.sum(weights)))
     return ({"correlation": visibility * product_expectation(state, inputs["asked_basis"])},
             {"sigma": {"correlation": sigma}})
+
+
+# Turn 5 (invalidation evals): multi-path interference (Sorkin's hierarchy).
+# By the Born rule the rate with a set S of paths open is |sum_{j in S} a_j|^2 = sum_j |a_j|^2 + sum_{j<l} 2 Re a_j a_l*:
+# only single paths and pairs.  The alternating sum over the subsets of k >= 3 paths therefore cancels exactly.  The
+# calculation below does that sum for amplitudes of equal size and spread phases (any state gives zero; the
+# phases are only there so that the pairwise terms, the normalization, are not zero), so the answer is the
+# rounding error of the sum, of order 1e-16.
+def _higher_order_term(order, paths):
+    from itertools import combinations
+    phases = 2 * math.pi * np.arange(paths) / (paths + 0.37)
+    amplitudes = np.exp(1j * phases) / math.sqrt(paths)
+    chosen = list(range(order))
+    epsilon = 0.0
+    for size in range(order + 1):
+        for subset in combinations(chosen, size):
+            rate = abs(np.sum(amplitudes[list(subset)])) ** 2 if subset else 0.0
+            epsilon += (-1) ** (order - size) * rate
+    delta = sum(abs(2 * np.real(amplitudes[j] * np.conj(amplitudes[l]))) for j, l in combinations(chosen, 2))
+    return epsilon / delta
+
+
+@observable("interference.higher_order_term")
+def higher_order_term(inputs, ctx):
+    paths = int(inputs["number_of_paths"])
+    orders = [int(k) for k in inputs["orders"]]
+    if any(k < 3 or k > paths for k in orders):
+        raise Abstain("the k-path term is defined for 3 <= k <= number of paths")
+    return {"kappa": [_higher_order_term(k, paths) for k in orders]}

@@ -47,6 +47,12 @@ observables:
     module: modules/microscopic.py
     from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): spin states of trapped atoms have the same mass density"]
     note: identical to quantum theory's answer
+  interference.higher_order_term:
+    status: derived
+    borrows: quantum-theory
+    module: modules/microscopic.py
+    from: ["the collapse noise couples to mass density (arXiv:1204.4325 pp.46-48): photons in five paths carry no mass density"]
+    note: identical to quantum theory's answer (turn 5, invalidation evals)
   bell.ch_ratio:
     status: derived
     borrows: quantum-theory
