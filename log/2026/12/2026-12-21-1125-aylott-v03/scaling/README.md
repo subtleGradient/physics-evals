@@ -2,7 +2,15 @@ Source: [[log/2026/12/2026-12-21-1125-aylott-v03/2026-12-21-1125-aylott-v03|Aylo
 
 # Time to produce one full GHZ table
 
-[Native benchmark](Scan.lean) · [Replay](measure.py) · [Final replay](final.txt) · [First trial](first-trial.txt)
+[Native benchmark](Scan.lean) · [Replay](measure.py) · [Before dark-child guard](final.txt) · [First trial](first-trial.txt)
+
+**Observed on the selected code.** The [repeat after the dark-child guard](guarded.txt)
+uses `4d8ef752`. Four legs took 393.451 → 9.986 µs (39.40×) and six legs
+48,128.4 → 41.375 µs (1,163.23×). The new ten-leg run took 775.719 µs.
+The largest absolute error across sizes on this candidate was 1.22e−15.
+The earlier runs below document the numerical design choice.
+
+## Before the dark-child guard
 
 **Observed.** The parent `a96bb254` enumerates n! orders. Both v0.3
 trials compute one order. At six legs the time fell from 50.55 ms to
@@ -88,6 +96,7 @@ pinned Lean toolchain. No benchmark data, row protocol, board or live
 build cache is needed.
 
 ```sh
+python3 -IB log/2026/12/2026-12-21-1125-aylott-v03/scaling/measure.py 4d8ef752
 python3 -IB log/2026/12/2026-12-21-1125-aylott-v03/scaling/measure.py 0f8f5035
 python3 -IB log/2026/12/2026-12-21-1125-aylott-v03/scaling/measure.py a53296ef
 ```

@@ -1,0 +1,116 @@
+single
+family       sets invalid   order_err      spread       chain      broken      prefix    encoding       total
+stretch         9       0    1.11e-16    1.11e-16    1.11e-16    1.11e-16    2.22e-16           —    2.22e-16
+GHZ            16       0           0           0           0           0           0           —           0
+W               8       0       0.167       0.167       0.167           0       0.133           —           0
+spectator      27       0         0.2         0.2         0.2    1.11e-16    2.22e-16           —    3.33e-16
+weighted       27       0       0.167         0.2       0.167    1.11e-16       0.133           —    5.55e-16
+dark           27       0    1.11e-16    1.39e-17    1.11e-16    1.11e-16    1.11e-16           —    3.33e-16
+dark-split     27       0         0.5         0.5         0.5         0.5         0.5         0.5         0.5
+Hardy           4       0       0.333       0.333       0.333       0.444       0.267           —           0
+two-pairs      16       0      0.0689      0.0689      0.0689    2.78e-17    8.33e-17           —    4.44e-16
+complex        27       0       0.168       0.178       0.145       0.198      0.0834           —    4.44e-16
+dense          27       0       0.527        0.38       0.356       0.495       0.194        0.49    4.44e-16
+gauge          27       0       0.168       0.178       0.145       0.198      0.0834    2.22e-16    4.44e-16
+rescale        27       0       0.168       0.178       0.137       0.198      0.0834      0.0261    4.44e-16
+pair           25       0    1.11e-16    5.55e-17    1.11e-16    5.55e-17    1.11e-16           —    2.22e-16
+split          25       0        0.25        0.25        0.25       0.125        0.25        0.25    2.22e-16
+cancel2        25       0       0.476       0.238       0.476       0.703       0.476       0.703    3.33e-16
+cancel28       25       0         0.5        0.25         0.5        0.75         0.5        0.75    2.22e-16
+369 settings, 3076 tables. Failed: ['Hardy', 'W', 'cancel2', 'cancel28', 'complex', 'dark-split', 'dense', 'gauge', 'rescale', 'spectator', 'split', 'two-pairs', 'weighted']
+W XXX chain +++ 0.225 vs 3/8, C+ 0.5 vs 1/2
+W XZZ chain +++ 0.166666666667 vs 1/6, C+ 0.666666666667 vs 2/3
+W XXZ chain +++ 0.2 vs 1/3, C+ 0.4 vs 2/3
+Hardy XX chain cell 3 0.25 vs 1/12
+Hardy XZ chain cell 1 0 vs 0
+Hardy ZX chain cell 2 0 vs 0
+Hardy ZZ chain cell 3 0 vs 0
+dark-split ZZZ chain cell 1 0 vs 0
+cancel28 ZZ chain cell 0 1 vs 1/2
+dephase
+family       sets invalid   order_err      spread       chain      broken      prefix    encoding       total
+stretch         9       0    1.11e-16    1.11e-16    1.11e-16    5.55e-17    2.22e-16           —           0
+GHZ            16       0           0           0           0           0           0           —           0
+W               8       0       0.167       0.167       0.167    2.78e-17       0.133           —           0
+spectator      27       0         0.2         0.2         0.2    1.11e-16    1.11e-16           —    1.11e-16
+weighted       27       0       0.167         0.2       0.167    1.11e-16       0.133           —    1.11e-16
+dark           27       0    1.11e-16    1.39e-17    1.11e-16    1.11e-16    2.78e-17           —           0
+dark-split     27       0    1.11e-16    1.39e-17    1.11e-16    1.11e-16    2.78e-17           0           0
+Hardy           4       0       0.333       0.333       0.333       0.444       0.267           —           0
+two-pairs      16       0      0.0689      0.0689      0.0689           0    5.55e-17           —           0
+complex        27       0       0.527        0.38       0.356       0.495       0.207           —    1.11e-16
+dense          27       0       0.527        0.38       0.356       0.495       0.207           0    1.11e-16
+gauge          27       0       0.527        0.38       0.356       0.495       0.207           0    1.11e-16
+rescale        27       0       0.527        0.38       0.356       0.495       0.207           0    1.11e-16
+pair           25       0    5.55e-17    2.78e-17    5.55e-17           0           0           —           0
+split          25       0    5.55e-17    2.78e-17    5.55e-17           0           0           0           0
+cancel2        25       0    5.55e-17    2.78e-17    5.55e-17           0           0           0           0
+cancel28       25       0    5.55e-17    2.78e-17    5.55e-17           0           0           0           0
+369 settings, 3076 tables. Failed: ['Hardy', 'W', 'complex', 'dense', 'gauge', 'rescale', 'spectator', 'two-pairs', 'weighted']
+W XXX chain +++ 0.225 vs 3/8, C+ 0.5 vs 1/2
+W XZZ chain +++ 0.166666666667 vs 1/6, C+ 0.666666666667 vs 2/3
+W XXZ chain +++ 0.2 vs 1/3, C+ 0.4 vs 2/3
+Hardy XX chain cell 3 0.25 vs 1/12
+Hardy XZ chain cell 1 0 vs 0
+Hardy ZX chain cell 2 0 vs 0
+Hardy ZZ chain cell 3 0 vs 0
+dark-split ZZZ chain cell 1 0 vs 0
+cancel28 ZZ chain cell 0 0.5 vs 1/2
+uniform
+family       sets invalid   order_err      spread       chain      broken      prefix    encoding       total
+stretch         9       0      0.0723      0.0336      0.0723      0.0212      0.0666           —           0
+GHZ            16       0           0           0           0           0           0           —           0
+W               8       0      0.0718      0.0646      0.0718    2.78e-17      0.0787           —           0
+spectator      27       0      0.0851      0.0488      0.0851      0.0381      0.0952           —    1.11e-16
+weighted       27       0       0.105      0.0741       0.098      0.0267       0.148           —    2.22e-16
+dark           27       0      0.0625           0      0.0625      0.0625    5.55e-17           —    2.22e-16
+dark-split     27       0      0.0625           0      0.0625      0.0625    5.55e-17           0    2.22e-16
+Hardy           4       0       0.144       0.085       0.144       0.113       0.157           —           0
+two-pairs      16       0      0.0377    5.55e-17      0.0377           0    8.33e-17           —    1.11e-16
+complex        27       0       0.209      0.0387       0.207       0.191      0.0588           —    2.22e-16
+dense          27       0       0.209      0.0387       0.207       0.191      0.0588           0    2.22e-16
+gauge          27       0       0.209      0.0387       0.207       0.191      0.0588           0    2.22e-16
+rescale        27       0       0.209      0.0387       0.207       0.191      0.0588           0    2.22e-16
+pair           25       0      0.0524    6.94e-17      0.0524           0    5.55e-17           —           0
+split          25       0      0.0524    6.94e-17      0.0524           0    5.55e-17           0           0
+cancel2        25       0      0.0524    6.94e-17      0.0524           0    5.55e-17           0           0
+cancel28       25       0      0.0524    6.94e-17      0.0524           0    5.55e-17           0           0
+369 settings, 3076 tables. Failed: ['Hardy', 'W', 'cancel2', 'cancel28', 'complex', 'dark', 'dark-split', 'dense', 'gauge', 'pair', 'rescale', 'spectator', 'split', 'stretch', 'two-pairs', 'weighted']
+W XXX chain +++ 0.303227348967 vs 3/8, C+ 0.5 vs 1/2
+W XZZ chain +++ 0.152500583453 vs 1/6, C+ 0.694998833095 vs 2/3
+W XXZ chain +++ 0.268779397863 vs 1/3, C+ 0.537558795726 vs 2/3
+Hardy XX chain cell 3 0.11866216878 vs 1/12
+Hardy XZ chain cell 1 0 vs 0
+Hardy ZX chain cell 2 0 vs 0
+Hardy ZZ chain cell 3 0 vs 0
+dark-split ZZZ chain cell 1 0 vs 0
+cancel28 ZZ chain cell 0 0.5 vs 1/2
+columns
+family       sets invalid   order_err      spread       chain      broken      prefix    encoding       total
+stretch         9       0    1.11e-16    1.11e-16    1.11e-16    8.33e-17    2.22e-16           —    1.11e-16
+GHZ            16       0           0           0           0           0           0           —           0
+W               8       0    1.11e-16    1.11e-16    1.11e-16    2.78e-17    1.11e-16           —           0
+spectator      27       0    1.11e-16    1.67e-16    1.11e-16    1.11e-16    3.33e-16           —    1.11e-16
+weighted       27       0    1.67e-16    2.22e-16    1.67e-16    8.33e-17    3.33e-16           —    1.11e-16
+dark           27       0    1.11e-16    1.11e-16    1.11e-16    1.11e-16    2.22e-16           —           0
+dark-split     27       0    1.11e-16    1.11e-16    1.11e-16    1.11e-16    2.22e-16           0           0
+Hardy           4       0    1.11e-16    1.11e-16    1.11e-16    1.11e-16    1.11e-16           —           0
+two-pairs      16       0    5.55e-17    8.33e-17    5.55e-17           0    8.33e-17           —    1.11e-16
+complex        27       0    2.22e-16    2.22e-16    1.67e-16    1.67e-16    3.33e-16           —    2.22e-16
+dense          27       0    2.22e-16    2.22e-16    1.67e-16    1.67e-16    3.33e-16           0    2.22e-16
+gauge          27       0    2.22e-16    2.22e-16    1.67e-16    1.67e-16    3.33e-16           0    2.22e-16
+rescale        27       0    2.22e-16    2.22e-16    1.67e-16    1.67e-16    3.33e-16           0    2.22e-16
+pair           25       0    8.33e-17    5.55e-17    8.33e-17    5.55e-17    1.11e-16           —    1.11e-16
+split          25       0    8.33e-17    5.55e-17    8.33e-17    5.55e-17    1.11e-16           0    1.11e-16
+cancel2        25       0    8.33e-17    5.55e-17    8.33e-17    5.55e-17    1.11e-16           0    1.11e-16
+cancel28       25       0    8.33e-17    5.55e-17    8.33e-17    5.55e-17    1.11e-16           0    1.11e-16
+369 settings, 3076 tables. Failed: []
+W XXX chain +++ 0.375 vs 3/8, C+ 0.5 vs 1/2
+W XZZ chain +++ 0.166666666667 vs 1/6, C+ 0.666666666667 vs 2/3
+W XXZ chain +++ 0.333333333333 vs 1/3, C+ 0.666666666667 vs 2/3
+Hardy XX chain cell 3 0.0833333333333 vs 1/12
+Hardy XZ chain cell 1 0 vs 0
+Hardy ZX chain cell 2 0 vs 0
+Hardy ZZ chain cell 3 0 vs 0
+dark-split ZZZ chain cell 1 0 vs 0
+cancel28 ZZ chain cell 0 0.5 vs 1/2

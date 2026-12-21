@@ -1,0 +1,14 @@
+parent-doctor.txt
+sandbox:           Seatbelt via /usr/bin/sandbox-exec
+  SKIP cross/white-dwarf-mass-radius: no measured white-dwarf masses and radii on this machine: data/white-dwarfs/measured.yaml is absent (see data/white-dwarfs/TEMPLATE.yaml for what to supply)
+candidate-doctor.txt
+sandbox:           Seatbelt via /usr/bin/sandbox-exec
+  SKIP cross/white-dwarf-mass-radius: no measured white-dwarf masses and radii on this machine: data/white-dwarfs/measured.yaml is absent (see data/white-dwarfs/TEMPLATE.yaml for what to supply)
+final-doctor.txt
+sandbox:           Seatbelt via /usr/bin/sandbox-exec
+  SKIP cross/white-dwarf-mass-radius: no measured white-dwarf masses and radii on this machine: data/white-dwarfs/measured.yaml is absent (see data/white-dwarfs/TEMPLATE.yaml for what to supply)
+data 9fd6fb2e4dac692c17415322be3eb8fc1ed8185c
+evals 2914f99a1f88a1003cc1acba374139fc39287747
+harness f4728078065b1389fa5ed7fd1fa8ddb79dd0cf2a
+sdk c06cb3770094aeef8bd1cd32eda7cfe2b45b29ce
+Python 3.12.15

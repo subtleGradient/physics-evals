@@ -1,9 +1,10 @@
 """Additional development checks for exact cancellations and impossible prefixes."""
 from itertools import product
+from math import isfinite
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from challenge import H, V, TOL, bases, run, isfinite
+from challenge import H, V, TOL, bases, run
 
 
 def fixtures():
@@ -31,7 +32,9 @@ def main():
         if any(not isfinite(x) for x,y in values):
             m[1] += 1
         err = max([abs(x-y) for x,y in values if isfinite(x)] +
-                  [abs(sum(v)-1) for v in rows.values() if all(map(isfinite,v))])
+                  [abs(sum(v)-1) for v in rows.values() if all(map(isfinite,v))], default=None)
+        if err is None:
+            continue
         if err > TOL:
             m[2] += 1
         m[3] = max(m[3], err)

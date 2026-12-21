@@ -1,0 +1,15 @@
+candidate/results/_golf_ablate_oldproof vs parent/results/aylott: 5 identical (answers, verdict, flags), 0 differ
+
+candidate/results/_golf_ablate_noproof vs final/results/aylott: 5 identical (answers, verdict, flags), 0 differ
+
+candidate/results/_golf_ablate_single vs parent/results/aylott: 4 identical (answers, verdict, flags), 1 differ
+DIFF quantum/bell-photons-nist-2015: PASS -> PASS; flags [] -> []; max relative answer gap 2.04e-16
+candidate/results/_golf_ablate_dephase vs final/results/aylott: 5 identical (answers, verdict, flags), 0 differ
+
+candidate/results/_golf_ablate_uniform vs final/results/aylott: 1 identical (answers, verdict, flags), 4 differ
+DIFF quantum/bell-atoms-munich-2016: FAIL -> PASS; flags ['insensitive'] -> ['insensitive']; max relative answer gap 0.11
+DIFF quantum/bell-photons-innsbruck-1998: FAIL -> PASS; flags ['fits-many-numbers'] -> ['fits-many-numbers']; max relative answer gap 0.84
+DIFF quantum/bell-photons-nist-2015: FAIL -> PASS; flags [] -> []; max relative answer gap 0.452
+DIFF quantum/bell-spins-delft-2015: PASS -> PASS; flags [] -> []; max relative answer gap 0.308
+candidate/results/_golf_ablate_columns vs final/results/aylott: 4 identical (answers, verdict, flags), 1 differ
+DIFF quantum/bell-photons-nist-2015: PASS -> PASS; flags [] -> []; max relative answer gap 2.04e-16

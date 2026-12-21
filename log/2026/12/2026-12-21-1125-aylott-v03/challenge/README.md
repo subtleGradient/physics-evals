@@ -42,6 +42,32 @@ term disappears. Remote setting changes move a marginal by as much as
 0.81. This is a numerical failure of this implementation. It gives no
 evidence for a physical signal or a breakdown of the exact identity.
 
+## What changed after disclosure
+
+**Numerically checked.** The [selected traversal](candidate.txt) at `4d8ef752`
+passes all 369 settings including the large cancellation. The largest cell error
+in any order is 2.22e−16, the largest order range and joint prefix movement are
+each 3.33e−16. The largest mass error is 2.22e−16. These are development results
+after seeing the stress failure.
+
+- Collecting identical patterns before the first clamp fixes the disclosed case.
+  [Rescale a leg or expand the large canceling terms](edges-group-equal.txt)
+  and that strategy still fails. A fixed H/V sum first works even on these
+  alternative encodings. [Diagonalizing in the analyzer basis](edges-port-frame.txt)
+  also works. The selected frame uses H/V throughout preparation, so one can
+  ablate its off-diagonal element independently of the port being read.
+- Seven of [256 aligned inputs](edges-before.txt) at `0f8f5035` reached a zero
+  conditional tensor after a unit probability rounded down. The child received
+  a residual of about 1e−16. The [final traversal](edges-after.txt) skips
+  exactly zero descendants. All 306 [extra cases](edges.py) pass. No probability
+  threshold, angle tolerance or calibration was introduced. Extreme conditioning,
+  overflow, underflow and malformed preparations remain outside these checks.
+- The [ablation runs](variants.txt) repeat the original suite. Each block tests
+  all orders even if the public chain uses only the list order. The early
+  dephasing variant still passes all five historical experiments but loses
+  nine synthetic families. The force-column ensemble passes every synthetic
+  family. The two ensembles remain indistinguishable on these bits.
+
 ## What was measured
 
 Each of 369 settings supplies every clamping order separately, the public
@@ -71,7 +97,8 @@ with assertions enabled suffices.
 ```sh
 probe=log/2026/12/2026-12-21-1125-aylott-v03/challenge/challenge.py
 (cd theories/aylott && lake build check)
-python3 -IB "$probe" theories/aylott
+python3 -IB "$probe" theories/aylott --strict
+python3 -IB "$(dirname "$probe")/edges.py" theories/aylott
 python3 -IB "$probe" /path/to/built/parent/theories/aylott --parent
 ```
 

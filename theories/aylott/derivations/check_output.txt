@@ -1,3 +1,4 @@
+(e) W in all six orders, cancellation and dark-child checks passed
 (a,b,d) Aylott.StringKind.psiMinus: |circle - chain| <= 9.992007e-16  |dE - central diff| <= 1.039886e-9  order spread 3.330669e-16  |sum - 1| <= 1.110223e-16
 (c) Aylott.StringKind.psiMinus: P(end 1 = +) as the far setting moves: [0.500000, 0.500000, 0.500000, 0.500000, 0.500000]
 (a,b,d) Aylott.StringKind.psiPlus: |circle - chain| <= 1.332268e-15  |dE - central diff| <= 1.104270e-9  order spread 4.996004e-16  |sum - 1| <= 1.110223e-16

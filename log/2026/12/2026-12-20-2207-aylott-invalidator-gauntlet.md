@@ -8,6 +8,22 @@ posture: go after the strongest invalidators first, on the bet that a mechanism 
 can pick up the easy cells later. This note supersedes the climbing-the-ladder order (R1 to R7) in the source
 note. Those rungs are still the destinations, and the gauntlet below sets the order in which they get attacked.
 
+## Second round · 2026-12-21
+
+[0.3 comparison, proofs and ablations](2026-12-21-1125-aylott-v03/2026-12-21-1125-aylott-v03.md)
+
+- **A2 remains a kill for the 0.2 extension.** The 0.3 candidate adds joint
+  prefix independence and agreement between orders, with a universal last-end
+  response. This fixes the binary law on pure two-port tensors. W, Hardy and
+  alternative encodings pass the synthetic checks. General mixed preparations,
+  release of a clamp and physical dynamics remain open.
+- **A5** now has a conditional [constraint on whole records](2026-12-21-1125-aylott-v03/derivation/record.md).
+  Given the true sign, an extra record cannot reveal the last force if its
+  response depends only on that force and full joint prefix independence holds.
+- **A6** loses the factorial. The new six-leg GHZ table took 41.4 µs against
+  48.1 ms. Ten legs took 0.776 ms in the candidate. The remaining full table
+  and temporary H/V array both grow exponentially.
+
 ## First results · 2026-12-20
 
 [Decision, evidence and replay](2026-12-20-2209-aylott-gauntlet-core/2026-12-20-2209-aylott-gauntlet-core.md) · [Pair and apparatus tests](2026-12-20-2207-aylott-r01/2026-12-20-2207-aylott-r01.md)

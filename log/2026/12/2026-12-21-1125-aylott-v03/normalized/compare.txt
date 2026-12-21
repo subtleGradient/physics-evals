@@ -1,0 +1,11 @@
+parent/results/aylott vs final/results/aylott: 162 identical (answers, verdict, flags), 3 differ
+DIFF quantum/bell-atoms-munich-2016: PASS -> PASS; flags ['insensitive'] -> ['insensitive']; max relative answer gap 1.1e-13
+DIFF quantum/bell-photons-innsbruck-1998: PASS -> PASS; flags ['fits-many-numbers'] -> ['fits-many-numbers']; max relative answer gap 1.03e-08
+DIFF quantum/bell-spins-delft-2015: PASS -> PASS; flags [] -> []; max relative answer gap 5.15e-16
+parent/results/aylott vs final/results/aylott: 2 identical (answers, verdict, flags), 3 differ
+DIFF quantum/bell-atoms-munich-2016: PASS -> PASS; flags ['insensitive'] -> ['insensitive']; max relative answer gap 1.1e-13
+DIFF quantum/bell-photons-innsbruck-1998: PASS -> PASS; flags ['fits-many-numbers'] -> ['fits-many-numbers']; max relative answer gap 1.03e-08
+DIFF quantum/bell-spins-delft-2015: PASS -> PASS; flags [] -> []; max relative answer gap 5.15e-16
+candidate/results/aylott vs final/results/aylott: 165 identical (answers, verdict, flags), 0 differ
+
+parent/results/quantum-theory vs final/results/quantum-theory: 165 identical (answers, verdict, flags), 0 differ
