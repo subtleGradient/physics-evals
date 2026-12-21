@@ -6,7 +6,7 @@ commits. Until 2026-12-20 this directory was `theories/continuum`.
 
 - **0.1** (2026-12-20, Python): C1–C3. Probabilities were shares of coupling energy, |U|² (C3). C4 was an
   interpretation and was not run.
-- **0.2** (2026-12-20, Bend 2): C4 only. C3 is dropped and nothing squares a coupling amplitude. The
+- **0.2** (2026-12-20, Lean 4; first written in Bend 2, archived: [`derivations/TOMBSTONE-bend.md`](derivations/TOMBSTONE-bend.md)): C4 only. C3 is dropped and nothing squares a coupling amplitude. The
   measure runs as a *clamp-and-transport chain*, and one clause, C5, is added. The design is
   [`derivations/C4_DESIGN.md`](derivations/C4_DESIGN.md), checked numerically in derivations 06–11.
 
@@ -118,21 +118,21 @@ Two charges are declared in `theory.yaml`, 1 bit each:
   - the phase-sum rule; the GHZ answer.
 - **09.** The Munich, Delft and Innsbruck fits in float64 and float32, scored.
 - **10.** Margins and signalling: the own-axis margin carries the far setting; the drive margin does not.
-- **11.** A Bend F32 check of the arc primitive.
+- **11.** A Bend F32 check of the arc primitive (from the archived Bend implementation).
 
 ## 4. Realization: what the hidden phases are, and the cost
 
 - **The one primitive.** The density is piecewise ±cos, so every probability is an exact sum of sines at the
-  breakpoints, `lm(anchor, port, sign)` in [`medium.bend`](medium.bend). Its derivative with respect to a port
+  breakpoints, `lambertMass anchor port sign` in [`Aylott/Medium.lean`](Aylott/Medium.lean). Its derivative with respect to a port
   is the density at the breakpoint that moves with the port. For an anchor that moves, multiply by the
   transport's slope (±1 for an isometric string).
-- **The chain** ([`medium.bend`](medium.bend), `chain`, `joint`).
+- **The chain** ([`Aylott/Medium.lean`](Aylott/Medium.lean), `chain`, `chainOrder`).
   - Patterns are stored as phasors: 2n of them for n ends, not 2ⁿ couplings.
   - A read is the Lambert half read on the great circle through the anchor's and the port's Bloch points
     (lemma 01d). The angle is atan2(|a×b|, a·b), which needs no normalisation.
   - All n! orders are run and averaged. For a string that is 2 orders × 4 results; for the four-photon junction
-    it is 24 × 16, in parallel.
-- **The circle form** ([`medium.bend`](medium.bend), `string`). The same chain on the meridian of one
+    it is 24 × 16.
+- **The circle form** ([`Aylott/Medium.lean`](Aylott/Medium.lean), `stringCircle`). The same chain on the meridian of one
   experiment, with derivatives, for the fits. The Ψ− transport is μ → μ+π. Ψ+ is that transport reflected at
   the second end.
 - **Cost.** The anchors are quantum theory's conditional (steered) states. The chain is a sequential sampling
@@ -151,7 +151,7 @@ Two charges are declared in `theory.yaml`, 1 bit each:
 | stretched string | C3 directly | C5: odds forced by order-indifference |
 | broken NIST string | one common pattern, odds a²:b² (branch on a degenerate frame) | ends alone, each on its own C5 law (one rule, continuous as a → b) |
 | postulates | C1, C2, C3, C4 (not run), A1, A2 | C1, C2, C4, C5, A1, A2: all run |
-| language | Python (numpy, scipy) | Bend 2, F32, no Python |
+| language | Python (numpy, scipy) | Lean 4, Float (f64), no Python (a Bend 2, F32 version gave the same verdicts; archived) |
 
 ## 5. Experimental results and residuals
 
@@ -159,18 +159,18 @@ Run with `./pe run -t aylott -e 'quantum/bell-*' -e 'quantum/ghz-*' --no-board` 
 
 | eval | verdict | χ² / dof | residuals z | answers vs 0.1 |
 |---|---|---|---|---|
-| bell-atoms-munich-2016 | PASS | 21.13 / 8 (2.7σ) | Apr +0.44 +0.53 −0.21 +0.25; Jun **+3.22** −2.11 −0.32 +2.37 | 1.3e-6 |
-| bell-spins-delft-2015 (not counted) | PASS | 5.79 / 4 | +0.29 +1.85 +1.47 −0.35 | 2.4e-7 |
+| bell-atoms-munich-2016 | PASS | 21.13 / 8 (2.7σ) | Apr +0.44 +0.53 −0.21 +0.25; Jun **+3.22** −2.11 −0.32 +2.37 | 5e-10 |
+| bell-spins-delft-2015 (not counted) | PASS | 5.79 / 4 | +0.29 +1.85 +1.47 −0.35 | 3e-16 |
 | bell-photons-nist-2015 | PASS | 1.10 / 1 | −1.05 (R = 1.0881 ± 0.017) | R moves −0.0081 (ends alone) |
-| bell-photons-innsbruck-1998 | PASS | 93.80 / 84 | max \|z\| 2.81 | 5.3e-7 |
-| ghz-four-photons-2003 | PASS | 1.54 / 1 | −1.24 (−0.80389 ± 0.0065) | 8.6e-8 |
+| bell-photons-innsbruck-1998 | PASS | 93.80 / 84 | max \|z\| 2.81 | 6e-9 |
+| ghz-four-photons-2003 | PASS | 1.54 / 1 | −1.24 (−0.80389 ± 0.0065) | 1e-16 |
 
 - The June Munich tension comes from η differing between Ψ− and Ψ+ (04A). Any theory that uses the other state
   as calibration inherits it.
 - The fits: Munich V = 0.7835 and η = −5.31° (April), V = 0.7317 and η = +5.85° (June). Innsbruck's calibration
   χ² is 102.89.
-- Float32 moves no answer by more than 1.3e-6.
-- The theory's own run time is 0.7 s in all (the Innsbruck fit: 384 starts and 200 LM iterations in 0.6 s).
+- Double precision throughout; the archived Bend (F32) version moved no answer by more than 1.3e-6.
+- The theory's own run time is under 0.1 s in all (the Innsbruck fit: 384 starts and LM in 0.07 s); a clean `lake build`, which also checks the theorems, takes about 6.5 s.
 
 **The broken-string choice.** A1's broken medium can be read two ways, and they differ only on NIST:
 
@@ -187,7 +187,7 @@ continuous as a → b), and it scores worse. It is charged 1 bit.
 |---|---|
 | Outcome determinism / outcome independence | **kept**: each result is the sign of its end's phase on its own clamp |
 | Parameter independence (no influence of the far setting on a result) | **kept** |
-| No signalling (binary results) | **kept, derived**. In every order the first end reads a law of its own port alone, and every order gives one joint law: for the stretch only at the energy-share odds, which this forces (06, 07c, 08b; PROOF.bend CHECKs). The half-turn of an analyser flips its own result in every order (LAWS.bend, proved). |
+| No signalling (binary results) | **kept, derived**. In every order the first end reads a law of its own port alone, and every order gives one joint law: for the stretch only at the energy-share odds, which this forces (06, 07c, 08b; derivations/check_output.txt). The minus read-out is the plus read-out of the port turned half a turn (Aylott/Laws.lean `minus_is_turned_plus`, proved). |
 | No signalling (analog records) | **a constraint**: a record of an end's *own-axis* margin would carry the far setting (10a), so C4 holds that no record tracks it. The drive margin is safe. |
 | Settings free, from independent random number generators | **kept**: the generators are untouched and have no common past with the phase |
 | No post-selection (event-ready tests) | **kept**: every heralded event counts. A2 forbids selection by phase. |
@@ -236,41 +236,51 @@ n − 1 of them; only transporting the clamp keeps the driven end's spread singl
    so the intact fraction alone sets the measured contrast. The naive measures fall off as (2/π)ⁿ⁻² and
    (π/4)ⁿ⁻².
 
-## 9. Implementation (Bend 2)
+## 9. Implementation (Lean 4)
+
+Built by `lake build` (the harness runs it sandboxed); the protocol uses `Lean.Data.Json` from the toolchain.
+Numerical checks: `lake build check && .lake/build/bin/check` (output in `derivations/check_output.txt`).
 
 | file | what |
 |---|---|
-| [`main.bend`](main.bend) | the protocol loop (SDK `pe_sdk/pe.bend`) and the routing; the six TODO observables abstain with what would have to be written |
-| [`medium.bend`](medium.bend) | C1, C2, C4, C5: phasors, Bloch points, `lm`/`dlm`, patterns (Ψ−, Ψ+ = Ψ− in a mirror, stretch, junction), `chain`, `joint` (the orders in parallel), `ends_alone`, `product_mean` (the results in parallel), and the circle form `string` with derivatives |
-| [`apparatus.bend`](apparatus.bend) | A1's models and the fits: Levenberg-Marquardt with the analytic Jacobian. Munich: profile over η, in parallel, then LM. Innsbruck: v0.1's 384 starts, in parallel, then LM. The vendored Cholesky (`pe_sdk/lib/linalg`) does the solves. |
-| [`bell.bend`](bell.bend) | the four observables: reading requests, abstaining on states and conventions with no medium |
-| [`par.bend`](par.bend) | fork-join `sum` and `map` over lists (Bend's parallel let) |
-| [`LAWS.bend`](LAWS.bend), [`PROOF.bend`](PROOF.bend) | `bend PROOF.bend`: the laws, proved; then the numerical CHECKs, run |
+| `Main.lean` | the protocol over JSON lines (`Lean.Data.Json`, part of the toolchain) |
+| `Aylott/Medium.lean` | signs, the Lambert arc integral, the circle form with derivatives, phasors, patterns, the chain, ends alone, media |
+| `Aylott/Apparatus.lean` | linear solve, Levenberg–Marquardt, prediction σ |
+| `Aylott/Bell.lean` | `bell.correlations`, `bell.ch_ratio`, `bell.correlation_scan`, `ghz.fourth_correlation`; the six todo observables abstain with what would have to be written |
+| `Aylott/Laws.lean` | theorems, checked by every build |
+| `derivations/Check.lean` | numerical checks (`lake build check && .lake/build/bin/check`), not charged |
 
-**Proved** (`bend PROOF.bend`: ALL PROOFS CHECK):
+**Proved** (`Aylott/Laws.lean`, no Mathlib, checked by every build, including the harness's sandboxed one):
 
-- A half-turn of an analyser swaps its ports and flips that end's result. Hence it flips that result in every
-  clamping order, in the order mixture, and in a broken medium.
-- Ψ+ is Ψ− with the second end in a mirror. On the circle, the mirror's transport is the quarter turn's,
-  reflected, with its slope reversed.
-- Two ends are clamped in both orders, each once. Three and four ends are clamped in 3! and 4! orders, and four
-  ends have 2⁴ result lists.
-- The parallel map is the sequential map at any depth (weave undoes deal).
+Lean cannot prove anything about Float arithmetic. So the arc definitions (`overlap`, `mass`, `offsetWith`)
+are generic, and the laws are proved for the same definitions on the integers, with angles on a grid.
 
-F32 arithmetic is opaque to proofs. The numerical facts are therefore **checks, not proofs**, run by
-PROOF.bend's `main` on a grid of settings:
+- **`mass_adjacent`, `readouts_tile`, `readouts_tile'`.** The plus and minus read-outs of one end split its
+  Lambert half into two arcs that meet and cover it. So P(+) + P(−) is the half's whole mass, for every
+  antiderivative of every density: the measure is normalized per end.
+- **`overlap_inside`.** A read-out never takes mass from outside its end's spread.
+- **`minus_is_turned_plus`.** The minus read-out is the plus read-out of the port turned half a turn. This is
+  the half-turn symmetry behind each end's marginal of ½.
+- **The order average (C4 iv).**
+  - `orders_two`, `orders_count_*`, `orders_four_complete`, `orders_four_nodup`: there are 4! distinct orders
+    of the junction, and each clamps every leg once.
+  - `end_swap_string`, `leg_swap_junction`: relabelling any two ends maps the set of orders onto itself, so
+    the average prefers no end (end-swap symmetry).
+- **Sign facts:** `Sign.flip_flip`, `Sign.flip_ne`, `Sign.both_eq`.
 
-- circle form = chain for Ψ±;
-- every order gives the same law for the string, the stretch (at the energy share) and the junction;
-- singles are blind to the far settings;
-- end swap;
-- the moving-breakpoint derivatives match central differences;
-- the junction's products are +1 +1 +1 −1.
+Checked numerically (`derivations/check_output.txt`), not proved:
 
-All pass, with worst errors 4.5e-7 or less (derivatives 2e-4, relative).
+- Circle form = chain.
+- Analytic derivatives = central differences (≤1e-9).
+- Order spread ≤1e-16 for strings, the stretch and the junction.
+- Joint laws sum to 1.
+- No signalling: singles of ½ for Ψ± and the junction, and the stretch's singles independent of the far
+  setting.
+- Junction products +1, +1, +1, −1.
 
-**Literals.** One charged literal is left, `180n`, the degrees in a half turn. Every other numeric literal has
-one significant digit, and π comes from `F32.pi()`.
+**Literals.** No charged literal: every numeric literal has one significant digit; π is `Float.acos (-1)` and a degree is π/(2·90).
+
+**Bend 2 (archived).** 0.2 was first implemented in Bend 2 (F32) with the same verdicts; Lean replaced it for double precision, size (about 2.5× shorter), speed (about 10×) and a path to proofs over the reals. See [`derivations/TOMBSTONE-bend.md`](derivations/TOMBSTONE-bend.md).
 
 ## 10. Golf ledger
 
@@ -278,7 +288,7 @@ one significant digit, and π comes from `F32.pi()`.
   only). Quantum theory's row uses two (Q1, Q2) plus the same apparatus. On postulate count this row loses.
 - **Fitted numbers:** 12 in all (Munich 4, Innsbruck 7, GHZ 1), against quantum theory's 13.
 - **Knob bits:**
-  - charged literals 6.6 bits (v0.1: 36.5);
+  - charged literals 0 bits (v0.1: 36.5; the archived Bend version 6.6);
   - declared charges 2 bits (v0.1: 1).
   - The row directory's four Markdown notes (AGENTS.md, CLAUDE.md and two briefs) are charged as opaque files,
     87,192 bits. That charge is the same in both versions.
@@ -287,5 +297,5 @@ one significant digit, and π comes from `F32.pi()`.
 ## 11. Open
 
 - Derive the projected-displacement weight from equations of motion.
-- Write the medium for one emitter split by a beam splitter: the six TODO cells in `main.bend`.
+- Write the medium for one emitter split by a beam splitter: the six TODO cells in `Aylott/Bell.lean`.
 - Say what releases a clamped end (sequential measurements, contextuality).

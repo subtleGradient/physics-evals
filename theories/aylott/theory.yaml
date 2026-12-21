@@ -16,11 +16,11 @@ summary: >
   probability is an exact arc integral.  The measurement-independence premise of Bell's theorem is the one given
   up.  Its numbers on these evals are quantum theory's (the chain is a classical sampling of the Born rule for
   these states); what it adds is a mechanism, the families it excludes, and predictions that quantum theory does
-  not make.  Version 0.2 runs this chain (C4) in Bend; 0.1 computed shares of energy (C3).  See README.md.
+  not make.  Version 0.2 runs this chain (C4) in Lean 4 (an equivalent Bend 2 implementation is archived in git history, derivations/TOMBSTONE-bend.md); 0.1 computed shares of energy (C3).  See README.md.
 build:
-  command: [bend, main.bend, -o, .build/theory]
-  creates: .build/theory
-command: [.build/theory]
+  command: [lake, build]
+  creates: .lake/build/bin/aylott
+command: [.lake/build/bin/aylott]
 constants: []
 parameters: []
 claims:
@@ -32,7 +32,7 @@ claims:
     boundaries at once, the later ones included.  No signal can use this for binary results: in every order of
     clamping the first end reads a law of its own port alone, and every order gives one joint law (for the
     stretch only at the energy-share odds of C5, which this forces), so each end's singles are blind to the other
-    settings (derivations/06, 07c, 08b; LAWS.bend half_turn_*; the CHECKs of PROOF.bend).  A record of an end's
+    settings (derivations/06, 07c, 08b; Aylott/Laws.lean minus_is_turned_plus; derivations/check_output.txt).  A record of an end's
     own-axis margin would carry the far setting (derivations/10a), so C4 holds that no record tracks it
   dimensions: {space: 3, time: 1}
   entanglement: real
@@ -81,30 +81,30 @@ charges:
 observables:
   bell.correlations:
     status: derived
-    module: bell.bend
+    module: Aylott/Bell.lean
     from: [C1, C2, C4, C5, "A1: intact fraction V and a turn eta of the second laboratory's axes, fitted to the calibration sample"]
     note: the clamp-and-transport chain on the Psi- (quarter turn) or Psi+ (mirror) string; two numbers drawn from the calibration (V, eta), the same two that quantum theory draws
   bell.ch_ratio:
     status: derived
-    module: bell.bend
+    module: Aylott/Bell.lean
     from: [C1, C2, C4, C5, "A1 (the source's measured visibility as the intact fraction; a broken string is its ends alone)", "A2: detectors click with their measured efficiency whatever the hidden phase"]
     note: a stretched string; the odds of an end alone are the stretch's elastic-energy shares, forced by order-indifference (C5); nothing is fitted
   bell.correlation_scan:
     status: derived
-    module: bell.bend
+    module: Aylott/Bell.lean
     from: [C1, C2, C4, C5, "A1 for a scan: one intact fraction times one hold factor per analyser (charged: chosen after a common contrast failed)"]
     note: seven numbers drawn from the calibration rows (turn per volt, three orientations, three contrasts) by Levenberg-Marquardt with the moving-breakpoint Jacobian; quantum theory draws eight
   ghz.fourth_correlation:
     status: derived
-    module: bell.bend
+    module: Aylott/Bell.lean
     from: [C1, C2, C4, C5, "A1: one intact fraction, from the three given products"]
     note: a four-leg junction of two patterns (2n phasors, not 2^n couplings); clamps transported through it give products +-1 exactly
-  photon.pulsed_coincidence_ratio: {status: postulated, module: main.bend, note: "todo: see main.bend"}
-  photon.delayed_choice_interferometer: {status: postulated, module: main.bend, note: "todo: see main.bend"}
-  interference.higher_order_term: {status: postulated, module: main.bend, note: "todo: see main.bend"}
-  interference.talbot_lau_relative_contrast: {status: postulated, module: main.bend, note: "todo: see main.bend"}
-  contextuality.square_product: {status: postulated, module: main.bend, note: "todo: see main.bend"}
-  collapse.spontaneous_radiation_counts: {status: postulated, module: main.bend, note: "todo: see main.bend"}
+  photon.pulsed_coincidence_ratio: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  photon.delayed_choice_interferometer: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  interference.higher_order_term: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  interference.talbot_lau_relative_contrast: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  contextuality.square_product: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  collapse.spontaneous_radiation_counts: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
 references:
   - "J. Degorre, S. Laplante and J. Roland, Simulating quantum correlations as a distributed sampling problem, Phys. Rev. A 72, 062314 (2005), arXiv:quant-ph/0507120: the choice method, the sphere version of this measure"
   - "M. J. W. Hall, Local deterministic model of singlet state correlations based on relaxing measurement independence, Phys. Rev. Lett. 105, 250404 (2010), arXiv:1007.5518"
