@@ -1,0 +1,876 @@
+{
+ "board_commit": "2861d1e8",
+ "commit": "2861d1e80a352c2ab824d436709f4f2b152da90d",
+ "generated": "2026-12-20T22:18:15-0500",
+ "rows": [
+  {
+   "blessed": false,
+   "built_here": true,
+   "cells": [
+    {
+     "blessed_row": "quantum-theory",
+     "chi2_per_dof": 2.641867534187957,
+     "closeness": 0.8816171324721159,
+     "eval": "quantum/bell-atoms-munich-2016",
+     "fitted_estimate": 4.0,
+     "flags": [
+      "insensitive"
+     ],
+     "marginal": [
+      "TENSION if errors were 10% smaller"
+     ],
+     "n": 8,
+     "not_its_own": [
+      "= quantum-theory"
+     ],
+     "reason": null,
+     "sigma": 2.7066063358767005,
+     "state": "rest",
+     "verdict": "PASS",
+     "versus_blessed": "identical"
+    },
+    {
+     "blessed_row": "quantum-theory",
+     "chi2_per_dof": 1.1166837414658712,
+     "closeness": 0.9605119941195661,
+     "eval": "quantum/bell-photons-innsbruck-1998",
+     "fitted_estimate": 5.0,
+     "flags": [
+      "fits-many-numbers"
+     ],
+     "marginal": null,
+     "n": 84,
+     "not_its_own": [
+      "not told apart from quantum-theory by this eval (the answers are within three sigma of each other)"
+     ],
+     "reason": null,
+     "sigma": 1.2323794709318565,
+     "state": "firm",
+     "verdict": "PASS",
+     "versus_blessed": "same"
+    },
+    {
+     "blessed_row": "quantum-theory",
+     "chi2_per_dof": 1.0964867232944135,
+     "closeness": 0.9898804298913471,
+     "eval": "quantum/bell-photons-nist-2015",
+     "fitted_estimate": null,
+     "flags": [],
+     "marginal": null,
+     "n": 1,
+     "not_its_own": [
+      "not told apart from quantum-theory by this eval (the answers are within three sigma of each other)"
+     ],
+     "reason": null,
+     "sigma": 1.0471326197260913,
+     "state": "firm",
+     "verdict": "PASS",
+     "versus_blessed": "same"
+    },
+    {
+     "blessed_row": null,
+     "chi2_per_dof": null,
+     "closeness": 0.0,
+     "eval": "quantum/collapse-radiation-gran-sasso",
+     "fitted_estimate": null,
+     "flags": [],
+     "marginal": null,
+     "n": 0,
+     "not_its_own": null,
+     "reason": "todo: collapse.spontaneous_radiation_counts has no clamp model yet",
+     "sigma": null,
+     "state": "todo",
+     "verdict": "ABSTAIN",
+     "versus_blessed": null
+    },
+    {
+     "blessed_row": null,
+     "chi2_per_dof": null,
+     "closeness": 0.0,
+     "eval": "quantum/contextuality-ions-2009",
+     "fitted_estimate": null,
+     "flags": [],
+     "marginal": null,
+     "n": 0,
+     "not_its_own": null,
+     "reason": "todo: contextuality.square_product has no clamp model yet",
+     "sigma": null,
+     "state": "todo",
+     "verdict": "ABSTAIN",
+     "versus_blessed": null
+    },
+    {
+     "blessed_row": "quantum-theory",
+     "chi2_per_dof": 1.5386511983495283,
+     "closeness": 0.9431671159114845,
+     "eval": "quantum/ghz-four-photons-2003",
+     "fitted_estimate": null,
+     "flags": [],
+     "marginal": null,
+     "n": 1,
+     "not_its_own": [
+      "= quantum-theory"
+     ],
+     "reason": null,
+     "sigma": 1.2404237978810113,
+     "state": "firm",
+     "verdict": "PASS",
+     "versus_blessed": "identical"
+    },
+    {
+     "blessed_row": null,
+     "chi2_per_dof": null,
+     "closeness": 0.0,
+     "eval": "quantum/multipath-interference-2017",
+     "fitted_estimate": null,
+     "flags": [],
+     "marginal": null,
+     "n": 0,
+     "not_its_own": null,
+     "reason": "todo: interference.higher_order_term has no clamp model yet",
+     "sigma": null,
+     "state": "todo",
+     "verdict": "ABSTAIN",
+     "versus_blessed": null
+    }
+   ],
+   "complexity": {
+    "borrowed_bits": 0.0,
+    "charge_bits": 2.0,
+    "description_bits": 75682.0,
+    "files_own": 9,
+    "imported_share": 0.0,
+    "opaque_bits": 344.0,
+    "own_bits": 75336.0,
+    "parameter_bits": 0.0,
+    "sdk_bits": 0.0,
+    "sdk_modules": []
+   },
+   "files": {
+    "files": [
+     {
+      "alone_bits": 8096,
+      "file": "Aylott/Apparatus.lean",
+      "leave_out_saving_bits": 5440,
+      "opaque_bits": null,
+      "readable": true,
+      "theorems": 0
+     },
+     {
+      "alone_bits": 14672,
+      "file": "Aylott/Balance.lean",
+      "leave_out_saving_bits": 11968,
+      "opaque_bits": null,
+      "readable": true,
+      "theorems": 12
+     },
+     {
+      "alone_bits": 30560,
+      "file": "Aylott/Bell.lean",
+      "leave_out_saving_bits": 25760,
+      "opaque_bits": null,
+      "readable": true,
+      "theorems": 0
+     },
+     {
+      "alone_bits": 7664,
+      "file": "Aylott/Laws.lean",
+      "leave_out_saving_bits": 5120,
+      "opaque_bits": null,
+      "readable": true,
+      "theorems": 15
+     },
+     {
+      "alone_bits": 20032,
+      "file": "Aylott/Medium.lean",
+      "leave_out_saving_bits": 16096,
+      "opaque_bits": null,
+      "readable": true,
+      "theorems": 0
+     },
+     {
+      "alone_bits": 4608,
+      "file": "Main.lean",
+      "leave_out_saving_bits": 3008,
+      "opaque_bits": null,
+      "readable": true,
+      "theorems": 0
+     },
+     {
+      "alone_bits": 1024,
+      "file": "lakefile.toml",
+      "leave_out_saving_bits": 576,
+      "opaque_bits": null,
+      "readable": true
+     },
+     {
+      "alone_bits": 912,
+      "file": "lake-manifest.json",
+      "leave_out_saving_bits": 576,
+      "opaque_bits": null,
+      "readable": true
+     },
+     {
+      "alone_bits": null,
+      "file": "lean-toolchain",
+      "leave_out_saving_bits": null,
+      "opaque_bits": 344,
+      "readable": false
+     }
+    ],
+    "groups": [
+     {
+      "files": [
+       "Aylott/Balance.lean",
+       "Aylott/Laws.lean"
+      ],
+      "group": "proofs",
+      "leave_out_saving_bits": 18112
+     }
+    ],
+    "own_joint_bits": 75168
+   },
+   "flags": [
+    "fits-many-numbers",
+    "insensitive"
+   ],
+   "kind": "continuum",
+   "official": {
+    "ABSTAIN": 160,
+    "ERROR": 0,
+    "FAIL": 0,
+    "PARTIAL": 0,
+    "PASS": 5,
+    "TENSION": 0,
+    "breadth": 0.05886184001198022,
+    "counted_PASS": 3,
+    "distinct_breadth": 0.0,
+    "knob_bits": 2.0,
+    "matched_bits": 435.01295632731944,
+    "net_bits": 343.01295632731944,
+    "own_PASS": 3,
+    "own_breadth": 0.05886184001198022,
+    "versus_blessed": {
+     "answers": 4,
+     "better": 0,
+     "better_unqualified": 0,
+     "blessed_silent": 0,
+     "differ_firm_pass": 2,
+     "distinct_firm_pass": 0,
+     "identical": 2,
+     "imported_answers": 4,
+     "own_answer_firm_pass": 0,
+     "own_stated": 0,
+     "same": 2,
+     "unimported_firm_pass": 3,
+     "unqualified_firm_pass": 2,
+     "worse": 0
+    }
+   },
+   "scope": {
+    "by_answer": [],
+    "claimed": [
+     "quantum"
+    ],
+    "declared": [
+     "quantum"
+    ],
+    "fail_share": 0.0,
+    "out": 104,
+    "own_share": 0.0,
+    "owned_fail_share": 0.42857142857142855,
+    "packs": {
+     "quantum": {
+      "evals": 7,
+      "fail": 0,
+      "firm": 3,
+      "gap": 0,
+      "own_firm": 0,
+      "planned": 23,
+      "rest": 1,
+      "todo": 3,
+      "uncounted": 5,
+      "unrun": 0
+     }
+    },
+    "pass_share": 0.42857142857142855,
+    "totals": {
+     "evals": 7,
+     "fail": 0,
+     "firm": 3,
+     "gap": 0,
+     "own_firm": 0,
+     "planned": 23,
+     "rest": 1,
+     "todo": 3,
+     "uncounted": 5,
+     "unrun": 0
+    },
+    "unfinished_share": 0.42857142857142855
+   },
+   "tags": [
+    "fringe",
+    "built-here",
+    "domain:quantum",
+    "era:1975-today"
+   ],
+   "theory": "aylott",
+   "thingbadness": {
+    "bits_per_firm_pass": {
+     "method": "derived: description bits / firm passes in scope",
+     "unit": "bits/pass",
+     "value": 25227
+    },
+    "bits_per_own_firm_pass": {
+     "method": "derived: description bits / own firm passes (null when no own pass)",
+     "unit": "bits/pass",
+     "value": null
+    },
+    "cannot_fail_cells": {
+     "method": "cells with a flag that makes a pass not its own",
+     "unit": "cells",
+     "value": 2
+    },
+    "computational_burden": {
+     "method": "seconds inside the theory, counted evals",
+     "unit": "s",
+     "value": 0.42
+    },
+    "coverage_gaps": {
+     "gap": {
+      "method": "other abstentions in claimed packs",
+      "unit": "evals",
+      "value": 0
+     },
+     "not_run": {
+      "method": "no result / library missing",
+      "unit": "evals",
+      "value": 0
+     },
+     "todo": {
+      "method": "abstentions starting 'todo:'",
+      "unit": "evals",
+      "value": 3
+     }
+    },
+    "description_burden": {
+     "method": "harness/complexity.py description length of the staged row",
+     "unit": "bits",
+     "value": 75682.0
+    },
+    "fragility": {
+     "method": "rough-response/nondeterministic/discontinuous/order-dependent/lookup-like",
+     "unit": "flags",
+     "value": 0
+    },
+    "freedom_to_fit": {
+     "declared_charge_bits": {
+      "method": "theory.yaml charges (declared data-driven choices)",
+      "unit": "bits",
+      "value": 2.0
+     },
+     "declared_parameters": {
+      "method": "theory.yaml parameters",
+      "unit": "parameters",
+      "value": null
+     },
+     "fits_many_numbers_cells": {
+      "method": "probe ceiling reached",
+      "unit": "cells",
+      "value": 1
+     },
+     "runtime_fit_rank": {
+      "method": "fit-rank probe, summed over counted scored cells",
+      "unit": "numbers",
+      "value": 9.0
+     }
+    },
+    "imported": {
+     "method": "borrowed share of code bits",
+     "unit": "share",
+     "value": 0.0
+    },
+    "inconsistency": {
+     "method": "unmeasured by this script: see row-specific checks",
+     "unit": null,
+     "value": null
+    },
+    "physical_assumptions": {
+     "method": "manual: count postulates from README/theory.yaml",
+     "unit": null,
+     "value": null
+    },
+    "prediction_error": {
+     "fails": {
+      "method": "strict FAIL in scope (harness verdict)",
+      "unit": "evals",
+      "value": 0
+     },
+     "neither": {
+      "method": "marginal PASS, TENSION, PARTIAL, ERROR in scope",
+      "unit": "evals",
+      "value": 1
+     },
+     "one_minus_mean_closeness": {
+      "method": "1 - mean closeness over answered cells in scope",
+      "unit": "share",
+      "value": 0.0562
+     }
+    },
+    "transfer_cost": {
+     "method": "unmeasured: needs a frozen core and an omitted eval",
+     "unit": null,
+     "value": null
+    },
+    "unexplained_information": {
+     "carries_answer_cells": {
+      "method": "harness answer scan",
+      "unit": "cells",
+      "value": 0
+     },
+     "knob_bits": {
+      "method": "charged literals + declared parameters + declared charges",
+      "unit": "bits",
+      "value": 2.0
+     },
+     "matches_measurement_cells": {
+      "method": "harness flag",
+      "unit": "cells",
+      "value": 0
+     }
+    },
+    "unique_machinery": {
+     "method": "unmeasured: needs per-eval code attribution",
+     "unit": null,
+     "value": null
+    },
+    "unsupported_claims": {
+     "method": "manual: claims block vs proofs/checks",
+     "unit": null,
+     "value": null
+    },
+    "unused_machinery": {
+     "method": "unmeasured: needs ablation runs",
+     "unit": null,
+     "value": null
+    }
+   },
+   "version": "0.2.1"
+  },
+  {
+   "blessed": true,
+   "built_here": false,
+   "cells": [
+    {
+     "blessed_row": null,
+     "chi2_per_dof": 2.6418675341878535,
+     "closeness": 0.8816171324720983,
+     "eval": "quantum/bell-atoms-munich-2016",
+     "fitted_estimate": 4.0,
+     "flags": [
+      "insensitive",
+      "approximate"
+     ],
+     "marginal": [
+      "TENSION if errors were 10% smaller"
+     ],
+     "n": 8,
+     "not_its_own": null,
+     "reason": null,
+     "sigma": 2.7066063358765984,
+     "state": "rest",
+     "verdict": "PASS",
+     "versus_blessed": "blessed_silent"
+    },
+    {
+     "blessed_row": null,
+     "chi2_per_dof": 1.1173784087287946,
+     "closeness": 0.9605754448147862,
+     "eval": "quantum/bell-photons-innsbruck-1998",
+     "fitted_estimate": 5.0,
+     "flags": [
+      "fits-many-numbers",
+      "approximate"
+     ],
+     "marginal": null,
+     "n": 84,
+     "not_its_own": null,
+     "reason": null,
+     "sigma": 1.235676878077099,
+     "state": "firm",
+     "verdict": "PASS",
+     "versus_blessed": "blessed_silent"
+    },
+    {
+     "blessed_row": null,
+     "chi2_per_dof": 0.40515065723560056,
+     "closeness": 1.0,
+     "eval": "quantum/bell-photons-nist-2015",
+     "fitted_estimate": null,
+     "flags": [
+      "approximate"
+     ],
+     "marginal": null,
+     "n": 1,
+     "not_its_own": null,
+     "reason": null,
+     "sigma": 0.6365144595652173,
+     "state": "firm",
+     "verdict": "PASS",
+     "versus_blessed": "blessed_silent"
+    },
+    {
+     "blessed_row": null,
+     "chi2_per_dof": 4.528650646950093,
+     "closeness": 0.9189821719903015,
+     "eval": "quantum/collapse-radiation-gran-sasso",
+     "fitted_estimate": null,
+     "flags": [
+      "insensitive"
+     ],
+     "marginal": null,
+     "n": 1,
+     "not_its_own": null,
+     "reason": null,
+     "sigma": 2.128062651086686,
+     "state": "firm",
+     "verdict": "PASS",
+     "versus_blessed": "blessed_silent"
+    },
+    {
+     "blessed_row": null,
+     "chi2_per_dof": 0.04000000000000452,
+     "closeness": 1.0,
+     "eval": "quantum/contextuality-ions-2009",
+     "fitted_estimate": null,
+     "flags": [
+      "approximate"
+     ],
+     "marginal": null,
+     "n": 1,
+     "not_its_own": null,
+     "reason": null,
+     "sigma": 0.20000000000001128,
+     "state": "firm",
+     "verdict": "PASS",
+     "versus_blessed": "blessed_silent"
+    },
+    {
+     "blessed_row": null,
+     "chi2_per_dof": 1.5386511983495512,
+     "closeness": 0.9431671159114826,
+     "eval": "quantum/ghz-four-photons-2003",
+     "fitted_estimate": null,
+     "flags": [
+      "approximate"
+     ],
+     "marginal": null,
+     "n": 1,
+     "not_its_own": null,
+     "reason": null,
+     "sigma": 1.2404237978810206,
+     "state": "firm",
+     "verdict": "PASS",
+     "versus_blessed": "blessed_silent"
+    },
+    {
+     "blessed_row": null,
+     "chi2_per_dof": 0.5128669776879369,
+     "closeness": 1.0,
+     "eval": "quantum/multipath-interference-2017",
+     "fitted_estimate": null,
+     "flags": [
+      "insensitive"
+     ],
+     "marginal": null,
+     "n": 9,
+     "not_its_own": null,
+     "reason": null,
+     "sigma": 0.16819180058513555,
+     "state": "firm",
+     "verdict": "PASS",
+     "versus_blessed": "blessed_silent"
+    }
+   ],
+   "complexity": {
+    "borrowed_bits": 0.0,
+    "charge_bits": 0.0,
+    "description_bits": 54976.0,
+    "files_own": 6,
+    "imported_share": 0.0,
+    "opaque_bits": 0.0,
+    "own_bits": 54976.0,
+    "parameter_bits": 0.0,
+    "sdk_bits": 0.0,
+    "sdk_modules": []
+   },
+   "files": {
+    "files": [
+     {
+      "alone_bits": 808,
+      "file": "main.py",
+      "leave_out_saving_bits": 384,
+      "opaque_bits": null,
+      "readable": true
+     },
+     {
+      "alone_bits": 1072,
+      "file": "modules/collapse_radiation.py",
+      "leave_out_saving_bits": 448,
+      "opaque_bits": null,
+      "readable": true
+     },
+     {
+      "alone_bits": 16808,
+      "file": "modules/out_of_scope.py",
+      "leave_out_saving_bits": 15648,
+      "opaque_bits": null,
+      "readable": true
+     },
+     {
+      "alone_bits": 10744,
+      "file": "modules/photon_counting.py",
+      "leave_out_saving_bits": 7808,
+      "opaque_bits": null,
+      "readable": true
+     },
+     {
+      "alone_bits": 30528,
+      "file": "modules/quantum_foundations.py",
+      "leave_out_saving_bits": 26872,
+      "opaque_bits": null,
+      "readable": true
+     }
+    ],
+    "groups": [],
+    "own_joint_bits": 54976
+   },
+   "flags": [
+    "approximate",
+    "fits-many-numbers",
+    "insensitive"
+   ],
+   "kind": "established",
+   "official": {
+    "ABSTAIN": 154,
+    "ERROR": 0,
+    "FAIL": 0,
+    "PARTIAL": 0,
+    "PASS": 11,
+    "TENSION": 0,
+    "breadth": 0.07400534601579199,
+    "counted_PASS": 6,
+    "distinct_breadth": 0.0,
+    "knob_bits": 39.86313713864835,
+    "matched_bits": 546.9296295835052,
+    "net_bits": 417.0664924448568,
+    "own_PASS": 6,
+    "own_breadth": 0.07400534601579199,
+    "versus_blessed": {
+     "answers": 7,
+     "better": 0,
+     "better_unqualified": 0,
+     "blessed_silent": 7,
+     "differ_firm_pass": 0,
+     "distinct_firm_pass": 0,
+     "identical": 0,
+     "imported_answers": 0,
+     "own_answer_firm_pass": 6,
+     "own_stated": 0,
+     "same": 0,
+     "unimported_firm_pass": 6,
+     "unqualified_firm_pass": 0,
+     "worse": 0
+    }
+   },
+   "scope": {
+    "by_answer": [],
+    "claimed": [
+     "quantum"
+    ],
+    "declared": [
+     "quantum"
+    ],
+    "fail_share": 0.0,
+    "out": 104,
+    "own_share": 0.0,
+    "owned_fail_share": 0.0,
+    "packs": {
+     "quantum": {
+      "evals": 7,
+      "fail": 0,
+      "firm": 6,
+      "gap": 0,
+      "own_firm": 0,
+      "planned": 23,
+      "rest": 1,
+      "todo": 0,
+      "uncounted": 5,
+      "unrun": 0
+     }
+    },
+    "pass_share": 0.8571428571428571,
+    "totals": {
+     "evals": 7,
+     "fail": 0,
+     "firm": 6,
+     "gap": 0,
+     "own_firm": 0,
+     "planned": 23,
+     "rest": 1,
+     "todo": 0,
+     "uncounted": 5,
+     "unrun": 0
+    },
+    "unfinished_share": 0.0
+   },
+   "tags": [
+    "blessed",
+    "domain:quantum",
+    "era:1900-1929"
+   ],
+   "theory": "quantum-theory",
+   "thingbadness": {
+    "bits_per_firm_pass": {
+     "method": "derived: description bits / firm passes in scope",
+     "unit": "bits/pass",
+     "value": 9163
+    },
+    "bits_per_own_firm_pass": {
+     "method": "derived: description bits / own firm passes (null when no own pass)",
+     "unit": "bits/pass",
+     "value": null
+    },
+    "cannot_fail_cells": {
+     "method": "cells with a flag that makes a pass not its own",
+     "unit": "cells",
+     "value": 7
+    },
+    "computational_burden": {
+     "method": "seconds inside the theory, counted evals",
+     "unit": "s",
+     "value": 2.66
+    },
+    "coverage_gaps": {
+     "gap": {
+      "method": "other abstentions in claimed packs",
+      "unit": "evals",
+      "value": 0
+     },
+     "not_run": {
+      "method": "no result / library missing",
+      "unit": "evals",
+      "value": 0
+     },
+     "todo": {
+      "method": "abstentions starting 'todo:'",
+      "unit": "evals",
+      "value": 0
+     }
+    },
+    "description_burden": {
+     "method": "harness/complexity.py description length of the staged row",
+     "unit": "bits",
+     "value": 54976.0
+    },
+    "fragility": {
+     "method": "rough-response/nondeterministic/discontinuous/order-dependent/lookup-like",
+     "unit": "flags",
+     "value": 0
+    },
+    "freedom_to_fit": {
+     "declared_charge_bits": {
+      "method": "theory.yaml charges (declared data-driven choices)",
+      "unit": "bits",
+      "value": 0.0
+     },
+     "declared_parameters": {
+      "method": "theory.yaml parameters",
+      "unit": "parameters",
+      "value": null
+     },
+     "fits_many_numbers_cells": {
+      "method": "probe ceiling reached",
+      "unit": "cells",
+      "value": 1
+     },
+     "runtime_fit_rank": {
+      "method": "fit-rank probe, summed over counted scored cells",
+      "unit": "numbers",
+      "value": 9.0
+     }
+    },
+    "imported": {
+     "method": "borrowed share of code bits",
+     "unit": "share",
+     "value": 0.0
+    },
+    "inconsistency": {
+     "method": "unmeasured by this script: see row-specific checks",
+     "unit": null,
+     "value": null
+    },
+    "physical_assumptions": {
+     "method": "manual: count postulates from README/theory.yaml",
+     "unit": null,
+     "value": null
+    },
+    "prediction_error": {
+     "fails": {
+      "method": "strict FAIL in scope (harness verdict)",
+      "unit": "evals",
+      "value": 0
+     },
+     "neither": {
+      "method": "marginal PASS, TENSION, PARTIAL, ERROR in scope",
+      "unit": "evals",
+      "value": 1
+     },
+     "one_minus_mean_closeness": {
+      "method": "1 - mean closeness over answered cells in scope",
+      "unit": "share",
+      "value": 0.0422
+     }
+    },
+    "transfer_cost": {
+     "method": "unmeasured: needs a frozen core and an omitted eval",
+     "unit": null,
+     "value": null
+    },
+    "unexplained_information": {
+     "carries_answer_cells": {
+      "method": "harness answer scan",
+      "unit": "cells",
+      "value": 0
+     },
+     "knob_bits": {
+      "method": "charged literals + declared parameters + declared charges",
+      "unit": "bits",
+      "value": 39.86313713864835
+     },
+     "matches_measurement_cells": {
+      "method": "harness flag",
+      "unit": "cells",
+      "value": 0
+     }
+    },
+    "unique_machinery": {
+     "method": "unmeasured: needs per-eval code attribution",
+     "unit": null,
+     "value": null
+    },
+    "unsupported_claims": {
+     "method": "manual: claims block vs proofs/checks",
+     "unit": null,
+     "value": null
+    },
+    "unused_machinery": {
+     "method": "unmeasured: needs ablation runs",
+     "unit": null,
+     "value": null
+    }
+   },
+   "version": "0.1"
+  }
+ ]
+}
