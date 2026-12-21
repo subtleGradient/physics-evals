@@ -1,0 +1,4 @@
+psi-: cell gap 1.665335e-16, A+ range 3.885781e-16, ++ range 5.000000e-1, normalization error 3.330669e-16
+psi+: cell gap 1.665335e-16, A+ range 3.885781e-16, ++ range 5.000000e-1, normalization error 3.330669e-16
+stretch: cell gap 3.330669e-16, A+ range 7.771561e-16, ++ range 9.238009e-1, normalization error 6.661338e-16
+product: cell gap 0, A+ range 7.771561e-16, ++ range 1.000000e0, normalization error 8.881784e-16
