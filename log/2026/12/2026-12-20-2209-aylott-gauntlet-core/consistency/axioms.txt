@@ -1,0 +1,2 @@
+'OrderConsistency.uniqueOnCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrderConsistency.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
