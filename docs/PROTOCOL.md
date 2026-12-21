@@ -72,4 +72,6 @@ magic numbers of its own.
 The smallest complete implementation is [theories/_noise/main.py](../theories/_noise/main.py)
 (30 lines, standard library only). Python theories can use
 [sdk/python/pe_theory.py](../sdk/python/pe_theory.py) and write one decorated
-function per observable.
+function per observable. Bend theories use [sdk/bend/pe.bend](../sdk/bend/pe.bend)
+([WRITING_A_THEORY.md](WRITING_A_THEORY.md#bend-theories)), which hands them typed
+requests and writes their replies.

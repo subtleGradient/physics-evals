@@ -3,35 +3,48 @@
 #   import Base
 #   import ./pe_sdk/pe.bend as PE
 #
-#   def answer(+ctx: PE.Ctx, +observable: String, +request: PE.Json) -> PE.Reply:
-#     match String.eq(observable, "orbit.perihelion_advance"):
+#   def perihelion(+hello: PE.Hello, +request: PE.Request) -> PE.Reply:
+#     +gm = (PE.constant_or(hello, "G", 0.0) * PE.num_or(PE.inputs(request), "central_mass_kg", 0.0) : F32)
+#     PE.output("advance_rad_per_orbit", [gm])
+#
+#   def answer.is(+hello: PE.Hello, +request: PE.Request, orbit: Bool) -> PE.Reply:
+#     match orbit:
 #       case True{}:
-#         +gm = (PE.constant(ctx, "G") * PE.input_f32(request, "central_mass_kg") : F32)
-#         PE.output("advance_rad_per_orbit", [gm])
+#         perihelion(hello, request)
 #       case False{}:
-#         PE.Abstain{"not this theory's question"}
+#         PE.abstain("this theory says nothing about that")
+#
+#   def answer(+hello: PE.Hello, +request: PE.Request) -> PE.Reply:
+#     answer.is(hello, request, PE.asks(request, "orbit.perihelion_advance"))
 #
 #   def main() -> IO(Unit):
 #     PE.serve(~answer)
 #
-# The harness copies this directory into the build as pe_sdk/ (harness/theory.py, ensure_built); for local work, link
-# it: ln -s ../../sdk/bend theories/<row>/pe_sdk.  Like sdk/python/pe_theory.py it is plumbing, not physics, and is not
-# charged to the row.
+# The harness's build copies this directory into the row's build as pe_sdk/ (harness/theory.py, ensure_built).  For
+# work by hand, link it: ln -s ../../sdk/bend theories/<row>/pe_sdk (a link is not one of the row's files).  Like
+# sdk/python/pe_theory.py this is plumbing, not physics: it is not charged to the row.  Vendored libraries
+# (lib/VENDORED.md) come with it, also uncharged: import ./pe_sdk/lib/linalg/linalg.bend as LA
 #
-# Numbers.  Base has F32 (with exp, log, sin, pow, ...) and no F64.  A JSON number is kept as its text (JNum), so
-# nothing is lost in parsing: f32 / f32s read it as F32 with Base's F32.read, and a row that needs double precision
-# can hand the text to an F64 library of its own.  Outputs written from F32 carry F32.show's shortest round-trip
-# digits; JNum{text} lets a row write any decimal text it computed itself.  Infinities and NaN are written as
-# Infinity / -Infinity / NaN, which the harness's JSON reader accepts.
+# The theory sees typed values: a Hello (constants and parameters), a Request (observable, inputs, the outputs asked
+# for, the calibration data) and answers a Reply.  Inputs, targets, sigma, constants and parameters are each a Values
+# (name -> value), read with num / nums / rows / str / has, which answer a Maybe; num_or / nums_or take a default.
+# The JSON value type (Json) and its readers stay available as an escape hatch: json(values, name).
 #
-# The loop, the parser and the printer are @unsafe (unbounded recursion: the loop runs as long as the harness asks).
-# A check of the row therefore reports SOME PROOFS FAIL naming serve and the defs that rely on it; that does not stop
-# `bend main.bend -o ...` from building.
+# Numbers.  Base has F32 (add ... div, sqrt, exp, log, pow, sin, atan2, ...) and no F64.  The SDK keeps every number
+# as the text it was sent in: num / nums read it with Base's F32.read; num_text gives the text itself, for a row that
+# carries an F64 library of its own (in its own files, and so charged).  Values written from F32 carry F32.show's
+# shortest round-trip digits (about 7 significant); OutputText writes decimal text the row computed itself.
+# Infinities and NaN are written as Infinity / -Infinity / NaN, which the harness's JSON reader accepts.  F32 ends
+# near 3.4e38 and 1.2e-38 (1.4e-45 subnormal): work in scaled units (eV, fm, solar masses) where SI would overflow.
+#
+# The loop, the JSON reader and the JSON writer are @unsafe (recursion that no argument bounds: the loop runs as long
+# as the harness asks).  'bend main.bend --check-only' therefore reports SOME PROOFS FAIL and names main and the SDK's
+# defs; that does not stop 'bend main.bend -o ...' from building.
 
 import Base
 
-# JSON values
-# -----------
+# JSON (internal; an escape hatch for inputs of other shapes)
+# ----
 
 type Json is Data:
   JNull{}
@@ -45,24 +58,48 @@ type Json is Data:
 type Field is Data:
   Field{key: String, value: Json}
 
-# What the hello message told the theory: the measured constants and the declared parameters (two JSON objects).
-type Ctx is Data:
-  Ctx{constants: Json, parameters: Json}
+# The protocol's values
+# ---------------------
 
-# The answer to one predict message.
-#   Outputs{o}            o = {"name": [numbers], ...}  (output, outputs, number, numbers, field build it)
-#   Uncertain{o, s, k}    also the theory's own 1-sigma (same shape as o) and the number of parameters fitted to the
-#                         calibration data
-#   Abstain{reason}       the theory says nothing about this question
-#   Failure{message}      the theory tried and failed
+# Named values: inputs, targets, sigma, constants or parameters.
+type Values is Data:
+  Values{fields: List<&2, Field>}
+
+# What the hello message told the theory: the measured constants it declared and its declared parameters.
+type Hello is Data:
+  Hello{constants: Values, parameters: Values}
+
+# An output the harness asks for: its name, its unit and how many values.
+type OutputSpec is Data:
+  OutputSpec{name: String, unit: String, n: Nat}
+
+# Data an eval offers to fit: inputs, measured targets and their 1-sigma errors, under the names of the outputs.
+type Calibration is Data:
+  Calibration{inputs: Values, targets: Values, sigma: Values}
+
+# One question.
+type Request is Data:
+  Request{id: String, observable: String, inputs: Values, outputs: List<&2, OutputSpec>,
+    calibration: Maybe<&2, Calibration>}
+
+# The values of one output.
+type Output is Data:
+  Output{name: String, values: List<&2, F32>}
+  OutputText{name: String, texts: List<&2, String>}
+
+# The answer to a request.
+#   Outputs{values, sigma, fitted}   values: one Output per output asked for; sigma: the theory's own 1-sigma
+#                                    uncertainty, same shape ([] for none); fitted: the number of parameters fitted
+#                                    to the calibration data (None when nothing was fitted)
+#   Abstain{reason}                  the theory says nothing about this question
+#   Error{message}                   the theory tried and failed
 type Reply is Data:
-  Outputs{outputs: Json}
-  Uncertain{outputs: Json, sigma: Json, fitted: U32}
+  Outputs{values: List<&2, Output>, sigma: List<&2, Output>, fitted: Maybe<&2, U32>}
   Abstain{reason: String}
-  Failure{message: String}
+  Error{message: String}
 
-# Reading values
-# --------------
+# Reading JSON values (the escape hatch)
+# ------------------
 
 def key.pick(same: Bool, here: Json, later: Json) -> Json:
   match same:
@@ -173,118 +210,292 @@ def is_null(j: Json) -> Bool:
     case _:
       False{}
 
-# Request helpers.  'request' is the whole predict message.
-def inputs(request: Json) -> Json:
-  get(request, "inputs")
+# Reading named values
+# --------------------
 
-def input(request: Json, +name: String) -> Json:
-  get(get(request, "inputs"), name)
+def find(v: Values, +name: String) -> Json:
+  match v:
+    case Values{fields}:
+      key.find(fields, name)
 
-def input_f32(request: Json, +name: String) -> F32:
-  f32(input(request, name))
-
-def input_f32s(request: Json, +name: String) -> List<&2, F32>:
-  f32s(input(request, name))
-
-def has_input(request: Json, +name: String) -> Bool:
-  Bool.not(is_null(input(request, name)))
-
-def wanted.n(j: Json) -> Nat:
+def maybe.num(j: Json) -> Maybe<&2, F32>:
   match j:
     case JNum{text}:
-      F32.to_nat(read.f32(F32.read(text)))
+      F32.read(text)
+    case JArr{Con{JNum{text}, Nil{}}}:
+      F32.read(text)
     case _:
-      1n
+      None{}
 
-# How many values output 'name' asks for (its "n"; 1 when not given).
-def wanted(request: Json, +name: String) -> Nat:
-  wanted.n(get(get(get(request, "outputs"), name), "n"))
+def maybe.item(j: Json) -> Maybe<&2, F32>:
+  match j:
+    case JNum{text}:
+      F32.read(text)
+    case _:
+      None{}
 
-# The calibration block (JNull when the eval offers none): {"inputs", "targets", "sigma"}.
-def calibration(request: Json) -> Json:
-  get(request, "calibration")
+def maybe.cons(-A: Data, m: Maybe<&2, A>, rest: Maybe<&2, List<&2, A>>) -> Maybe<&2, List<&2, A>>:
+  match m rest:
+    case Some{x} Some{xs}:
+      Some{x <> xs}
+    case _ _:
+      None{}
 
-def constant(ctx: Ctx, +name: String) -> F32:
-  match ctx:
-    case Ctx{c, _}:
-      f32(get(c, name))
+def maybe.nums.go(items: List<&2, Json>) -> Maybe<&2, List<&2, F32>>:
+  match items:
+    case Nil{}:
+      Some{[]}
+    case Con{h, t}:
+      maybe.cons(F32, maybe.item(h), maybe.nums.go(t))
 
-def parameter(ctx: Ctx, +name: String) -> F32:
-  match ctx:
-    case Ctx{_, p}:
-      f32(get(p, name))
+def maybe.nums(j: Json) -> Maybe<&2, List<&2, F32>>:
+  match j:
+    case JNum{text}:
+      maybe.cons(F32, F32.read(text), Some{[]})
+    case JArr{items}:
+      maybe.nums.go(items)
+    case _:
+      None{}
 
-# The JSON text of a constant or a parameter, for a row that reads it at higher precision itself.
-def constant_text(ctx: Ctx, +name: String) -> String:
-  match ctx:
-    case Ctx{c, _}:
-      text(get(c, name))
+def maybe.row(j: Json) -> Maybe<&2, List<&2, F32>>:
+  match j:
+    case JArr{row}:
+      maybe.nums.go(row)
+    case _:
+      None{}
 
-def parameter_text(ctx: Ctx, +name: String) -> String:
-  match ctx:
-    case Ctx{_, p}:
-      text(get(p, name))
+def maybe.rows.go(items: List<&2, Json>) -> Maybe<&2, List<&2, List<&2, F32>>>:
+  match items:
+    case Nil{}:
+      Some{[]}
+    case Con{h, t}:
+      maybe.cons(List<&2, F32>, maybe.row(h), maybe.rows.go(t))
+
+def maybe.rows(j: Json) -> Maybe<&2, List<&2, List<&2, F32>>>:
+  match j:
+    case JArr{items}:
+      maybe.rows.go(items)
+    case _:
+      None{}
+
+def maybe.str(j: Json) -> Maybe<&2, String>:
+  match j:
+    case JStr{s}:
+      Some{s}
+    case _:
+      None{}
+
+def maybe.text(j: Json) -> Maybe<&2, String>:
+  match j:
+    case JNum{s}:
+      Some{s}
+    case JArr{Con{JNum{s}, Nil{}}}:
+      Some{s}
+    case _:
+      None{}
+
+def maybe.json(j: Json) -> Maybe<&2, Json>:
+  match j:
+    case JNull{}:
+      None{}
+    case _:
+      Some{j}
+
+# Whether 'name' is given (and not null).
+def has(v: Values, +name: String) -> Bool:
+  Bool.not(is_null(find(v, name)))
+
+# A number (sent as a number or a one-element list).
+def num(v: Values, +name: String) -> Maybe<&2, F32>:
+  maybe.num(find(v, name))
+
+# A list of numbers (a bare number reads as a one-element list).
+def nums(v: Values, +name: String) -> Maybe<&2, List<&2, F32>>:
+  maybe.nums(find(v, name))
+
+# A list of lists of numbers (a table, row by row).
+def rows(v: Values, +name: String) -> Maybe<&2, List<&2, List<&2, F32>>>:
+  maybe.rows(find(v, name))
+
+# A string.
+def str(v: Values, +name: String) -> Maybe<&2, String>:
+  maybe.str(find(v, name))
+
+# A number's decimal text exactly as it was sent, for a row that reads it at a higher precision.
+def num_text(v: Values, +name: String) -> Maybe<&2, String>:
+  maybe.text(find(v, name))
+
+# The raw JSON value, for shapes the readers above do not cover.
+def json(v: Values, +name: String) -> Maybe<&2, Json>:
+  maybe.json(find(v, name))
+
+def num_or(v: Values, +name: String, d: F32) -> F32:
+  Maybe.default(&2, F32, num(v, name), d)
+
+def nums_or(v: Values, +name: String) -> List<&2, F32>:
+  Maybe.default(&2, List<&2, F32>, nums(v, name), [])
+
+def names.go(fields: List<&2, Field>) -> List<&2, String>:
+  match fields:
+    case Nil{}:
+      []
+    case Con{Field{k, _}, t}:
+      k <> names.go(t)
+
+# The names given, in the order sent.
+def names(v: Values) -> List<&2, String>:
+  match v:
+    case Values{fields}:
+      names.go(fields)
+
+# Hello and Request
+# -----------------
+
+def constants(h: Hello) -> Values:
+  match h:
+    case Hello{c, _}:
+      c
+
+def parameters(h: Hello) -> Values:
+  match h:
+    case Hello{_, p}:
+      p
+
+def constant(h: Hello, +name: String) -> Maybe<&2, F32>:
+  num(constants(h), name)
+
+def parameter(h: Hello, +name: String) -> Maybe<&2, F32>:
+  num(parameters(h), name)
+
+def constant_or(h: Hello, +name: String, d: F32) -> F32:
+  num_or(constants(h), name, d)
+
+def parameter_or(h: Hello, +name: String, d: F32) -> F32:
+  num_or(parameters(h), name, d)
+
+def observable(r: Request) -> String:
+  match r:
+    case Request{_, o, _, _, _}:
+      o
+
+# Whether the request is for this observable.
+def asks(r: Request, name: String) -> Bool:
+  String.eq(observable(r), name)
+
+def inputs(r: Request) -> Values:
+  match r:
+    case Request{_, _, i, _, _}:
+      i
+
+def outputs(r: Request) -> List<&2, OutputSpec>:
+  match r:
+    case Request{_, _, _, o, _}:
+      o
+
+def calibration(r: Request) -> Maybe<&2, Calibration>:
+  match r:
+    case Request{_, _, _, _, c}:
+      c
+
+def spec.n(s: OutputSpec) -> Nat:
+  match s:
+    case OutputSpec{_, _, n}:
+      n
+
+def spec.name(s: OutputSpec) -> String:
+  match s:
+    case OutputSpec{name, _, _}:
+      name
+
+def wanted.pick(here: Bool, n: Nat, later: Nat) -> Nat:
+  match here:
+    case True{}:
+      n
+    case False{}:
+      later
+
+def wanted.go(specs: List<&2, OutputSpec>, +name: String) -> Nat:
+  match specs:
+    case Nil{}:
+      0n
+    case Con{OutputSpec{k, _, +n}, t}:
+      wanted.pick(String.eq(k, name), n, wanted.go(t, name))
+
+# How many values output 'name' asks for (0 when it is not asked for).
+def wanted(r: Request, +name: String) -> Nat:
+  wanted.go(outputs(r), name)
+
+def calibration.inputs(c: Calibration) -> Values:
+  match c:
+    case Calibration{i, _, _}:
+      i
+
+def calibration.targets(c: Calibration) -> Values:
+  match c:
+    case Calibration{_, t, _}:
+      t
+
+def calibration.sigma(c: Calibration) -> Values:
+  match c:
+    case Calibration{_, _, s}:
+      s
 
 # Building replies
 # ----------------
 
-def number.fix.is(inf: Bool, minus: Bool, nan: Bool, s: String) -> String:
-  match inf minus nan:
-    case True{} _ _:
-      "Infinity"
-    case False{} True{} _:
-      "-Infinity"
-    case False{} False{} True{}:
-      "NaN"
-    case False{} False{} False{}:
-      s
+def out(name: String, xs: List<&2, F32>) -> Output:
+  Output{name, xs}
 
-def number.fix(+s: String) -> String:
-  number.fix.is(String.eq(s, "inf"), String.eq(s, "-inf"), String.eq(s, "nan") || String.eq(s, "-nan"), s)
+# One output: {"name": xs}.
+def output(name: String, xs: List<&2, F32>) -> Reply:
+  Outputs{[Output{name, xs}], [], None{}}
 
-def number(x: F32) -> Json:
-  JNum{number.fix(F32.show(x))}
+# Several outputs.
+def answer(values: List<&2, Output>) -> Reply:
+  Outputs{values, [], None{}}
 
-def numbers.go(xs: List<F32>) -> List<&2, Json>:
-  match xs:
-    case Nil{}:
-      []
-    case Con{+h, t}:
-      number(h) <> numbers.go(t)
-
-def numbers(xs: List<F32>) -> Json:
-  JArr{numbers.go(xs)}
-
-def field(name: String, value: Json) -> Field:
-  Field{name, value}
-
-# {"name": [xs]} as a reply.
-def output(name: String, xs: List<F32>) -> Reply:
-  Outputs{JObj{[Field{name, numbers(xs)}]}}
-
-def named.go(named: List<(String & List<F32>)>) -> List<&2, Field>:
-  match named:
-    case Nil{}:
-      []
-    case Con{(name, xs), t}:
-      Field{name, numbers(xs)} <> named.go(t)
-
-def named.json(named: List<(String & List<F32>)>) -> Json:
-  JObj{named.go(named)}
-
-# {"name1": [..], "name2": [..]} as a reply.
-def outputs(named: List<(String & List<F32>)>) -> Reply:
-  Outputs{named.json(named)}
-
-# Outputs with the theory's own 1-sigma and the number of parameters fitted to the calibration data.
-def uncertain(values: List<(String & List<F32>)>, sigma: List<(String & List<F32>)>, fitted: U32) -> Reply:
-  Uncertain{named.json(values), named.json(sigma), fitted}
+# Outputs with the theory's own 1-sigma and the number of parameters it fitted to the calibration data.
+def answer_with(values: List<&2, Output>, sigma: List<&2, Output>, fitted: U32) -> Reply:
+  Outputs{values, sigma, Some{fitted}}
 
 def abstain(reason: String) -> Reply:
   Abstain{reason}
 
-def failure(message: String) -> Reply:
-  Failure{message}
+def error(message: String) -> Reply:
+  Error{message}
+
+# Lists of numbers
+# ----------------
+
+# f applied to every element (Base's List.map takes and gives single-use lists; these are reusable).
+def map(~f: F32 -> F32, xs: List<&2, F32>) -> List<&2, F32>:
+  match xs:
+    case Nil{}:
+      []
+    case Con{h, t}:
+      f(h) <> map(~f, t)
+
+# f applied element by element to two lists (to the shorter's length).
+def map2(~f: F32 -> F32 -> F32, xs: List<&2, F32>, ys: List<&2, F32>) -> List<&2, F32>:
+  match xs ys:
+    case Con{x, xt} Con{y, yt}:
+      f(x, y) <> map2(~f, xt, yt)
+    case _ _:
+      []
+
+def plain(xs: List<&2, F32>) -> List<F32>:
+  match xs:
+    case Nil{}:
+      []
+    case Con{h, t}:
+      h <> plain(t)
+
+def shared(xs: List<F32>) -> List<&2, F32>:
+  match xs:
+    case Nil{}:
+      []
+    case Con{+h, t}:
+      h <> shared(t)
 
 # Writing JSON
 # ------------
@@ -378,17 +589,123 @@ def show.bool(b: Bool) -> String:
     case JObj{fields}:
       "{" ++ show.fields(True{}, fields)
 
+# Requests from JSON, replies to JSON
+# ------------------------------------
+
+def number.fix.is(inf: Bool, minus: Bool, nan: Bool, s: String) -> String:
+  match inf minus nan:
+    case True{} _ _:
+      "Infinity"
+    case False{} True{} _:
+      "-Infinity"
+    case False{} False{} True{}:
+      "NaN"
+    case False{} False{} False{}:
+      s
+
+def number.fix(+s: String) -> String:
+  number.fix.is(String.eq(s, "inf"), String.eq(s, "-inf"), String.eq(s, "nan") || String.eq(s, "-nan"), s)
+
+def number(x: F32) -> Json:
+  JNum{number.fix(F32.show(x))}
+
+def numbers.go(xs: List<&2, F32>) -> List<&2, Json>:
+  match xs:
+    case Nil{}:
+      []
+    case Con{h, t}:
+      number(h) <> numbers.go(t)
+
+def texts.go(xs: List<&2, String>) -> List<&2, Json>:
+  match xs:
+    case Nil{}:
+      []
+    case Con{h, t}:
+      JNum{h} <> texts.go(t)
+
+def output.field(o: Output) -> Field:
+  match o:
+    case Output{name, xs}:
+      Field{name, JArr{numbers.go(xs)}}
+    case OutputText{name, xs}:
+      Field{name, JArr{texts.go(xs)}}
+
+def output.fields(os: List<&2, Output>) -> List<&2, Field>:
+  match os:
+    case Nil{}:
+      []
+    case Con{h, t}:
+      output.field(h) <> output.fields(t)
+
+def reply.sigma(sigma: List<&2, Output>) -> List<&2, Field>:
+  match sigma:
+    case Nil{}:
+      []
+    case _:
+      [Field{"sigma", JObj{output.fields(sigma)}}]
+
+def reply.fitted(fitted: Maybe<&2, U32>) -> List<&2, Field>:
+  match fitted:
+    case None{}:
+      []
+    case Some{k}:
+      [Field{"fitted", JNum{U32.show(k)}}]
+
 # The reply message for request id 'id'.
-@unsafe def reply.json(id: Json, r: Reply) -> Json:
+def reply.json(id: String, r: Reply) -> Json:
   match r:
-    case Outputs{o}:
-      JObj{[Field{"id", id}, Field{"outputs", o}]}
-    case Uncertain{o, s, k}:
-      JObj{[Field{"id", id}, Field{"outputs", o}, Field{"sigma", s}, Field{"fitted", JNum{U32.show(k)}}]}
+    case Outputs{values, sigma, fitted}:
+      JObj{Field{"id", JStr{id}} <> Field{"outputs", JObj{output.fields(values)}}
+        <> List.append(&2, Field, reply.sigma(sigma), reply.fitted(fitted))}
     case Abstain{why}:
-      JObj{[Field{"id", id}, Field{"abstain", JStr{why}}]}
-    case Failure{why}:
-      JObj{[Field{"id", id}, Field{"error", JStr{why}}]}
+      JObj{[Field{"id", JStr{id}}, Field{"abstain", JStr{why}}]}
+    case Error{why}:
+      JObj{[Field{"id", JStr{id}}, Field{"error", JStr{why}}]}
+
+def values(j: Json) -> Values:
+  match j:
+    case JObj{fields}:
+      Values{fields}
+    case _:
+      Values{[]}
+
+def spec.count(j: Json) -> Nat:
+  match j:
+    case JNum{text}:
+      F32.to_nat(Maybe.default(&2, F32, F32.read(text), 1.0))
+    case _:
+      1n
+
+def spec.of(f: Field) -> OutputSpec:
+  match f:
+    case Field{name, +j}:
+      OutputSpec{name, text(get(j, "unit")), spec.count(get(j, "n"))}
+
+def specs.go(fields: List<&2, Field>) -> List<&2, OutputSpec>:
+  match fields:
+    case Nil{}:
+      []
+    case Con{h, t}:
+      spec.of(h) <> specs.go(t)
+
+def specs(j: Json) -> List<&2, OutputSpec>:
+  match j:
+    case JObj{fields}:
+      specs.go(fields)
+    case _:
+      []
+
+def calibration.of(j: Json) -> Maybe<&2, Calibration>:
+  match j:
+    case JObj{+fields}:
+      Some{Calibration{values(get(JObj{fields}, "inputs")), values(get(JObj{fields}, "targets")),
+        values(get(JObj{fields}, "sigma"))}}
+    case _:
+      None{}
+
+def request.of(+message: Json) -> Request:
+  Request{text(get(message, "id")), text(get(message, "observable")), values(get(message, "inputs")),
+    specs(get(message, "outputs")), calibration.of(get(message, "calibration"))}
 
 # Reading JSON
 # ------------
@@ -641,15 +958,15 @@ type Step is Data:
   SMore{head: String}
   SSkip{}
   SBad{}
-  SHello{ctx: Ctx}
-  SPredict{id: Json, observable: String, request: Json}
+  SHello{hello: Hello}
+  SPredict{request: Request}
 
 def step.is(+message: Json, hello: Bool, predict: Bool, bye: Bool) -> Step:
   match hello predict bye:
     case True{} _ _:
-      SHello{Ctx{get(message, "constants"), get(message, "parameters")}}
+      SHello{Hello{values(get(message, "constants")), values(get(message, "parameters"))}}
     case False{} True{} _:
-      SPredict{get(message, "id"), text(get(message, "observable")), message}
+      SPredict{request.of(message)}
     case False{} False{} True{}:
       SEnd{}
     case False{} False{} False{}:
@@ -672,7 +989,7 @@ def step.parsed(m: Maybe<&2, Json>) -> Step:
     case False{}:
       step.parsed(parse(line))
 
-def step.line(+line: String, eof: Bool, whole: Bool) -> Step:
+@unsafe def step.line(+line: String, eof: Bool, whole: Bool) -> Step:
   match eof whole:
     case True{} _:
       SEnd{}
@@ -681,43 +998,48 @@ def step.line(+line: String, eof: Bool, whole: Bool) -> Step:
     case False{} True{}:
       step.blank(String.is_empty(String.trim(line)), line)
 
+def request.id(r: Request) -> String:
+  match r:
+    case Request{id, _, _, _, _}:
+      id
+
 # Where the loop is: about to read (with the start of a line too long for one read), or holding what was read.
 type Loop is Type:
-  LRead{ctx: Ctx, file: File, head: String}
-  LGot{ctx: Ctx, head: String, got: File & Result<&1, &1, U32 & String, String>}
-  LStep{ctx: Ctx, file: File, step: Step}
+  LRead{hello: Hello, file: File, head: String}
+  LGot{hello: Hello, head: String, got: File & Result<&1, &1, U32 & String, String>}
+  LStep{hello: Hello, file: File, step: Step}
 
-@unsafe def serve.go(~handle: @+ctx:Ctx -> @+observable:String -> @+request:Json -> Reply, at: Loop) -> IO(Unit):
+@unsafe def serve.go(~handle: @+hello:Hello -> @+request:Request -> Reply, at: Loop) -> IO(Unit):
   match at:
-    case LRead{ctx, f, head}:
+    case LRead{hello, f, head}:
       IO.bind(File & Result<&1, &1, U32 & String, String>, Unit, File.read_line(f, line.max()),
-        got => serve.go(~handle, LGot{ctx, head, got}))
-    case LGot{ctx, head, (f, Fail{_})}:
+        got => serve.go(~handle, LGot{hello, head, got}))
+    case LGot{hello, head, (f, Fail{_})}:
       File.close(f)
-    case LGot{ctx, head, (f, Done{+piece})}:
-      serve.go(~handle, LStep{ctx, f, step.line(head ++ piece, String.is_empty(piece), String.ends_with(piece, "\n"))})
-    case LStep{ctx, f, SEnd{}}:
+    case LGot{hello, head, (f, Done{+piece})}:
+      serve.go(~handle, LStep{hello, f, step.line(head ++ piece, String.is_empty(piece), String.ends_with(piece, "\n"))})
+    case LStep{hello, f, SEnd{}}:
       File.close(f)
-    case LStep{ctx, f, SMore{head}}:
-      serve.go(~handle, LRead{ctx, f, head})
-    case LStep{ctx, f, SSkip{}}:
-      serve.go(~handle, LRead{ctx, f, ""})
-    case LStep{ctx, f, SBad{}}:
+    case LStep{hello, f, SMore{head}}:
+      serve.go(~handle, LRead{hello, f, head})
+    case LStep{hello, f, SSkip{}}:
+      serve.go(~handle, LRead{hello, f, ""})
+    case LStep{hello, f, SBad{}}:
       do IO<Unit>:
         IO.print_err("pe.bend: a line that is not JSON was ignored")
-        serve.go(~handle, LRead{ctx, f, ""})
-    case LStep{_, f, SHello{ctx}}:
+        serve.go(~handle, LRead{hello, f, ""})
+    case LStep{_, f, SHello{hello}}:
       do IO<Unit>:
         IO.print("{\"type\":\"ready\"}")
-        serve.go(~handle, LRead{ctx, f, ""})
-    case LStep{+ctx, f, SPredict{id, +observable, +request}}:
+        serve.go(~handle, LRead{hello, f, ""})
+    case LStep{+hello, f, SPredict{+request}}:
       do IO<Unit>:
-        IO.print(show(reply.json(id, handle(ctx, observable, request))))
-        serve.go(~handle, LRead{ctx, f, ""})
+        IO.print(show(reply.json(request.id(request), handle(hello, request))))
+        serve.go(~handle, LRead{hello, f, ""})
 
-# Runs the protocol on standard input and output: hello, then a reply from handle(ctx, observable, request) for every
-# predict, until bye or the end of the input.
-@unsafe def serve(~handle: @+ctx:Ctx -> @+observable:String -> @+request:Json -> Reply) -> IO(Unit):
+# Runs the protocol on standard input and output: ready after hello, then handle(hello, request) for every predict,
+# until bye or the end of the input.
+@unsafe def serve(~handle: @+hello:Hello -> @+request:Request -> Reply) -> IO(Unit):
   do IO<Unit>:
     f : File <- IO.try(File, File.open("/dev/stdin", "r"))
-    serve.go(~handle, LRead{Ctx{JObj{[]}, JObj{[]}}, f, ""})
+    serve.go(~handle, LRead{Hello{Values{[]}, Values{[]}}, f, ""})
