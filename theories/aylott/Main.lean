@@ -6,6 +6,7 @@ time in Lean 4 so that the two implementations can be compared.  This file speak
 import Lean.Data.Json
 import Aylott.Bell
 import Aylott.Laws
+import Aylott.Balance
 open Lean
 
 def reply (id : Json) (request : Json) : Json :=

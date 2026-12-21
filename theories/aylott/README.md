@@ -187,7 +187,7 @@ continuous as a → b), and it scores worse. It is charged 1 bit.
 |---|---|
 | Outcome determinism / outcome independence | **kept**: each result is the sign of its end's phase on its own clamp |
 | Parameter independence (no influence of the far setting on a result) | **kept** |
-| No signalling (binary results) | **kept, derived**. In every order the first end reads a law of its own port alone, and every order gives one joint law: for the stretch only at the energy-share odds, which this forces (06, 07c, 08b; derivations/check_output.txt). The minus read-out is the plus read-out of the port turned half a turn (Aylott/Laws.lean `minus_is_turned_plus`, proved). |
+| No signalling (binary results) | **kept, derived**. In every order the first end reads a law of its own port alone, and every order gives one joint law: for the stretch only at the energy-share odds, which this forces (06, 07c, 08b; derivations/check_output.txt). The minus read-out is the plus read-out of the port turned half a turn (Aylott/Laws.lean `minus_is_turned_plus`, proved). For Ψ± each end's marginal of ½, in every order and for every pair of settings, is proved on the integer grid (Aylott/Balance.lean `bothBalanced`). |
 | No signalling (analog records) | **a constraint**: a record of an end's *own-axis* margin would carry the far setting (10a), so C4 holds that no record tracks it. The drive margin is safe. |
 | Settings free, from independent random number generators | **kept**: the generators are untouched and have no common past with the phase |
 | No post-selection (event-ready tests) | **kept**: every heralded event counts. A2 forbids selection by phase. |
@@ -248,6 +248,7 @@ Numerical checks: `lake build check && .lake/build/bin/check` (output in `deriva
 | `Aylott/Apparatus.lean` | linear solve, Levenberg–Marquardt, prediction σ |
 | `Aylott/Bell.lean` | `bell.correlations`, `bell.ch_ratio`, `bell.correlation_scan`, `ghz.fourth_correlation`; the six todo observables abstain with what would have to be written |
 | `Aylott/Laws.lean` | theorems, checked by every build |
+| `Aylott/Balance.lean` | exact balance for the Ψ± strings (contributed by Tom Aylott), checked by every build |
 | `derivations/Check.lean` | numerical checks (`lake build check && .lake/build/bin/check`), not charged |
 
 **Proved** (`Aylott/Laws.lean`, no Mathlib, checked by every build, including the harness's sandboxed one):
@@ -268,14 +269,28 @@ are generic, and the laws are proved for the same definitions on the integers, w
     the average prefers no end (end-swap symmetry).
 - **Sign facts:** `Sign.flip_flip`, `Sign.flip_ne`, `Sign.both_eq`.
 
+**Proved** (`Aylott/Balance.lean`, contributed by Tom Aylott; integer grid, the ideal Ψ− and Ψ+ strings, any
+integer antiderivative F; exact numerators over 2M² per order and 4M² for the order average; axioms
+`propext`, `Quot.sound` only, printed by every build):
+
+- **`bothBalanced`.** Every row and column of the order-averaged joint law is 2M² of 4M²: both ends are ½/½
+  for any pair of settings, by the antipodal (half-turn) symmetry, and neither far setting enters.
+- **`ordersAgree`.** With a reflection-symmetric density (F odd), the two clamping orders give the same joint
+  law cell by cell, before any averaging.
+- **`scanJoint`.** For Ψ− at settings 0 and q+d, the ++ cell is 2M·(F(d) − F(−q)): the correlation scan reads
+  out the cumulative hidden-phase distribution. Within this family the correlation curve determines the
+  density, so the cos² curve forces the Lambert |cos| density.
+
+Not covered by these proofs: Float arithmetic, the stretch (non-maximal strings) and the junction (GHZ).
+
 Checked numerically (`derivations/check_output.txt`), not proved:
 
 - Circle form = chain.
 - Analytic derivatives = central differences (≤1e-9).
 - Order spread ≤1e-16 for strings, the stretch and the junction.
 - Joint laws sum to 1.
-- No signalling: singles of ½ for Ψ± and the junction, and the stretch's singles independent of the far
-  setting.
+- No signalling: singles of ½ for Ψ± and the junction (for Ψ± also proved on the grid, `bothBalanced`), and the
+  stretch's singles independent of the far setting.
 - Junction products +1, +1, +1, −1.
 
 **Literals.** No charged literal: every numeric literal has one significant digit; π is `Float.acos (-1)` and a degree is π/(2·90).
