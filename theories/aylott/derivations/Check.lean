@@ -23,6 +23,15 @@ def analyser (theta : Float) : Ports := ⟨Phasor.director theta, Phasor.directo
 /-- A deterministic pseudo-random angle. -/
 def angle (i : Nat) : Float := Float.sin (i.toFloat * 7.3) * pi
 
+/-- Every order of clamping n ends. -/
+def orders : List Nat → List (List Nat)
+  | [] => [[]]
+  | x :: rest => (orders rest).flatMap (insertEverywhere x)
+where
+  insertEverywhere (x : Nat) : List Nat → List (List Nat)
+    | [] => [[x]]
+    | y :: ys => (x :: y :: ys) :: (insertEverywhere x ys).map (y :: ·)
+
 def spread (pats : Array Pattern) (ports : Array Ports) : Float :=
   let n := ports.size
   let mean := chain pats ports

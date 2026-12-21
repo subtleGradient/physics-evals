@@ -1,5 +1,5 @@
 /-
-The Bell and GHZ observables, from the medium (C1, C2, C4, C5) and the apparatus (A1, A2).  Every number is
+The Bell and GHZ observables, from the medium (C1, C2, C4, K) and the apparatus (A1, A2).  Every number is
 an exact arc integral of the Lambert density, by the chain; no closed formula for a correlation is typed.
 -/
 import Lean.Data.Json

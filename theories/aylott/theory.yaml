@@ -1,23 +1,20 @@
 name: aylott
-version: "0.2.1"
+version: "0.3"
 kind: continuum
 built_here: true
 tags: [fringe, built-here, domain:quantum, era:1975-today]
 scope: [quantum]
 summary: >
-  Entanglement as one continuous elastic medium.  The systems that a source or a herald prepares together are
-  the ends of one string (two systems) or of one junction of legs (more); an analyser is a clamp with two
-  perpendicular ports.  The preparation leaves a coupling energy linear in each end's displacement (a singlet is
-  a quarter turn of the director, Psi+ a mirror, a|HH>+b|VV> a stretch, a GHZ state a junction of two patterns).
-  Each end reports the sign of a hidden phase, Lambert-distributed by projected displacement about an anchor:
-  the clamps act in turn, an end clamped while another is free lies on a principal axis of the medium (with the
-  axis's share of the elastic energy as its odds), the last end is driven by the force of the clamps already
-  made, and the order of clamping is averaged (a two-time boundary value).  Nothing squares an amplitude: every
-  probability is an exact arc integral.  The measurement-independence premise of Bell's theorem is the one given
-  up. For the supported states its ideal binary law agrees with pure-state quantum projection. Apparatus
-  assumptions can change fitted predictions. The chain is restricted to strings in principal form and
-  complementary junctions. The direct extension to W gives signalling binary singles. Version 0.2.1
-  corrects the limits on analog records and TODO labels, retaining the 0.2 Lean mechanism. See README.md.
+  One continuous medium joins the ends of each pure preparation. Its coupling is multilinear
+  in the transverse displacements. Each analyser clamps one end at one of two perpendicular
+  ports. A single binary table must work in every order, with each joint prefix independent
+  of the remaining settings. With the universal aligned last-end response specified in the
+  README this determines the binary odds. The implementation integrates Lambert arcs on
+  the principal axes of the remaining coupling and traverses one order. The last axis is
+  the coherent force. Measurement independence is given up. The ideal joint law agrees
+  with pure-state projection. The physical phase ensemble is underdetermined. Calibration
+  and noise assumptions can change fitted predictions. Version 0.3 replaces the 0.2
+  prescription that failed for W. The scored adapters still cover Bell and GHZ only.
 build:
   command: [lake, build]
   creates: .lake/build/bin/aylott
@@ -28,11 +25,11 @@ claims:
   source: "our own postulates (README.md); built in this repository from the hypothesis in the owner's challenge (2026-12-20)"
   ftl: forbidden
   ftl_note: >
-    No faster-than-light communication is a constraint on this proposal. For the implemented strings
-    and complementary junctions the first end has a local law and the binary joint cells agree across
-    clamping orders (derivations/06, 07c, 08b). Averaging alone does not ensure this. A complete local
-    record must also be remote-blind. The own-axis margin and, for a stretch, a sign jointly recorded
-    with its drive margin can violate that condition. The row predicts no analog detector response.
+    No faster-than-light communication is required of the full local record. The ideal
+    binary algorithm satisfies joint prefix blindness in exact arithmetic. This says
+    nothing about the motion of the medium. A faithful own-axis margin can signal.
+    On a stretch a sign jointly recorded with a drive margin can signal in the old
+    equal-order realization. The binary rule specifies no analog detector response.
   dimensions: {space: 3, time: 1}
   entanglement: real
   entanglement_note: >
@@ -44,7 +41,7 @@ claims:
     - {name: "the hidden phase at each end, read by its sign", share_of_energy_budget: null}
   untested_predictions:
     - >
-      Conditional detector test. Keep every trial and compare the whole local record across remote
+      Conditional detector test for the 0.2 equal-order realization. Keep every trial and compare the whole local record across remote
       settings. On the ideal intact stretch, a pulse that faithfully tags high drive together with the
       sign changes the joint pass-and-high rate from 8.72% to 10.81% at the settings in README section 8.
       This extension would signal and is excluded under the no-signalling constraint. The instrument
@@ -68,27 +65,27 @@ claims:
       (pi/4)^(n-2) (derivations/02A, 08a), already excluded at n = 4.
 charges:
   - {bits: 1, reason: "A1 for a scan: the contrast per analyser pair (one intact fraction times one factor per analyser) chosen after one common contrast FAILed on the scored Innsbruck rows (chi2/dof 3.42); two candidates"}
-  - {bits: 1, reason: "A1 for a broken medium: 'ends alone' (each end of a broken medium on its own C5 law, independently) chosen over 'one common pattern' (v0.1) after both NIST answers were seen (R = 1.0881, z = -1.04 against R = 1.0961, z = -0.64; both PASS); two candidates; chosen on golf grounds (one rule, no branch on a degenerate frame), the worse score"}
+  - {bits: 1, reason: "A1 for a broken medium: 'ends alone' (each end of a broken medium on its own marginal law, independently) chosen over 'one common pattern' (v0.1) after both NIST answers were seen (R = 1.0881, z = -1.04 against R = 1.0961, z = -0.64; both PASS); two candidates; chosen on golf grounds (one rule, no branch on a degenerate frame), the worse score"}
 observables:
   bell.correlations:
     status: derived
     module: Aylott/Bell.lean
-    from: [C1, C2, C4, C5, "A1: intact fraction V and a turn eta of the second laboratory's axes, fitted to the calibration sample"]
+    from: [C1, C2, C4, K, "A1: intact fraction V and a turn eta of the second laboratory's axes, fitted to the calibration sample"]
     note: the clamp-and-transport chain on the Psi- (quarter turn) or Psi+ (mirror) string; two numbers drawn from the calibration (V, eta), the same two that quantum theory draws
   bell.ch_ratio:
     status: derived
     module: Aylott/Bell.lean
-    from: [C1, C2, C4, C5, "A1 (the source's measured visibility as the intact fraction; a broken string is its ends alone)", "A2: detectors click with their measured efficiency whatever the hidden phase"]
-    note: a stretched string; the odds of an end alone are the stretch's elastic-energy shares, forced by order-indifference (C5); nothing is fitted
+    from: [C1, C2, C4, K, "A1 (the source's measured visibility as the intact fraction; a broken string is its ends alone)", "A2: detectors click with their measured efficiency whatever the hidden phase"]
+    note: a stretched string; the odds of an end alone are the stretch's elastic-energy shares, conditional on consistency (K) and the last-end rule (C4); nothing is fitted
   bell.correlation_scan:
     status: derived
     module: Aylott/Bell.lean
-    from: [C1, C2, C4, C5, "A1 for a scan: one intact fraction times one hold factor per analyser (charged: chosen after a common contrast failed)"]
+    from: [C1, C2, C4, K, "A1 for a scan: one intact fraction times one hold factor per analyser (charged: chosen after a common contrast failed)"]
     note: seven numbers drawn from the calibration rows (turn per volt, three orientations, three contrasts) by Levenberg-Marquardt with the moving-breakpoint Jacobian; quantum theory draws eight
   ghz.fourth_correlation:
     status: derived
     module: Aylott/Bell.lean
-    from: [C1, C2, C4, C5, "A1: one intact fraction, from the three given products"]
+    from: [C1, C2, C4, K, "A1: one intact fraction, from the three given products"]
     note: a four-leg junction of two patterns (2n phasors, not 2^n couplings); clamps transported through it give products +-1 exactly
   photon.pulsed_coincidence_ratio: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
   photon.delayed_choice_interferometer: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
