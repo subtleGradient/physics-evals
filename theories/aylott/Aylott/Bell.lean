@@ -260,7 +260,7 @@ def ghzFourth (inputs : Json) : Except String Reply := do
 /-! ## Dispatch -/
 
 def todo (observable : String) : String :=
-  s!"{observable}: todo, as theories/aylott (its modules/todo.py says what would have to be written)"
+  s!"todo: {observable} has no clamp model yet"
 
 def answer (observable : String) (inputs : Json) (request : Json) : Except String Reply :=
   match observable with
