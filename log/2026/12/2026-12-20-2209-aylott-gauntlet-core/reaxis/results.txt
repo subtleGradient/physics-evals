@@ -1,0 +1,14 @@
+stretch    frozen      8 settings  max cell error  one order 3.33e-16  order range 3.33e-16  mixed 2.22e-16  undefined settings 0
+stretch    recomputed  8 settings  max cell error  one order 3.33e-16  order range 3.33e-16  mixed 2.22e-16  undefined settings 0
+GHZ        frozen     12 settings  max cell error  one order 2.78e-16  order range 2.22e-16  mixed 1.67e-16  undefined settings 0
+GHZ        recomputed 12 settings  max cell error  one order 2.78e-16  order range 2.22e-16  mixed 1.67e-16  undefined settings 0
+W          frozen     12 settings  max cell error  one order 1.67e-01  order range 1.67e-01  mixed 1.50e-01  undefined settings 0
+W          recomputed 12 settings  max cell error  one order 2.78e-16  order range 2.78e-16  mixed 1.67e-16  undefined settings 0
+weighted   frozen     12 settings  max cell error  one order 1.67e-01  order range 2.00e-01  mixed 1.17e-01  undefined settings 0
+weighted   recomputed 12 settings  max cell error  one order 4.44e-16  order range 3.33e-16  mixed 2.78e-16  undefined settings 0
+parity     frozen     12 settings  max cell error  one order 2.14e-01  order range 2.14e-01  mixed 2.06e-01  undefined settings 0
+parity     recomputed 12 settings  max cell error  one order 2.78e-16  order range 3.33e-16  mixed 2.22e-16  undefined settings 0
+dense      frozen     12 settings  max cell error  one order 2.22e-01  order range 2.38e-01  mixed 1.62e-01  undefined settings 0
+dense      recomputed 12 settings  max cell error  one order 4.44e-16  order range 3.89e-16  mixed 2.78e-16  undefined settings 0
+GHZ-split  frozen     12 settings  max cell error  one order 1.75e-01  order range 1.75e-01  mixed 1.09e-01  undefined settings 3
+GHZ-split  recomputed 12 settings  max cell error  one order 2.78e-16  order range 2.22e-16  mixed 1.67e-16  undefined settings 0
