@@ -2,32 +2,51 @@ Source: [[log/2026/12/2026-12-21-1125-aylott-v03/2026-12-21-1125-aylott-v03|Aylo
 
 # Time to produce one full GHZ table
 
-[Native benchmark](Scan.lean) · [Replay](measure.py) · [Raw timings](first-trial.txt)
+[Native benchmark](Scan.lean) · [Replay](measure.py) · [Final replay](final.txt) · [First trial](first-trial.txt)
 
-**Observed first trial.** The v0.2.1 parent enumerates n! orders. The
-first v0.3 trial computes a single order. At six legs the median time
-fell from 47.92 ms to 58.73 µs, a factor of 816 on this input. The
-candidate still produces all 2ⁿ cells. From eight through 16 legs its
-time grows by about four for each two additional legs. No extrapolation
-to the whole row or a different class of state follows.
+**Observed.** The parent `a96bb254` enumerates n! orders. Both v0.3
+trials compute one order. At six legs the time fell from 50.55 ms to
+43.15 µs for the final algorithm `0f8f5035`. The advantage narrowed
+to 39× for the four-leg case. These factors only apply to this full
+joint calculation. They do not predict whole-row speedups.
 
-| Legs | Parent µs | First trial µs | Speedup |
-|---:|---:|---:|---:|
-| 2 | 6.18 | 2.46 | 2.51× |
-| 3 | 42.02 | 5.90 | 7.13× |
-| 4 | 367.67 | 13.16 | 27.93× |
-| 5 | 3810.53 | 28.52 | 133.60× |
-| 6 | 47919.65 | 58.73 | 816.00× |
-| 8 | — | 247.41 | — |
-| 10 | — | 994.20 | — |
-| 12 | — | 3994.51 | — |
-| 14 | — | 16302.67 | — |
-| 16 | — | 66465.75 | — |
+| Legs | Parent µs | First trial µs | Final µs | Parent / final |
+|---:|---:|---:|---:|---:|
+| 2 | 6.299 | 2.464 | 2.096 | 3.00× |
+| 3 | 45.393 | 5.895 | 4.802 | 9.45× |
+| 4 | 378.826 | 13.163 | 9.607 | 39.43× |
+| 5 | 3875.126 | 28.521 | 20.436 | 189.62× |
+| 6 | 50548.842 | 58.725 | 43.150 | 1171.47× |
+| 8 | — | 247.406 | 186.098 | — |
+| 10 | — | 994.203 | 832.375 | — |
+| 12 | — | 3994.514 | 3704.431 | — |
+| 14 | — | 16302.666 | 15313.604 | — |
+| 16 | — | 66465.750 | 66539.125 | — |
 
 The parent stops at six legs to bound the cost of factorial enumeration.
-The largest absolute cell or total error was 1.42e−14 on the parent
-and 6.88e−15 on the first trial. The latter fails the separate numerical
-cancellation stress in the [challenge](../challenge/README.md).
+The largest absolute cell or total error was 1.42e−14 on the parent,
+6.88e−15 on the first trial and 1.22e−15 on the final version. The first
+trial fails the separate [cancellation stress](../challenge/README.md).
+
+**Storage tradeoff, by code inspection.** Each trial takes r product
+patterns and outputs 2ⁿ probabilities. In `a53296ef` the depth-first
+traversal retains O(nr) pattern data and weights beside that output.
+At each node it forms pairwise overlaps across the still-free legs,
+giving O(r² 2ⁿ) total arithmetic for a full tree. In `0f8f5035` the
+coupling is first summed into 2ⁿ complex coefficients. This costs
+O(r 2ⁿ) work before the recursive contractions, which process a total
+of O(2ⁿ) coefficients at each of n levels. Auxiliary space is now
+exponential. At 16 legs the dense initial coupling alone contains 65,536
+complex numbers, or 1 MiB of scalar payload before allocation overhead.
+Peak resident memory was not measured. On this two-pattern input, the
+final version was faster at six legs and essentially tied by 16.
+
+**Timing variation.** An [earlier final run](interrupted.txt) included
+a 23-second per-call outlier in one six-leg parent block during a host
+clock jump. The table uses a complete repeat, preserving all seven
+blocks including a 763 µs six-leg candidate block. The two runs gave
+six-leg median ratios of 1137× and 1171×. The first trial column is
+from a separate run, so small differences are inconclusive.
 
 ## Measurement and checks
 
@@ -69,5 +88,6 @@ pinned Lean toolchain. No benchmark data, row protocol, board or live
 build cache is needed.
 
 ```sh
+python3 -IB log/2026/12/2026-12-21-1125-aylott-v03/scaling/measure.py 0f8f5035
 python3 -IB log/2026/12/2026-12-21-1125-aylott-v03/scaling/measure.py a53296ef
 ```
