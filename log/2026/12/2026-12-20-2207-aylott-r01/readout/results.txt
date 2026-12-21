@@ -1,0 +1,24 @@
+Intact stretch, A -25.9°, B -4.2° -> +25.9° from vertical
+order      P(A+ and high) at each B     max local cell change
+A first  0.091471349  0.091471349     0.000000000
+B first  0.082887422  0.124714295     0.041826873
+mixture  0.087179386  0.108092822     0.020913436
+channel                                max local cell change
+ideal bit and drive                    0.020913436
+10% pulse flips, 20% erase both        0.013384599
+50% pulse flips                        0.000000000
+bit only on high, else missing         0.020913436
+random bit OR drive                    0.000000000
+13 x 17 angle grid, max discrepancies
+binary pair between orders             1.22e-15
+local bit and drive between orders     0.059654570
+random bit OR drive as B varies        4.44e-16
+A strong axis, max local cell change vs B at 0°
+threshold  45° 0.026940446, 22.5° 0.009089093
+folded     45° 0.000000000, 22.5° 0.011570715
+9 bins, 9 remote angles, rank 8, smallest absolute pivot 0.00132751
+Psi-minus, all trials       raw win      recoded      high at both
+shared offset            85.35533906%  92.67766953%  70.71067812%
+  largest full two-lab cell difference between orders 0.00000000
+independent first bin    85.35533906%  77.14466094%  50.00000000%
+  largest full two-lab cell difference between orders 0.05177670
