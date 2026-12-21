@@ -1131,23 +1131,23 @@ CSS = """
 :root{--hatch:repeating-linear-gradient(135deg,#3a3e46 0 4px,#50555f 4px 6px)}
 *{box-sizing:border-box}
 body{margin:0;padding:0 0 40px 0;font:14px/1.45 Helvetica,Arial,sans-serif;color:#111;background:#fff}
-.pin{position:sticky;left:0;width:calc(100vw - 18px);max-width:2200px;padding:0 18px}
+.pin{position:sticky;left:0;width:calc(100vw - 18px);padding:0 18px}
 h1{font-size:24px;margin:18px 0 4px}
-ul.findings,ul.gloss{max-width:1100px;margin:6px 0 0 0;padding-left:20px}ul.findings li{margin:4px 0}ul.gloss li{margin:2px 0;font-size:13px;color:#222}
+ul.findings,ul.gloss{margin:6px 0 0 0;padding-left:20px}ul.findings li{margin:4px 0}ul.gloss li{margin:2px 0;font-size:13px;color:#222}
 h2{font-size:18px;margin:30px 0 6px;border-top:2px solid #111;padding-top:10px}
-p{margin:6px 0;max-width:1180px}
+p{margin:6px 0}
 .meta{color:#555;font-size:12.5px}
 code{font:12.5px Menlo,Consolas,monospace;background:#f1f1ee;padding:0 3px}
 svg.pareto{width:100%;height:auto;display:block}
 .panels{display:flex;flex-wrap:wrap;gap:6px 10px}
-figure{margin:0;flex:1 1 600px;max-width:1080px}
+figure{margin:0;flex:1 1 600px}
 figcaption{font-size:12.5px;color:#333;padding:0 8px 0 58px}
 .legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:8px 0;font-size:12.5px;align-items:center}
 .legend span.sw{display:inline-block;min-width:34px;height:20px;line-height:20px;text-align:center;font-size:11px;margin-right:5px;vertical-align:middle;border:1px solid #0002;padding:0 4px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
 table{border-collapse:separate;border-spacing:0}
 /* the compact table */
-table.summary{font-size:12.5px;margin-top:6px;width:100%;max-width:1700px}
+table.summary{font-size:12.5px;margin-top:6px;width:100%}
 table.summary th,table.summary td{padding:2px 4px;border-bottom:1px solid #fff;border-right:1px solid #fff;text-align:center;white-space:nowrap}
 table.summary thead th{position:sticky;top:0;z-index:3;background:#222;color:#fff;font-weight:600;font-size:12px;line-height:1.2;padding:5px 4px;vertical-align:bottom;cursor:default}
 table.summary thead th[data-sort]{cursor:pointer}
@@ -1166,7 +1166,7 @@ table.verdict tbody th{text-align:left;white-space:nowrap;font-family:ui-monospa
 table.verdict td.what{text-align:left;color:#444;font-size:12.5px;max-width:470px;min-width:250px}
 table.verdict td.cl{text-align:left;color:#444;font-size:11.5px;max-width:300px;min-width:200px}
 table.verdict td.bad b{color:#b2182b}
-p.lead{font-size:15px;max-width:1120px;margin:8px 0 10px 0;line-height:1.45}
+p.lead{font-size:15px;margin:8px 0 10px 0;line-height:1.45}
 table.summary td.pk small{display:block;font-weight:400;font-size:10px;line-height:1.1;opacity:.85}
 table.summary td.pk small i{font-style:normal;background:var(--hatch);color:#e8eaee;padding:0 3px;border-radius:2px}
 table.summary td.o{background:#ecebe6;color:#a5a39b;font-weight:400;font-size:11px}
@@ -1183,10 +1183,10 @@ table.summary td.gone{display:none}
 table.summary td.imp{color:#8a4a00;font-weight:700}
 table.summary td.era{min-width:46px;font-size:11.5px}
 table.summary th.erah{background:#3b3054}
-table.claims{font-size:12.5px;margin-top:6px;max-width:1500px}
+table.claims{font-size:12.5px;margin-top:6px;width:100%}
 table.claims th,table.claims td{padding:3px 7px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
 table.claims thead th{background:#222;color:#fff;position:sticky;top:0}
-ul.badges{columns:2;max-width:1300px;padding-left:20px;font-size:13px}ul.badges li{margin:3px 0;break-inside:avoid}
+ul.badges{columns:2;padding-left:20px;font-size:13px}ul.badges li{margin:3px 0;break-inside:avoid}
 table.summary td.pk.bw{box-shadow:inset 0 0 0 100px #ffffffa6;color:#333 !important}
 table.summary td.pk b.eq{background:#33415c;color:#fff;padding:0 3px;font-size:9px;border-radius:2px;font-weight:700}
 table.summary tr.k-blessed th.name{background:#ddd}
@@ -1228,7 +1228,7 @@ table.board tr.unc th{opacity:1;color:#777;font-style:italic}
 .n{background:repeating-linear-gradient(90deg,#c9c9c9 0 2px,#eee 2px 5px)!important;color:#555!important}
 table.board td.d,table.board td.g{font-size:8px}
 /* the bars: what fills each row's scope */
-.sbars{max-width:1500px;margin:6px 0}
+.sbars{margin:6px 0}
 .sb{display:flex;align-items:center;gap:8px;font-size:12px;line-height:17px;border-bottom:1px solid #f0f0ec}
 .sb .sn{flex:0 0 230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
 .sb .sn small{color:#9a4a06;margin-left:6px;font-family:Helvetica,Arial,sans-serif}
@@ -1255,7 +1255,7 @@ table.board td.hi,table.board th.hi div{outline:2px solid #111;outline-offset:-2
 #all-rows:checked ~ p .when-main,#all-rows:not(:checked) ~ p .when-all{display:none}
 #counted-only:checked ~ table tr.unc{display:none}
 label{font-size:13px;margin-right:18px;cursor:pointer}
-.controls{position:sticky;left:0;width:calc(100vw - 18px);max-width:2200px;padding:0 18px}
+.controls{position:sticky;left:0;width:calc(100vw - 18px);padding:0 18px}
 input.ctl{margin-left:18px}
 @media print{table.board thead th,table.summary thead th{position:static}}
 """
