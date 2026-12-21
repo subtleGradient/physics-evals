@@ -11,3 +11,4 @@ results/
 .DS_Store
 theories/_cheat_answer_order/answers.d/
 theories/_cheat_digits/answers.d/
+.lake/build
