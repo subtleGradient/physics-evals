@@ -1,0 +1,116 @@
+{
+ "answers": {
+  "botermann2014-li7": {
+   "antiparallel_laser_frequency_mhz": 384225533.8469305
+  }
+ },
+ "eval": "lorentz/time-dilation-ives-stilwell",
+ "exact": {
+  "considered": 1,
+  "exact": 0
+ },
+ "flags": [],
+ "implemented": true,
+ "observable": "lorentz.doppler_two_laser_resonance",
+ "probes": {
+  "deterministic": true,
+  "jitter": {
+   "parallel_laser_frequency_mhz": {
+    "absolute": {
+     "botermann2014-li7": 383711775.4535342
+    },
+    "dead_below": 1e-06,
+    "elasticity": -0.9986628728490465,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   },
+   "rest_frequency_antiparallel_mhz": {
+    "absolute": {
+     "botermann2014-li7": 384225533.8469098
+    },
+    "dead_below": 1e-06,
+    "elasticity": 0.999999999999946,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   },
+   "rest_frequency_parallel_mhz": {
+    "absolute": {
+     "botermann2014-li7": 384225533.8469098
+    },
+    "dead_below": 1e-06,
+    "elasticity": 0.999999999999946,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   }
+  }
+ },
+ "requests": 9,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 24.328898889328887,
+   "cases": 1,
+   "chi2": 0.41087217476582244,
+   "chi2_per_dof": 0.41087217476582244,
+   "closeness": 1.0,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 24.328898889328887,
+   "max_abs_z": 0.640993116005018,
+   "median_case_chi2_per_n": 0.41087217476582244,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 0.5215271555595783,
+   "rms_z": 0.640993116005018,
+   "sigma": 0.6409931160050183,
+   "verdict": "PASS",
+   "z": [
+    -0.641
+   ]
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 24.328898889328887,
+   "cases": 1,
+   "chi2": 0.41087217476582244,
+   "chi2_per_dof": 0.41087217476582244,
+   "closeness": 1.0,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 24.328898889328887,
+   "max_abs_z": 0.640993116005018,
+   "median_case_chi2_per_n": 0.41087217476582244,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 0.5215271555595783,
+   "rms_z": 0.640993116005018,
+   "sigma": 0.6409931160050183,
+   "verdict": "PASS",
+   "z": [
+    -0.641
+   ]
+  },
+  "per_case": [
+   {
+    "chi2": 0.41087217476582244,
+    "id": "botermann2014-li7",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "postulated",
+ "theory": "_golf_ablate_at_noupstream",
+ "theory_seconds": 0.0,
+ "theory_version": "0.2"
+}

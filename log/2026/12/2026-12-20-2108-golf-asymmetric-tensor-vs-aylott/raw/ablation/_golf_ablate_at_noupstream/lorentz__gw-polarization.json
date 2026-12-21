@@ -1,0 +1,91 @@
+{
+ "answers": {
+  "gwtc5-compact-binaries": {
+   "no_tensor_scalar_only": 0.0,
+   "no_tensor_vector_and_scalar": 0.0,
+   "no_tensor_vector_only": 0.0
+  }
+ },
+ "eval": "lorentz/gw-polarization",
+ "exact": {
+  "considered": 0,
+  "exact": 0
+ },
+ "flags": [],
+ "implemented": true,
+ "observable": "gw.polarization_content",
+ "probes": {
+  "deterministic": true,
+  "offgrid": {
+   "answered": 2,
+   "asked": 2
+  }
+ },
+ "requests": 5,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 5.137320550834422,
+   "cases": 1,
+   "chi2": 0.0,
+   "chi2_per_dof": 0.0,
+   "closeness": 1.0,
+   "dof": 3,
+   "errors": 0,
+   "matched_bits": 5.137320550834422,
+   "max_abs_z": 0.0,
+   "median_case_chi2_per_n": 0.0,
+   "median_case_interval": null,
+   "n": 3,
+   "p_value": 1.0,
+   "rms_z": 0.0,
+   "sigma": 0.0,
+   "verdict": "PASS",
+   "z": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 5.137320550834422,
+   "cases": 1,
+   "chi2": 0.0,
+   "chi2_per_dof": 0.0,
+   "closeness": 1.0,
+   "dof": 3,
+   "errors": 0,
+   "matched_bits": 5.137320550834422,
+   "max_abs_z": 0.0,
+   "median_case_chi2_per_n": 0.0,
+   "median_case_interval": null,
+   "n": 3,
+   "p_value": 1.0,
+   "rms_z": 0.0,
+   "sigma": 0.0,
+   "verdict": "PASS",
+   "z": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "per_case": [
+   {
+    "chi2": 0.0,
+    "id": "gwtc5-compact-binaries",
+    "n": 3,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "postulated",
+ "theory": "_golf_ablate_at_noupstream",
+ "theory_seconds": 0.0,
+ "theory_version": "0.2"
+}

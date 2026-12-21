@@ -1,0 +1,247 @@
+{
+ "answers": {
+  "etg-massbin-2": {
+   "v_flat_kms": 155.4668082739963
+  },
+  "etg-massbin-3": {
+   "v_flat_kms": 183.712066591556
+  },
+  "etg-massbin-4": {
+   "v_flat_kms": 222.14558309171736
+  },
+  "ltg-massbin-1": {
+   "v_flat_kms": 110.06207152923271
+  },
+  "ltg-massbin-2": {
+   "v_flat_kms": 153.68719443569606
+  },
+  "ltg-massbin-3": {
+   "v_flat_kms": 181.60913195490414
+  },
+  "ltg-massbin-4": {
+   "v_flat_kms": 213.37212508850743
+  }
+ },
+ "eval": "galaxies/lensing-btfr",
+ "exact": {
+  "considered": 6,
+  "exact": 0
+ },
+ "flags": [],
+ "implemented": true,
+ "observable": "galaxy.tully_fisher",
+ "probes": {
+  "continuity": {
+   "discontinuous": 0,
+   "jumps": [],
+   "pairs": 2
+  },
+  "deterministic": true,
+  "jitter": {
+   "gas_mass_msun": {
+    "absolute": {
+     "ltg-massbin-1": 9.738530218105861,
+     "ltg-massbin-2": 9.515860963711992,
+     "ltg-massbin-3": 9.56422310971883,
+     "ltg-massbin-4": 9.768869571941345
+    },
+    "dead_below": 0.05,
+    "elasticity": 0.06191707122152915,
+    "kind": "smooth",
+    "kinds": [
+     "smooth",
+     "smooth",
+     "smooth",
+     "dead"
+    ]
+   },
+   "stellar_mass_msun": {
+    "absolute": {
+     "ltg-massbin-1": 17.771144093621754,
+     "ltg-massbin-2": 28.896505345637497,
+     "ltg-massbin-3": 35.82620173606908,
+     "ltg-massbin-4": 43.559533290979324
+    },
+    "dead_below": 0.05,
+    "elasticity": 0.1926462409988532,
+    "kind": "smooth",
+    "kinds": [
+     "smooth",
+     "smooth",
+     "smooth",
+     "smooth"
+    ]
+   },
+   "v_baryon_outer_kms": {
+    "absolute": {
+     "ltg-massbin-1": 0.0,
+     "ltg-massbin-2": 0.0,
+     "ltg-massbin-3": 0.0,
+     "ltg-massbin-4": 0.0
+    },
+    "dead_below": 0.05,
+    "elasticity": null,
+    "kind": "dead",
+    "kinds": [
+     "dead",
+     "dead",
+     "dead",
+     "dead"
+    ]
+   }
+  },
+  "order": {
+   "asked": 7,
+   "cases": [],
+   "changed": 0
+  }
+ },
+ "requests": 75,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 7,
+   "available_bits": 29.500230636855473,
+   "cases": 7,
+   "chi2": 30.855536421590838,
+   "chi2_per_dof": 4.407933774512977,
+   "closeness": 0.7814208838598756,
+   "dof": 7,
+   "errors": 0,
+   "marginal": [
+    "TENSION if errors were 10% larger"
+   ],
+   "matched_bits": 23.052096298321786,
+   "max_abs_z": 3.2723019129689463,
+   "median_case_chi2_per_n": 3.597759065899633,
+   "median_case_interval": [
+    3.080410583175147,
+    4.939722281982818
+   ],
+   "n": 7,
+   "p_value": 6.610608233959781e-05,
+   "rms_z": 2.099507983912654,
+   "sigma": 3.989882329790809,
+   "verdict": "FAIL",
+   "z": [
+    -2.2225,
+    -1.7551,
+    -1.2791,
+    -1.21,
+    -2.3302,
+    -1.8968,
+    -3.2723
+   ]
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 6,
+   "available_bits": 25.279851749523758,
+   "cases": 6,
+   "chi2": 29.39154430997212,
+   "chi2_per_dof": 4.898590718328687,
+   "closeness": 0.7558063033877556,
+   "dof": 6,
+   "errors": 0,
+   "matched_bits": 19.106671300998038,
+   "max_abs_z": 3.2723019129689463,
+   "median_case_chi2_per_n": 4.268740673941226,
+   "median_case_interval": [
+    3.33908482453739,
+    5.1846630000028675
+   ],
+   "n": 6,
+   "p_value": 5.128636488330639e-05,
+   "rms_z": 2.213276014944518,
+   "sigma": 4.049686165916305,
+   "verdict": "FAIL",
+   "z": [
+    -2.2225,
+    -1.7551,
+    -1.2791,
+    -2.3302,
+    -1.8968,
+    -3.2723
+   ]
+  },
+  "holdout": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 4.220378887331716,
+   "cases": 1,
+   "chi2": 1.4639921116187211,
+   "chi2_per_dof": 1.4639921116187211,
+   "closeness": 0.9348508990902937,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 3.945424997323748,
+   "max_abs_z": 1.209955417202932,
+   "median_case_chi2_per_n": 1.4639921116187211,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 0.22629600067406863,
+   "rms_z": 1.209955417202932,
+   "sigma": 1.209955417202941,
+   "verdict": "PASS",
+   "z": [
+    -1.21
+   ]
+  },
+  "per_case": [
+   {
+    "chi2": 4.939722281982818,
+    "id": "ltg-massbin-1",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   },
+   {
+    "chi2": 3.080410583175147,
+    "id": "ltg-massbin-2",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   },
+   {
+    "chi2": 1.6360888512713765,
+    "id": "ltg-massbin-3",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   },
+   {
+    "chi2": 1.4639921116187211,
+    "id": "ltg-massbin-4",
+    "n": 1,
+    "split": "holdout",
+    "status": "ok"
+   },
+   {
+    "chi2": 5.429603718022916,
+    "id": "etg-massbin-2",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   },
+   {
+    "chi2": 3.597759065899633,
+    "id": "etg-massbin-3",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   },
+   {
+    "chi2": 10.707959809620228,
+    "id": "etg-massbin-4",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "postulated",
+ "theory": "_golf_ablate_at_noupstream",
+ "theory_seconds": 0.0,
+ "theory_version": "0.2"
+}

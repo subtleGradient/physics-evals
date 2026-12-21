@@ -1,0 +1,81 @@
+{
+ "answers": {
+  "H": {
+   "mass_gev": 123.10982539706869
+  }
+ },
+ "eval": "particle/higgs-mass",
+ "exact": {
+  "considered": 1,
+  "exact": 0
+ },
+ "flags": [],
+ "implemented": true,
+ "observable": "particle.mass",
+ "probes": {
+  "deterministic": true
+ },
+ "requests": 3,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 10.85240328372767,
+   "cases": 1,
+   "chi2": 336.474329698546,
+   "chi2_per_dof": 336.474329698546,
+   "closeness": 0.6132491387738426,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 6.655226967372414,
+   "max_abs_z": 18.343236620033718,
+   "median_case_chi2_per_n": 336.474329698546,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 3.7386127215282903e-75,
+   "rms_z": 18.343236620033718,
+   "sigma": 18.343236620033718,
+   "verdict": "FAIL",
+   "z": [
+    -18.3432
+   ]
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 10.85240328372767,
+   "cases": 1,
+   "chi2": 336.474329698546,
+   "chi2_per_dof": 336.474329698546,
+   "closeness": 0.6132491387738426,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 6.655226967372414,
+   "max_abs_z": 18.343236620033718,
+   "median_case_chi2_per_n": 336.474329698546,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 3.7386127215282903e-75,
+   "rms_z": 18.343236620033718,
+   "sigma": 18.343236620033718,
+   "verdict": "FAIL",
+   "z": [
+    -18.3432
+   ]
+  },
+  "per_case": [
+   {
+    "chi2": 336.474329698546,
+    "id": "H",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "postulated",
+ "theory": "_golf_ablate_at_noupstream",
+ "theory_seconds": 0.0,
+ "theory_version": "0.2"
+}

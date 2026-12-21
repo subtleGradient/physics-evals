@@ -1,0 +1,138 @@
+{
+ "answers": {
+  "moresco-bc03": {
+   "H_km_s_Mpc": [
+    84.15514884958577,
+    85.59687050742788,
+    96.48829253647274,
+    98.50813030463766,
+    99.94985196247977,
+    101.68420029344826,
+    103.46850927592611,
+    105.50975875188078,
+    113.68903112755929,
+    119.88415191472242,
+    127.12844638358254,
+    133.8517226295591,
+    145.38549589229598,
+    168.65288502380727,
+    211.61904532187413
+   ]
+  }
+ },
+ "eval": "cosmology/cosmic-chronometers",
+ "exact": {
+  "considered": 13,
+  "exact": 0
+ },
+ "flags": [],
+ "implemented": true,
+ "observable": "cosmo.hubble_rate",
+ "probes": {
+  "deterministic": true,
+  "jitter": {
+   "z": {
+    "absolute": {
+     "moresco-bc03": 226.78400983082733
+    },
+    "dead_below": 0.05,
+    "elasticity": 0.32354731786510493,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   }
+  }
+ },
+ "requests": 5,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 46.356050862536456,
+   "cases": 1,
+   "chi2": 15.568284953238098,
+   "chi2_per_dof": 1.0378856635492066,
+   "closeness": 0.860431656774513,
+   "dof": 15,
+   "errors": 0,
+   "matched_bits": 39.886213645175836,
+   "max_abs_z": 2.974145650694628,
+   "median_case_chi2_per_n": 1.0378856635492066,
+   "median_case_interval": null,
+   "n": 15,
+   "p_value": 0.4113087494463575,
+   "rms_z": 1.4739845263415494,
+   "sigma": 0.8215926928604451,
+   "verdict": "PASS",
+   "z": [
+    1.661,
+    1.671,
+    0.9356,
+    1.0853,
+    2.0658,
+    1.1707,
+    0.7598,
+    2.4037,
+    0.7044,
+    2.9741,
+    1.7018,
+    0.5126,
+    -0.4084,
+    0.2634,
+    0.5047
+   ]
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 46.356050862536456,
+   "cases": 1,
+   "chi2": 15.568284953238098,
+   "chi2_per_dof": 1.0378856635492066,
+   "closeness": 0.860431656774513,
+   "dof": 15,
+   "errors": 0,
+   "matched_bits": 39.886213645175836,
+   "max_abs_z": 2.974145650694628,
+   "median_case_chi2_per_n": 1.0378856635492066,
+   "median_case_interval": null,
+   "n": 15,
+   "p_value": 0.4113087494463575,
+   "rms_z": 1.4739845263415494,
+   "sigma": 0.8215926928604451,
+   "verdict": "PASS",
+   "z": [
+    1.661,
+    1.671,
+    0.9356,
+    1.0853,
+    2.0658,
+    1.1707,
+    0.7598,
+    2.4037,
+    0.7044,
+    2.9741,
+    1.7018,
+    0.5126,
+    -0.4084,
+    0.2634,
+    0.5047
+   ]
+  },
+  "per_case": [
+   {
+    "chi2": 15.568284953238098,
+    "id": "moresco-bc03",
+    "n": 15,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "fitted",
+ "theory": "_golf_ablate_at_noupstream",
+ "theory_seconds": 0.0,
+ "theory_version": "0.2"
+}

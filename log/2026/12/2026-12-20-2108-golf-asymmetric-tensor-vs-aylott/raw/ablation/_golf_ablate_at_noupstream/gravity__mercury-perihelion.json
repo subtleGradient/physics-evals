@@ -1,0 +1,120 @@
+{
+ "answers": {
+  "mercury": {
+   "advance_arcsec_per_century": 42.98068502662409
+  }
+ },
+ "eval": "gravity/mercury-perihelion",
+ "exact": {
+  "considered": 1,
+  "exact": 0
+ },
+ "flags": [],
+ "implemented": true,
+ "observable": "orbit.perihelion_advance",
+ "probes": {
+  "deterministic": true,
+  "jitter": {
+   "eccentricity": {
+    "absolute": {
+     "mercury": 3.7976036862618208
+    },
+    "dead_below": 7.951036041333861e-05,
+    "elasticity": 0.08835605304823367,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   },
+   "orbital_period_s": {
+    "absolute": {
+     "mercury": 128.67867198117045
+    },
+    "dead_below": 7.951036041333861e-05,
+    "elasticity": -2.9938720590763346,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   },
+   "semi_major_axis_m": {
+    "absolute": {
+     "mercury": 86.00535416691865
+    },
+    "dead_below": 7.951036041333861e-05,
+    "elasticity": 2.0010233460365563,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   }
+  },
+  "offgrid": {
+   "answered": 5,
+   "asked": 5
+  }
+ },
+ "requests": 14,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 13.531775268252371,
+   "cases": 1,
+   "chi2": 0.021757359958404894,
+   "chi2_per_dof": 0.021757359958404894,
+   "closeness": 1.0,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 13.531775268252371,
+   "max_abs_z": 0.14750376252287564,
+   "median_case_chi2_per_n": 0.021757359958404894,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 0.8827344101512077,
+   "rms_z": 0.14750376252287564,
+   "sigma": 0.14750376252287573,
+   "verdict": "PASS",
+   "z": [
+    -0.1475
+   ]
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 13.531775268252371,
+   "cases": 1,
+   "chi2": 0.021757359958404894,
+   "chi2_per_dof": 0.021757359958404894,
+   "closeness": 1.0,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 13.531775268252371,
+   "max_abs_z": 0.14750376252287564,
+   "median_case_chi2_per_n": 0.021757359958404894,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 0.8827344101512077,
+   "rms_z": 0.14750376252287564,
+   "sigma": 0.14750376252287573,
+   "verdict": "PASS",
+   "z": [
+    -0.1475
+   ]
+  },
+  "per_case": [
+   {
+    "chi2": 0.021757359958404894,
+    "id": "mercury",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "derived",
+ "theory": "_golf_ablate_at_noupstream",
+ "theory_seconds": 0.03,
+ "theory_version": "0.2"
+}

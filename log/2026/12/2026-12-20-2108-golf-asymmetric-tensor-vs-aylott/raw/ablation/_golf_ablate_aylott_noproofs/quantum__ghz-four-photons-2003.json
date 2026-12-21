@@ -1,0 +1,114 @@
+{
+ "answers": {
+  "zhao-2003-xyyx": {
+   "correlation": -0.8038850855745721
+  }
+ },
+ "eval": "quantum/ghz-four-photons-2003",
+ "exact": {
+  "considered": 1,
+  "exact": 0
+ },
+ "flags": [],
+ "implemented": true,
+ "observable": "ghz.fourth_correlation",
+ "probes": {
+  "deterministic": true,
+  "jitter": {
+   "given_correlations": {
+    "absolute": {
+     "zhao-2003-xyyx": 0.8038850855745722
+    },
+    "dead_below": 0.01520912547528517,
+    "elasticity": 1.0000000000000002,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   }
+  },
+  "offgrid": {
+   "answered": 4,
+   "asked": 4
+  }
+ },
+ "requests": 9,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 5.469247510939589,
+   "cases": 1,
+   "chi2": 1.5386511983495283,
+   "chi2_per_dof": 1.5386511983495283,
+   "closeness": 0.9431671159114845,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 5.158414401098957,
+   "max_abs_z": 1.2404237978810018,
+   "median_case_chi2_per_n": 1.5386511983495283,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 0.214818683278403,
+   "rms_z": 1.2404237978810018,
+   "sigma": 1.2404237978810113,
+   "stated": {
+    "chi2": 1.1873742266508622,
+    "chi2_per_dof": 1.1873742266508622,
+    "sigma": 1.0896670255866594,
+    "vague_bits": 0.18694575825440624,
+    "vagueness": 0.03418125763744964,
+    "verdict": "PASS"
+   },
+   "verdict": "PASS",
+   "z": [
+    -1.2404
+   ]
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 5.469247510939589,
+   "cases": 1,
+   "chi2": 1.5386511983495283,
+   "chi2_per_dof": 1.5386511983495283,
+   "closeness": 0.9431671159114845,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 5.158414401098957,
+   "max_abs_z": 1.2404237978810018,
+   "median_case_chi2_per_n": 1.5386511983495283,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 0.214818683278403,
+   "rms_z": 1.2404237978810018,
+   "sigma": 1.2404237978810113,
+   "stated": {
+    "chi2": 1.1873742266508622,
+    "chi2_per_dof": 1.1873742266508622,
+    "sigma": 1.0896670255866594,
+    "vague_bits": 0.18694575825440624,
+    "vagueness": 0.03418125763744964,
+    "verdict": "PASS"
+   },
+   "verdict": "PASS",
+   "z": [
+    -1.2404
+   ]
+  },
+  "per_case": [
+   {
+    "chi2": 1.5386511983495283,
+    "id": "zhao-2003-xyyx",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "derived",
+ "theory": "_golf_ablate_aylott_noproofs",
+ "theory_seconds": 0.01,
+ "theory_version": "0.2"
+}

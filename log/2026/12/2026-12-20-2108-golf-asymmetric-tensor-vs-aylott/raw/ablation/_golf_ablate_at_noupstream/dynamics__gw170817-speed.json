@@ -1,0 +1,107 @@
+{
+ "answers": {
+  "gw170817-grb170817a": {
+   "c_over_vgw_minus_1": 0.0
+  }
+ },
+ "eval": "dynamics/gw170817-speed",
+ "exact": {
+  "considered": 1,
+  "exact": 0
+ },
+ "flags": [
+  "insensitive"
+ ],
+ "implemented": true,
+ "observable": "gw.speed",
+ "probes": {
+  "deterministic": true,
+  "jitter": {
+   "distance_mpc": {
+    "absolute": {
+     "gw170817-grb170817a": 0.0
+    },
+    "dead_below": 0.05,
+    "elasticity": null,
+    "kind": "dead",
+    "kinds": [
+     "dead"
+    ]
+   },
+   "frequency_hz": {
+    "absolute": {
+     "gw170817-grb170817a": 0.0
+    },
+    "dead_below": 0.05,
+    "elasticity": null,
+    "kind": "dead",
+    "kinds": [
+     "dead"
+    ]
+   }
+  }
+ },
+ "requests": 7,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 48.27669802448808,
+   "cases": 1,
+   "chi2": 1.2749295211436567,
+   "chi2_per_dof": 1.2749295211436567,
+   "closeness": 0.9963707387767343,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 48.101489276360496,
+   "max_abs_z": 1.1291277700701798,
+   "median_case_chi2_per_n": 1.2749295211436567,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 0.25884393810457884,
+   "rms_z": 1.1291277700701798,
+   "sigma": 1.1291277700701872,
+   "verdict": "PASS",
+   "z": [
+    -1.1291
+   ]
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 48.27669802448808,
+   "cases": 1,
+   "chi2": 1.2749295211436567,
+   "chi2_per_dof": 1.2749295211436567,
+   "closeness": 0.9963707387767343,
+   "dof": 1,
+   "errors": 0,
+   "matched_bits": 48.101489276360496,
+   "max_abs_z": 1.1291277700701798,
+   "median_case_chi2_per_n": 1.2749295211436567,
+   "median_case_interval": null,
+   "n": 1,
+   "p_value": 0.25884393810457884,
+   "rms_z": 1.1291277700701798,
+   "sigma": 1.1291277700701872,
+   "verdict": "PASS",
+   "z": [
+    -1.1291
+   ]
+  },
+  "per_case": [
+   {
+    "chi2": 1.2749295211436567,
+    "id": "gw170817-grb170817a",
+    "n": 1,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "derived",
+ "theory": "_golf_ablate_at_noupstream",
+ "theory_seconds": 0.0,
+ "theory_version": "0.2"
+}

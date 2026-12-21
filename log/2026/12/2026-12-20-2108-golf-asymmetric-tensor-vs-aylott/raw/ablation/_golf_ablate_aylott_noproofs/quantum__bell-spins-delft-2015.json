@@ -1,0 +1,120 @@
+{
+ "answers": {
+  "delft-2015": {
+   "correlators": [
+    0.7624425110114481,
+    0.7624425110114479,
+    0.6470559615694443,
+    -0.647055961569444
+   ]
+  }
+ },
+ "eval": "quantum/bell-spins-delft-2015",
+ "exact": {
+  "considered": 4,
+  "exact": 0
+ },
+ "flags": [],
+ "implemented": true,
+ "observable": "bell.correlations",
+ "probes": {
+  "deterministic": true,
+  "jitter": {
+   "alice_angles_deg": {
+    "absolute": {
+     "delft-2015": 1.6936661987856696
+    },
+    "dead_below": 0.05,
+    "elasticity": 0.0,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   },
+   "bob_angles_deg": {
+    "absolute": {
+     "delft-2015": 3.4475299772634367
+    },
+    "dead_below": 0.05,
+    "elasticity": -0.44078450465540886,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   }
+  },
+  "offgrid": {
+   "answered": 2,
+   "asked": 2
+  }
+ },
+ "requests": 9,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 9.21860574011176,
+   "cases": 1,
+   "chi2": 5.792861622324736,
+   "chi2_per_dof": 1.448215405581184,
+   "closeness": 0.8434244869322659,
+   "dof": 4,
+   "errors": 0,
+   "matched_bits": 7.775197816584603,
+   "max_abs_z": 1.8522953230725745,
+   "median_case_chi2_per_n": 1.448215405581184,
+   "median_case_interval": null,
+   "n": 4,
+   "p_value": 0.21516075045690233,
+   "rms_z": 1.2034182172383732,
+   "sigma": 1.2394990227289169,
+   "verdict": "PASS",
+   "z": [
+    0.2859,
+    1.8523,
+    1.4682,
+    -0.3527
+   ]
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 9.21860574011176,
+   "cases": 1,
+   "chi2": 5.792861622324736,
+   "chi2_per_dof": 1.448215405581184,
+   "closeness": 0.8434244869322659,
+   "dof": 4,
+   "errors": 0,
+   "matched_bits": 7.775197816584603,
+   "max_abs_z": 1.8522953230725745,
+   "median_case_chi2_per_n": 1.448215405581184,
+   "median_case_interval": null,
+   "n": 4,
+   "p_value": 0.21516075045690233,
+   "rms_z": 1.2034182172383732,
+   "sigma": 1.2394990227289169,
+   "verdict": "PASS",
+   "z": [
+    0.2859,
+    1.8523,
+    1.4682,
+    -0.3527
+   ]
+  },
+  "per_case": [
+   {
+    "chi2": 5.792861622324736,
+    "id": "delft-2015",
+    "n": 4,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "derived",
+ "theory": "_golf_ablate_aylott_noproofs",
+ "theory_seconds": 0.0,
+ "theory_version": "0.2"
+}

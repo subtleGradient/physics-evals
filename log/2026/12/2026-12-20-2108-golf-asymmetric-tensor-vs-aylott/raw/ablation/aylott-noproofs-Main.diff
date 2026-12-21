@@ -1,0 +1,13 @@
+diff --git a/../aylott/Main.lean b/Main.lean
+index 0c0beca..9a0486f 100644
+--- a/../aylott/Main.lean
++++ b/Main.lean
+@@ -5,8 +5,6 @@ time in Lean 4 so that the two implementations can be compared.  This file speak
+ -/
+ import Lean.Data.Json
+ import Aylott.Bell
+-import Aylott.Laws
+-import Aylott.Balance
+ open Lean
+ 
+ def reply (id : Json) (request : Json) : Json :=
