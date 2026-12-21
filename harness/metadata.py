@@ -156,6 +156,10 @@ def file_literals(path, data):
         # suffix (3n, 299792458n) that would hide it from NUMBER: drop the suffix.
         from . import staging
         code = BEND_NAT.sub(r"\1", staging._canonical(path, data))
+    elif path.suffix == ".lean":
+        # Lean is built and staged without its comments (harness/staging.py), like Bend and Python.
+        from . import staging
+        code = staging._canonical(path, data)
     strings = ["".join(groups) for groups in QUOTED.findall(code)]
     in_strings, blob_bits = string_charges(strings)
     return language, NUMBER.findall(QUOTED.sub(" ", code)) + in_strings, blob_bits

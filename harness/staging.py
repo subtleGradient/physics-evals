@@ -83,7 +83,51 @@ def _bend_canonical(text):
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
-CANONICAL_SUFFIXES = (".py", ".bend")               # staged (and built) in canonical form; every other file as it is
+_LEAN_CHAR = re.compile(r"'(?:\\.|[^'\\])'")
+
+
+def _lean_canonical(text):
+    """Lean source without its comments: '--' to the end of the line, and nested '/- ... -/' blocks (doc comments
+    '/-- -/' and '/-! -/' included), outside string and character literals.  A block comment keeps its newlines, so
+    that line numbers in compiler messages still name the line of the source."""
+    out, index, depth, length = [], 0, 0, len(text)
+    while index < length:
+        if depth:
+            if text.startswith("/-", index):
+                depth, index = depth + 1, index + 2
+            elif text.startswith("-/", index):
+                depth, index = depth - 1, index + 2
+                if not depth:
+                    out.append(" ")
+            else:
+                if text[index] == "\n":
+                    out.append("\n")
+                index += 1
+            continue
+        character = text[index]
+        if text.startswith("/-", index):
+            depth, index = 1, index + 2
+        elif text.startswith("--", index):
+            end = text.find("\n", index)
+            index = length if end < 0 else end
+        elif character == '"':
+            end = index + 1
+            while end < length and text[end] != '"':
+                end += 2 if text[end] == "\\" else 1
+            out.append(text[index:end + 1])
+            index = end + 1
+        elif character == "'" and (index == 0 or not (text[index - 1].isalnum() or text[index - 1] in "_'!?.")) \
+                and _LEAN_CHAR.match(text, index):
+            literal = _LEAN_CHAR.match(text, index).group(0)
+            out.append(literal)
+            index += len(literal)
+        else:
+            out.append(character)
+            index += 1
+    return "\n".join(line.rstrip() for line in "".join(out).split("\n")).rstrip("\n") + "\n"
+
+
+CANONICAL_SUFFIXES = (".py", ".bend", ".lean")      # staged (and built) in canonical form; every other file as it is
 
 
 def _canonical(path, data):
@@ -92,6 +136,8 @@ def _canonical(path, data):
     text = data.decode("utf-8", "replace")
     if path.suffix == ".bend":
         return _bend_canonical(text)
+    if path.suffix == ".lean":
+        return _lean_canonical(text)
     if path.suffix != ".py":
         return text
     try:

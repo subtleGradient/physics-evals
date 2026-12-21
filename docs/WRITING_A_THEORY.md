@@ -79,7 +79,8 @@ def main() -> IO(Unit):
 The build runs sandboxed in a copy of the row with the SDK added as `pe_sdk/`. To build
 by hand, link it: `ln -s ../../sdk/bend theories/<name>/pe_sdk`. A link is not one of
 the row's files, so it is never read, copied or charged. Comments in `.bend` files are
-not charged, the same as in Python. A Nat literal such as `299792458n` counts as a number.
+not charged, the same as in Python and Lean (`--` and nested `/- -/`, doc comments included:
+the row is staged and built without them). A Nat literal such as `299792458n` counts as a number.
 The binary is built in the harness's cache and is not charged; the source is.
 
 - **Reading a request.** `PE.inputs(request)` gives the inputs as `PE.Values`
