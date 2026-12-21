@@ -1,0 +1,4 @@
+'Aylott.Midpoint.shrink' depends on axioms: [propext, Quot.sound]
+'Aylott.Midpoint.stable' depends on axioms: [propext, Quot.sound]
+'Aylott.Midpoint.linear' depends on axioms: [propext, Quot.sound]
+'Aylott.Midpoint.complete' depends on axioms: [propext]
