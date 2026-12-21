@@ -1016,20 +1016,16 @@ def claims_table(board, rows):
 def _cell(name, eval_id, cell, owned=False):
     css = classify(cell, owned)
     if css in ("o", "d", "g", "n"):
-        reason = "the theory declines to answer" if cell is not None else "no answer on record"
-        own = " ".join(str((cell or {}).get("reason") or "").split())
-        own = f"&#10;in its own words: {_esc(own[:300])}" if own else ""
-        what = {"o": "OUT OF SCOPE: not in the packs it claims; neutral",
-                "d": "TODO: in a pack it claims; an owned, acknowledged failure, counted as a fail on the strict side",
-                "g": "OWNED GAP: in a pack it claims; counted as a fail on the strict side",
-                "n": "NOT RUN HERE: in a pack it claims; no result for a reason outside the theory"}[css]
         mark = {"o": "–", "d": "todo", "g": "gap", "n": "·"}[css]
-        return f'<td class="{css}" title="{_esc(name)} · {_esc(eval_id)}&#10;{what} ({reason}){own}">{mark}</td>'
+        if css == "o":
+            return f'<td class="o">{mark}</td>'                  # the legend says what grey is; the page script names the cell on hover
+        own = " ".join(str((cell or {}).get("reason") or "").split())[:300]
+        return f'<td class="{css}"{f' data-r="{_esc(own)}"' if own else ""}>{mark}</td>'
     closeness, sigma, count = _num(cell.get("closeness")), _num(cell.get("sigma")), cell.get("n") or 0
     chi2 = _num(cell.get("chi2_per_dof"))
     borrowed = [str(reason) for reason in (cell.get("not_its_own") or [])]
     identical = cell.get("versus_blessed") == "identical" or bool(borrowed)      # the '=' badge: not this theory's own result
-    lines = [f"{name} · {eval_id}", CLASS_WORD[css]]
+    lines = [CLASS_WORD[css]]                                       # 'theory · eval' is prefixed on hover by the page script
     if closeness is not None:
         lines.append(f"closeness {100 * closeness:.1f}%")
     detail = ([f"chi2/dof {chi2:.4g}"] if chi2 is not None else []) + ([f"{sigma:.1f} sigma"] if sigma is not None else []) + [f"n = {count}"]
@@ -1123,7 +1119,7 @@ def board_table(board, rows):
                 if hidden[row["theory"]]:
                     text = text.replace('<td class="', '<td class="nh ', 1)
                 line.append(text)
-            body.append(f'<tr{"" if counts else " class=unc"}>' + "".join(line) + "</tr>")
+            body.append(f'<tr data-e="{_esc(eval_id)}"{"" if counts else " class=unc"}>' + "".join(line) + "</tr>")
     return '<table class="board" id="board"><thead><tr>' + "".join(head) + "</tr></thead>\n<tbody>\n" + "\n".join(body) + "\n</tbody></table>"
 
 
@@ -1262,6 +1258,27 @@ input.ctl{margin-left:18px}
 
 JS = """
 (function(){
+  // Full board: each cell's hover text is completed on first hover (theory · eval, and the words for an empty cell),
+  // so the page does not carry the same sentences thirty thousand times.
+  var board=document.getElementById('board');
+  if(board){
+    var names=Array.prototype.map.call(board.tHead.rows[0].cells,function(th){return th.textContent;});
+    var words={o:'OUT OF SCOPE: not in the packs it claims; neutral',
+               d:'TODO: in a pack it claims; an owned, acknowledged failure, counted as a fail on the strict side',
+               g:'OWNED GAP: in a pack it claims; counted as a fail on the strict side',
+               n:'NOT RUN HERE: in a pack it claims; no result for a reason outside the theory'};
+    board.addEventListener('mouseover',function(event){
+      var td=event.target.closest&&event.target.closest('td');
+      if(!td||td.dataset.done||td.classList.contains('bl'))return;
+      var tr=td.parentNode;if(!tr.dataset.e)return;
+      td.dataset.done=1;
+      var lines=[names[td.cellIndex]+' \u00b7 '+tr.dataset.e];
+      for(var key in words){if(td.classList.contains(key)){lines.push(words[key]);break;}}
+      if(td.dataset.r)lines.push('in its own words: '+td.dataset.r);
+      if(td.title)lines.push(td.title);
+      td.title=lines.join('\n');
+    });
+  }
   // Optional extras; the page is complete without them.
   var summary=document.getElementById('summary');
   if(summary){
