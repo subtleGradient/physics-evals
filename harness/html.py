@@ -1276,7 +1276,7 @@ JS = """
       for(var key in words){if(td.classList.contains(key)){lines.push(words[key]);break;}}
       if(td.dataset.r)lines.push('in its own words: '+td.dataset.r);
       if(td.title)lines.push(td.title);
-      td.title=lines.join('\n');
+      td.title=lines.join(String.fromCharCode(10));
     });
   }
   // Optional extras; the page is complete without them.
