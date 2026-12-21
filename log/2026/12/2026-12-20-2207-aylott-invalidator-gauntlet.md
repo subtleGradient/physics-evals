@@ -8,6 +8,21 @@ posture: go after the strongest invalidators first, on the bet that a mechanism 
 can pick up the easy cells later. This note supersedes the climbing-the-ladder order (R1 to R7) in the source
 note. Those rungs are still the destinations, and the gauntlet below sets the order in which they get attacked.
 
+## First results · 2026-12-20
+
+[Decision, evidence and replay](2026-12-20-2209-aylott-gauntlet-core/2026-12-20-2209-aylott-gauntlet-core.md) · [Pair and apparatus tests](2026-12-20-2207-aylott-r01/2026-12-20-2207-aylott-r01.md)
+
+- **A1** survived for two distinct ends. Sequential clamps on the same end remain open.
+- **A2** failed on W. One remote switch changes the third bit's rate by 4/45. The independent
+  challenge found a second failure even with unique initial principal axes. Recomputing the
+  residual axes repairs the tested cases at the price of a new rule, kept outside the row.
+- **A5** rules out a faithful joint bit and drive readout for the ideal stretch under no-signalling.
+- **B4** excludes the simplest linear displacement strain. The polarization eval distinguishes
+  tensor-free classes from classes containing tensor modes. It cannot exclude a breathing
+  admixture by itself. The field theory is still unspecified.
+
+The original criteria below remain the record of what was proposed before testing.
+
 ## Ordering principle
 
 Attack in order of dependency, and within each tier run the cheapest decisive test first.

@@ -1,5 +1,5 @@
 name: aylott
-version: "0.2"
+version: "0.2.1"
 kind: continuum
 built_here: true
 tags: [fringe, built-here, domain:quantum, era:1975-today]
@@ -14,9 +14,10 @@ summary: >
   axis's share of the elastic energy as its odds), the last end is driven by the force of the clamps already
   made, and the order of clamping is averaged (a two-time boundary value).  Nothing squares an amplitude: every
   probability is an exact arc integral.  The measurement-independence premise of Bell's theorem is the one given
-  up.  Its numbers on these evals are quantum theory's (the chain is a classical sampling of the Born rule for
-  these states); what it adds is a mechanism, the families it excludes, and predictions that quantum theory does
-  not make.  Version 0.2 runs this chain (C4) in Lean 4 (an equivalent Bend 2 implementation is archived in git history, derivations/TOMBSTONE-bend.md); 0.1 computed shares of energy (C3).  See README.md.
+  up. For the supported states its ideal binary law agrees with pure-state quantum projection. Apparatus
+  assumptions can change fitted predictions. The chain is restricted to strings in principal form and
+  complementary junctions. The direct extension to W gives signalling binary singles. Version 0.2.1
+  corrects the limits on analog records and TODO labels, retaining the 0.2 Lean mechanism. See README.md.
 build:
   command: [lake, build]
   creates: .lake/build/bin/aylott
@@ -27,13 +28,11 @@ claims:
   source: "our own postulates (README.md); built in this repository from the hypothesis in the owner's challenge (2026-12-20)"
   ftl: forbidden
   ftl_note: >
-    nothing travels outside the light cone.  The medium runs from each measurement back to the preparation
-    (the herald or the source) and forward to the other measurement; its configuration is fixed by all its
-    boundaries at once, the later ones included.  No signal can use this for binary results: in every order of
-    clamping the first end reads a law of its own port alone, and every order gives one joint law (for the
-    stretch only at the energy-share odds of C5, which this forces), so each end's singles are blind to the other
-    settings (derivations/06, 07c, 08b; Aylott/Laws.lean minus_is_turned_plus; derivations/check_output.txt).  A record of an end's
-    own-axis margin would carry the far setting (derivations/10a), so C4 holds that no record tracks it
+    No faster-than-light communication is a constraint on this proposal. For the implemented strings
+    and complementary junctions the first end has a local law and the binary joint cells agree across
+    clamping orders (derivations/06, 07c, 08b). Averaging alone does not ensure this. A complete local
+    record must also be remote-blind. The own-axis margin and, for a stretch, a sign jointly recorded
+    with its drive margin can violate that condition. The row predicts no analog detector response.
   dimensions: {space: 3, time: 1}
   entanglement: real
   entanglement_note: >
@@ -45,26 +44,18 @@ claims:
     - {name: "the hidden phase at each end, read by its sign", share_of_energy_budget: null}
   untested_predictions:
     - >
-      Analog no-signalling test (decides the margin-coupled reading).  Record an analog quantity at one site (the
-      duration of Munich's state-selective ionisation, a pulse height, a click time) and split it by the far
-      site's setting.  If the record grows with the end's own-axis margin |cos(phi - psi)|, C4 makes the share
-      of events with margin above 1/sqrt(2) move from 70.7% to 50.0% between far settings 0 and 45 degrees
-      optical (derivations/10a): that is signalling, which quantum theory forbids.  A null result forces the
-      reading below and changes no binary prediction.  Quantum theory: no shift.
-    - >
-      Drive margins, strings against junctions.  If the analog record tracks the drive margin |cos(phi -
-      anchor)| (which signals nothing), the two ends of one heralded string have equal margins in every event,
-      rank correlation +1 at every pair of settings, while the legs of a four-photon junction have uncorrelated
-      margins (0.003) (derivations/10b).  Quantum theory: local detector noise, independent of the settings and
-      of how many systems are entangled.  Decided by an event-ready test that keeps raw analog records (the
-      Munich files keep only the bits).
+      Conditional detector test. Keep every trial and compare the whole local record across remote
+      settings. On the ideal intact stretch, a pulse that faithfully tags high drive together with the
+      sign changes the joint pass-and-high rate from 8.72% to 10.81% at the settings in README section 8.
+      This extension would signal and is excluded under the no-signalling constraint. The instrument
+      coupling is an extra assumption. A null result cannot identify the hidden drive or its coupling.
     - >
       One contrast per run.  A medium is intact or broken before any analyser acts, so the Psi- and Psi+
       samples of one run share one contrast, and in a scan every pair's contrast is the intact fraction times
       one factor per analyser, V_00 V_11 = V_01 V_10.  So far consistent: Munich April 0.795 and 0.783 (0.5
-      sigma), June 0.767 and 0.732 (1.5 sigma) (derivations/04); Innsbruck's scan passes with the factorized
-      contrasts.  Quantum theory allows the two heralded states different fidelities and a scan four
-      unrelated contrasts.  Decided by larger samples.
+      sigma), June 0.767 and 0.732 (1.5 sigma) (derivations/04). Innsbruck passes on the historical split
+      with one overlapping record. Retrospective prediction of a whole switch pair shows a possible bias.
+      This apparatus constraint can be tested with the same factorization on a quantum control.
     - >
       Noise of a stretched source.  A broken string is its ends alone, so it loses its H/V correlation together
       with its diagonal coherence: the HV-basis coincidence contrast is V + (1 - V)(a^2 - b^2)^2, about 0.9989

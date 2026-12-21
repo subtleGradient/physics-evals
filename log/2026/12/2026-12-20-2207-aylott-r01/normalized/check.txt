@@ -1,0 +1,9 @@
+(a,b,d) Aylott.StringKind.psiMinus: |circle - chain| <= 7.216450e-16  |dE - central diff| <= 5.957965e-10  order spread 1.110223e-16  |sum - 1| <= 3.330669e-16
+(c) Aylott.StringKind.psiMinus: P(end 1 = +) as the far setting moves: [0.500000, 0.500000, 0.500000, 0.500000, 0.500000]
+(a,b,d) Aylott.StringKind.psiPlus: |circle - chain| <= 1.165734e-15  |dE - central diff| <= 1.051144e-9  order spread 1.110223e-16  |sum - 1| <= 3.330669e-16
+(c) Aylott.StringKind.psiPlus: P(end 1 = +) as the far setting moves: [0.500000, 0.500000, 0.500000, 0.500000, 0.500000]
+(b) stretch: order spread 1.387779e-17
+(c) stretch: P(end 1 = +) as the far setting moves: [0.249956, 0.249956, 0.249956, 0.249956, 0.249956]
+(b,d) junction: order spread 5.551115e-17  sum 1.000000
+(c) junction: P(leg 1 = +) as the other legs move: [0.500000, 0.500000, 0.500000, 0.500000]
+junction products xxxx xyxy xxyy xyyx: [1.000000, 1.000000, 1.000000, -1.000000]

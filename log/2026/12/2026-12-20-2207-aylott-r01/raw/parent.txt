@@ -1,0 +1,10 @@
+PASS     aylott                 quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive]
+PASS     quantum-theory         quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive, approximate]
+PASS     aylott                 quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers]
+PASS     quantum-theory         quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers, approximate]
+PASS     aylott                 quantum/bell-photons-nist-2015               closeness  99.0%  chi2/dof      1.096  (1.0 sigma)
+PASS     quantum-theory         quantum/bell-photons-nist-2015               closeness 100.0%  chi2/dof     0.4052  (0.6 sigma)  [approximate]
+PASS     aylott                 quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)
+PASS     quantum-theory         quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)  [approximate]
+PASS     aylott                 quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)
+PASS     quantum-theory         quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)  [approximate]

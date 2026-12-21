@@ -1,0 +1,82 @@
+GHZ ZZZ max order range 0.000000   P(C+) 0.500000
+GHZ XZZ max order range 0.000000   P(C+) 0.500000
+GHZ ZXZ max order range 0.000000   P(C+) 0.500000
+GHZ ZZX max order range 0.000000   P(C+) 0.500000
+GHZ XXZ max order range 0.000000   P(C+) 0.500000
+GHZ XZX max order range 0.000000   P(C+) 0.500000
+GHZ ZXX max order range 0.000000   P(C+) 0.500000
+GHZ XXX max order range 0.000000   P(C+) 0.500000
+GHZ mixed cells off by > 1e-9: 0/64, max error 0.000000
+W ZZZ cell 0   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZZZ cell 1   min 0.333333   max 0.333333   mean 0.333333   reference 0.333333
+W ZZZ cell 2   min 0.333333   max 0.333333   mean 0.333333   reference 0.333333
+W ZZZ cell 3   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZZZ cell 4   min 0.333333   max 0.333333   mean 0.333333   reference 0.333333
+W ZZZ cell 5   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZZZ cell 6   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZZZ cell 7   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZZZ max order range 0.000000   P(C+) 0.666667
+W XZZ cell 0   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W XZZ cell 1   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W XZZ cell 2   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W XZZ cell 3   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W XZZ cell 4   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W XZZ cell 5   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W XZZ cell 6   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W XZZ cell 7   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W XZZ max order range 0.000000   P(C+) 0.666667
+W ZXZ cell 0   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZXZ cell 1   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZXZ cell 2   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZXZ cell 3   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZXZ cell 4   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZXZ cell 5   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZXZ cell 6   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZXZ cell 7   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZXZ max order range 0.000000   P(C+) 0.666667
+W ZZX cell 0   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZZX cell 1   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZZX cell 2   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZZX cell 3   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZZX cell 4   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZZX cell 5   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZZX cell 6   min 0.166667   max 0.166667   mean 0.166667   reference 0.166667
+W ZZX cell 7   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZZX max order range 0.000000   P(C+) 0.500000
+W XXZ cell 0   min 0.200000   max 0.333333   mean 0.288889   reference 0.333333
+W XXZ cell 1   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W XXZ cell 2   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W XXZ cell 3   min 0.200000   max 0.333333   mean 0.288889   reference 0.333333
+W XXZ cell 4   min 0.050000   max 0.083333   mean 0.072222   reference 0.083333
+W XXZ cell 5   min 0.083333   max 0.250000   mean 0.138889   reference 0.083333
+W XXZ cell 6   min 0.083333   max 0.250000   mean 0.138889   reference 0.083333
+W XXZ cell 7   min 0.050000   max 0.083333   mean 0.072222   reference 0.083333
+W XXZ max order range 0.166667   P(C+) 0.577778
+W XZX cell 0   min 0.200000   max 0.333333   mean 0.288889   reference 0.333333
+W XZX cell 1   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W XZX cell 2   min 0.050000   max 0.083333   mean 0.072222   reference 0.083333
+W XZX cell 3   min 0.083333   max 0.250000   mean 0.138889   reference 0.083333
+W XZX cell 4   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W XZX cell 5   min 0.200000   max 0.333333   mean 0.288889   reference 0.333333
+W XZX cell 6   min 0.083333   max 0.250000   mean 0.138889   reference 0.083333
+W XZX cell 7   min 0.050000   max 0.083333   mean 0.072222   reference 0.083333
+W XZX max order range 0.166667   P(C+) 0.500000
+W ZXX cell 0   min 0.200000   max 0.333333   mean 0.288889   reference 0.333333
+W ZXX cell 1   min 0.050000   max 0.083333   mean 0.072222   reference 0.083333
+W ZXX cell 2   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZXX cell 3   min 0.083333   max 0.250000   mean 0.138889   reference 0.083333
+W ZXX cell 4   min 0.000000   max 0.000000   mean 0.000000   reference 0.000000
+W ZXX cell 5   min 0.083333   max 0.250000   mean 0.138889   reference 0.083333
+W ZXX cell 6   min 0.200000   max 0.333333   mean 0.288889   reference 0.333333
+W ZXX cell 7   min 0.050000   max 0.083333   mean 0.072222   reference 0.083333
+W ZXX max order range 0.166667   P(C+) 0.500000
+W XXX cell 0   min 0.225000   max 0.225000   mean 0.225000   reference 0.375000
+W XXX cell 1   min 0.025000   max 0.125000   mean 0.091667   reference 0.041667
+W XXX cell 2   min 0.025000   max 0.125000   mean 0.091667   reference 0.041667
+W XXX cell 3   min 0.025000   max 0.125000   mean 0.091667   reference 0.041667
+W XXX cell 4   min 0.025000   max 0.125000   mean 0.091667   reference 0.041667
+W XXX cell 5   min 0.025000   max 0.125000   mean 0.091667   reference 0.041667
+W XXX cell 6   min 0.025000   max 0.125000   mean 0.091667   reference 0.041667
+W XXX cell 7   min 0.225000   max 0.225000   mean 0.225000   reference 0.375000
+W XXX max order range 0.100000   P(C+) 0.500000
+W mixed cells off by > 1e-9: 26/64, max error 0.150000
