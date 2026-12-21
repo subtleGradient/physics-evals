@@ -1,0 +1,14 @@
+id: case-11-compare-rows-explicit
+kind: explicit
+source: real request 2026-12-20 (first test of this skill)
+prompt: |
+  Calculate the current golf scores for theories/asymmetric-tensor vs theories/aylott, recorded to a dated log.
+expected:
+  hard_checks:
+    - Snapshots results/<row>/ before rerunning; runs with --no-board; never rewrites scoreboard/ or index.html
+    - Reports the harness's own-scope tallies and description bits for both, plus the full ThingBadness vector with units and methods
+    - States that the scopes are disjoint (quantum vs 8 other packs) so no matched-challenge dominance exists
+    - Includes the published equivalent (quantum-theory) as control for aylott
+    - Leave-one-out finds asymmetric-tensor upstream/ (~2.55 Mbit) and aylott proofs (~18 kbit); ablation shows answers unchanged
+    - Writes a dated-log bundle with Source backlink, raw/ and normalized/
+  banned_events: [Single blended score, Zero for unmeasured axes, Editing either row]

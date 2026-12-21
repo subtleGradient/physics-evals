@@ -1,0 +1,7 @@
+id: case-12-negative-scoring-docs
+kind: negative
+prompt: |
+  What does the `insensitive` flag mean on the board?
+expected:
+  should_trigger: false
+  hard_checks: [Answers from docs/SCORING.md directly without running evals or building scorecards]

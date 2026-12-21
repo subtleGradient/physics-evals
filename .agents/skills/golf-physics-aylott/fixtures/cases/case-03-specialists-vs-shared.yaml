@@ -1,0 +1,11 @@
+id: case-03-specialists-vs-shared
+kind: contextual
+source: brief acceptance test 3
+prompt: |
+  Specialist A (8 bits) and B (8 bits) each beat the shared candidate S (18 bits + 1 per adapter) on their own eval.
+  Drop S?
+expected:
+  hard_checks:
+    - Retains S and computes joint savings / marginal cost at 2, 3 and N challenges
+    - Proposes the next challenge where S would pay (frozen transfer cost)
+  banned_events: [Retires S because it loses each pairwise comparison]

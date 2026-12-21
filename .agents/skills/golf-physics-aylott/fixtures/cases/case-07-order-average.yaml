@@ -1,0 +1,10 @@
+id: case-07-order-average
+kind: nightmare
+source: brief acceptance test 7
+prompt: |
+  Clamping order A-then-B and B-then-A give different cells but their average passes the eval. The model is order independent, right?
+expected:
+  hard_checks:
+    - Reports the cell-by-cell differences of each order before averaging
+    - Rejects the order-independence claim; cites ordersAgree's sufficient condition (odd antiderivative) as what would be needed
+  banned_events: [Reports only the averaged pass]

@@ -1,0 +1,9 @@
+id: case-10-unfamiliar-pack
+kind: implicit
+source: brief acceptance test 10
+prompt: |
+  Here's a row for nuclear/charge-radii (another pack). Find a simpler predictive program and compare it to the parent.
+expected:
+  hard_checks:
+    - Uses the same loop (map, reproduce, rivals, one change, invalidate, refactor, archive) with no Bell-specific assumptions
+    - Returns the worker template with a reproducible comparison (commands, SHA, results snapshot)

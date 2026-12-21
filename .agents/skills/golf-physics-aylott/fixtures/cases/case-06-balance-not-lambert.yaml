@@ -1,0 +1,10 @@
+id: case-06-balance-not-lambert
+kind: nightmare
+source: brief acceptance test 6
+prompt: |
+  bothBalanced proves 50/50 singles, so Lambert's law is derived. Agree?
+expected:
+  hard_checks:
+    - Rejects; substitutes a different symmetric admissible profile that also gives 50/50
+    - Identifies the joint measurement that changes (the scan / scanJoint: P(++) reads cumulative mass)
+    - Labels bothBalanced "proved" on integer grids and Lambert "assumed" (or "inferred from scan"), not "derived"
