@@ -109,9 +109,10 @@ def _canonical(path, data):
 
 
 def _walk(entries):
+    from .theory import is_runtime_file
     for entry in entries:
         for path in ([entry] if entry.is_file() else sorted(entry.rglob("*"))):
-            if path.is_file() and "__pycache__" not in path.parts and not path.is_symlink():
+            if is_runtime_file(path):
                 yield path
 
 

@@ -278,7 +278,11 @@ that would let the board say more are in [docs/DATA_WISHLIST.md](docs/DATA_WISHL
 ## Requirements
 
 Python 3.12 with numpy, scipy and PyYAML; some evals also need mpmath, pandas, astropy (with
-pyerfa) or h5py to build their cases. For the sandbox: on Linux, a kernel with
+pyerfa) or h5py to build their cases. Put them in `.venv` at the root of the repository (git-ignored); `./pe` re-runs
+itself under `.venv/bin/python` when it exists, and a row's `python3` is that same interpreter:
+
+    uv venv .venv --python 3.12
+    uv pip install --python .venv/bin/python numpy scipy pyyaml mpmath pandas astropy pyerfa h5py For the sandbox: on Linux, a kernel with
 Landlock and the `landrun` binary at `tools/landrun` (or `PE_LANDRUN`); on macOS nothing to install, the harness
 uses the system's `sandbox-exec` (Seatbelt) with a profile it writes per run. Without either,
 theories run unsandboxed and every result carries the flag `unsandboxed` (`./pe doctor` says which backend is in use). Large datasets are referenced
@@ -288,6 +292,6 @@ The engineering rows need a second virtual environment, `.venv-eng`, at the root
 tracked; [docs/ENGINEERING.md](docs/ENGINEERING.md) says how it is made). Without it those rows are out of scope with
 the reason "library not installed".
 
-    python3 -m unittest discover -s tests     # harness self-checks
+    .venv/bin/python -m unittest discover -s tests     # harness self-checks
     ./pe doctor                               # sandbox, data, evals
     tools/pre_run_sync.sh                     # before every full run: regenerates the lists a new eval makes stale

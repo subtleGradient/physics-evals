@@ -194,7 +194,8 @@ Status words, used consistently:
    with `./pe dev-data EVAL` (dev split), write them into `theory.yaml` with
    `status: fitted`, and read them from `ctx.parameters`.
 2. **What a theory can read, it pays for.** At run time the sandbox shows a theory
-   its own files except `derivations/`, `tests/`, `docs/`, hidden entries and the
+   its own files except `derivations/`, `tests/`, `docs/`, Markdown notes (`*.md`,
+   at any depth: free, and unreadable at run time), hidden entries and the
    manifest. Every numeric literal with two or more significant digits in those
    files costs knob bits; every declared parameter value costs its digits
    whatever its status; a file that is not readable source costs 8 bits per

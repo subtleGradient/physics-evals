@@ -17,6 +17,7 @@ import os
 import selectors
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -340,6 +341,9 @@ def mask_command():
 
 # Entries of a theory directory that are not part of the running theory: notes, tests, manifests,
 # build recipes.  The sandbox does not let the theory read them and the scoreboard does not charge them.
+# Markdown files (NOT_RUNTIME_SUFFIXES), at any depth, are notes too: prose for people and agents, not code.  If a
+# row is ever caught hiding answers in Markdown, tighten this rule.
+NOT_RUNTIME_SUFFIXES = {".md"}
 NOT_RUNTIME = {"derivations", "tests", "docs", "__pycache__", "README.md", "theory.yaml", "observables.d",
                "lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain", "Cargo.toml", "Cargo.lock", "Makefile"}
 
@@ -354,8 +358,15 @@ def runtime_entries(manifest):
     """
     directory = Path(manifest["directory"])
     entries = [path for path in sorted(directory.iterdir())
-               if path.name not in NOT_RUNTIME and not path.name.startswith(".") and not path.is_symlink()]
+               if path.name not in NOT_RUNTIME and not path.name.startswith(".") and not path.is_symlink()
+               and not (path.is_file() and path.suffix.lower() in NOT_RUNTIME_SUFFIXES)]
     return entries
+
+
+def is_runtime_file(path):
+    """A file inside a run-time directory that is part of the running theory (not a note, cache or link)."""
+    return (path.is_file() and "__pycache__" not in path.parts and not path.is_symlink()
+            and path.suffix.lower() not in NOT_RUNTIME_SUFFIXES)
 
 
 def build_home(manifest):
@@ -382,7 +393,7 @@ def _build_sources(manifest):
     from . import staging
     directory = Path(manifest["directory"])
     sources = [path for entry in runtime_entries(manifest) for path in ([entry] if entry.is_file() else sorted(entry.rglob("*")))
-               if path.is_file() and "__pycache__" not in path.parts and not path.is_symlink()]
+               if is_runtime_file(path)]
     return sources + [directory / name for name in staging.RECIPES if (directory / name).is_file()]
 
 
@@ -768,6 +779,11 @@ class TheoryProcess:
         command = self.manifest["command"]
         command = command if isinstance(command, list) else command.split()
         environment = dict(os.environ)
+        # A row's `python3` is the harness's own interpreter (the repository's .venv when ./pe runs under it), so that a
+        # theory gets the same numpy and scipy as the harness whatever python3 is first on the caller's PATH.
+        interpreter_bin = os.path.dirname(os.path.abspath(sys.executable))
+        environment["PATH"] = os.pathsep.join([interpreter_bin] + [entry for entry in environment.get("PATH", "").split(os.pathsep)
+                                                                    if entry and entry != interpreter_bin])
         # An engineering row (kind 'engineering') wraps an installed library: it is an implementation, not a theory, and
         # is run outside the sandbox, from its own directory, so that it can load that library.  Its results are flagged
         # 'library'.  Every other row is run from its stage (harness/staging.py): the text it is charged for and no more.

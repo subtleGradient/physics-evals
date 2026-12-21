@@ -128,11 +128,11 @@ BEND_NAT = re.compile(r"(?<![\w.])(\d+)n\b")
 
 def runtime_files(manifest):
     """Every file the running theory can read in its own directory (see harness.theory.runtime_entries)."""
-    from .theory import runtime_entries
+    from .theory import NOT_RUNTIME_SUFFIXES, runtime_entries
     directory = Path(manifest["directory"])
     for entry in runtime_entries(manifest):
         for path in ([entry] if entry.is_file() else sorted(entry.rglob("*"))):
-            if path.is_file() and "__pycache__" not in path.parts:
+            if path.is_file() and "__pycache__" not in path.parts and path.suffix.lower() not in NOT_RUNTIME_SUFFIXES:
                 yield path, path.relative_to(directory)
 
 

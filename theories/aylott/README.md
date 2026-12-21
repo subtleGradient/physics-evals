@@ -305,8 +305,8 @@ Checked numerically (`derivations/check_output.txt`), not proved:
 - **Knob bits:**
   - charged literals 0 bits (v0.1: 36.5; the archived Bend version 6.6);
   - declared charges 2 bits (v0.1: 1).
-  - The row directory's four Markdown notes (AGENTS.md, CLAUDE.md and two briefs) are charged as opaque files,
-    87,192 bits. That charge is the same in both versions.
+  - Markdown notes (AGENTS.md, CLAUDE.md and the two briefs) are free since the harness stopped charging `*.md`
+    (they used to cost 87,192 opaque bits). Knob bits in all: 2.
 - **Answers:** identical to quantum theory's on every scored eval.
 
 ## 11. Open
