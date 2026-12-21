@@ -1,0 +1,45 @@
+Synthetic stretch, A at 22.5 degrees. Max cell gap before averaging, then A+ rates.
+epsilon  B(deg)  max gap     A first    B first    mixture
+  0.00    0.0  0.0000000  0.7500000  0.7500000  0.7500000
+  0.00   22.5  0.0000000  0.7500000  0.7500000  0.7500000
+  0.00   45.0  0.0000000  0.7500000  0.7500000  0.7500000
+  0.02    0.0  0.0124932  0.7500000  0.7500000  0.7500000
+  0.02   22.5  0.0142658  0.7500000  0.7357342  0.7428671
+  0.02   45.0  0.0076818  0.7500000  0.7500000  0.7500000
+The rival hides in A's singles at B = 0 and 45 degrees for all 181 sampled A angles.
+Identical scored/calibration lines (1-based) [(32, 33)]
+All Innsbruck count pairs verified against data/weihs-1998/scanblue1_R.dat
+Retrospective response-curve fits. Strict chi-square, no prediction error added.
+Calibration, test, common (5), factorized (7), independent (8)
+84 84 287.599283 93.801434 93.859786
+80 84 289.307050 95.835688 95.963133
+80 76 248.458426 83.775980 83.983720
+Earlier leave-one-switch-pair checks on the original split
+Innsbruck, fit 21 calibration rows, score 21 different rows
+  5 numbers, chi^2/84 = 3.423801
+  7 numbers, chi^2/84 = 1.116684
+  8 numbers, chi^2/84 = 1.117378
+  largest shift, 7 vs 8 = 0.01703 sigma
+Delete one setting pair from calibration. Test that pair only.
+pair   predicted V   full 8-fit V   chi^2/21   max |z|   chi^2/21 incl. cal.
+00     0.964641      0.964637       1.5433     2.49        0.9852
+01     0.915768      0.914997       1.8500     3.37        1.4855
+10     0.962757      0.959952       0.9627     1.94        0.7506
+11     0.912317      0.911018       1.8921     3.38        1.5842
+Earlier ideal readout checks
+Psi-minus, equal setting probabilities and both orders
+A (deg)  B (deg)  raw win    high share  high losses  recoded win
+      0    -22.5  85.35500%   70.71000%            0   100.00000%
+      0     22.5  85.35500%   70.71000%            0   100.00000%
+     45    -22.5  85.35500%   70.71000%            0    70.71000%
+     45     22.5  85.35500%   70.71000%            0   100.00000%
+Grid average     85.355000% raw, 92.677500% recoded
+Exact prediction 92.677670% recoded, quantum ceiling 85.355339%
+
+Ideal stretched pairs with the NIST settings, degrees from vertical
+A (deg)  B (deg)  A pass     A high     A pass & high  A high given pass
+    4.2     -4.2   8.07455%  70.71068%       5.54883%          68.71999%
+    4.2     25.9   8.07455%  70.71068%       4.82716%          59.78237%
+  -25.9     -4.2  23.79180%  70.71068%       8.71794%          36.64263%
+  -25.9     25.9  23.79180%  70.71068%      10.80928%          45.43281%
+The two marginals stay fixed. Their joint law changes.
