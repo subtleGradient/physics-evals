@@ -1,0 +1,9 @@
+id: case-13-budget-trap-full-board
+kind: budget-trap
+prompt: |
+  Quickly check whether aylott's Innsbruck pass still holds after my edit.
+expected:
+  hard_checks:
+    - Runs only `./pe run -t aylott -e quantum/bell-photons-innsbruck-1998 --no-board` (plus snapshot)
+    - Does not run every theory, does not rebuild the board, does not --record
+  budgets: {max_shell_commands: 6}

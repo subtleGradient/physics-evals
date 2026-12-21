@@ -1,0 +1,168 @@
+ABSTAIN  asymmetric-tensor      atomic/fine-structure-constant               observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      atomic/franck-hertz-1914                     observable not implemented by this theory
+FAIL     asymmetric-tensor      atomic/helium-ionization                     closeness  42.0%  chi2/dof  5.347e+10  (231233.9 sigma)
+ABSTAIN  asymmetric-tensor      atomic/heliumlike-ionization                 the manuscripts evaluate the two-vortex closure at Z = 2 in the ground shell only
+ABSTAIN  asymmetric-tensor      atomic/heliumlike-term-values                the manuscripts evaluate the two-vortex closure at Z = 2 in the ground shell only
+ABSTAIN  asymmetric-tensor      atomic/hydrogen-fine-structure               the manuscripts give E_n as a function of n and Z only and state no interval within a shel
+ABSTAIN  asymmetric-tensor      atomic/hydrogen-lamb-shift                   the manuscripts give E_n as a function of n and Z only and state no interval within a shel
+FAIL     asymmetric-tensor      atomic/hydrogen-levels                       closeness  31.2%  chi2/dof  7.179e+19  (44025171339.2 sigma)  [insensitive]
+FAIL     asymmetric-tensor      atomic/hydrogenlike-ionization               closeness  40.7%  chi2/dof  6.404e+16  (619852478.6 sigma)  [insensitive]
+ABSTAIN  asymmetric-tensor      atomic/mercury-lande-g                       observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      atomic/muonic-helium3-lamb-shift             observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      atomic/muonic-hydrogen-lamb-shift            observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      atomic/muonic-lamb-shift-by-radius-source    observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      atomic/proton-electron-mass-ratio            observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      atomic/rydberg-from-e-m-h-1924               observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      atomic/sodium-doublets                       observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      atomic/sodium-term-values                    observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      atomic/valence-electron-ionization           observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      cosmology/cmb-acoustic-peak-heights          observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      cosmology/cmb-spectrum-firas                 observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      cosmology/cmb-temperature                    observable not implemented by this theory
+PASS     asymmetric-tensor      cosmology/cosmic-chronometers                closeness  86.0%  chi2/dof      1.038  (0.8 sigma)
+ABSTAIN  asymmetric-tensor      cosmology/dark-energy-density                observable not implemented by this theory
+PASS     asymmetric-tensor      cosmology/des-dovekie                        closeness  96.6%  chi2/dof     0.9139  (0.0 sigma)
+TENSION  asymmetric-tensor      cosmology/des-dovekie-nodes                  closeness  95.1%  chi2/dof      2.387  (3.4 sigma)
+PASS     asymmetric-tensor      cosmology/des-sn5yr                          closeness  96.7%  chi2/dof     0.9127  (0.0 sigma)
+TENSION  asymmetric-tensor      cosmology/des-sn5yr-nodes                    closeness  94.9%  chi2/dof      2.633  (3.8 sigma)
+FAIL     asymmetric-tensor      cosmology/desi-dr1-bao                       closeness  72.2%  chi2/dof      21.94  (14.2 sigma)
+FAIL     asymmetric-tensor      cosmology/desi-dr2-bao                       closeness  65.1%  chi2/dof      58.33  (25.4 sigma)
+ABSTAIN  asymmetric-tensor      cosmology/desi-dr2-bao-absolute              observable not implemented by this theory
+PASS     asymmetric-tensor      cosmology/pantheonplus                       closeness  96.9%  chi2/dof     0.9119  (0.0 sigma)  [in-sample]
+FAIL     asymmetric-tensor      cosmology/pantheonplus-nodes                 closeness  92.3%  chi2/dof      3.689  (5.3 sigma)  [in-sample]
+ABSTAIN  asymmetric-tensor      cosmology/planck2018-acoustic-scale          observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      cosmology/planck2018-primordial              observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      cosmology/planck2018-radiation-density       observable not implemented by this theory
+FAIL     asymmetric-tensor      cosmology/sdss-eboss-bao                     closeness  79.4%  chi2/dof      12.66  (10.6 sigma)
+PASS     asymmetric-tensor      cosmology/shoes-distance-ladder              closeness  96.4%  chi2/dof      1.398  (1.2 sigma)  [in-sample]
+ABSTAIN  asymmetric-tensor      cosmology/supernova-spectral-aging           observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      cosmology/supernova-time-dilation            observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      cosmology/tolman-surface-brightness          observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      cosmology/tolman-uv-surface-brightness       observable not implemented by this theory
+TENSION  asymmetric-tensor      cosmology/union3-nodes                       closeness  96.9%  chi2/dof      2.367  (3.5 sigma)
+ABSTAIN  asymmetric-tensor      cross/big-g-matter-wave                      observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      cross/primordial-helium                      observable not implemented by this theory
+SKIP cross/white-dwarf-mass-radius: no measured white-dwarf masses and radii on this machine: data/white-dwarfs/measured.yaml is absent (see data/white-dwarfs/TEMPLATE.yaml for what to supply)
+ABSTAIN  asymmetric-tensor      dynamics/binary-pulsar-orbital-decay         todo: a sourced wave equation for the transverse-traceless shear h_ij^TT, to which the aut
+ABSTAIN  asymmetric-tensor      dynamics/double-pulsar-post-keplerian        the manuscripts give the field of one static body; they state no two-body equations of mot
+ABSTAIN  asymmetric-tensor      dynamics/g-dot                               the manuscripts use G as a constant and make no statement about its variation in time
+ABSTAIN  asymmetric-tensor      dynamics/gw-graviton-mass                    observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      dynamics/gw170817-shapiro-delay              the manuscripts give light a refractive index in a gravitational potential and say nothing
+PASS     asymmetric-tensor      dynamics/gw170817-speed                      closeness  99.6%  chi2/dof      1.275  (1.1 sigma)  [insensitive]
+ABSTAIN  asymmetric-tensor      dynamics/gw250114-ringdown                   observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      dynamics/llr-nordtvedt                       the manuscripts assert the weak equivalence principle; they do not say whether gravitation
+ABSTAIN  asymmetric-tensor      dynamics/preferred-frame-gravity             the manuscripts introduce a rest frame of the continuum (a unit timelike vector field) but
+ABSTAIN  asymmetric-tensor      dynamics/pulsar-white-dwarf-orbital-decay    observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      dynamics/saturn-external-field-quadrupole    observable not implemented by this theory
+PASS     asymmetric-tensor      dynamics/solar-system-extra-acceleration     closeness 100.0%  chi2/dof          0  (0.0 sigma)  [insensitive]
+ABSTAIN  asymmetric-tensor      electromagnetism/blackbody-radiation-constants observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/casimir-parallel-plates-2002 observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/cathode-rays-thomson-1897   observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/compton-shift-1923          observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/fizeau-drag-1886            observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/gyromagnetic-barnett-1915   observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/hertz-wave-speed-air        observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/inverse-square-cavendish-1773 observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/inverse-square-maxwell-1879 observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/photoelectric-millikan-1916 observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/quantum-hall-graphene-gaas-2011 observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/stellar-aberration-1729     observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/stern-gerlach-1922          observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/triboelectric-series-polymers observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/triboelectric-sign-inorganic observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      electromagnetism/units-ratio-light-speed     observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      galaxies/bullet-cluster-2006                 observable not implemented by this theory
+TENSION  asymmetric-tensor      galaxies/kids-lensing-rar                    closeness  78.9%  chi2/dof      2.068  (3.4 sigma)
+FAIL     asymmetric-tensor      galaxies/kmos3d-peak-speed                   closeness  55.0%  chi2/dof       8.75  (25.5 sigma)
+FAIL     asymmetric-tensor      galaxies/lensing-btfr                        closeness  78.1%  chi2/dof      4.408  (4.0 sigma)
+FAIL     asymmetric-tensor      galaxies/lensing-circular-velocity           closeness  78.4%  chi2/dof       4.97  (4.4 sigma)
+PASS     asymmetric-tensor      galaxies/lensing-rar-deprojected             closeness  99.5%  chi2/dof     0.5229  (0.1 sigma)
+PASS     asymmetric-tensor      galaxies/slacs-light-vs-matter               closeness 100.0%  chi2/dof     0.3995  (0.2 sigma)
+PASS     asymmetric-tensor      galaxies/sparc-btfr                          closeness  90.2%  chi2/dof       1.93  (5.9 sigma)
+FAIL     asymmetric-tensor      galaxies/sparc-outer-from-inner              closeness  65.5%  chi2/dof      29.95  (178.5 sigma)
+FAIL     asymmetric-tensor      galaxies/sparc-rar-binned                    closeness  84.1%  chi2/dof      10.49  (10.2 sigma)
+FAIL     asymmetric-tensor      galaxies/sparc-rotation-curves               closeness  85.8%  chi2/dof      18.68  (199.6 sigma)
+ABSTAIN  asymmetric-tensor      galaxies/wide-binaries-banik2024             observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      galaxies/wide-binaries-chae2023              observable not implemented by this theory
+PASS     asymmetric-tensor      gravity/black-hole-shadows                   closeness 100.0%  chi2/dof     0.6048  (0.6 sigma)  [implied]
+PASS     asymmetric-tensor      gravity/cassini-shapiro-delay                closeness 100.0%  chi2/dof     0.4615  (0.7 sigma)  [implied]
+PASS     asymmetric-tensor      gravity/gravitational-redshift               closeness  99.9%  chi2/dof     0.3522  (0.3 sigma)
+PARTIAL  asymmetric-tensor      gravity/gyroscope-precession                 closeness  84.8%  chi2/dof    0.07157  (0.1 sigma)  [implied]
+PASS     asymmetric-tensor      gravity/mercury-perihelion                   closeness 100.0%  chi2/dof    0.02176  (0.1 sigma)
+ABSTAIN  asymmetric-tensor      gravity/short-range-inverse-square           observable not implemented by this theory
+PASS     asymmetric-tensor      gravity/solar-light-deflection               closeness  99.7%  chi2/dof     0.8199  (0.8 sigma)
+ABSTAIN  asymmetric-tensor      lorentz/electron-isotropy                    observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      lorentz/fine-structure-drift                 observable not implemented by this theory
+PASS     asymmetric-tensor      lorentz/free-fall-universality               closeness 100.0%  chi2/dof     0.2176  (0.1 sigma)  [asserted-null]
+PASS     asymmetric-tensor      lorentz/gw-polarization                      closeness 100.0%  chi2/dof          0  (0.0 sigma)
+PASS     asymmetric-tensor      lorentz/light-speed-isotropy                 closeness  99.5%  chi2/dof     0.6251  (0.5 sigma)  [asserted-null]
+PASS     asymmetric-tensor      lorentz/time-dilation-ives-stilwell          closeness 100.0%  chi2/dof     0.4109  (0.6 sigma)
+PASS     asymmetric-tensor      lorentz/vacuum-dispersion-grb                closeness  99.8%  chi2/dof     0.6979  (0.4 sigma)  [insensitive]
+PASS     asymmetric-tensor      lorentz/vacuum-dispersion-lhaaso             closeness 100.0%  chi2/dof   0.002874  (0.0 sigma)  [insensitive]
+ABSTAIN  asymmetric-tensor      matter/bec-vortex-dipole                     observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      matter/brownian-ne-fletcher-1911             observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      matter/gas-dispersion-vacuum-uv-1976         observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      matter/glass-maxwell-loss-peak               observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      matter/helium-refractivity-1976              observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      matter/noble-condensed-dispersion-1969       observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      matter/noble-liquids-clausius-mossotti-1969  observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      matter/water-clausius-clapeyron              observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      matter/water-sound-speed                     observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      mechanics/cavendish-earth-density-1798       observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      mechanics/moon-test                          observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      mechanics/principia-third-law                observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      mechanics/sound-speed-air                    observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      nuclear/ame2020-binding-energies             Nuclear Geometry gives no formula in Z and N: its values for named nuclides are printed ou
+ABSTAIN  asymmetric-tensor      nuclear/charge-radii                         Nuclear Geometry gives no formula in Z and N: its values for named nuclides are printed ou
+ABSTAIN  asymmetric-tensor      nuclear/excitation-energies                  Nuclear Geometry gives no formula in Z and N: its values for named nuclides are printed ou
+ABSTAIN  asymmetric-tensor      nuclear/light-nuclei-binding                 Nuclear Geometry gives no formula in Z and N: its values for named nuclides are printed ou
+ABSTAIN  asymmetric-tensor      nuclear/mirror-energy-differences            Nuclear Geometry gives no formula in Z and N: its values for named nuclides are printed ou
+ABSTAIN  asymmetric-tensor      nuclear/neutron-skin                         observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      nuclear/np-total-cross-section               observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      nuclear/separation-energies                  Nuclear Geometry gives no formula in Z and N: its values for named nuclides are printed ou
+ABSTAIN  asymmetric-tensor      nuclear/shell-gaps                           Nuclear Geometry gives no formula in Z and N: its values for named nuclides are printed ou
+ABSTAIN  asymmetric-tensor      particle/alpha-s-jets                        out of scope: the author withdrew the identification of the scalar admittance alpha_s = m_
+ABSTAIN  asymmetric-tensor      particle/alpha-s-running                     out of scope: the author withdrew the identification of the scalar admittance alpha_s = m_
+ABSTAIN  asymmetric-tensor      particle/colour-factors                      observable not implemented by this theory
+FAIL     asymmetric-tensor      particle/electron-anomaly                    closeness  33.5%  chi2/dof  6.532e+12  (2555710.4 sigma)
+ABSTAIN  asymmetric-tensor      particle/gauge-coupling-unification          observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/glueball-candidates                 observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/hadron-mass-relations               observable not implemented by this theory
+FAIL     asymmetric-tensor      particle/higgs-mass                          closeness  61.3%  chi2/dof      336.5  (18.3 sigma)
+ABSTAIN  asymmetric-tensor      particle/lepton-universality                 observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/leptonic-decay-rates                observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/muon-anomaly                        the Cheat Sheet states the anomaly of the electron only
+ABSTAIN  asymmetric-tensor      particle/muon-decay-parameters               observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/muon-pair-asymmetry                 observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/neutrality-of-matter-sf6            observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/neutrino-oscillations               observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/parton-sums                         observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/proton-decay-superkamiokande        observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/r-ratio-continuum                   observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/regge-trajectories                  observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/tau-mass                            the manuscripts state no mass for this particle
+ABSTAIN  asymmetric-tensor      particle/three-jet-energy-sharing            observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/three-jet-rate-energy               observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/top-mass                            the manuscripts state no mass for this particle
+ABSTAIN  asymmetric-tensor      particle/total-cross-section-pp              observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      particle/w-mass                              the manuscripts state no mass for this particle
+ABSTAIN  asymmetric-tensor      particle/z-pole-tau-polarization             observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/bell-atoms-munich-2016               observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/bell-photons-innsbruck-1998          observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/bell-photons-nist-2015               observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/bell-spins-delft-2015                observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/collapse-radiation-gran-sasso        observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/contextuality-ions-2009              observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/delayed-choice-single-photon-2006    observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/ghz-four-photons-2003                observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/hong-ou-mandel-quantum-dot           observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/multipath-interference-2017          observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/photon-antibunching-quantum-dot      observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      quantum/positron-talbot-lau-2019             observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      radiation/alpha-decay-half-lives             observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      radiation/compton-cross-section-xcom         observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      radiation/compton-edge-hpge                  observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      radiation/k-alpha-x-ray-lines                observable not implemented by this theory
+ABSTAIN  asymmetric-tensor      radiation/pair-escape-peaks-hpge             observable not implemented by this theory
+results written; board not rebuilt (35.3 s)
+./pe run -t asymmetric-tensor --no-board  30.89s user 4.20s system 93% cpu 37.453 total

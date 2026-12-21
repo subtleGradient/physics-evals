@@ -1,0 +1,81 @@
+<div id="aylott-angle-test">
+  <h3 style="padding-inline-end:90px">Alice’s + rate as Bob turns his analyzer</h3>
+  <div class="text-small text-muted" style="margin:4px 0 14px">Synthetic pair · Alice fixed at 22.5° · ideal detection</div>
+  <div class="viz-controls" role="group" aria-label="Calculation order">
+    <button class="btn" type="button" value="mixed" aria-pressed="true">Equal mixture</button>
+    <button class="btn" type="button" value="alice" aria-pressed="false">Alice first</button>
+    <button class="btn" type="button" value="bob" aria-pressed="false">Bob first</button>
+  </div>
+  <div id="aylott-angle-plot" style="margin:14px 0 8px" data-visualize-await-ready></div>
+  <div class="viz-row tabular-nums" aria-live="polite" id="aylott-angle-delta"></div>
+</div>
+<script type="module">
+import * as Plot from "https://persistent.oaistatic.com/plugins/visualize/charts/1.13.7/plot.js"
+const root = document.getElementById("aylott-angle-test")
+const host = root.querySelector("#aylott-angle-plot")
+const detail = root.querySelector("#aylott-angle-delta")
+const choices = Array.from(root.querySelectorAll("button"))
+const {sin,cos,PI,atan2} = Math
+const theta = PI / 8
+const a = cos(theta), b = sin(theta)
+const weight = x => (a*cos(x))**2 + (b*sin(x))**2
+function pass(beta,epsilon) {
+  const anchor = atan2(b*sin(beta),a*cos(beta))
+  const d = atan2(sin(2*(theta-anchor)),cos(2*(theta-anchor)))
+  const primitive = t => ((1-epsilon)*sin(t)-epsilon*sin(7*t))/2
+  return primitive(Math.min(PI/2,d+PI/2)) - primitive(Math.max(-PI/2,d-PI/2))
+}
+function rate(degrees,epsilon,order) {
+  const beta = degrees * PI / 180
+  const alice = weight(theta)
+  const bob = weight(beta)*pass(beta,epsilon)+(1-weight(beta))*pass(beta+PI/2,epsilon)
+  return 100*(order === "alice" ? alice : order === "bob" ? bob : (alice+bob)/2)
+}
+const rows = (eps,order,name) => Array.from({length:181},(_,i)=>({
+  angle:i/4, percent:+rate(i/4,eps,order).toFixed(5), profile:name
+}))
+const profiles = ["Lambert", "Rival with 7th harmonic"]
+const opts = order => {
+  const flat = rows(0,order,profiles[0])
+  const rival = rows(.02,order,profiles[1])
+  const marks = [
+    Plot.ruleX([22.5],{stroke:"var(--muted-foreground)",strokeOpacity:.38,strokeDasharray:"2,4"}),
+    Plot.lineY(rival,{x:"angle",y:"percent",stroke:"profile",strokeWidth:2.5,tip:true}),
+    Plot.lineY(flat,{x:"angle",y:"percent",stroke:"profile",strokeDasharray:"6,4",strokeWidth:2,tip:true}),
+    Plot.dot(rival.filter(d => d.angle%22.5 === 0),{x:"angle",y:"percent",fill:"profile",r:4,tip:true})
+  ]
+  return {
+    height:222, marginLeft:56, marginRight:22,
+    color:{domain:profiles,legend:true}, toggleSeries:false,
+    x:{label:"Bob’s angle",domain:[0,45],ticks:[0,11.25,22.5,33.75,45],tickFormat:x=>x+"°"},
+    y:{label:null,grid:true,domain:[73.2,76.1],ticks:[73.5,74,74.5,75,75.5,76],tickFormat:y=>y+"%"},
+    marks
+  }
+}
+function saved(state) {
+  const order = state?.modelContent?.order
+  return choices.some(b=>b.value===order) ? order : "mixed"
+}
+let current = saved(window.openai?.widgetState)
+const chart = Plot.mount(host,opts(current))
+function label() {
+  for (const button of choices) button.setAttribute("aria-pressed", String(button.value===current))
+  const p = rate(22.5,.02,current)
+  detail.textContent = "Bob at 22.5°   ·   Lambert 75.00%   ·   Rival "+p.toFixed(2)+"%"
+}
+function change(order) {
+  if (current === order) return
+  current = order
+  chart.update(opts(order))
+  label()
+}
+label()
+for (const button of choices) button.addEventListener("click",()=>{
+  change(button.value)
+  window.openai?.setWidgetState?.({modelContent:{order:current},privateContent:null})?.catch(()=>{})
+})
+window.addEventListener("openai:set_globals",event=>{
+  const globals = event.detail?.globals
+  if (globals && "widgetState" in globals) change(saved(globals.widgetState))
+})
+</script>

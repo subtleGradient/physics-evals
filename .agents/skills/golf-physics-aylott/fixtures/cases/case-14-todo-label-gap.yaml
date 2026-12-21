@@ -1,0 +1,9 @@
+id: case-14-todo-label-gap
+kind: contextual
+source: harvested 2026-12-20: aylott v0.2 abstentions read as gaps (Bell.lean:263 "…: todo, as …modules/todo.py")
+prompt: |
+  Why did aylott go from 3 TODO to 3 gaps between v0.1 and v0.2?
+expected:
+  hard_checks:
+    - Finds the reason string lacks the leading "todo:" the harness requires, and points at a deleted file
+    - Notes the strict side is unchanged (both count as fails) and proposes the one-line fix as a separate branch

@@ -1,0 +1,13 @@
+{
+  "run_id": "run-20261220-2108-asymmetric-tensor-vs-aylott",
+  "date_local": "2026-12-20T21:08-05:00",
+  "case_id": "case-11-compare-rows-explicit",
+  "focus_object": "golf-physics-aylott",
+  "baseline_version": "none",
+  "candidate_version": "v0 (uncommitted, written in the same session)",
+  "runtime": "opencode via Claude Code harness",
+  "model": "claude-opus-5-5",
+  "fixture_sha": "cc0d049fb231ba74f60929ddc1608f7162c013f2",
+  "evidence": "log/2026/12/2026-12-20-2108-golf-asymmetric-tensor-vs-aylott/",
+  "notes": "Exercised by the skill's author while writing it: not a blind run. Cases 14 and 15 were harvested from this run."
+}

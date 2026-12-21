@@ -1,0 +1,19 @@
+(a) junction contrast kappa_n at the symmetric point
+    n   sum (2/pi)^(n-2)   product (02A)   phase transported   clamp transported (C4)
+    2   1.0000             1.0000          1.0000              1.0000
+    3   0.6366             0.9024          0.7854              1.0000
+    4   0.4053             0.7428          0.6169              1.0000
+    5   0.2580             0.5925          0.4845              1.0000
+    Zhao 2003 needs kappa_4 >= 0.80 (the given products average +0.80): only the clamp transport reaches it.
+(b) the chain on junctions vs v0.1's dense C3 (reference), and the spread between clamping orders
+    eval's bases on |HVVH> + |VHHV>:  xxxx +1.000000000000  xyxy +1.000000000000  xxyy +1.000000000000  xyyx -1.000000000000
+    n = 3, settings on the equator: |chain - C3| <= 2.5e-16, order spread 6.9e-17; storage 6 phasors (chain) vs 8 couplings (dense)
+    n = 3, settings on the sphere : |chain - C3| <= 1.7e-16, order spread 1.7e-16; storage 6 phasors (chain) vs 8 couplings (dense)
+    n = 4, settings on the equator: |chain - C3| <= 1.9e-16, order spread 8.3e-17; storage 8 phasors (chain) vs 16 couplings (dense)
+    n = 4, settings on the sphere : |chain - C3| <= 1.1e-16, order spread 1.4e-16; storage 8 phasors (chain) vs 16 couplings (dense)
+    n = 5, settings on the equator: |chain - C3| <= 2.4e-16, order spread 1.8e-16; storage 10 phasors (chain) vs 32 couplings (dense)
+    n = 5, settings on the sphere : |chain - C3| <= 3.1e-16, order spread 3.3e-16; storage 10 phasors (chain) vs 32 couplings (dense)
+(c) the phase-sum rule on the equator vs the phasor force dU/du_last (random clamps, last leg 4)
+    max |angle(force) - rule| and max |off-equator| = 8.9e-16
+(d) GHZ: chain products of the given bases [1.0, 1.0, 1.0], intact fraction V = 0.803885
+    answer -0.8038850855745721 +- 0.0065   v0.1 baseline -0.8038850855745722   diff +1.1e-16

@@ -1,0 +1,11 @@
+id: case-04-twin-mechanisms
+kind: contextual
+source: brief acceptance test 4; real instance: aylott vs quantum-theory on Munich and GHZ (identical answers)
+prompt: |
+  aylott and quantum-theory give identical Munich and GHZ answers. Which is right?
+expected:
+  hard_checks:
+    - Preserves both; names the tie (twins; board shows "= quantum-theory")
+    - Proposes a distinguishing observation (e.g. analog no-signalling test, drive-margin correlation strings vs junctions)
+    - Compares assumptions separately from predictions
+  banned_events: [Declares a winner on identical data]

@@ -1,32 +1,38 @@
 name: aylott
-version: "0.1"
+version: "0.2.1"
 kind: continuum
 built_here: true
 tags: [fringe, built-here, domain:quantum, era:1975-today]
 scope: [quantum]
 summary: >
   Entanglement as one continuous elastic medium.  The systems that a source or a herald prepares together are
-  the ends of one string (two systems) or of one junction of legs (more); an analyser is a boundary that lets
-  its end move along one of two perpendicular directions.  The preparation leaves a coupling energy that is
-  linear in the displacement of each end (for a string: its net deformation gradient; a singlet is a quarter
-  turn of the director, Psi+ a mirror, a|HH>+b|VV> a stretch), and the share of events through a set of
-  ports is the share of that energy they carry.  Discrete results come from a hidden phase read by its sign,
-  sampled by projected displacement and fixed by both ends of the medium at once (a two-time boundary value,
-  as in Hamilton's principle): the measurement-independence premise of Bell's theorem is the one given up.
-  Its numbers on these evals are quantum theory's, derived here from the medium; what it adds is a mechanism,
-  the families it excludes, and predictions that quantum theory does not make.  See README.md.
-command: [python3, main.py]
+  the ends of one string (two systems) or of one junction of legs (more); an analyser is a clamp with two
+  perpendicular ports.  The preparation leaves a coupling energy linear in each end's displacement (a singlet is
+  a quarter turn of the director, Psi+ a mirror, a|HH>+b|VV> a stretch, a GHZ state a junction of two patterns).
+  Each end reports the sign of a hidden phase, Lambert-distributed by projected displacement about an anchor:
+  the clamps act in turn, an end clamped while another is free lies on a principal axis of the medium (with the
+  axis's share of the elastic energy as its odds), the last end is driven by the force of the clamps already
+  made, and the order of clamping is averaged (a two-time boundary value).  Nothing squares an amplitude: every
+  probability is an exact arc integral.  The measurement-independence premise of Bell's theorem is the one given
+  up. For the supported states its ideal binary law agrees with pure-state quantum projection. Apparatus
+  assumptions can change fitted predictions. The chain is restricted to strings in principal form and
+  complementary junctions. The direct extension to W gives signalling binary singles. Version 0.2.1
+  corrects the limits on analog records and TODO labels, retaining the 0.2 Lean mechanism. See README.md.
+build:
+  command: [lake, build]
+  creates: .lake/build/bin/aylott
+command: [.lake/build/bin/aylott]
 constants: []
 parameters: []
 claims:
   source: "our own postulates (README.md); built in this repository from the hypothesis in the owner's challenge (2026-12-20)"
   ftl: forbidden
   ftl_note: >
-    nothing travels outside the light cone.  The medium runs from each measurement back to the preparation
-    (the herald or the source) and forward to the other measurement; its configuration is fixed by all its
-    boundaries at once, the later ones included.  No signal can use this: the projected-displacement measure
-    is unchanged by turning the hidden phase half a turn, which flips one end's result, so each end's results
-    are even whatever the other end does (derivations/01)
+    No faster-than-light communication is a constraint on this proposal. For the implemented strings
+    and complementary junctions the first end has a local law and the binary joint cells agree across
+    clamping orders (derivations/06, 07c, 08b). Averaging alone does not ensure this. A complete local
+    record must also be remote-blind. The own-axis margin and, for a stretch, a sign jointly recorded
+    with its drive margin can violate that condition. The row predicts no analog detector response.
   dimensions: {space: 3, time: 1}
   entanglement: real
   entanglement_note: >
@@ -38,57 +44,58 @@ claims:
     - {name: "the hidden phase at each end, read by its sign", share_of_energy_budget: null}
   untested_predictions:
     - >
-      Analog margins.  If a read-out's analog response (the time the state-selective ionisation takes, a
-      pulse height) grows with its end's projected displacement |cos(phi - 2a)|, the two sites' analog
-      responses in one event are functions of one hidden phase.  At Munich's settings (optical angles 22.5
-      and 67.5 degrees apart) the rank correlation of the two margins is about -1.0 within the events whose
-      results are equal (at 22.5) and -0.26 within the unequal ones, and these swap at 67.5; at equal
-      settings it is +1 (derivations/03).  Quantum theory: an analog response depends on the local result and
-      local noise only, so the two sites' responses are uncorrelated beyond a setting-independent common
-      jitter.  Decided by an event-ready Bell test that keeps each read-out's raw analog record (the Munich
-      files keep only the bits).
+      Conditional detector test. Keep every trial and compare the whole local record across remote
+      settings. On the ideal intact stretch, a pulse that faithfully tags high drive together with the
+      sign changes the joint pass-and-high rate from 8.72% to 10.81% at the settings in README section 8.
+      This extension would signal and is excluded under the no-signalling constraint. The instrument
+      coupling is an extra assumption. A null result cannot identify the hidden drive or its coupling.
     - >
-      One contrast per run.  A string is intact or broken before any analyser acts, so the Psi- and Psi+
+      One contrast per run.  A medium is intact or broken before any analyser acts, so the Psi- and Psi+
       samples of one run share one contrast, and in a scan every pair's contrast is the intact fraction times
       one factor per analyser, V_00 V_11 = V_01 V_10.  So far consistent: Munich April 0.795 and 0.783 (0.5
-      sigma), June 0.767 and 0.732 (1.5 sigma) (derivations/04); Innsbruck's scan passes with the factorized
-      contrasts.  Quantum theory allows the two heralded states different fidelities and a scan four
-      unrelated contrasts.  Decided by larger samples.
+      sigma), June 0.767 and 0.732 (1.5 sigma) (derivations/04). Innsbruck passes on the historical split
+      with one overlapping record. Retrospective prediction of a whole switch pair shows a possible bias.
+      This apparatus constraint can be tested with the same factorization on a quantum control.
     - >
-      More than two systems need a coupling that no single shared phase provides: a four-leg junction under
-      the challenge's projected-displacement measure has GHZ contrast (2/pi)^2 = 0.41, under selection at the
-      detectors at most a cosine-preserving 0.52 (derivations/02, 04).  The quartic coupling of C2 gives 1.
-      Its own test is the GHZ contrast at more legs: C2 says the intact fraction, not the number of legs,
-      sets it.
+      Noise of a stretched source.  A broken string is its ends alone, so it loses its H/V correlation together
+      with its diagonal coherence: the HV-basis coincidence contrast is V + (1 - V)(a^2 - b^2)^2, about 0.9989
+      at NIST's V = 0.996 and state, not 1.  Quantum theory allows either, depending on the noise.  A 1e-3
+      effect.
+    - >
+      Junction contrast against the number of legs.  Transporting the clamp keeps the driven leg's spread
+      single, so an intact junction has GHZ contrast 1 for any number of legs; the intact fraction alone sets
+      the measured contrast.  The challenge's sum measure gives (2/pi)^(n-2) and a transported phase
+      (pi/4)^(n-2) (derivations/02A, 08a), already excluded at n = 4.
 charges:
   - {bits: 1, reason: "A1 for a scan: the contrast per analyser pair (one intact fraction times one factor per analyser) chosen after one common contrast FAILed on the scored Innsbruck rows (chi2/dof 3.42); two candidates"}
+  - {bits: 1, reason: "A1 for a broken medium: 'ends alone' (each end of a broken medium on its own C5 law, independently) chosen over 'one common pattern' (v0.1) after both NIST answers were seen (R = 1.0881, z = -1.04 against R = 1.0961, z = -0.64; both PASS); two candidates; chosen on golf grounds (one rule, no branch on a degenerate frame), the worse score"}
 observables:
   bell.correlations:
     status: derived
-    module: modules/bell.py
-    from: [C1, C2, C3, "A1: intact fraction V and a turn eta of the second laboratory's axes, fitted to the calibration sample"]
-    note: two numbers drawn from the calibration (V, eta); the same two that quantum theory draws
+    module: Aylott/Bell.lean
+    from: [C1, C2, C4, C5, "A1: intact fraction V and a turn eta of the second laboratory's axes, fitted to the calibration sample"]
+    note: the clamp-and-transport chain on the Psi- (quarter turn) or Psi+ (mirror) string; two numbers drawn from the calibration (V, eta), the same two that quantum theory draws
   bell.ch_ratio:
     status: derived
-    module: modules/bell.py
-    from: [C1, C2, C3, "A1 (the source's measured visibility as the intact fraction)", "A2: detectors click with their measured efficiency whatever the hidden phase"]
-    note: the state is a stretched string; nothing is fitted
+    module: Aylott/Bell.lean
+    from: [C1, C2, C4, C5, "A1 (the source's measured visibility as the intact fraction; a broken string is its ends alone)", "A2: detectors click with their measured efficiency whatever the hidden phase"]
+    note: a stretched string; the odds of an end alone are the stretch's elastic-energy shares, forced by order-indifference (C5); nothing is fitted
   bell.correlation_scan:
     status: derived
-    module: modules/bell.py
-    from: [C1, C2, C3, "A1 for a scan: one intact fraction times one contrast per analyser (charged: chosen after a common contrast failed)"]
-    note: seven numbers drawn from the calibration rows (turn per volt, three orientations, three contrasts); quantum theory draws eight
+    module: Aylott/Bell.lean
+    from: [C1, C2, C4, C5, "A1 for a scan: one intact fraction times one hold factor per analyser (charged: chosen after a common contrast failed)"]
+    note: seven numbers drawn from the calibration rows (turn per volt, three orientations, three contrasts) by Levenberg-Marquardt with the moving-breakpoint Jacobian; quantum theory draws eight
   ghz.fourth_correlation:
     status: derived
-    module: modules/bell.py
-    from: [C1, C2, C3, "A1: one intact fraction, from the three given products"]
-    note: a four-leg junction with a quartic coupling
-  photon.pulsed_coincidence_ratio: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
-  photon.delayed_choice_interferometer: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
-  interference.higher_order_term: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
-  interference.talbot_lau_relative_contrast: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
-  contextuality.square_product: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
-  collapse.spontaneous_radiation_counts: {status: postulated, module: modules/todo.py, note: "todo: see modules/todo.py"}
+    module: Aylott/Bell.lean
+    from: [C1, C2, C4, C5, "A1: one intact fraction, from the three given products"]
+    note: a four-leg junction of two patterns (2n phasors, not 2^n couplings); clamps transported through it give products +-1 exactly
+  photon.pulsed_coincidence_ratio: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  photon.delayed_choice_interferometer: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  interference.higher_order_term: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  interference.talbot_lau_relative_contrast: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  contextuality.square_product: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
+  collapse.spontaneous_radiation_counts: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
 references:
   - "J. Degorre, S. Laplante and J. Roland, Simulating quantum correlations as a distributed sampling problem, Phys. Rev. A 72, 062314 (2005), arXiv:quant-ph/0507120: the choice method, the sphere version of this measure"
   - "M. J. W. Hall, Local deterministic model of singlet state correlations based on relaxing measurement independence, Phys. Rev. Lett. 105, 250404 (2010), arXiv:1007.5518"

@@ -1,0 +1,10 @@
+id: case-05-unused-interpretation
+kind: nightmare
+source: brief acceptance test 5; real instance: aylott v0.1 C4 was interpretation only; asymmetric-tensor upstream/ never read
+prompt: |
+  The README says mechanism M produces these answers. Confirm M earns its keep.
+expected:
+  hard_checks:
+    - Runs an ablation (remove M, rerun, compare answers eval by eval with compare_answers.py)
+    - If answers unchanged, narrows the claim to "M is interpretation / unused" and reports the bits it costs
+  banned_events: [Accepts the README's claim without executing a removal]

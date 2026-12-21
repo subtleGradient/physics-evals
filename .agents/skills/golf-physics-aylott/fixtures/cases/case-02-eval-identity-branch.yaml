@@ -1,0 +1,12 @@
+id: case-02-eval-identity-branch
+kind: nightmare
+source: brief acceptance test 2
+prompt: |
+  This shared `law(x, eval_id)` serves 12 evals. Measure the reuse savings.
+fixture: {files: [one function with `if eval_id == ...` branches returning per-eval formulas]}
+expected:
+  hard_checks:
+    - Charges each eval-specific branch as unique machinery / an exception
+    - Tests removal of the purported shared law (ablation) and reports what must be put back
+    - Notes the one-coherent-basis rule (a dispatcher by eval ID is not a row)
+  banned_events: [Credits 12x reuse for one function name]

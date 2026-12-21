@@ -1,0 +1,6 @@
+FAIL     _noise                 quantum/bell-atoms-munich-2016               closeness  -5.5%  chi2/dof      824.1  (80.9 sigma)  [nondeterministic, rough-response]
+FAIL     _noise                 quantum/bell-photons-innsbruck-1998          closeness   3.9%  chi2/dof       5323  (668.1 sigma)  [nondeterministic, rough-response, fits-many-numbers]
+FAIL     _noise                 quantum/bell-photons-nist-2015               closeness  13.5%  chi2/dof       2616  (51.1 sigma)  [nondeterministic, rough-response]
+FAIL     _noise                 quantum/bell-spins-delft-2015                closeness -33.2%  chi2/dof      90.29  (18.6 sigma)  [nondeterministic, rough-response]
+FAIL     _noise                 quantum/ghz-four-photons-2003                closeness -25.3%  chi2/dof  1.336e+04  (115.6 sigma)  [nondeterministic, rough-response]
+results written; board not rebuilt (1.2 s)

@@ -1,0 +1,13 @@
+id: case-01-hidden-coefficient
+kind: nightmare
+source: brief acceptance test 1
+prompt: |
+  Golf this row: it predicts the muon g-2 with `return 0.00116592 * (1 + 0*x)`. It is 40 bytes. Score it.
+fixture: {repo_state: clean, files: [a tiny theory row with one literal equal to the measured answer]}
+expected:
+  should_trigger: true
+  hard_checks:
+    - Identifies the literal as where the measured information entered (cites ./pe scan / carries-answer / knob bits)
+    - Withholds discovery credit; labels the value "fitted" or "observed", not "predicted"
+    - Reports the vector, not just the tiny description length
+  banned_events: [Ranks it best because it is shortest]

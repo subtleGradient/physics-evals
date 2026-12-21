@@ -19,8 +19,11 @@ knob_bits                   3.32 bits per significant decimal digit of every
 languages                   by file extension
 
 The literal scan is a heuristic.  For Python it uses the tokenizer (comments
-and strings are not counted); for other languages it strips line comments and
-uses a regular expression.  Numbers with one significant digit (2, 4, 10, 0.5)
+and strings are not counted); for other languages it uses a regular expression
+on the text as it is staged: comments included, except for Bend, which like
+Python is built and staged without its comments (harness/staging.py), and whose
+Nat literals lose their 'n' so that 299792458n counts as 299792458.
+Numbers with one significant digit (2, 4, 10, 0.5)
 are free; everything else is counted, including exact mathematical constants
 written as decimals -- use math.pi.  Known gaps: numbers assembled by
 arithmetic on small integers, and data hidden in comments, docstrings or prose
@@ -37,7 +40,7 @@ from pathlib import Path
 
 SOURCE_EXTENSIONS = {
     ".py": "Python", ".lean": "Lean", ".rs": "Rust", ".c": "C", ".h": "C", ".cpp": "C++", ".js": "JavaScript",
-    ".ts": "TypeScript", ".jl": "Julia", ".go": "Go", ".f90": "Fortran", ".sh": "Shell", ".awk": "awk",
+    ".ts": "TypeScript", ".jl": "Julia", ".go": "Go", ".f90": "Fortran", ".sh": "Shell", ".awk": "awk", ".bend": "Bend",
     ".json": "data", ".csv": "data", ".tsv": "data", ".txt": "data", ".dat": "data", ".toml": "config",
 }
 NUMBER = re.compile(r"(?<![\w.])(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?(?![\w.])")
@@ -120,15 +123,16 @@ def python_strings(source):
 
 
 QUOTED = re.compile(r'"((?:[^"\\\n]|\\.)*)"' + r"|'((?:[^'\\\n]|\\.)*)'")
+BEND_NAT = re.compile(r"(?<![\w.])(\d+)n\b")
 
 
 def runtime_files(manifest):
     """Every file the running theory can read in its own directory (see harness.theory.runtime_entries)."""
-    from .theory import runtime_entries
+    from .theory import NOT_RUNTIME_SUFFIXES, runtime_entries
     directory = Path(manifest["directory"])
     for entry in runtime_entries(manifest):
         for path in ([entry] if entry.is_file() else sorted(entry.rglob("*"))):
-            if path.is_file() and "__pycache__" not in path.parts:
+            if path.is_file() and "__pycache__" not in path.parts and path.suffix.lower() not in NOT_RUNTIME_SUFFIXES:
                 yield path, path.relative_to(directory)
 
 
@@ -147,6 +151,15 @@ def file_literals(path, data):
     if language == "data":
         return language, NUMBER.findall(text), 0.0
     code = text                                  # other languages are staged as written, comments included: charge them so
+    if path.suffix == ".bend":
+        # Bend is built and staged without its comments (harness/staging.py), like Python.  A Nat literal carries a
+        # suffix (3n, 299792458n) that would hide it from NUMBER: drop the suffix.
+        from . import staging
+        code = BEND_NAT.sub(r"\1", staging._canonical(path, data))
+    elif path.suffix == ".lean":
+        # Lean is built and staged without its comments (harness/staging.py), like Bend and Python.
+        from . import staging
+        code = staging._canonical(path, data)
     strings = ["".join(groups) for groups in QUOTED.findall(code)]
     in_strings, blob_bits = string_charges(strings)
     return language, NUMBER.findall(QUOTED.sub(" ", code)) + in_strings, blob_bits

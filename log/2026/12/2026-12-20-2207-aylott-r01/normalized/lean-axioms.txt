@@ -1,0 +1,3 @@
+'OneStretch.forcedWeight' depends on axioms: [propext]
+'OneStretch.isolateDriven' depends on axioms: [propext, Quot.sound]
+'OneStretch.noAlias' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,12 @@
+PASS     aylott                 quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive]
+PASS     aylott                 quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers]
+PASS     aylott                 quantum/bell-photons-nist-2015               closeness  99.0%  chi2/dof      1.096  (1.0 sigma)
+PASS     aylott                 quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)
+ABSTAIN  aylott                 quantum/collapse-radiation-gran-sasso        todo: collapse.spontaneous_radiation_counts has no clamp model yet
+ABSTAIN  aylott                 quantum/contextuality-ions-2009              todo: contextuality.square_product has no clamp model yet
+ABSTAIN  aylott                 quantum/delayed-choice-single-photon-2006    todo: photon.delayed_choice_interferometer has no clamp model yet
+PASS     aylott                 quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)
+ABSTAIN  aylott                 quantum/hong-ou-mandel-quantum-dot           todo: photon.pulsed_coincidence_ratio has no clamp model yet
+ABSTAIN  aylott                 quantum/multipath-interference-2017          todo: interference.higher_order_term has no clamp model yet
+ABSTAIN  aylott                 quantum/photon-antibunching-quantum-dot      todo: photon.pulsed_coincidence_ratio has no clamp model yet
+ABSTAIN  aylott                 quantum/positron-talbot-lau-2019             todo: interference.talbot_lau_relative_contrast has no clamp model yet

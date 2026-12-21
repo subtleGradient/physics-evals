@@ -1,0 +1,14 @@
+name = "aylott"
+defaultTargets = ["aylott"]
+
+[[lean_lib]]
+name = "Aylott"
+
+[[lean_exe]]
+name = "aylott"
+root = "Main"
+
+[[lean_exe]]
+name = "check"
+root = "Check"
+srcDir = "derivations"

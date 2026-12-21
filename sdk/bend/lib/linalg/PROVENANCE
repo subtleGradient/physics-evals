@@ -1,0 +1,19 @@
+name: linalg
+upstream: https://github.com/robinmarin/bend-quant.git
+commit: 017091286290d04ee5028233447891636b452f94
+path: linalg
+licence: MIT
+vendored: 2026-12-20 by tools/vendor_bend.py
+provides: dense F32 linear algebra on row lists: matmul, Cholesky, triangular solves, Householder QR, least squares (OLS/WLS/constrained), Jacobi eigen, SVD, pseudoinverse
+files:
+  linalg.bend sha256 d3272476648c24ac7eee1c88dab76eb6b957fbf08b20f3edd2437b641ac621ca
+hub packages (sdk/bend/lib/hub):
+  0x10a054003f9647d4e93c2ae59fdb197a/LICENSE sha256 038e579fddcfc27fd7781bc7e9a951dff18e484b19e5f971906f83bcf2d9cbf1
+  0x10a054003f9647d4e93c2ae59fdb197a/f32array.bend sha256 c55d01a666538da6953af38bfad8b383e2d4ab51c6a201ee9a7d73940e929254
+  0x10a054003f9647d4e93c2ae59fdb197a/io.bend sha256 ed363489c821c8216040ff627270c3b60670381804ab8876507c638b94482dbb
+  0x10a054003f9647d4e93c2ae59fdb197a/parallel.bend sha256 7a8a35b1dd5f910af474c88a220270bdf4bad40eb17eef409873bd49f351210c
+  0x10a054003f9647d4e93c2ae59fdb197a/publish.bend sha256 09474e57c79b0378e42e5cbbc7570cfef83a049f37e4eb7646f558f5b27ac3da
+  0x4eed9d7ac6ece61523d747a9d804e4f0/int.bend sha256 5588aa776b7883a661b30489bccc7f2bf54ee0e333d363eaa33804cb1b130fcf
+  0x632652e3c1c0183f12728faf3870bb68/bytes.bend sha256 ce62e5f2003c66bec5ae54419db2b21a54acf494dd2bc7cc2e34ab56bab83061
+  bend-kit-bytes@0.3.3.0 = 0x632652e3c1c0183f12728faf3870bb68
+  bend-kit-f32array@0.2.1.0 = 0x10a054003f9647d4e93c2ae59fdb197a

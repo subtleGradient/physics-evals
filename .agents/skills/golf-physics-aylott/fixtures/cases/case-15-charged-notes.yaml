@@ -1,0 +1,10 @@
+id: case-15-charged-notes
+kind: contextual
+source: harvested 2026-12-20: asymmetric-tensor upstream/*.json and tom-fixes.tex staged and charged
+prompt: |
+  asymmetric-tensor costs 2.6 Mbit but its modules are small. Where are the bits?
+expected:
+  hard_checks:
+    - Per-file leave-one-out table; separates opaque bits (tex) from readable JSON
+    - Proves non-use by ablation (41/41 answers identical), and reports knob bits with and without (312,667 vs 126)
+    - Labels the remedy (move notes out of the stage or to Markdown) a mutation for the row's owner, not a score change made silently

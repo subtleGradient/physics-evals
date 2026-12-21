@@ -1,0 +1,27 @@
+(a,b) two-end strings: challenge's measure (arcs) vs chain (two orders) vs v0.1 C3, 200 random settings
+   psi_minus: |chain - measure| <= 1.8e-15   |chain - C3| <= 3.9e-16   spread between orders 1.7e-16
+   psi_plus: |chain - measure| <= 1.8e-15   |chain - C3| <= 3.9e-16   spread between orders 2.2e-16
+   one order (A clamped first): {(1, 1): 0.33082, (1, -1): 0.16918, (-1, 1): 0.16918, (-1, -1): 0.33082}
+   the other (B first):         {(1, 1): 0.33082, (1, -1): 0.16918, (-1, 1): 0.16918, (-1, -1): 0.33082}
+(c) transport of a clamp on the phase circle, from the phasor force dU/du_B = sum_r w_r <e|x_r1> x_r2
+   psi_minus: phase-circle anchor of B = mu_A + pi  (max error 8.9e-16)
+   psi_plus: phase-circle anchor of B = pi - mu_A  (max error 8.9e-16)
+(d) derivative rule (density at the moving breakpoint x its velocity) vs central differences
+   psi_minus: max |analytic - numeric| = 5.6e-10
+   psi_plus: max |analytic - numeric| = 4.2e-10
+(e) float32: E(alpha, beta) for Psi- at Munich's settings (spin space; phase circle angle = alpha)
+    setting      float64 arcs     float32 arcs  (err)     brute f32 N=1e3 (err)   N=1e5 (err)
+   (  0.0, -45.00)  -0.7071067812  -0.70710695 (2e-07)  -0.707108 (1e-06)   -0.707107 (7e-08)
+   (  0.0,  45.00)  -0.7071067812  -0.70710695 (2e-07)  -0.707108 (1e-06)   -0.707107 (1e-08)
+   ( 90.0, -45.00)  +0.7071067812  +0.70710677 (1e-08)  +0.707108 (1e-06)   +0.707107 (1e-08)
+   ( 90.0,  45.00)  -0.7071067812  -0.70710677 (1e-08)  -0.707108 (1e-06)   -0.707107 (1e-08)
+   (  0.0,-139.68)  +0.7624425110  +0.76244259 (8e-08)  +0.762444 (1e-06)   +0.762443 (2e-08)
+   ( 12.3,  77.70)  -0.4162807923  -0.41628069 (1e-07)  -0.415329 (1e-03)   -0.416300 (2e-05)
+(f) no signalling: P(end 1 = +1) as the other ends' settings change (and the spread between orders)
+   psi_minus     singles [0.5, 0.5, 0.5, 0.5, 0.5]  order spread 8e-17
+   psi_plus      singles [0.5, 0.5, 0.5, 0.5, 0.5]  order spread 6e-17
+   NIST stretch  singles [0.795264938592, 0.795264938592, 0.795264938592, 0.795264938592, 0.795264938592]  order spread 2e-16
+   GHZ junction  singles [0.5, 0.5, 0.5, 0.5]
+   Why, for every order: the end clamped first reads its end-alone odds (C5), which use only its own port;
+   the chain gives the same joint law in every order (06b, 07c, 08b), so that end's singles are the same
+   whichever order is realised.  For a string also from the half-turn symmetry of rho (derivation 01f).

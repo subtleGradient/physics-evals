@@ -1,0 +1,13 @@
+PASS     quantum-theory         quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive, approximate]
+PASS     quantum-theory         quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers, approximate]
+PASS     quantum-theory         quantum/bell-photons-nist-2015               closeness 100.0%  chi2/dof     0.4052  (0.6 sigma)  [approximate]
+PASS     quantum-theory         quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)  [approximate]
+PASS     quantum-theory         quantum/collapse-radiation-gran-sasso        closeness  91.9%  chi2/dof      4.529  (2.1 sigma)  [insensitive]
+PASS     quantum-theory         quantum/contextuality-ions-2009              closeness 100.0%  chi2/dof       0.04  (0.2 sigma)  [approximate]
+PASS     quantum-theory         quantum/delayed-choice-single-photon-2006    closeness  96.1%  chi2/dof        0.6  (0.5 sigma)  [approximate]
+PASS     quantum-theory         quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)  [approximate]
+PASS     quantum-theory         quantum/hong-ou-mandel-quantum-dot           closeness 100.0%  chi2/dof     0.4941  (0.7 sigma)  [approximate]
+PASS     quantum-theory         quantum/multipath-interference-2017          closeness 100.0%  chi2/dof     0.5129  (0.2 sigma)  [insensitive]
+PASS     quantum-theory         quantum/photon-antibunching-quantum-dot      closeness 100.0%  chi2/dof    0.04558  (0.2 sigma)  [approximate]
+ABSTAIN  quantum-theory         quantum/positron-talbot-lau-2019             observable not implemented by this theory
+results written; board not rebuilt (9.5 s)

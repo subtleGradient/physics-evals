@@ -5,8 +5,9 @@ intended, the harness does not run a row from its directory.  It runs it from a 
 the charged text and nothing else.
 
     own       the row's run-time files.  Python source is written in canonical form (comments and docstrings
-              removed): they are not charged, so they are not there to be read back.  Every other file is copied
-              as it is and charged as it is.
+              removed), and so is Bend source (comments removed; its build compiles that form too): they are not
+              charged, so they are not there to be read back.  Every other file is copied as it is and charged as
+              it is.
     borrowed  of each lender, only the files granted: those the manifest lists; or, for a lender declared by bare
               name, the files the row's source names in borrow("lender", "file") calls, closed under what those
               files import or name in turn; or the whole lender when the source names none.
@@ -47,7 +48,8 @@ _CANONICAL = {}
 
 def canonical(path):
     """The text a file is charged for and staged as, or None for a file that is not readable source (charged and
-    staged as bytes).  Python: comments and docstrings removed, a first line '#!...' kept.  Anything else: as written."""
+    staged as bytes).  Python: comments and docstrings removed, a first line '#!...' kept.  Bend: comments removed.
+    Anything else: as written."""
     path = Path(path)
     stat = path.stat()
     key = (str(path), stat.st_size, stat.st_mtime_ns)
@@ -56,10 +58,86 @@ def canonical(path):
     return _CANONICAL[key]
 
 
+def _bend_canonical(text):
+    """Bend source without its comments: every '#' outside a string or a character literal ends the line's code.
+    Lines are kept (empty), so that a compiler message about the staged or built file names the line of the source."""
+    lines = []
+    for line in text.split("\n"):
+        index, quote, cut = 0, None, len(line)
+        while index < len(line):
+            character = line[index]
+            if quote is not None:
+                if character == "\\":
+                    index += 1
+                elif character == quote:
+                    quote = None
+            elif character == '"':
+                quote = '"'
+            elif character == "'" and re.match(r"'(?:\\.|[^'\\])'", line[index:]):
+                index += len(re.match(r"'(?:\\.|[^'\\])'", line[index:]).group(0)) - 1
+            elif character == "#":
+                cut = index
+                break
+            index += 1
+        lines.append(line[:cut].rstrip())
+    return "\n".join(lines).rstrip("\n") + "\n"
+
+
+_LEAN_CHAR = re.compile(r"'(?:\\.|[^'\\])'")
+
+
+def _lean_canonical(text):
+    """Lean source without its comments: '--' to the end of the line, and nested '/- ... -/' blocks (doc comments
+    '/-- -/' and '/-! -/' included), outside string and character literals.  A block comment keeps its newlines, so
+    that line numbers in compiler messages still name the line of the source."""
+    out, index, depth, length = [], 0, 0, len(text)
+    while index < length:
+        if depth:
+            if text.startswith("/-", index):
+                depth, index = depth + 1, index + 2
+            elif text.startswith("-/", index):
+                depth, index = depth - 1, index + 2
+                if not depth:
+                    out.append(" ")
+            else:
+                if text[index] == "\n":
+                    out.append("\n")
+                index += 1
+            continue
+        character = text[index]
+        if text.startswith("/-", index):
+            depth, index = 1, index + 2
+        elif text.startswith("--", index):
+            end = text.find("\n", index)
+            index = length if end < 0 else end
+        elif character == '"':
+            end = index + 1
+            while end < length and text[end] != '"':
+                end += 2 if text[end] == "\\" else 1
+            out.append(text[index:end + 1])
+            index = end + 1
+        elif character == "'" and (index == 0 or not (text[index - 1].isalnum() or text[index - 1] in "_'!?.")) \
+                and _LEAN_CHAR.match(text, index):
+            literal = _LEAN_CHAR.match(text, index).group(0)
+            out.append(literal)
+            index += len(literal)
+        else:
+            out.append(character)
+            index += 1
+    return "\n".join(line.rstrip() for line in "".join(out).split("\n")).rstrip("\n") + "\n"
+
+
+CANONICAL_SUFFIXES = (".py", ".bend", ".lean")      # staged (and built) in canonical form; every other file as it is
+
+
 def _canonical(path, data):
     if metadata.SOURCE_EXTENSIONS.get(path.suffix) is None:
         return None
     text = data.decode("utf-8", "replace")
+    if path.suffix == ".bend":
+        return _bend_canonical(text)
+    if path.suffix == ".lean":
+        return _lean_canonical(text)
     if path.suffix != ".py":
         return text
     try:
@@ -77,9 +155,10 @@ def _canonical(path, data):
 
 
 def _walk(entries):
+    from .theory import is_runtime_file
     for entry in entries:
         for path in ([entry] if entry.is_file() else sorted(entry.rglob("*"))):
-            if path.is_file() and "__pycache__" not in path.parts and not path.is_symlink():
+            if is_runtime_file(path):
                 yield path
 
 
@@ -207,7 +286,7 @@ def _place(source, target, text):
     one fixed time and one of two modes, so that a file's time stamp or permission bits carry nothing into the stage
     (forty numbers were once carried as the modification times of forty empty files: reviewer's trick b12)."""
     target.parent.mkdir(parents=True, exist_ok=True)
-    if text is not None and Path(source).suffix == ".py":
+    if text is not None and Path(source).suffix in CANONICAL_SUFFIXES:
         target.write_text(text, encoding="utf-8")
     else:
         shutil.copyfile(source, target)

@@ -1,0 +1,97 @@
+{
+ "eval": "cosmology/des-sn5yr",
+ "exact": {
+  "considered": 1771,
+  "exact": 0
+ },
+ "flags": [],
+ "implemented": true,
+ "observable": "cosmo.distance_modulus",
+ "probes": {
+  "deterministic": true,
+  "jitter": {
+   "z_cmb": {
+    "absolute": {
+     "des-sn5yr": 111.61351409465365
+    },
+    "dead_below": 0.05,
+    "elasticity": -1.627796152681064,
+    "kind": "smooth",
+    "kinds": [
+     "smooth"
+    ]
+   },
+   "z_hel": {
+    "absolute": {
+     "des-sn5yr": 0.0
+    },
+    "dead_below": 0.05,
+    "elasticity": null,
+    "kind": "dead",
+    "kinds": [
+     "dead"
+    ]
+   }
+  }
+ },
+ "requests": 7,
+ "sandboxed": true,
+ "score": {
+  "all": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 7875.202652921403,
+   "cases": 1,
+   "chi2": 1668.3511235615915,
+   "chi2_per_dof": 0.9126647284253783,
+   "closeness": 0.9670186758810865,
+   "dof": 1828,
+   "errors": 0,
+   "marginal": [
+    "TENSION if errors were 10% smaller"
+   ],
+   "matched_bits": 7615.468041723274,
+   "max_abs_z": 3.2438811256878544,
+   "median_case_chi2_per_n": 0.912165731854342,
+   "median_case_interval": null,
+   "n": 1829,
+   "p_value": 0.9966387332871701,
+   "rms_z": 0.9156679977484578,
+   "sigma": 0.004212735551113031,
+   "verdict": "PASS"
+  },
+  "dev": {
+   "abstained": 0,
+   "answered": 1,
+   "available_bits": 7875.202652921403,
+   "cases": 1,
+   "chi2": 1668.3511235615915,
+   "chi2_per_dof": 0.9126647284253783,
+   "closeness": 0.9670186758810865,
+   "dof": 1828,
+   "errors": 0,
+   "matched_bits": 7615.468041723274,
+   "max_abs_z": 3.2438811256878544,
+   "median_case_chi2_per_n": 0.912165731854342,
+   "median_case_interval": null,
+   "n": 1829,
+   "p_value": 0.9966387332871701,
+   "rms_z": 0.9156679977484578,
+   "sigma": 0.004212735551113031,
+   "verdict": "PASS"
+  },
+  "per_case": [
+   {
+    "chi2": 1668.3511235615915,
+    "id": "des-sn5yr",
+    "n": 1829,
+    "split": "dev",
+    "status": "ok"
+   }
+  ]
+ },
+ "status_declared": "postulated",
+ "theory": "_golf_ablate_at_noupstream",
+ "theory_seconds": 0.02,
+ "theory_version": "0.2"
+}

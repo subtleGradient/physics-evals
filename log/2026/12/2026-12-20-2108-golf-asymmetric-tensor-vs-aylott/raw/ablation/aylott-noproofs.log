@@ -1,0 +1,13 @@
+PASS     _golf_ablate_aylott_noproofs quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive]
+PASS     _golf_ablate_aylott_noproofs quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers]
+PASS     _golf_ablate_aylott_noproofs quantum/bell-photons-nist-2015               closeness  99.0%  chi2/dof      1.096  (1.0 sigma)
+PASS     _golf_ablate_aylott_noproofs quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)
+ABSTAIN  _golf_ablate_aylott_noproofs quantum/collapse-radiation-gran-sasso        collapse.spontaneous_radiation_counts: todo, as theories/aylott (its modules/todo.py says 
+ABSTAIN  _golf_ablate_aylott_noproofs quantum/contextuality-ions-2009              contextuality.square_product: todo, as theories/aylott (its modules/todo.py says what woul
+ABSTAIN  _golf_ablate_aylott_noproofs quantum/delayed-choice-single-photon-2006    photon.delayed_choice_interferometer: todo, as theories/aylott (its modules/todo.py says w
+PASS     _golf_ablate_aylott_noproofs quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)
+ABSTAIN  _golf_ablate_aylott_noproofs quantum/hong-ou-mandel-quantum-dot           photon.pulsed_coincidence_ratio: todo, as theories/aylott (its modules/todo.py says what w
+ABSTAIN  _golf_ablate_aylott_noproofs quantum/multipath-interference-2017          interference.higher_order_term: todo, as theories/aylott (its modules/todo.py says what wo
+ABSTAIN  _golf_ablate_aylott_noproofs quantum/photon-antibunching-quantum-dot      photon.pulsed_coincidence_ratio: todo, as theories/aylott (its modules/todo.py says what w
+ABSTAIN  _golf_ablate_aylott_noproofs quantum/positron-talbot-lau-2019             interference.talbot_lau_relative_contrast: todo, as theories/aylott (its modules/todo.py s
+results written; board not rebuilt (10.2 s)

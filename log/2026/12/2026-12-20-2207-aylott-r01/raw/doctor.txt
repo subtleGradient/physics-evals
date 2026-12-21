@@ -1,0 +1,1 @@
+sandbox:           Seatbelt via /usr/bin/sandbox-exec

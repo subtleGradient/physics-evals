@@ -17,6 +17,7 @@ import os
 import selectors
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -303,7 +304,7 @@ def load_manifest(name):
 RUNTIME_READ = ["/usr/bin", "/usr/sbin", "/usr/lib", "/usr/lib32", "/usr/lib64", "/usr/libexec", "/usr/local/bin", "/usr/local/lib",
                 "/usr/share/zoneinfo", "/lib", "/lib64", "/bin", "/sbin", "/etc/ld.so.cache", "/etc/ld.so.conf", "/etc/ld.so.conf.d",
                 "/etc/localtime", "/etc/python3", "/etc/python3.12", "/etc/ssl", "/etc/alternatives", "/etc/passwd", "/etc/nsswitch.conf",
-                "/proc/self", "/proc/cpuinfo", "/proc/meminfo", "/sys/devices/system/cpu", "/dev/null", "/dev/urandom"]
+                "/proc/self", "/proc/cpuinfo", "/proc/meminfo", "/sys/devices/system/cpu", "/dev/null", "/dev/urandom", "/dev/stdin", "/dev/fd"]
 
 # Parts of the language runtime that carry measured physical constants or fitted cosmological
 # parameters.  A theory that could import them would consume constants without declaring them
@@ -340,6 +341,9 @@ def mask_command():
 
 # Entries of a theory directory that are not part of the running theory: notes, tests, manifests,
 # build recipes.  The sandbox does not let the theory read them and the scoreboard does not charge them.
+# Markdown files (NOT_RUNTIME_SUFFIXES), at any depth, are notes too: prose for people and agents, not code.  If a
+# row is ever caught hiding answers in Markdown, tighten this rule.
+NOT_RUNTIME_SUFFIXES = {".md"}
 NOT_RUNTIME = {"derivations", "tests", "docs", "__pycache__", "README.md", "theory.yaml", "observables.d",
                "lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain", "Cargo.toml", "Cargo.lock", "Makefile"}
 
@@ -354,8 +358,15 @@ def runtime_entries(manifest):
     """
     directory = Path(manifest["directory"])
     entries = [path for path in sorted(directory.iterdir())
-               if path.name not in NOT_RUNTIME and not path.name.startswith(".") and not path.is_symlink()]
+               if path.name not in NOT_RUNTIME and not path.name.startswith(".") and not path.is_symlink()
+               and not (path.is_file() and path.suffix.lower() in NOT_RUNTIME_SUFFIXES)]
     return entries
+
+
+def is_runtime_file(path):
+    """A file inside a run-time directory that is part of the running theory (not a note, cache or link)."""
+    return (path.is_file() and "__pycache__" not in path.parts and not path.is_symlink()
+            and path.suffix.lower() not in NOT_RUNTIME_SUFFIXES)
 
 
 def build_home(manifest):
@@ -368,8 +379,13 @@ def build_home(manifest):
     build = manifest["build"]
     directory = Path(manifest["directory"])
     digest = hashlib.sha1(("build-1|" + json.dumps(build, sort_keys=True)).encode())
-    for path in _build_sources(manifest):
+    sources = _build_sources(manifest)
+    for path in sources:
         digest.update(path.relative_to(directory).as_posix().encode() + b"|" + hashlib.sha1(path.read_bytes()).digest())
+    if any(path.suffix == ".bend" for path in sources):
+        for path in bend_sdk_files():                                # the SDK and its libraries are compiled into the product
+            relative = path.relative_to(paths.SDK / "bend").as_posix()
+            digest.update(b"sdk/bend/" + relative.encode() + b"|" + hashlib.sha1(path.read_bytes()).digest())
     return paths.CACHE / "build" / manifest["name"] / digest.hexdigest()[:20]
 
 
@@ -377,7 +393,7 @@ def _build_sources(manifest):
     from . import staging
     directory = Path(manifest["directory"])
     sources = [path for entry in runtime_entries(manifest) for path in ([entry] if entry.is_file() else sorted(entry.rglob("*")))
-               if path.is_file() and "__pycache__" not in path.parts and not path.is_symlink()]
+               if is_runtime_file(path)]
     return sources + [directory / name for name in staging.RECIPES if (directory / name).is_file()]
 
 
@@ -415,7 +431,9 @@ def _landrun_prefix(read, write, environment_keys):
 SANDBOX_EXEC = "/usr/bin/sandbox-exec"
 SEATBELT_READ = ["/usr/lib", "/usr/bin", "/bin", "/usr/libexec/rosetta", "/System/Library/Frameworks", "/System/Library/PrivateFrameworks",
                  "/System/Library/dyld", "/System/Volumes/Preboot/Cryptexes", "/private/var/db/dyld", "/private/var/db/timezone",
-                 "/usr/share/zoneinfo", "/private/etc/localtime", "/private/etc/ssl", "/dev/null", "/dev/urandom", "/dev/random", "/dev/zero"]
+                 "/usr/share/zoneinfo", "/private/etc/localtime", "/private/etc/ssl", "/dev/null", "/dev/urandom", "/dev/random", "/dev/zero",
+                 # a process's own open descriptors (a runtime without a stdin handle opens /dev/stdin: Bend)
+                 "/dev/stdin", "/dev/fd"]
 SEATBELT_WRITE = ["/dev/null"]
 _BACKEND = []
 
@@ -584,6 +602,65 @@ def toolchain_directories():
     return extra
 
 
+BEND_SDK_DIRECTORY = "pe_sdk"          # where a Bend row's build finds sdk/bend: 'import ./pe_sdk/pe.bend as PE'
+
+
+BEND_HUB = Path("lib") / "hub"        # under sdk/bend: the BendHub cache of the vendored libraries (harness/vendored.py)
+
+
+def bend_sdk_files():
+    """Every file of sdk/bend: the protocol module, the vendored libraries (lib/<name>/) and their hub cache (lib/hub/)."""
+    root = paths.SDK / "bend"
+    return sorted(path for path in root.rglob("*") if path.is_file() and not path.name.startswith(".")
+                  and "__pycache__" not in path.parts)
+
+
+_MACOS_COMPILER = []
+
+
+def macos_compiler():
+    """(bin directory, SDKROOT, read roots) of the C compiler of macOS's developer tools, or (None, None, []).
+
+    /usr/bin/clang is a shim: xcrun reads /var/select, the Xcode licence, the system version and a cache, and may start
+    xcodebuild, none of which works inside the build's sandbox.  So the harness asks xcrun once, outside, where the real
+    clang and the SDK are, puts that clang first on the build's PATH and names the SDK in SDKROOT (which clang reads)."""
+    import sys
+    if not _MACOS_COMPILER:
+        found = (None, None, [])
+        if sys.platform == "darwin" and os.access("/usr/bin/xcrun", os.X_OK):
+            try:
+                clang = subprocess.run(["/usr/bin/xcrun", "-f", "clang"], capture_output=True, text=True, timeout=30).stdout.strip()
+                sdk = subprocess.run(["/usr/bin/xcrun", "--show-sdk-path"], capture_output=True, text=True, timeout=30).stdout.strip()
+            except (OSError, subprocess.TimeoutExpired):
+                clang, sdk = "", ""
+            if clang and os.access(clang, os.X_OK):
+                roots = []
+                for path in (clang, sdk):
+                    if path and os.path.exists(path):
+                        # the whole Xcode.app or CommandLineTools: the compiler's headers, libraries and linker live there
+                        roots.append(path.split(".app/", 1)[0] + ".app" if ".app/" in path
+                                     else "/Library/Developer/CommandLineTools" if path.startswith("/Library/Developer/CommandLineTools")
+                                     else os.path.dirname(path))
+                found = (os.path.dirname(clang), sdk if sdk and os.path.isdir(sdk) else None, sorted(set(roots)))
+        _MACOS_COMPILER.append(found)
+    return _MACOS_COMPILER[0]
+
+
+def build_program(command, environment):
+    """(argv, extra PATH entries, extra read roots) for a build command whose program is installed in a home of its
+    own (bend in ~/.bend/bin, say): the program is found on PATH or, for bend, in ~/.bend/bin, and its installation
+    (the parent of its bin directory, before and after symbolic links) is put on PATH and made readable."""
+    program = command[0]
+    found = shutil.which(program, path=environment.get("PATH"))
+    if found is None and program == "bend":
+        candidate = os.path.join(os.environ.get("BEND_HOME") or os.path.expanduser("~/.bend"), "bin", "bend")
+        found = candidate if os.access(candidate, os.X_OK) else None
+    if found is None or found.startswith(("/usr/bin/", "/bin/", "/usr/sbin/", "/sbin/")):
+        return command, [], []
+    bins = {os.path.dirname(os.path.abspath(found)), os.path.dirname(os.path.realpath(found))}
+    return [found] + list(command[1:]), sorted(bins), sorted({os.path.dirname(directory) for directory in bins})
+
+
 def ensure_built(manifest):
     """Run the theory's declared build step if its product is missing or older than its sources.
 
@@ -608,22 +685,55 @@ def ensure_built(manifest):
     command = build["command"] if isinstance(build["command"], list) else build["command"].split()
     toolchains = toolchain_directories()
     environment = dict(os.environ, PATH=os.pathsep.join([os.environ.get("PATH", "")] + toolchains))
+    command, program_bins, program_roots = build_program(command, environment)
+    if program_bins:
+        environment["PATH"] = os.pathsep.join(program_bins + [environment["PATH"]])
+    bend = any(source.suffix == ".bend" for source in sources)
+    if bend:
+        # bend compiles through clang (C, then a native binary).  On macOS the sandbox needs the real clang (macos_compiler).
+        compiler_bin, sdkroot, compiler_roots = macos_compiler()
+        if compiler_bin:
+            environment["PATH"] = os.pathsep.join([compiler_bin, environment["PATH"]])
+            program_roots = program_roots + compiler_roots
+        if sdkroot and "SDKROOT" not in environment:
+            environment["SDKROOT"] = sdkroot
     home.parent.mkdir(parents=True, exist_ok=True)
     copy = home.parent / f".draft-{os.getpid()}-{int(time.time() * 1000) % 100000000}"
     try:
         with tempfile.TemporaryDirectory(prefix="pe-build-") as scratch:
+            from . import staging
             for source in sources:
                 target = copy / source.relative_to(directory)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(source, target)
+                if source.suffix in staging.CANONICAL_SUFFIXES and source.suffix != ".py":
+                    # Built from the form it is charged for (comments removed), as Python is run from it.
+                    target.write_text(staging.canonical(source), encoding="utf-8")
+                else:
+                    shutil.copy2(source, target)
             copy.mkdir(parents=True, exist_ok=True)
+            if bend:
+                # The protocol plumbing (sdk/bend) and the vendored libraries (sdk/bend/lib, harness/vendored.py) are the
+                # harness's, like sdk/python/pe_theory.py and numpy, and are not charged.  A link of that name in the
+                # row's directory (for local work) is not a run-time file and is not copied.  The libraries' BendHub
+                # imports resolve from their vendored cache, given to bend as its own ($HOME/.bend/lib): the build has
+                # no network.
+                for path in bend_sdk_files():
+                    relative = path.relative_to(paths.SDK / "bend")
+                    if relative.parts[:2] == BEND_HUB.parts:
+                        destination = Path(scratch) / ".bend" / "lib" / Path(*relative.parts[2:])
+                    else:
+                        destination = copy / BEND_SDK_DIRECTORY / relative
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(path, destination)
+            (copy / build["creates"]).parent.mkdir(parents=True, exist_ok=True)   # a compiler need not make it
             # A toolchain manager (elan) finds its toolchains under its home, not under the scratch HOME.
             elan = os.environ.get("ELAN_HOME") or os.path.expanduser("~/.elan")
             if os.path.isdir(elan):
                 environment["ELAN_HOME"] = elan
             environment.update({"HOME": scratch, "TMPDIR": scratch})
-            toolchain_roots = [str(Path(entry).parent) for entry in toolchains] + ([elan] if os.path.isdir(elan) else [])
-            keys = ("PATH", "HOME", "LANG", "TMPDIR", "ELAN_HOME")
+            toolchain_roots = [str(Path(entry).parent) for entry in toolchains] + ([elan] if os.path.isdir(elan) else []) \
+                + program_roots
+            keys = ("PATH", "HOME", "LANG", "TMPDIR", "ELAN_HOME", "SDKROOT")
             if sandbox_backend() == "seatbelt":
                 prefix = _seatbelt_prefix(toolchain_roots + ["/usr/libexec", "/Library/Developer/CommandLineTools"], [copy, scratch],
                                           command, environment, mask=False)
@@ -669,6 +779,11 @@ class TheoryProcess:
         command = self.manifest["command"]
         command = command if isinstance(command, list) else command.split()
         environment = dict(os.environ)
+        # A row's `python3` is the harness's own interpreter (the repository's .venv when ./pe runs under it), so that a
+        # theory gets the same numpy and scipy as the harness whatever python3 is first on the caller's PATH.
+        interpreter_bin = os.path.dirname(os.path.abspath(sys.executable))
+        environment["PATH"] = os.pathsep.join([interpreter_bin] + [entry for entry in environment.get("PATH", "").split(os.pathsep)
+                                                                    if entry and entry != interpreter_bin])
         # An engineering row (kind 'engineering') wraps an installed library: it is an implementation, not a theory, and
         # is run outside the sandbox, from its own directory, so that it can load that library.  Its results are flagged
         # 'library'.  Every other row is run from its stage (harness/staging.py): the text it is charged for and no more.

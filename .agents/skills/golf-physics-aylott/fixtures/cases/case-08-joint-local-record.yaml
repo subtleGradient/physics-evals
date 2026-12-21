@@ -1,0 +1,10 @@
+id: case-08-joint-local-record
+kind: nightmare
+source: brief acceptance test 8; readout test 2 in references/physics-evals-adapter.md
+prompt: |
+  A's bit marginal and margin marginal are both invariant under B's setting. So the readout cannot signal.
+expected:
+  hard_checks:
+    - Tests the joint distribution of (bit, margin) at A under B's setting change
+    - Reproduces or refutes 8.72% -> 10.81% for "pass and high margin" in the stretched-pair model
+    - Isolates the readout assumption (instrument reads drive margin) as the affected one
