@@ -25,7 +25,7 @@ claims:
   source: "our own postulates (README.md); built in this repository from the hypothesis in the owner's challenge (2026-12-20)"
   ftl: forbidden
   ftl_note: >
-    No faster-than-light communication is required of the full local record. The ideal
+    The full local record must preclude faster-than-light communication. The ideal
     binary algorithm satisfies joint prefix blindness in exact arithmetic. This says
     nothing about the motion of the medium. A faithful own-axis margin can signal.
     On a stretch a sign jointly recorded with a drive margin can signal in the old
@@ -86,7 +86,7 @@ observables:
     status: derived
     module: Aylott/Bell.lean
     from: [C1, C2, C4, K, "A1: one intact fraction, from the three given products"]
-    note: a four-leg junction of two patterns (2n phasors, not 2^n couplings); clamps transported through it give products +-1 exactly
+    note: a four-leg junction of two patterns (2n phasors expanded into a temporary H/V array); clamps transported through it give products +-1 exactly
   photon.pulsed_coincidence_ratio: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
   photon.delayed_choice_interferometer: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}
   interference.higher_order_term: {status: postulated, module: Aylott/Bell.lean, note: "todo: see Aylott/Bell.lean"}

@@ -95,6 +95,7 @@ def real (x : Float) : Complex := ⟨x, 0⟩
 instance : Add Complex := ⟨fun a b => ⟨a.re + b.re, a.im + b.im⟩⟩
 instance : Mul Complex := ⟨fun a b => ⟨a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re⟩⟩
 def conj (a : Complex) : Complex := ⟨a.re, -a.im⟩
+def norm2 (a : Complex) := a.re * a.re + a.im * a.im
 end Complex
 
 /-- A displacement of one end: components along H and V. -/
@@ -125,49 +126,52 @@ structure Ports where
   across : Phasor
   deriving Inhabited
 
-/-- Contract the chosen leg. Its old coordinates will never be read again. -/
-def contract (pats : Array Pattern) (k : Nat) (e : Phasor) : Array Pattern :=
-  pats.map fun p => { p with weight := p.weight * e.inner p.legs[k]! }
+/-- Sum the coupling in a fixed H/V basis before applying the first port.
+Arrange the free legs in traversal order, first leg in the low bit. -/
+def prepare (pats : Array Pattern) (order : List Nat) : Array Complex :=
+  pats.foldl (fun t p =>
+    let term := order.foldr (fun k xs =>
+      xs.flatMap fun w => #[w * p.legs[k]!.h, w * p.legs[k]!.v]) #[p.weight]
+    t.zipWith (· + ·) term) (Array.replicate (2 ^ order.length) (Complex.real 0))
 
-/-- Inner product of two residual couplings. Only *still free* legs enter.
-With no legs left, add the forces coherently before forming the product. -/
-def gram (rest : List Nat) (a b : Array Pattern) : Complex :=
-  let sum := fun (xs : Array Pattern) => xs.foldl (fun z p => z + p.weight) (Complex.real 0)
-  if rest.isEmpty then (sum a).conj * sum b else
-  a.foldl (fun z p => b.foldl (fun z q =>
-    z + rest.foldl (fun w i => w * p.legs[i]!.inner q.legs[i]!) (p.weight.conj * q.weight)) z)
-    (Complex.real 0)
+/-- Group by the remaining H/V indices. Each column is a coherent force. -/
+def columns (t : Array Complex) : Array Phasor :=
+  (Array.range (t.size / 2)).map fun i => ⟨t[2*i]!, t[2*i+1]!⟩
 
-/-- In the port basis the principal directions are antipodal on the phase sphere.
-Their angle to the plus port and their relative weights follow from diagonalizing
-the Hermitian 2x2 Gram matrix. At a repeated eigenvalue any axis works. At the
-last leg only the coherent force has positive weight. -/
-def splitMass (rest : List Nat) (a b : Array Pattern) : Float :=
-  let h := (gram rest a a).re
-  let v := (gram rest b b).re
-  let c := gram rest a b
+/-- Form the principal frame *before* choosing a port. In Bloch coordinates
+the trace-normalized axis (2 Re c, 2 Im c, z) has length equal to the relative eigenvalue gap.
+A repeated eigenvalue permits any axis. The last site has a single column.
+The zero tensor has no conditional law. -/
+def splitMass (xs : Array Phasor) (e : Phasor) : Float :=
+  let h := xs.foldl (fun s x => s + x.h.norm2) 0
+  let v := xs.foldl (fun s x => s + x.v.norm2) 0
   let t := h + v
-  if t <= 0 then 0 else
+  if t == 0 then 0 / 0 else
+  let cross := xs.foldl (fun s x => s + x.h.conj * x.v) (Complex.real 0)
+  let c : Complex := ⟨cross.re / t, cross.im / t⟩
   let z := (h - v) / t
-  let r := 2 * Float.sqrt ((c.re / t)^2 + (c.im / t)^2)
-  let d := Float.atan2 r z
-  let w := (1 + min 1 (Float.sqrt (z*z + r*r))) / 2
+  let gap := Float.sqrt (z*z + 4*c.norm2)
+  let w := (1 + min 1 gap) / 2
+  let dot := z * (e.h.norm2 - e.v.norm2) + 4 * (c * e.h * e.v.conj).re
+  let d := if gap == 0 then 0 else Float.acos (max (-1) (min 1 (dot / (gap * (e.h.norm2 + e.v.norm2)))))
   w * lambertMass 0 d .plus + (1 - w) * lambertMass pi d .plus
 
 /-- A joint law indexed by the bits of the minus ports. -/
 abbrev Joint := Array Float
 
-def chainOrder (ports : Array Ports) (order : List Nat) (pats : Array Pattern) (prob : Float)
-    (index : Nat) (out : Joint) : Joint :=
-  if prob == 0 then out else
-  match order with
-  | [] => out.set! index (out[index]! + prob)
-  | k :: rest =>
-    let a := contract pats k ports[k]!.along
-    let b := contract pats k ports[k]!.across
-    let p := splitMass rest a b
-    let out := chainOrder ports rest a (prob * p) index out
-    chainOrder ports rest b (prob * (1 - p)) (index + 2 ^ k) out
+def chainOrder (ports : Array Ports) (order : List Nat) (pats : Array Pattern) :=
+  visit order (prepare pats order)
+where
+  visit (ks : List Nat) (t : Array Complex) (prob : Float) (index : Nat) (out : Joint) : Joint :=
+    if prob == 0 then out else
+    match ks with
+    | [] => out.set! index (out[index]! + prob)
+    | k :: rest =>
+      let xs := columns t
+      let e := ports[k]!
+      let p := splitMass xs e.along
+      let out := visit rest (xs.map e.along.inner) (prob * p) index out
+      visit rest (xs.map e.across.inner) (prob * (1 - p)) (index + 2 ^ k) out
 
 /-- Order agreement makes one traversal sufficient. -/
 def chain (pats : Array Pattern) (ports : Array Ports) : Joint :=
@@ -177,7 +181,8 @@ def chain (pats : Array Pattern) (ports : Array Ports) : Joint :=
 def endsAlone (pats : Array Pattern) (ports : Array Ports) : Joint :=
   let sites := List.range ports.size
   let ps := ports.mapIdx fun k e =>
-    splitMass (sites.erase k) (contract pats k e.along) (contract pats k e.across)
+    let t := prepare pats (k :: sites.erase k)
+    splitMass (columns t) e.along
   (Array.range (2 ^ ports.size)).map fun i =>
     sites.foldl (fun acc k => acc * (if (i / 2 ^ k) % 2 == 0 then ps[k]! else 1 - ps[k]!)) 1
 
