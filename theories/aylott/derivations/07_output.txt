@@ -1,0 +1,17 @@
+(a) one shared phase, elliptical motion (alpha cos, beta sin), weight = total projected displacement
+   best R over beta/alpha in [0.05, 1] = 0.7381 at beta/alpha = 1.00; Alice's singles there 0.5000 (source: 0.795); measured R = 1.109 +- 0.020: excluded
+(c) chain with end-alone odds p on the H axis; a = 0.961, b = 0.276; a^2/(a^2+b^2) = 0.923801
+    p        spread between orders   Alice's singles at a = 4.2 deg for b = -4.2 / 25.9 / 60 deg
+    0.50000  3.17e-01                0.476938 0.332504 0.299690
+    0.77688  1.10e-01                0.218096 0.168024 0.156648
+    0.92380  5.55e-16                0.080745 0.080745 0.080745
+    0.98000  4.20e-02                0.028208 0.047361 0.051712
+    p solving 'both orders give Alice the same singles' at 8 random probe settings: 0.923800912 0.923800912 0.923800912 0.923800912 0.923800912 0.923800912 0.923800912 0.923800912
+(d) NIST: R from the chain (C4, C5) + A1 + A2 + backgrounds
+   broken string = its two ends alone: R = 1.0880831389 +- 0.0173   (v0.1 baseline 1.0961354504; diff -8.1e-03)
+   broken string = one common pattern (v0.1): R = 1.0961354504 +- 0.0175   (v0.1 baseline 1.0961354504; diff +0.0e+00)
+   measured 1.109 +- 0.020 (the eval's counting error): z = -1.0 (ends alone) or -0.6 (common pattern); both PASS.
+   The two broken-string rules differ by 0.4 sigma here and nowhere else (for an unstretched string or the
+   junction both leave free ends).  'Ends alone' is one rule with no branch; 'common pattern' needs a branch
+   on whether the string is stretched (an unstretched string has no principal frame to keep), and jumps
+   discontinuously as a -> b.
