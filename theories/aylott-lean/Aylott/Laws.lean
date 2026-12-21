@@ -64,7 +64,7 @@ theorem Sign.both_eq (s : Sign) : Sign.both = [s, s.flip] ∨ Sign.both = [s.fli
 
 theorem orders_two : orders [0, 1] = [[0, 1], [1, 0]] := by decide
 
-/-- How many orders: n! for the strings (2) and the four-leg junction (24). -/
+/-- How many orders: n! for the strings (2!) and the four-leg junction (4!). -/
 theorem orders_count_two : (orders (List.range 2)).length = 2 := by decide
 theorem orders_count_four : (orders (List.range 4)).length = 2 * 3 * 4 := by decide
 
