@@ -1,0 +1,10 @@
+Linear displacement, 12 basis checks: max absolute TT entry 5.04e-16
+Director dyad: plus and cross recovered, including director reversal
+Class   S V VS   encoded chi-square
+S       1 0 0    89.823
+V       0 1 0    29.423
+VS      0 0 1    27.759
+T       0 0 0    0.000
+TS      0 0 0    0.000
+TV      0 0 0    0.000
+TVS     0 0 0    0.000
