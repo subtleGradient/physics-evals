@@ -163,7 +163,9 @@ def chainOrder (ports : Array Ports) (order : List Nat) (pats : Array Pattern) :
   visit order (prepare pats order)
 where
   visit (ks : List Nat) (t : Array Complex) (prob : Float) (index : Nat) (out : Joint) : Joint :=
-    if prob == 0 then out else
+    -- An exactly dark child has no outcome, even if an arc rounded a unit
+    -- probability down by one ulp. Never ask that child to normalize zero.
+    if prob == 0 || (prob < 1 && t.all fun x => x.re == 0 && x.im == 0) then out else
     match ks with
     | [] => out.set! index (out[index]! + prob)
     | k :: rest =>
