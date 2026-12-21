@@ -1,0 +1,9 @@
+name = "aylott"
+defaultTargets = ["aylott"]
+
+[[lean_lib]]
+name = "Aylott"
+
+[[lean_exe]]
+name = "aylott"
+root = "Main"

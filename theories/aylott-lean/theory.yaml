@@ -1,0 +1,43 @@
+name: aylott-lean
+version: "0.1"
+kind: continuum
+built_here: true
+lineage: [aylott]
+tags: [fringe, built-here, domain:quantum, era:1975-today]
+scope: [quantum]
+summary: >
+  The medium of theories/aylott (entanglement as one continuous elastic medium), implemented a second time in
+  Lean 4 so that the two implementations can be compared.  Phase 1: the protocol and the module layout
+  (Medium, Apparatus, Bell); every observable abstains until the C4 physics is written per
+  theories/aylott/derivations/C4_DESIGN.md.  See README.md and theories/aylott/README.md.
+build:
+  command: [lake, build]
+  creates: .lake/build/bin/aylott
+command: [.lake/build/bin/aylott]
+constants: []
+parameters: []
+claims:
+  source: "the same declarations as theories/aylott, whose physics this row repeats in another language"
+  ftl: forbidden
+  ftl_note: "as theories/aylott: nothing travels outside the light cone; each end's results are even whatever the other end does"
+  dimensions: {space: 3, time: 1}
+  entanglement: real
+  entanglement_note: "as theories/aylott: an entangled group is one continuous medium fixed by all its boundaries at once"
+  unseen:
+    - {name: "the medium joining an entangled group, from its preparation to its measurements (one string or junction per group)", share_of_energy_budget: null}
+    - {name: "the hidden phase at each end, read by its sign", share_of_energy_budget: null}
+  untested_predictions: []
+  untested_note: "those of theories/aylott, once the physics is written here"
+observables:
+  bell.correlations: {status: postulated, module: Aylott/Bell.lean, note: "todo: abstains until the C4 medium is written in Lean"}
+  bell.ch_ratio: {status: postulated, module: Aylott/Bell.lean, note: "todo: abstains until the C4 medium is written in Lean"}
+  bell.correlation_scan: {status: postulated, module: Aylott/Bell.lean, note: "todo: abstains until the C4 medium is written in Lean"}
+  ghz.fourth_correlation: {status: postulated, module: Aylott/Bell.lean, note: "todo: abstains until the C4 medium is written in Lean"}
+  photon.pulsed_coincidence_ratio: {status: postulated, module: Aylott/Bell.lean, note: "todo: as theories/aylott"}
+  photon.delayed_choice_interferometer: {status: postulated, module: Aylott/Bell.lean, note: "todo: as theories/aylott"}
+  interference.higher_order_term: {status: postulated, module: Aylott/Bell.lean, note: "todo: as theories/aylott"}
+  interference.talbot_lau_relative_contrast: {status: postulated, module: Aylott/Bell.lean, note: "todo: as theories/aylott"}
+  contextuality.square_product: {status: postulated, module: Aylott/Bell.lean, note: "todo: as theories/aylott"}
+  collapse.spontaneous_radiation_counts: {status: postulated, module: Aylott/Bell.lean, note: "todo: as theories/aylott"}
+references:
+  - "theories/aylott/README.md and its references"
