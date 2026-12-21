@@ -1,0 +1,4 @@
+Additional tests   settings   nonfinite   finite errors > 1e-9   max finite error
+rescaled                 25           9                     20               0.75
+expanded                 25           0                     21               0.75
+aligned                 256           0                      0                  0

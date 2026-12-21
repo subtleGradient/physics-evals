@@ -11,34 +11,34 @@ commits. Until 2026-12-20 this directory was `theories/continuum`.
   [`derivations/C4_DESIGN.md`](derivations/C4_DESIGN.md), checked numerically in derivations 06–11.
 - **0.2.1** (2026-12-20) corrects the scope of the binary and analog claims and
   the protocol's TODO labels. The probability engine and all calibration rules remain frozen at 0.2.
+- **0.3** (2026-12-21, research candidate) replaces the uniform order average and fixed pattern
+  lottery with a consistency requirement and a conditional principal frame. See the
+  [experiment and ablations][round]. The old W failure remains a failure of 0.2.
 
 Built in this repository on 2026-12-20 from the owner's challenge ("Can continuum mechanics explain quantum
 entanglement?") and its hypothesis: a rotating field sampled by projected displacement.
 
-**Result in one paragraph.** The challenge's measure is the two-end case of one rule. Each end reports the sign
-of its hidden phase. The phase is spread by Lambert's cosine law (projected displacement) about an anchor:
+**What changed.** Suppose every way of clamping a pure preparation must give the same
+joint binary table. Changing the last setting must leave the **whole joint record** of
+earlier signs unchanged. Give the last end an unknown response to its two force magnitudes,
+with interchangeable ports, perfect alignment and the same rule across preparations.
+Then a [circular analyzer test][proof] fixes that response. If a fixed half-circle of
+hidden displacements is read by sign, its density must be Lambert's cosine law.
+The [finite-cube argument][cube] fixes the rest of the binary table, even at dark cells.
 
-- an end clamped while another end is still free is anchored on a principal axis of the medium;
-- the last end is anchored on the direction in which the coupling drives it, given the clamps already made;
-- the order of clamping is averaged.
+The computed law agrees with pure-state quantum projection. It can be evaluated in one
+order. For a three-leg W preparation this removes a spurious remote shift of 4/45 in one
+bit's probability. For the five scored or diagnostic experiments already answered,
+the verdicts stay the same. Three of seven counted evals are firm passes. None is
+distinguished from the quantum control by the board.
 
-On a circle Lambert's law *gives* Malus's law, so the Born rule is not an input. The one square left, the
-odds of a stretched string's end alone, is forced by requiring the clamping orders to agree. The rule passes
-all five Bell and GHZ evals with v0.1's verdicts and χ² (NIST moves 0.4σ under the broken-string rule chosen
-here). The board credits no distinct firm pass. Three predictions match the quantum control to
-roundoff. The Innsbruck and NIST answers differ slightly under different apparatus assumptions.
+**What remains open.** The statistics determine how often a principal port fires.
+Several hidden ensembles realize the same odds. Neither the choice of physical ensemble
+nor an equation of motion follows. The medium and the two-time interpretation are conjectures.
 
-The model adds four things:
-
-- a mechanism that gives up one Bell premise, measurement independence, through a two-time boundary value;
-- numbers that exclude whole families of continuum models;
-- a GHZ junction that is linear in storage (2n phasors, not 2ⁿ couplings);
-- testable restrictions on the apparatus and proposed detector extensions (§8).
-
-The anchors are exactly quantum theory's conditional states. The chain is a classical sampling of the Born
-rule for these state families. The [gauntlet](../../log/2026/12/2026-12-20-2209-aylott-gauntlet-core/2026-12-20-2209-aylott-gauntlet-core.md)
-finds a hard boundary. The frozen chain gives signalling singles for a three-term W input.
-The supported strings and complementary junctions survive these tests.
+[round]: ../../log/2026/12/2026-12-21-1125-aylott-v03/2026-12-21-1125-aylott-v03.md
+[proof]: ../../log/2026/12/2026-12-21-1125-aylott-v03/derivation/README.md
+[cube]: ../../log/2026/12/2026-12-20-2209-aylott-gauntlet-core/consistency/README.md
 
 ## 1. The proposed physical reality, in plain English
 
@@ -54,18 +54,16 @@ The string is not floppy. Its gradient F carries a coupling energy that is linea
 - **Ψ+** is the same string with one end seen in a mirror.
 - **a|HH⟩ + b|VV⟩ (NIST)** stretches it by a along H and by b along V.
 
-More than two systems are joined by a junction whose coupling has one factor per leg, stored as two product
-patterns (|HVVH⟩ and |VHHV⟩ for the four-photon state).
+More than two systems are joined by a junction. Its coupling is a sum of product patterns, each with one
+factor per leg. The four-photon state uses two patterns, |HVVH⟩ and |VHHV⟩.
 
 An analyser is a clamp with two perpendicular ports, along and across. Each end reports the sign of a hidden
-phase's projection on its clamp. The analysers clamp the ends in some order:
-
-- An end clamped while another end is still free lies on one of the medium's principal axes, Lambert-spread
-  about it.
-- That clamp becomes a boundary of the medium and is transported through the coupling.
-- The last end is driven by it: its phase is Lambert-spread about the force of the clamps already made.
-- No order is preferred, so every order counts equally. The configuration is fixed by all the boundaries at
-  once, as Hamilton's principle fixes a path by both of its endpoints.
+phase's projection on its clamp. To compute the joint law, choose any end to start.
+Find the principal directions of the remaining coupling at that end. Integrate the two
+Lambert arcs with their respective energy shares. Contract the selected port into
+the coupling and repeat. At the last end only the coherent force remains.
+The order describes the calculation. The physical conjecture is that all boundaries
+jointly constrain the configuration.
 
 This is where Bell's theorem is evaded: the hidden phases are not independent of the settings. The proposal requires
 no faster-than-light communication. The checks concern outcome statistics (§6).
@@ -75,11 +73,16 @@ no faster-than-light communication. The checks concern outcome statistics (§6).
 | | postulate | used by |
 |---|---|---|
 | C1 | **Medium.** A prepared group is one continuous medium with n ends. Each end has a transverse displacement: a director, or a phasor for time-harmonic motion. An analyser is a clamp with two perpendicular ports (along, across). On the phase circle a director at θ is the point 2θ. A spin's analyser at α is a director at α/2. | all |
-| C2 | **Coupling.** The preparation leaves a coupling energy linear in each end's displacement, stored as product patterns U = Σ_r w_r ∏_k ⟨u_k\|x_rk⟩. For a string these are the singular terms of its gradient; the four-photon junction has two patterns. C2 is used only to *transport a clamp*: the anchor of a driven end is the direction of ∂U/∂u at the clamps. It is never squared. | all |
-| C4 | **Discreteness (run).** (i) Each end reports sgn cos(φ_k − ψ_k), with ψ_k its analyser's point. (ii) Each end's phase is Lambert-distributed about its anchor: density ½cos(φ − anchor) on the half-circle around it. (iii) An end clamped while another is free is anchored on its own port, on the axis C5 gives; the last end is anchored at ∂U/∂u_last. (iv) The order of clamping is averaged uniformly: a two-time boundary value, no end and no frame preferred. | all |
-| C5 | **End alone.** An end clamped while another end is still free lies on one of the medium's principal axes at that end, Lambert about it. For the stretch, requiring the orders to agree fixes the principal-axis odds at σ_i²/Σσ_j² (07c). Uniform averaging alone does not imply agreement. With equal shares (Ψ±, every junction leg) the end is free, ±1 evenly. | NIST non-trivially |
-| A1 | **Apparatus.** A fraction V of media are intact. A broken medium is its ends alone: C5 at each end, independently. The second laboratory's axes may be turned by η. In a scan each analyser holds its end with its own factor; a slipped end is free. | where calibrated |
+| C2 | **Coupling.** Use a nonzero pure multilinear coupling U = Σ_r w_r ∏_k ⟨u_k&#124;x_rk⟩, normalized for the argument. Each selected port contracts one leg. The last force F is the coherent sum after those contractions. Allow real two-end preparations and circular as well as linear ports. | all |
+| C4 | **Driven response and sign.** Each lab has an unknown last-end response R(x,y) depending only on the two port magnitudes of F, universal across settings, preparations, phases, number of legs and previous outcomes. R(x,0)=1 for x>0 and R(x,y)+R(y,x)=1. For the phase interpretation, use a fixed offset distribution at each force on the half-circle around it, read by the sign of the projection. | all |
+| K | **Consistency.** All trials count. Each order gives the same normalized binary joint table, and the joint prefix is blind to the last setting. This is stronger than the old order average. | all |
+| A1 | **Apparatus.** A fraction V of media are intact. Broken ends independently follow their original marginal laws. The second laboratory's axes may be turned by η. In a scan each analyser holds its end with its own factor. A slipped end is free. | where calibrated |
 | A2 | **Detectors.** A passed end clicks with the detector's measured efficiency, whatever the hidden phase. There is no selection by phase. Backgrounds are additive. | NIST |
+
+C4 and K replace the old C4 and C5. C5's statistical content is derived under the new
+premises. A literal lottery over principal axes would be an extra physical claim.
+The proof uses the whole family of preparations and an ideal two-port response.
+It does not infer K from the five experiments. Measurement independence is still given up.
 
 The model has no free parameters of its own (`parameters: []`) and no constants. The fitted numbers per eval
 are:
@@ -94,7 +97,10 @@ Two charges are declared in `theory.yaml`, 1 bit each:
 - The scan's contrast form was chosen after the first form failed (§7).
 - NIST's broken-string rule, "ends alone", was chosen after both candidates' scores were seen (§5).
 
-## 3. Derivations (all in `derivations/`, outputs beside them)
+## 3. Derivations
+
+The 0.3 [derivation][proof] and [experiments][round] are archived in the log. Historical
+calculations below live in `derivations/` with their outputs.
 
 **v0.1 (01–05), still valid.**
 
@@ -126,27 +132,46 @@ Two charges are declared in `theory.yaml`, 1 bit each:
   signal on stretched pairs (§8).
 - **11.** A Bend F32 check of the arc primitive (from the archived Bend implementation).
 
-## 4. Realization: what the hidden phases are, and the cost
+## 4. Why a single order works
 
-- **The one primitive.** The density is piecewise ±cos, so every probability is an exact sum of sines at the
-  breakpoints, `lambertMass anchor port sign` in [`Aylott/Medium.lean`](Aylott/Medium.lean). Its derivative with respect to a port
-  is the density at the breakpoint that moves with the port. For an anchor that moves, multiply by the
-  transport's slope (±1 for an isometric string).
-- **The chain** ([`Aylott/Medium.lean`](Aylott/Medium.lean), `chain`, `chainOrder`).
-  - Patterns are stored as phasors: 2n of them for n ends, not 2ⁿ couplings.
-  - A read is the Lambert half read on the great circle through the anchor's and the port's Bloch points
-    (lemma 01d). The angle is atan2(|a×b|, a·b), which needs no normalisation.
-  - All n! orders are run and averaged. For a string that is 2 orders × 4 results; for the four-photon junction
-    it is 24 × 16.
-- **The circle form** ([`Aylott/Medium.lean`](Aylott/Medium.lean), `stringCircle`). The same chain on the meridian of one
-  experiment, with derivatives, for the fits. The Ψ− transport is μ → μ+π. Ψ+ is that transport reflected at
-  the second end.
-- **Cost.** The anchors are quantum theory's conditional (steered) states. The chain is a sequential sampling
-  of the Born rule. The n = 2 case is the choice method of Degorre, Laplante and Roland
-  ([arXiv:quant-ph/0507120](https://arxiv.org/abs/quant-ph/0507120)). Its cousins are one-way-communication
-  simulations, where the communication is replaced here by the two-time boundary value.
-- **What is still postulated.** The weight (projected displacement) is not derived from equations of motion.
-  This is the challenge's open target, and it stays open.
+**Analytical result under C1, C2, C4 and K.** Put the remote analyzer in a circular basis.
+For a real two-leg coupling, both remote results then leave the same two force magnitudes
+here. Prefix independence therefore fixes the local marginal to some function f of the
+row's squared length. Choosing two equal-length columns with independently variable
+directions gives f((s+t)/2) = (f(s)+f(t))/2. Alignment fixes the endpoints and boundedness
+forces f(t)=t. A triangular coupling transfers this to every nonzero force strength.
+See the [derivation][proof] for the full assumptions, real-port alternative, error bounds
+and rivals. Inverting the sign integral on a fixed half-circle gives density cos(δ)/2.
+
+For a positive prefix, let D be the two-row flattening of the residual coupling at
+the next end. The [common table][cube] requires that the port probabilities equal the
+corresponding shares of DD†. Diagonalizing this matrix gives the principal-port
+odds. In a general basis each eigenvector's contribution is the sign integral about
+that axis. Thus each conditional probability equals the ratio of residual squared
+norms after and before the clamp. Multiplication cancels all intermediate norms.
+The endpoint is independent of the traversal. This also explains the computational
+shortcut and why the pure binary result agrees with quantum theory.
+
+**Implementation.** [Medium.lean](Aylott/Medium.lean) integrates arcs with
+`lambertMass`. The angular primitive is a sine difference at the two breakpoints.
+For maximal strings opposite first signs are equally likely and simultaneous reversal
+preserves their product. `stringCircle` needs one driven arc and its moving-endpoint
+derivative for the fits. The mirror reverses the derivative at the first port.
+
+For a general tensor, `prepare` adds the product terms in a fixed H/V basis before
+any projection. `splitMass` forms the two-by-two Gram matrix of the remaining legs,
+uses its trace-normalized eigenvalue gap for the weights and its Bloch direction for
+the angle, then integrates the two Lambert arcs. A repeated eigenvalue gives a fair
+split for any axis. A zero coupling at the root is outside the domain. Exactly dark
+descendants contribute nothing, even when roundoff leaves a tiny incoming probability.
+The inputs must have one orthonormal port pair per leg and finite, well-scaled
+coefficients. Float has no general error guarantee for extreme cancellation.
+
+**Cost.** For r product patterns on n legs the input has rn phasors. Producing the
+full table uses O((r+n) 2ⁿ) arithmetic and O(2ⁿ) working space plus the 2ⁿ outputs.
+The 0.2 traversal used n! orders. The new temporary H/V array costs space even for
+a two-pattern GHZ source. [Timings and alternatives](../../log/2026/12/2026-12-21-1125-aylott-v03/scaling/README.md)
+include a smaller-workspace version that failed the cancellation test.
 
 ### The change from C3 to C4 (0.1 → 0.2)
 
@@ -161,7 +186,7 @@ Two charges are declared in `theory.yaml`, 1 bit each:
 
 ## 5. Experimental results and residuals
 
-Run with `./pe run -t aylott -e 'quantum/bell-*' -e 'quantum/ghz-*' --no-board` (2026-12-20, v0.2):
+The [0.3 comparison][round] retains every verdict below. Historical run with `./pe run -t aylott -e 'quantum/bell-*' -e 'quantum/ghz-*' --no-board` (2026-12-20, v0.2):
 
 | eval | verdict | χ² / dof | residuals z | answers vs 0.1 |
 |---|---|---|---|---|
@@ -176,7 +201,7 @@ Run with `./pe run -t aylott -e 'quantum/bell-*' -e 'quantum/ghz-*' --no-board` 
 - The fits: Munich V = 0.7835 and η = −5.31° (April), V = 0.7317 and η = +5.85° (June). Innsbruck's calibration
   χ² is 102.89.
 - Double precision throughout; the archived Bend (F32) version moved no answer by more than 1.3e-6.
-- The theory's own run time is under 0.1 s in all (the Innsbruck fit: 384 starts and LM in 0.07 s); a clean `lake build`, which also checks the theorems, takes about 6.5 s.
+- The historical 0.2 theory's own run time is under 0.1 s in all (the Innsbruck fit: 384 starts and LM in 0.07 s); a clean `lake build`, which also checks the theorems, takes about 6.5 s.
 
 **Scan overlap.** One 35 V record appears in both halves of the historical split, exposing four of
 84 scored correlations. The [retrospective audit](../../log/2026/12/2026-12-20-2206-aylott-one-stretch/2026-12-20-2206-aylott-one-stretch.md)
@@ -185,7 +210,7 @@ This sensitivity check leaves the official split and score unchanged.
 
 **The broken-string choice.** A1's broken medium can be read two ways, and they differ only on NIST:
 
-- **"Ends alone"** (each end on its own C5 law, independently). R = 1.0881, z = −1.04.
+- **"Ends alone"** (each end on its marginal law, independently). R = 1.0881, z = −1.04.
 - **"One common pattern"** (v0.1). R = 1.0961, z = −0.64. It needs a branch: an unstretched string has no
   principal frame.
 
@@ -198,7 +223,7 @@ continuous as a → b), and it scores worse. It is charged 1 bit.
 |---|---|
 | Outcome determinism / outcome independence | **kept**: each result is the sign of its end's phase on its own clamp |
 | Parameter independence (no influence of the far setting on a result) | **kept** |
-| No signalling (binary results) | **for the supported strings and complementary junctions**. In every order the first end reads a law of its own port alone, and every order gives one joint law: for the stretch only at the energy-share odds, which this forces (06, 07c, 08b; derivations/check_output.txt). The minus read-out is the plus read-out of the port turned half a turn (Aylott/Laws.lean `minus_is_turned_plus`, proved). For Ψ± each end's marginal of ½, in every order and for every pair of settings, is proved on the integer grid (Aylott/Balance.lean `bothBalanced`). |
+| No signalling (binary results) | **Required in K and satisfied by the ideal pure law.** Sum over the switched setting's two ports. Completeness preserves each of the other outcomes' joint probabilities. For the maximal strings `firstMarginal` and `drivenMarginal` also prove fairness separately for either role on the integer grid. |
 | No signalling (analog records) | **required of the whole record**. The own-axis margin fails (10a). On an unequal stretch the bit jointly with a drive threshold can also fail (§8). |
 | Settings free, from independent random number generators | **kept**: the generators are untouched and have no common past with the phase |
 | No post-selection (event-ready tests) | **kept**: every heralded event counts. A2 forbids selection by phase. |
@@ -224,10 +249,17 @@ n − 1 of them; only transporting the clamp keeps the driven end's spread singl
 
 ## 8. Detector and apparatus tests
 
-1. **Own-axis margin.** In the ideal model of 10a the fraction above 1/√2 moves from 70.7% to
+**0.3 constraint.** If a detector always reports the true sign and any extra local
+record has a universal response to the last force alone, joint prefix blindness
+forces the record's law given the sign to be independent of that force. The
+[argument and countertest](../../log/2026/12/2026-12-21-1125-aylott-v03/derivation/record.md)
+allow arbitrary pulse and timing bins. Erasing the sign or allowing dependence
+on preparation or instrument history changes the problem.
+
+1. **Own-axis margin in the old realization.** In the ideal model of 10a the fraction above 1/√2 moves from 70.7% to
    50.0% as the remote setting turns from 0° to 45° optical. A faithful record of that threshold
    would signal. A null result leaves many possible instrument responses.
-2. **Drive and sign together.** Keep every trial of an ideal intact pair with the NIST stretch.
+2. **Drive and sign together in the 0.2 equal-order realization.** Keep every trial of an ideal intact pair with the NIST stretch.
    Set Alice to −25.9° from vertical and switch Bob from −4.2° to 25.9°. Alice's pass rate is 23.79%
    and the fraction with drive above 1/√2 is 70.71% at either setting. But the chance of **both**
    changes from 8.72% to 10.81%. This excludes a faithful joint readout under no-signalling.
@@ -272,11 +304,10 @@ are generic, and the laws are proved for the same definitions on the integers, w
 - **`overlap_inside`.** A read-out never takes mass from outside its end's spread.
 - **`minus_is_turned_plus`.** The minus read-out is the plus read-out of the port turned half a turn. This is
   the half-turn symmetry behind each end's marginal of ½.
-- **The order average (C4 iv).**
-  - `orders_two`, `orders_count_*`, `orders_four_complete`, `orders_four_nodup`: there are 4! distinct orders
-    of the junction, and each clamps every leg once.
-  - `end_swap_string`, `leg_swap_junction`: relabelling any two ends maps the set of orders onto itself, so
-    the average prefers no end (end-swap symmetry).
+- **`Path.telescope`, `Path.sameLeaf`.** For any number of integer-weight steps, assume
+  the local cross-product relation and positive denominators. Two paths with the same
+  nonzero initial weight and the same final weight have equal rational probabilities.
+  The local relation comes from the analytical argument.
 - **Sign facts:** `Sign.flip_flip`, `Sign.flip_ne`, `Sign.both_eq`.
 
 **Proved** (`Aylott/Balance.lean`, contributed by Tom Aylott; integer grid, the ideal Ψ− and Ψ+ strings, any
@@ -291,13 +322,16 @@ integer antiderivative F; exact numerators over 2M² per order and 4M² for the 
   out the cumulative hidden-phase distribution. Within this family the correlation curve determines the
   density, so the cos² curve forces the Lambert |cos| density.
 
-Not covered by these proofs: Float arithmetic, the stretch (non-maximal strings) and the junction (GHZ).
+The grid results for the old order average remain checks on the maximal strings.
+The arc inversion, geometry of general couplings and Float execution are outside
+these Lean proofs. Additional [midpoint bounds](../../log/2026/12/2026-12-21-1125-aylott-v03/jensen/README.md)
+are checked separately from the executable.
 
 Checked numerically (`derivations/check_output.txt`), not proved:
 
 - Circle form = chain.
-- Analytic derivatives = central differences (≤1e-9).
-- Order spread ≤1e-16 for strings, the stretch and the junction.
+- Analytic derivatives agree with central differences to 1.2e−9 on the sample.
+- Order deviations from the selected traversal ≤5e−16 for strings, the stretch and the junction.
 - Joint laws sum to 1.
 - No signalling: singles of ½ for Ψ± and the junction (for Ψ± also proved on the grid, `bothBalanced`), and the
   stretch's singles independent of the far setting.
@@ -309,17 +343,22 @@ Checked numerically (`derivations/check_output.txt`), not proved:
 
 ## 10. Golf ledger
 
-- **Postulates:** 6 (C1, C2, C4, C5, A1, A2), all run. v0.1 had 6, of which 5 were run (C4 was interpretation
-  only). Quantum theory's row uses two (Q1, Q2) plus the same apparatus. On postulate count this row loses.
+- **Assumed.** Six named clauses C1, C2, C4, K, A1 and A2. The count stays at six.
+  K includes both order agreement and joint prefix blindness. C4 requires a universal
+  response across preparations. No reduction in independent physical assumptions is claimed.
+- **Measured.** The [full comparison][round] gives 75,682 → 73,026 description bits.
+  Removing the two proof files and imports gives 57,410 → 54,946 bits. Both are ablations.
+  The [synthetic tests](../../log/2026/12/2026-12-21-1125-aylott-v03/challenge/README.md)
+  include W, Hardy and equivalent complex preparations. Those tests earn no board passes.
 - **Fitted numbers:** 12 in all (Munich 4, Innsbruck 7, GHZ 1), against quantum theory's 13.
 - **Knob bits:**
   - charged literals 0 bits (v0.1: 36.5; the archived Bend version 6.6);
   - declared charges 2 bits (v0.1: 1).
   - Markdown notes (AGENTS.md, CLAUDE.md and the two briefs) are free since the harness stopped charging `*.md`
     (they used to cost 87,192 opaque bits). Knob bits in all: 2.
-- **Answers.** The [comparison](../../log/2026/12/2026-12-20-2207-aylott-r01/normalized/control.txt)
+- **Answers.** The [comparison](../../log/2026/12/2026-12-21-1125-aylott-v03/normalized/control.txt)
   finds maximum relative differences of 0.334% at Innsbruck and 0.735% at NIST. The other
-  three common answers agree to within 1.1 × 10⁻¹³ relative.
+  three common answers agree to roundoff.
 
 ## 11. Open
 

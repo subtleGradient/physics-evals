@@ -1,0 +1,12 @@
+final/results/aylott vs final/results/quantum-theory: 0 identical (answers, verdict, flags), 11 differ
+DIFF quantum/bell-atoms-munich-2016: PASS -> PASS; flags ['insensitive'] -> ['approximate', 'insensitive']; max relative answer gap 3.68e-16
+DIFF quantum/bell-photons-innsbruck-1998: PASS -> PASS; flags ['fits-many-numbers'] -> ['approximate', 'fits-many-numbers']; max relative answer gap 0.00334
+DIFF quantum/bell-photons-nist-2015: PASS -> PASS; flags [] -> ['approximate']; max relative answer gap 0.00735
+DIFF quantum/bell-spins-delft-2015: PASS -> PASS; flags [] -> ['approximate']; max relative answer gap 3.43e-16
+DIFF quantum/collapse-radiation-gran-sasso: ABSTAIN -> PASS; flags [] -> ['insensitive']; max relative answer gap n/a (different keys)
+DIFF quantum/contextuality-ions-2009: ABSTAIN -> PASS; flags [] -> ['approximate']; max relative answer gap n/a (different keys)
+DIFF quantum/delayed-choice-single-photon-2006: ABSTAIN -> PASS; flags [] -> ['approximate']; max relative answer gap n/a (different keys)
+DIFF quantum/ghz-four-photons-2003: PASS -> PASS; flags [] -> ['approximate']; max relative answer gap 1.38e-16
+DIFF quantum/hong-ou-mandel-quantum-dot: ABSTAIN -> PASS; flags [] -> ['approximate']; max relative answer gap n/a (different keys)
+DIFF quantum/multipath-interference-2017: ABSTAIN -> PASS; flags [] -> ['insensitive']; max relative answer gap n/a (different keys)
+DIFF quantum/photon-antibunching-quantum-dot: ABSTAIN -> PASS; flags [] -> ['approximate']; max relative answer gap n/a (different keys)

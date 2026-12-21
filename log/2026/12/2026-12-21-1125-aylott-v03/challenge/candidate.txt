@@ -1,0 +1,28 @@
+family       sets invalid   order_err      spread       chain      broken      prefix    encoding       total
+stretch         9       0    1.11e-16    1.11e-16    1.11e-16    5.55e-17    2.22e-16           —           0
+GHZ            16       0           0           0           0           0           0           —           0
+W               8       0    5.55e-17    5.55e-17    5.55e-17    2.78e-17    5.55e-17           —           0
+spectator      27       0    1.11e-16    6.94e-17    1.11e-16    1.11e-16    1.11e-16           —    1.11e-16
+weighted       27       0    1.67e-16    1.67e-16    1.39e-16    1.11e-16    2.22e-16           —    1.11e-16
+dark           27       0    1.11e-16    1.39e-17    1.11e-16    1.11e-16    2.78e-17           —           0
+dark-split     27       0    1.11e-16    1.39e-17    1.11e-16    1.11e-16    2.78e-17           0           0
+Hardy           4       0    1.67e-16    2.22e-16    1.67e-16    2.22e-16    1.11e-16           —           0
+two-pairs      16       0    2.78e-17    5.55e-17    2.78e-17           0    5.55e-17           —           0
+complex        27       0    2.22e-16    3.33e-16    1.67e-16    2.22e-16    3.33e-16           —    2.22e-16
+dense          27       0    2.22e-16    3.33e-16    1.67e-16    2.22e-16    3.33e-16           0    2.22e-16
+gauge          27       0    2.22e-16    3.33e-16    1.67e-16    2.22e-16    3.33e-16           0    2.22e-16
+rescale        27       0    2.22e-16    3.33e-16    1.67e-16    2.22e-16    3.33e-16           0    2.22e-16
+pair           25       0    5.55e-17    2.78e-17    5.55e-17           0           0           —           0
+split          25       0    5.55e-17    2.78e-17    5.55e-17           0           0           0           0
+cancel2        25       0    5.55e-17    2.78e-17    5.55e-17           0           0           0           0
+cancel28       25       0    5.55e-17    2.78e-17    5.55e-17           0           0           0           0
+369 settings, 3076 tables. Failed: []
+W XXX chain +++ 0.375 vs 3/8, C+ 0.5 vs 1/2
+W XZZ chain +++ 0.166666666667 vs 1/6, C+ 0.666666666667 vs 2/3
+W XXZ chain +++ 0.333333333333 vs 1/3, C+ 0.666666666667 vs 2/3
+Hardy XX chain cell 3 0.0833333333333 vs 1/12
+Hardy XZ chain cell 1 0 vs 0
+Hardy ZX chain cell 2 0 vs 0
+Hardy ZZ chain cell 3 0 vs 0
+dark-split ZZZ chain cell 1 0 vs 0
+cancel28 ZZ chain cell 0 0.5 vs 1/2

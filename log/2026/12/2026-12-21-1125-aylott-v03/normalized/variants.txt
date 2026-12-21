@@ -1,0 +1,31 @@
+PASS     _golf_ablate_columns   quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive]
+PASS     _golf_ablate_dephase   quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive]
+PASS     _golf_ablate_noproof   quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive]
+PASS     _golf_ablate_oldproof  quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive]
+PASS     _golf_ablate_single    quantum/bell-atoms-munich-2016               closeness  88.2%  chi2/dof      2.642  (2.7 sigma)  [insensitive]
+FAIL     _golf_ablate_uniform   quantum/bell-atoms-munich-2016               closeness  71.8%  chi2/dof      6.674  (5.7 sigma)  [insensitive]
+PASS     _golf_ablate_columns   quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers]
+PASS     _golf_ablate_dephase   quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers]
+PASS     _golf_ablate_noproof   quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers]
+PASS     _golf_ablate_oldproof  quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers]
+PASS     _golf_ablate_single    quantum/bell-photons-innsbruck-1998          closeness  96.1%  chi2/dof      1.117  (1.2 sigma)  [fits-many-numbers]
+FAIL     _golf_ablate_uniform   quantum/bell-photons-innsbruck-1998          closeness  55.7%  chi2/dof      48.23  (60.4 sigma)  [fits-many-numbers]
+PASS     _golf_ablate_columns   quantum/bell-photons-nist-2015               closeness  99.0%  chi2/dof      1.096  (1.0 sigma)
+PASS     _golf_ablate_dephase   quantum/bell-photons-nist-2015               closeness  99.0%  chi2/dof      1.096  (1.0 sigma)
+PASS     _golf_ablate_noproof   quantum/bell-photons-nist-2015               closeness  99.0%  chi2/dof      1.096  (1.0 sigma)
+PASS     _golf_ablate_oldproof  quantum/bell-photons-nist-2015               closeness  99.0%  chi2/dof      1.096  (1.0 sigma)
+PASS     _golf_ablate_single    quantum/bell-photons-nist-2015               closeness  99.0%  chi2/dof      1.096  (1.0 sigma)
+FAIL     _golf_ablate_uniform   quantum/bell-photons-nist-2015               closeness  22.1%  chi2/dof       1196  (34.6 sigma)
+PASS     _golf_ablate_columns   quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)
+PASS     _golf_ablate_dephase   quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)
+PASS     _golf_ablate_noproof   quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)
+PASS     _golf_ablate_oldproof  quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)
+PASS     _golf_ablate_single    quantum/bell-spins-delft-2015                closeness  84.3%  chi2/dof      1.448  (1.2 sigma)
+PASS     _golf_ablate_uniform   quantum/bell-spins-delft-2015                closeness  83.7%  chi2/dof      1.576  (1.3 sigma)
+PASS     _golf_ablate_columns   quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)
+PASS     _golf_ablate_dephase   quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)
+PASS     _golf_ablate_noproof   quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)
+PASS     _golf_ablate_oldproof  quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)
+PASS     _golf_ablate_single    quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)
+PASS     _golf_ablate_uniform   quantum/ghz-four-photons-2003                closeness  94.3%  chi2/dof      1.539  (1.2 sigma)
+results written; board not rebuilt (39.0 s)

@@ -1,0 +1,13 @@
+matched eval    n    parent chi2    candidate chi2    max absolute answer change
+quantum/bell-atoms-munich-2016 8 21.134940273503656 21.134940273502856 5.0681681074138396e-14
+quantum/bell-photons-innsbruck-1998 84 93.80143428313319 93.80143427973056 1.969015714364808e-10
+quantum/bell-photons-nist-2015 1 1.0964867232944135 1.0964867232944135 0.0
+quantum/bell-spins-delft-2015 4 5.792861622324736 5.792861622324727 3.3306690738754696e-16
+quantum/ghz-four-photons-2003 1 1.5386511983495283 1.5386511983495283 0.0
+columns max absolute change 2.220446049250313e-16
+dephase max absolute change 0.0
+noproof max absolute change 0.0
+oldproof max absolute change 0.0
+single max absolute change 2.220446049250313e-16
+uniform fails quantum/bell-atoms-munich-2016 quantum/bell-photons-innsbruck-1998 quantum/bell-photons-nist-2015
+PASS. Full scope verdicts and flags unchanged. Quantum controls and negative control verified.

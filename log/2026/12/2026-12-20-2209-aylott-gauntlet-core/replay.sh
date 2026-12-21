@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Replay the pilots without invoking the harness or accessing the protected scan.
-# Run from any directory. Builds the row's normal local .lake/ cache.
+# The historical tests require the original order average, frozen before 0.3.
 set -euo pipefail
 cd "$(dirname "$0")"/../../../..
 core=log/2026/12/2026-12-20-2209-aylott-gauntlet-core
@@ -12,17 +12,22 @@ case "${1:-}" in
   *) echo "usage: bash $0 [--bootstrap]" >&2; exit 2 ;;
 esac
 
+# Run the old Lean probes against their own row, even from a newer checkout.
+root=$PWD
+scratch=$(mktemp -d)
+trap 'rm -rf "$scratch"' EXIT
+git archive a96bb25436617406227f73ea0ca88a3abad7b2c9 theories/aylott "$core/challenge" | tar -x -C "$scratch"
 (
-  cd theories/aylott
+  cd "$scratch/theories/aylott"
   lake build
   lake build check
   .lake/build/bin/check
-  lake env lean "../../$pilot/raw/Stretch.lean"
-  lake env lean "../../$core/consistency/Consistency.lean"
-  lake env lean --run "../../$core/timelike/Timelike.lean"
-  lake env lean --run "../../$core/wstate/WState.lean"
+  lake env lean "$root/$pilot/raw/Stretch.lean"
+  lake env lean "$root/$core/consistency/Consistency.lean"
+  lake env lean --run "$root/$core/timelike/Timelike.lean"
+  lake env lean --run "$root/$core/wstate/WState.lean"
 )
-"$python" -IB "$core/challenge/check.py"
+"$python" -IB "$scratch/$core/challenge/check.py"
 "$python" -IB "$core/reaxis/principal.py"
 "$python" -IB "$core/spin2/check.py"
 "$python" -IB "$pilot/attack/force.py"

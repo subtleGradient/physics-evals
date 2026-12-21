@@ -1,19 +1,8 @@
 /-
-The medium, C4 as run (theories/aylott/derivations/C4_DESIGN.md, sections 1-2).
-
-C1  A prepared group is one continuous medium with n ends.  Each end has a transverse displacement, a phasor
-    (h, v).  An analyser clamps its end with two perpendicular ports, along (+) and across (-).
-C2  The preparation leaves a coupling linear in each end's displacement, stored as product patterns
-    U = sum_r w_r prod_k <u_k | x_rk>.  It is used only to transport a clamp: the anchor of the last end is the
-    direction of dU/du at the clamps.  Nothing squares it.
-C4  Each end reports the sign of cos(phi - port) for its hidden phase phi.  The phase is spread by projected
-    displacement (Lambert) about an anchor.  An end clamped while another is free is anchored on a principal
-    axis (C5); the last end on the force.  The clamping order is averaged uniformly.
-C5  An end alone lies on a principal axis, with the odds that make both clamping orders one law: the share of
-    the coupling's energy on that axis.
-
-Every probability is an exact integral of the Lambert density over the arc where a sign takes a value: the
-density is +-cos between breakpoints, so the integral is a difference of sines at the breakpoints.
+C1–C2: a multilinear coupling of transverse phasors. Each clamp contracts one leg.
+C4: integrate the sign over a Lambert half. K: every order must give the same table,
+and the prefix law is blind to later settings. The resulting conditional odds have
+a two-axis realization on the *remaining* coupling. See README for the assumptions.
 -/
 namespace Aylott
 
@@ -25,10 +14,6 @@ inductive Sign where
   | plus
   | minus
   deriving DecidableEq, Repr, Inhabited
-
-def Sign.value : Sign → Float
-  | .plus => 1
-  | .minus => -1
 
 def Sign.flip : Sign → Sign
   | .plus => .minus
@@ -79,10 +64,6 @@ def StringKind.transport : StringKind → Float → Float
   | .psiMinus, m => m + pi
   | .psiPlus, m => pi - m
 
-def StringKind.back : StringKind → Float → Float
-  | .psiMinus, m => m - pi
-  | .psiPlus, m => pi - m
-
 /-- The velocity of a transported clamp: +1 for the turn, -1 for the mirror. -/
 def StringKind.slope : StringKind → Float
   | .psiMinus => 1
@@ -94,32 +75,13 @@ structure Graded where
   dA : Float
   dB : Float
 
-def portPoint (psi : Float) : Sign → Float
-  | .plus => psi
-  | .minus => psi + pi
-
-/-- E = <A B> for a string, by the chain over both clamping orders.  The end clamped first is alone: its two
-principal axes (any two antipodal points of the circle for a maximal string) at even shares.  The other end is
-driven about the transported clamp. -/
-def stringCircle (kind : StringKind) (psiA psiB : Float) : Graded := Id.run do
-  let mut g : Graded := ⟨0, 0, 0⟩
-  for s in Sign.both do
-    let pa := (lambertMass 0 psiA s + lambertMass pi psiA s) / 2
-    let dpa := (lambertMassDPort 0 psiA s + lambertMassDPort pi psiA s) / 2
-    for t in Sign.both do
-      let pb := (lambertMass 0 psiB t + lambertMass pi psiB t) / 2
-      let dpb := (lambertMassDPort 0 psiB t + lambertMassDPort pi psiB t) / 2
-      let anchorB := kind.transport (portPoint psiA s)
-      let anchorA := kind.back (portPoint psiB t)
-      let l1 := lambertMass anchorB psiB t
-      let dl1 := lambertMassDPort anchorB psiB t
-      let l2 := lambertMass anchorA psiA s
-      let dl2 := lambertMassDPort anchorA psiA s
-      let st := s.value * t.value / 2
-      g := { e := g.e + st * (pa * l1 + pb * l2)
-             dA := g.dA + st * (dpa * l1 - pa * dl1 * kind.slope + pb * dl2)
-             dB := g.dB + st * (pa * dl1 + dpb * l2 - pb * dl2 * kind.slope) }
-  return g
+/-- A maximal string has a fair first sign (opposite anchors). Flipping both signs
+preserves the product, so either first sign gives its mean. Differentiate the
+one moving arc, transporting the first clamp by the turn or the mirror. -/
+def stringCircle (kind : StringKind) (psiA psiB : Float) : Graded :=
+  let anchor := kind.transport psiA
+  let slope := 2 * lambertMassDPort anchor psiB .plus
+  ⟨2 * lambertMass anchor psiB .plus - 1, -kind.slope * slope, slope⟩
 
 /-! ## The generic chain: phasors, patterns, clamps -/
 
@@ -133,7 +95,7 @@ def real (x : Float) : Complex := ⟨x, 0⟩
 instance : Add Complex := ⟨fun a b => ⟨a.re + b.re, a.im + b.im⟩⟩
 instance : Mul Complex := ⟨fun a b => ⟨a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re⟩⟩
 def conj (a : Complex) : Complex := ⟨a.re, -a.im⟩
-def norm2 (a : Complex) : Float := a.re * a.re + a.im * a.im
+def norm2 (a : Complex) := a.re * a.re + a.im * a.im
 end Complex
 
 /-- A displacement of one end: components along H and V. -/
@@ -143,10 +105,6 @@ structure Phasor where
   deriving Inhabited
 
 namespace Phasor
-def scale (w : Complex) (x : Phasor) : Phasor := ⟨w * x.h, w * x.v⟩
-instance : Add Phasor := ⟨fun a b => ⟨a.h + b.h, a.v + b.v⟩⟩
-def zero : Phasor := ⟨Complex.real 0, Complex.real 0⟩
-def norm2 (x : Phasor) : Float := x.h.norm2 + x.v.norm2
 /-- <e | x>: the clamp at port e contracts a pattern's leg x. -/
 def inner (e x : Phasor) : Complex := e.h.conj * x.h + e.v.conj * x.v
 def horizontal : Phasor := ⟨Complex.real 1, Complex.real 0⟩
@@ -154,25 +112,7 @@ def vertical : Phasor := ⟨Complex.real 0, Complex.real 1⟩
 /-- A real director at angle theta from H. -/
 def director (theta : Float) : Phasor := ⟨Complex.real (Float.cos theta), Complex.real (Float.sin theta)⟩
 
-/-- The phasor's point on the phase sphere (its Bloch vector). -/
-def bloch (u : Phasor) : Float × Float × Float :=
-  let c := u.h.conj * u.v
-  let n := u.norm2
-  (2 * c.re / n, 2 * c.im / n, (u.h.norm2 - u.v.norm2) / n)
 end Phasor
-
-/-- The great-circle angle between two phasors' points on the phase sphere. -/
-def sphereAngle (u e : Phasor) : Float :=
-  let (a1, a2, a3) := u.bloch
-  let (b1, b2, b3) := e.bloch
-  let c1 := a2 * b3 - a3 * b2
-  let c2 := a3 * b1 - a1 * b3
-  let c3 := a1 * b2 - a2 * b1
-  Float.atan2 (Float.sqrt (c1 * c1 + c2 * c2 + c3 * c3)) (a1 * b1 + a2 * b2 + a3 * b3)
-
-/-- An end Lambert-spread about `anchor` reads + on port e.  A Lambert half read by a sign depends only on the
-great-circle angle between anchor and port, so one circle integral serves the sphere. -/
-def lambertRead (anchor e : Phasor) : Float := lambertMass 0 (sphereAngle anchor e) .plus
 
 /-- One product pattern of the coupling: a weight and one leg per end. -/
 structure Pattern where
@@ -186,67 +126,67 @@ structure Ports where
   across : Phasor
   deriving Inhabited
 
-def Ports.port (p : Ports) : Sign → Phasor
-  | .plus => p.along
-  | .minus => p.across
+/-- Sum the coupling in a fixed H/V basis before applying the first port.
+Arrange the free legs in traversal order, first leg in the low bit. -/
+def prepare (pats : Array Pattern) (order : List Nat) : Array Complex :=
+  pats.foldl (fun t p =>
+    let term := order.foldr (fun k xs =>
+      xs.flatMap fun w => #[w * p.legs[k]!.h, w * p.legs[k]!.v]) #[p.weight]
+    t.zipWith (· + ·) term) (Array.replicate (2 ^ order.length) (Complex.real 0))
 
-/-- C5: the share of the coupling's energy carried by each pattern. -/
-def shares (pats : Array Pattern) : Array Float :=
-  let raw := pats.map fun p => p.weight.norm2 * p.legs.foldl (fun acc x => acc * x.norm2) 1
-  let total := raw.foldl (· + ·) 0
-  raw.map (· / total)
+/-- Group by the remaining H/V indices. Each column is a coherent force. -/
+def columns (t : Array Complex) : Array Phasor :=
+  (Array.range (t.size / 2)).map fun i => ⟨t[2*i]!, t[2*i+1]!⟩
 
-/-- C5: an end alone, on its principal axes with their shares, read on port e. -/
-def endAlone (pats : Array Pattern) (k : Nat) (e : Phasor) : Float :=
-  let sh := shares pats
-  (List.range pats.size).foldl (fun acc r => acc + sh[r]! * lambertRead (pats[r]!.legs[k]!) e) 0
+/-- Form the principal frame *before* choosing a port. In Bloch coordinates
+the trace-normalized axis (2 Re c, 2 Im c, z) has length equal to the relative eigenvalue gap.
+A repeated eigenvalue permits any axis. The last site has a single column.
+The zero tensor has no conditional law. -/
+def splitMass (xs : Array Phasor) (e : Phasor) : Float :=
+  let h := xs.foldl (fun s x => s + x.h.norm2) 0
+  let v := xs.foldl (fun s x => s + x.v.norm2) 0
+  let t := h + v
+  if t == 0 then 0 / 0 else
+  let cross := xs.foldl (fun s x => s + x.h.conj * x.v) (Complex.real 0)
+  let c : Complex := ⟨cross.re / t, cross.im / t⟩
+  let z := (h - v) / t
+  let gap := Float.sqrt (z*z + 4*c.norm2)
+  let w := (1 + min 1 gap) / 2
+  let dot := z * (e.h.norm2 - e.v.norm2) + 4 * (c * e.h * e.v.conj).re
+  let d := if gap == 0 then 0 else Float.acos (max (-1) (min 1 (dot / (gap * (e.h.norm2 + e.v.norm2)))))
+  w * lambertMass 0 d .plus + (1 - w) * lambertMass pi d .plus
 
-/-- Every order of clamping n ends. -/
-def orders : List Nat → List (List Nat)
-  | [] => [[]]
-  | x :: rest => (orders rest).flatMap (insertEverywhere x)
-where
-  insertEverywhere (x : Nat) : List Nat → List (List Nat)
-    | [] => [[x]]
-    | y :: ys => (x :: y :: ys) :: (insertEverywhere x ys).map (y :: ·)
-
-/-- A joint law over the 2^n sign tuples; index bit k set means end k read minus. -/
+/-- A joint law indexed by the bits of the minus ports. -/
 abbrev Joint := Array Float
 
-def signBit : Sign → Nat
-  | .plus => 0
-  | .minus => 1
+def chainOrder (ports : Array Ports) (order : List Nat) (pats : Array Pattern) :=
+  visit order (prepare pats order)
+where
+  visit (ks : List Nat) (t : Array Complex) (prob : Float) (index : Nat) (out : Joint) : Joint :=
+    -- An exactly dark child has no outcome, even if an arc rounded a unit
+    -- probability down by one ulp. Never ask that child to normalize zero.
+    if prob == 0 || (prob < 1 && t.all fun x => x.re == 0 && x.im == 0) then out else
+    match ks with
+    | [] => out.set! index (out[index]! + prob)
+    | k :: rest =>
+      let xs := columns t
+      let e := ports[k]!
+      let p := splitMass xs e.along
+      let out := visit rest (xs.map e.along.inner) (prob * p) index out
+      visit rest (xs.map e.across.inner) (prob * (1 - p)) (index + 2 ^ k) out
 
-/-- The chain for one clamping order: each end but the last alone (C5), its clamp contracting the coupling;
-the last end driven about dU/du at the clamps. -/
-partial def chainOrder (ports : Array Ports) (order : List Nat) (pats : Array Pattern) (prob : Float)
-    (index : Nat) (out : Joint) : Joint :=
-  if prob == 0 then out else
-  match order with
-  | [] => out
-  | [k] =>
-    let anchor := pats.foldl (fun acc p => acc + Phasor.scale p.weight (p.legs[k]!)) Phasor.zero
-    Sign.both.foldl (fun out s =>
-      let i := index + signBit s * 2 ^ k
-      out.set! i (out[i]! + prob * lambertRead anchor ((ports[k]!).port s))) out
-  | k :: rest =>
-    Sign.both.foldl (fun out s =>
-      let e := (ports[k]!).port s
-      let p := endAlone pats k e
-      let clamped := pats.map fun pat => { pat with weight := pat.weight * Phasor.inner e (pat.legs[k]!) }
-      chainOrder ports rest clamped (prob * p) (index + signBit s * 2 ^ k) out) out
-
-/-- C4: the chain averaged uniformly over every clamping order. -/
+/-- Order agreement makes one traversal sufficient. -/
 def chain (pats : Array Pattern) (ports : Array Ports) : Joint :=
-  let all := orders (List.range ports.size)
-  let sum := all.foldl (fun out o => chainOrder ports o pats 1 0 out) (Array.replicate (2 ^ ports.size) 0)
-  sum.map (· / all.length.toFloat)
+  chainOrder ports (List.range ports.size) pats 1 0 (Array.replicate (2 ^ ports.size) 0)
 
-/-- A1, a broken medium: its ends alone, each on its own C5 law, independently. -/
+/-- A1: independent ends with their unclamped marginal laws. -/
 def endsAlone (pats : Array Pattern) (ports : Array Ports) : Joint :=
-  (List.range (2 ^ ports.size)).toArray.map fun i =>
-    (List.range ports.size).foldl (fun acc k =>
-      acc * endAlone pats k ((ports[k]!).port (if (i / 2 ^ k) % 2 == 0 then .plus else .minus))) 1
+  let sites := List.range ports.size
+  let ps := ports.mapIdx fun k e =>
+    let t := prepare pats (k :: sites.erase k)
+    splitMass (columns t) e.along
+  (Array.range (2 ^ ports.size)).map fun i =>
+    sites.foldl (fun acc k => acc * (if (i / 2 ^ k) % 2 == 0 then ps[k]! else 1 - ps[k]!)) 1
 
 /-- <product of the n results> under a joint law. -/
 def productMean (j : Joint) (n : Nat) : Float :=

@@ -6,6 +6,7 @@ Numerical checks of the laws that Float cannot prove (not run by the theory, not
   (c) no signalling: each end's singles do not move with the other ends' settings (1/2 for Psi+-, the junction;
       the stretch's own value for NIST);
   (d) the measure is normalized: every joint law sums to 1.
+  (e) the old W and cancellation counterexamples, including exactly dark branches.
 Run: lake build check && .lake/build/bin/check
 -/
 import Aylott.Medium
@@ -23,12 +24,21 @@ def analyser (theta : Float) : Ports := ⟨Phasor.director theta, Phasor.directo
 /-- A deterministic pseudo-random angle. -/
 def angle (i : Nat) : Float := Float.sin (i.toFloat * 7.3) * pi
 
+/-- Every order of clamping n ends. -/
+def orders : List Nat → List (List Nat)
+  | [] => [[]]
+  | x :: rest => (orders rest).flatMap (insertEverywhere x)
+where
+  insertEverywhere (x : Nat) : List Nat → List (List Nat)
+    | [] => [[x]]
+    | y :: ys => (x :: y :: ys) :: (insertEverywhere x ys).map (y :: ·)
+
 def spread (pats : Array Pattern) (ports : Array Ports) : Float :=
   let n := ports.size
-  let mean := chain pats ports
+  let chosen := chain pats ports
   (orders (List.range n)).foldl (fun m o =>
     let j := chainOrder ports o pats 1 0 (Array.replicate (2 ^ n) 0)
-    (List.range (2 ^ n)).foldl (fun m i => max m (Float.abs (j[i]! - mean[i]!))) m) 0
+    (List.range (2 ^ n)).foldl (fun m i => max m (Float.abs (j[i]! - chosen[i]!))) m) 0
 
 def singleFirst (j : Joint) : Float :=
   (List.range j.size).foldl (fun acc i => if i % 2 == 0 then acc + j[i]! else acc) 0
@@ -41,7 +51,35 @@ def sci (x : Float) : String :=
 
 def total (j : Joint) : Float := j.foldl (· + ·) 0
 
+def close (x y : Float) : Bool := x.isFinite && Float.abs (x-y) < 1e-12
+
+/-- Check the W witness in every order. Also check an aligned port for
+which one minus arc used to leave an exactly dark child with nonzero mass. -/
+def regressions : IO Unit := do
+  let h := Phasor.horizontal
+  let v := Phasor.vertical
+  let z : Ports := ⟨h, v⟩
+  let x : Ports := ⟨⟨.real invSqrt2, .real invSqrt2⟩, ⟨.real invSqrt2, .real (-invSqrt2)⟩⟩
+  let w : Array Pattern := #[⟨.real 1, #[v,h,h]⟩, ⟨.real 1, #[h,v,h]⟩, ⟨.real 1, #[h,h,v]⟩]
+  for o in orders [0,1,2] do
+    let cases : List (Array Ports × Float × Float) :=
+      [(#[x,x,x], 3/8, 1/2), (#[x,z,z], 1/6, 2/3), (#[x,x,z], 1/3, 2/3)]
+    for (ports, ppp, pc) in cases do
+      let j := chainOrder ports o w 1 0 (Array.replicate 8 0)
+      unless j.all (fun p => p.isFinite && p >= 0) && close (total j) 1 &&
+          close j[0]! ppp && close (total (j.extract 0 4)) pc do
+        throw (IO.userError s!"W failure in order {o}: {j}")
+  let big := (2 : Float)^28
+  let pair : Array Pattern := #[⟨.real (big+1), #[h,h]⟩, ⟨.real (-big), #[h,h]⟩, ⟨.real 1, #[v,v]⟩]
+  let a := 1 / Float.sqrt 65
+  let aligned : Ports := ⟨⟨.real a, .real (8*a)⟩, ⟨.real (-8*a), .real a⟩⟩
+  let dark := chain #[⟨.real 1, #[⟨.real 1, .real 8⟩,h]⟩] #[aligned,z]
+  unless close (chain pair #[z,z])[0]! 0.5 && close (total dark) 1 && close dark[0]! 1 do
+    throw (IO.userError "cancellation or dark child")
+  IO.println "(e) W in all six orders, cancellation and dark-child checks passed"
+
 def main : IO Unit := do
+  regressions
   for kind in [StringKind.psiMinus, StringKind.psiPlus] do
     let mut eChain : Float := 0
     let mut eDeriv : Float := 0
@@ -59,6 +97,8 @@ def main : IO Unit := do
       eDeriv := max eDeriv (max (Float.abs (dA - g.dA)) (Float.abs (dB - g.dB)))
       sp := max sp (spread (stringPatterns kind) ports)
       norm := max norm (Float.abs (total j - 1))
+    unless eChain < 1e-12 && eDeriv < 2e-9 && sp < 1e-12 && norm < 1e-12 do
+      throw (IO.userError s!"string regression {repr kind}")
     IO.println s!"(a,b,d) {repr kind}: |circle - chain| <= {sci eChain}  |dE - central diff| <= {sci eDeriv}  order spread {sci sp}  |sum - 1| <= {sci norm}"
     let singles := (List.range 5).map fun i => singleFirst (chain (stringPatterns kind) #[analyser (angle 1), analyser (angle (i + 3))])
     IO.println s!"(c) {repr kind}: P(end 1 = +) as the far setting moves: {singles}"
@@ -78,3 +118,5 @@ def main : IO Unit := do
     let ports := b.toList.toArray.map fun c => if c == 'x' then eq 0 else eq halfPi
     productMean (chain ghz ports) 4
   IO.println s!"junction products xxxx xyxy xxyy xyyx: {products}"
+  unless (products.zip ([1, 1, 1, -1] : List Float)).all (fun (x,y) => close x y) do
+    throw (IO.userError "junction products")
